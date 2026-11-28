@@ -18,23 +18,33 @@ WINDOWS = {"am": (dt.time(9, 0), 50, dt.time(9, 55)), "pm": (dt.time(18, 30), 50
 SLOTS = {"am": 0, "pm": 1}
 
 
+def bank_size() -> int:
+    """Number of cards, read straight from the bank file so the gate step needs no installed packages."""
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("tech_bank", Path(__file__).resolve().parents[1] / "src/mahanavi/content/tech_bank.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.count()
+
+
 def card_index(d: dt.date, slot: str, total: int) -> int | None:
     n = (d - START).days * 2 + SLOTS[slot]
     return n if 0 <= n < total else None
 
 
 def gate(slot: str, now: dt.datetime) -> int:
-    from mahanavi.content import tech_bank
-
+    total = bank_size()
     d = now.astimezone(IST).date()
-    idx = card_index(d, slot, tech_bank.count())
+    idx = card_index(d, slot, total)
     if idx is None:
-        post, msg, iso = False, f"DECISION: skip, no tech card for {d} {slot} (starts {START}, {tech_bank.count()} cards)", d.isoformat()
+        post, msg, iso = False, f"DECISION: skip, no tech card for {d} {slot} (starts {START}, {total} cards)", d.isoformat()
     else:
         os.environ["POST_SLOT"] = f"tech_{slot}"
         post, msg, iso = gate_mod.decide(f"tech_{slot}", now, state_mod.load(), *WINDOWS[slot], force=os.environ.get("FORCE_POST") == "true")
-        if tech_bank.count() - idx <= 16:
-            print(f"::warning::tech bank: only {tech_bank.count() - idx} cards left, add more to src/mahanavi/content/tech_bank.py")
+        if total - idx <= 16:
+            print(f"::warning::tech bank: only {total - idx} cards left, add more to src/mahanavi/content/tech_bank.py")
     print(msg)
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
