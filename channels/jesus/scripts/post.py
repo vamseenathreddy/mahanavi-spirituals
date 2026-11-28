@@ -47,7 +47,7 @@ def main(argv=None):
     pipeline = ChannelPipeline(
         channel_key="jesus",
         fetch_row=fetch_row,
-        render_cfg=dataclasses.replace(channel_config.QUOTE_CFG, playlist_font=channel_config.FONT_TE, playlist_cta=prayers.telugu()),
+        render_cfg=dataclasses.replace(channel_config.QUOTE_CFG, playlist_font=channel_config.FONT_TE, playlist_cta=prayers.closing_telugu()),
         playlist_items=playlist_links.jesus_items(settings), playlist_current="Bible Quotes",
         metadata_bundle=metadata.bundle,
         metadata_captions=metadata.captions,

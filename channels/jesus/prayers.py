@@ -32,3 +32,16 @@ def telugu() -> str:
 
 def english() -> str:
     return PRAYERS[_idx(5)][1]
+
+
+# 2026-11-29 owner request: every other Short asks viewers to subscribe, like and share ("strengthen God's word"); the rest keep the closing prayer.
+CTA_TE = "దేవుని వాక్యాన్ని బలపరచండి\nసబ్స్క్రైబ్  |  లైక్  |  షేర్"
+CTA_EN = "Strengthen God's word\nSubscribe • Like • Share"
+
+
+def closing_telugu() -> str:
+    return CTA_TE if _idx() % 2 == 0 else telugu()
+
+
+def closing_english() -> str:
+    return CTA_EN if _idx() % 2 == 0 else english()
