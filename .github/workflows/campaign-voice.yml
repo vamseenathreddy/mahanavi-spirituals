@@ -19,15 +19,15 @@ jobs:
         env:
           TEXT: ${{ inputs.text }}
         run: |
-          mkdir out
-          edge-tts --voice te-IN-ShrutiNeural --rate=+8% --text "$TEXT" --write-media out/voice_female.mp3
-          edge-tts --voice te-IN-MohanNeural --rate=+8% --text "$TEXT" --write-media out/voice_male.mp3
-          ls -la out
+          mkdir vo_out
+          edge-tts --voice te-IN-ShrutiNeural --rate=+8% --text "$TEXT" --write-media vo_out/voice_female.mp3
+          edge-tts --voice te-IN-MohanNeural --rate=+8% --text "$TEXT" --write-media vo_out/voice_male.mp3
+          ls -la vo_out
       - name: Publish to branch assets-campaign-voice
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
           git checkout --orphan assets-campaign-voice
           git rm -rf . -q || true
-          cp out/*.mp3 .
+          cp vo_out/*.mp3 .
           git add *.mp3 && git commit -q -m "campaign voice-over"
           git push -f origin assets-campaign-voice
