@@ -15,13 +15,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install edge-tts
-      - name: Generate Telugu voices (female and male)
-        env:
-          TEXT: ${{ inputs.text }}
+      - name: Generate Telugu voices (female) from campaign_voice_lines.txt
         run: |
           mkdir vo_out
-          edge-tts --voice te-IN-ShrutiNeural --rate=+8% --text "$TEXT" --write-media vo_out/voice_female.mp3
-          edge-tts --voice te-IN-MohanNeural --rate=+8% --text "$TEXT" --write-media vo_out/voice_male.mp3
+          while IFS='|' read -r name text; do
+            [ -z "$name" ] && continue
+            edge-tts --voice te-IN-ShrutiNeural --rate=+8% --text "$text" --write-media "vo_out/$name.mp3"
+          done < campaign_voice_lines.txt
           ls -la vo_out
       - name: Publish to branch assets-campaign-voice
         run: |
