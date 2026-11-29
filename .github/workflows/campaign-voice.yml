@@ -1,0 +1,24 @@
+name: campaign-voice
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: Telugu voice-over text
+        default: "చాట్రాయి ప్రజలారా! మంచం గుర్తుకే మీ ఓటు! మన కూటమి అభ్యర్థి, గడ్డం ప్రభాకర్ రెడ్డిని గెలిపించండి!"
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install edge-tts
+      - name: Generate Telugu voices (female and male)
+        env:
+          TEXT: ${{ inputs.text }}
+        run: |
+          mkdir out
+          edge-tts --voice te-IN-ShrutiNeural --rate=+8% --text "$TEXT" --write-media out/voice_female.mp3
+          edge-tts --voice te-IN-MohanNeural --rate=+8% --text "$TEXT" --write-media out/voice_male.mp3
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: campaign-voice, path: out}
