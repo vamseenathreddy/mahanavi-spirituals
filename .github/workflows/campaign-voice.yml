@@ -5,10 +5,13 @@ on:
       text:
         description: Telugu voice-over text
         default: "చాట్రాయి ప్రజలారా! మంచం గుర్తుకే మీ ఓటు! మన కూటమి అభ్యర్థి, గడ్డం ప్రభాకర్ రెడ్డిని గెలిపించండి!"
+permissions:
+  contents: write
 jobs:
   voice:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install edge-tts
@@ -20,5 +23,11 @@ jobs:
           edge-tts --voice te-IN-ShrutiNeural --rate=+8% --text "$TEXT" --write-media out/voice_female.mp3
           edge-tts --voice te-IN-MohanNeural --rate=+8% --text "$TEXT" --write-media out/voice_male.mp3
           ls -la out
-      - uses: actions/upload-artifact@v4
-        with: {name: campaign-voice, path: out}
+      - name: Publish to branch assets-campaign-voice
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan assets-campaign-voice
+          git rm -rf . -q || true
+          cp out/*.mp3 .
+          git add *.mp3 && git commit -q -m "campaign voice-over"
+          git push -f origin assets-campaign-voice
