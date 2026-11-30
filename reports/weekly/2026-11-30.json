@@ -3,13 +3,13 @@
   "label": "Mahanavi Spirituals",
   "row": {
    "date": "2026-11-30",
-   "subs": 4240,
+   "subs": 4250,
    "views": 79139,
    "prev_views": 57871,
    "net": 69,
    "likes": 532,
    "uploads_7d": 35,
-   "median_settled": 591.0
+   "median_settled": 262.0
   },
   "flags": [],
   "top": [
@@ -94,30 +94,30 @@
   ],
   "settled": {
    "uploads_7d": 35,
-   "settled_n": 18,
-   "median_settled": 591.0,
-   "recent_n": 28,
-   "median_recent": 551.0,
+   "settled_n": 14,
+   "median_settled": 262.0,
+   "recent_n": 24,
+   "median_recent": 570.0,
    "best_settled": [
-    {
-     "id": "LhCIAkqYBqk",
-     "title": "శుక్రవారం 27 నవంబర్ - శుభ ముహూర్తం 11:41 AM-12:25 PM | Mahanavi Spirituals",
-     "age": 3,
-     "views": 5529,
-     "privacy": "public"
-    },
     {
      "id": "3DHyIfjT-80",
      "title": "శుభ ఘడియలు 11:41 AM-12:25 PM | శనివారం, బహుళ చతుర్థి | Mahanavi Spirituals",
      "age": 2,
-     "views": 3570,
+     "views": 3585,
      "privacy": "public"
     },
     {
      "id": "E8ZKCQAzMeQ",
      "title": "శ్రీ మహాలక్ష్మి బీజ మంత్రం | శుక్రవారం | Beeja Mantra | Mahanavi Spirituals",
      "age": 3,
-     "views": 2653,
+     "views": 2666,
+     "privacy": "public"
+    },
+    {
+     "id": "CXLTvALSbxM",
+     "title": "దుర్ముహూర్తం 08:00 AM-08:44 AM | శనివారం, బహుళ చతుర్థి | Mahanavi Spirituals",
+     "age": 2,
+     "views": 2400,
      "privacy": "public"
     }
    ],
@@ -140,7 +140,7 @@
      "id": "Z1PJXXmLgtA",
      "title": "యజుర్వేద పూర్ణమదః మంత్రం | Purnamadah Mantra | Yajurveda Shanti Mantra",
      "age": 3,
-     "views": 167,
+     "views": 171,
      "privacy": "public"
     }
    ],
@@ -223,7 +223,7 @@
    "settled_n": 39,
    "median_settled": 3,
    "recent_n": 23,
-   "median_recent": 2,
+   "median_recent": 3,
    "best_settled": [
     {
      "id": "QNO8niNSL_A",
@@ -236,7 +236,7 @@
      "id": "rcEjgpb6t2c",
      "title": "ऋग्वेद का पहला मंत्र | अग्नि सूक्त अर्थ सहित | First Mantra of the Rigveda",
      "age": 4,
-     "views": 22,
+     "views": 23,
      "privacy": "public"
     },
     {
@@ -277,13 +277,13 @@
   "label": "Devotional Trance Beats",
   "row": {
    "date": "2026-11-30",
-   "subs": 62,
+   "subs": 63,
    "views": 2541,
    "prev_views": 2127,
    "net": 3,
    "likes": 55,
-   "uploads_7d": 47,
-   "median_settled": 39
+   "uploads_7d": 48,
+   "median_settled": 41.0
   },
   "flags": [],
   "top": [
@@ -355,31 +355,31 @@
    ]
   ],
   "settled": {
-   "uploads_7d": 47,
-   "settled_n": 41,
-   "median_settled": 39,
+   "uploads_7d": 48,
+   "settled_n": 40,
+   "median_settled": 41.0,
    "recent_n": 24,
-   "median_recent": 45.0,
+   "median_recent": 45.5,
    "best_settled": [
     {
      "id": "u8ONUxicjxY",
      "title": "दिसंबर 2026 के त्योहार: गीता जयंती, विवाह पंचमी, दत्तात्रेय जयंती | Festival Calendar",
      "age": 2,
-     "views": 980,
+     "views": 990,
      "privacy": "public"
     },
     {
      "id": "9BxubClZKNs",
      "title": "भगवान दत्तात्रेय गायत्री मंत्र | गुरुवार | Mantra",
      "age": 4,
-     "views": 146,
+     "views": 149,
      "privacy": "public"
     },
     {
      "id": "iFFLm3um1RY",
      "title": "गीता श्लोक: जो जिस भाव से मेरी शरण में आता है, मैं उसे वैसे ही अपनाता हूँ। | Bhagavad Gita 4.11",
      "age": 4,
-     "views": 142,
+     "views": 144,
      "privacy": "public"
     }
    ],
@@ -418,8 +418,8 @@
    "prev_views": 3586,
    "net": 7,
    "likes": 478,
-   "uploads_7d": 23,
-   "median_settled": 313.0
+   "uploads_7d": 24,
+   "median_settled": 313.5
   },
   "flags": [],
   "top": [
@@ -483,9 +483,9 @@
    ]
   ],
   "settled": {
-   "uploads_7d": 23,
+   "uploads_7d": 24,
    "settled_n": 24,
-   "median_settled": 313.0,
+   "median_settled": 313.5,
    "recent_n": 12,
    "median_recent": 234.5,
    "best_settled": [
@@ -500,7 +500,7 @@
      "id": "W-R0x8Gj91A",
      "title": "సామెతలు 16:9 | మనుష్యుని మనస్సు తన మార్గమును యోచించును యెహోవా… | ఆదరణ ఇచ్చే వచనం | Proverbs 16:9",
      "age": 7,
-     "views": 1026,
+     "views": 1028,
      "privacy": "public"
     },
     {
@@ -523,14 +523,14 @@
      "id": "hSl4EVBgMns",
      "title": "మత్తయి 5:14 | మీరు లోకమునకు వెలుగైయున్నారు. కొండమీద కట్టబడిన పట్టణము… | Matthew 5:14",
      "age": 5,
-     "views": 134,
+     "views": 135,
      "privacy": "public"
     },
     {
      "id": "PxAgemVDe2c",
      "title": "మత్తయి 19:26 | మనుష్యులకు ఇది అసాధ్యము గాని దేవునికి సమస్తమును… | యేసు ప్రభువు మాట | Matthew 19:26",
      "age": 3,
-     "views": 167,
+     "views": 169,
      "privacy": "public"
     }
    ],
@@ -546,7 +546,7 @@
    "prev_views": 955,
    "net": 9,
    "likes": 65,
-   "uploads_7d": 23,
+   "uploads_7d": 24,
    "median_settled": 186
   },
   "flags": [],
@@ -623,24 +623,24 @@
    ]
   ],
   "settled": {
-   "uploads_7d": 23,
+   "uploads_7d": 24,
    "settled_n": 21,
    "median_settled": 186,
    "recent_n": 12,
-   "median_recent": 145.5,
+   "median_recent": 147.0,
    "best_settled": [
     {
      "id": "Z_oXWJQsGDU",
      "title": "In September 1896 he reached Arunachala. | Ramana Maharshi | 1896 సెప్టెంబర్‌లో ఆయన…",
      "age": 6,
-     "views": 1173,
+     "views": 1175,
      "privacy": "public"
     },
     {
      "id": "Kh5GYrKC5h4",
      "title": "He sat with visitors and ate the same food as everyone. | Ramana Maharshi | ఆయన సందర్శకులతో సమానంగా…",
      "age": 2,
-     "views": 879,
+     "views": 880,
      "privacy": "public"
     },
     {
@@ -686,7 +686,7 @@
    "prev_views": 8,
    "net": 10,
    "likes": 35,
-   "uploads_7d": 22,
+   "uploads_7d": 24,
    "median_settled": 6.0
   },
   "flags": [
@@ -753,7 +753,7 @@
    ]
   ],
   "settled": {
-   "uploads_7d": 22,
+   "uploads_7d": 24,
    "settled_n": 20,
    "median_settled": 6.0,
    "recent_n": 17,
@@ -763,21 +763,21 @@
      "id": "8-YzUz_dn2w",
      "title": "గడ్డం ప్రభాకర్ రెడ్డి గారికే మీ ఓటు | Chatrai Sarpanch Candidate Campaign Song",
      "age": 8,
-     "views": 311,
+     "views": 330,
      "privacy": "public"
     },
     {
      "id": "oXi194XzvhQ",
      "title": "రైతు బిడ్డ | గడ్డం ప్రభాకర్ రెడ్డి | Chatrai Sarpanch #Shorts 1",
      "age": 6,
-     "views": 25,
+     "views": 30,
      "privacy": "public"
     },
     {
      "id": "L6O7MVcuJJM",
      "title": "మీ మాట వినే నాయకుడు | గడ్డం ప్రభాకర్ రెడ్డి | Chatrai Sarpanch #Shorts 13",
      "age": 2,
-     "views": 22,
+     "views": 25,
      "privacy": "public"
     }
    ],
@@ -804,7 +804,7 @@
      "privacy": "public"
     }
    ],
-   "days_since_upload": 1
+   "days_since_upload": 0
   }
  }
 }
