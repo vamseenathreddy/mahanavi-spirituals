@@ -78,7 +78,7 @@ def description(row, special=None, playlist_url=None, contact=None):
         out += [row["question_en"], row["question_te"], "", "Pick A, B, C or D, then check the pinned comment.", ""]
         out += [row["opt_a"], row["opt_b"], row["opt_c"], row["opt_d"], "",
                 f"Answer: {row['correct_letter']}) {row['answer']} ({row['ref_en']}) - see the pinned comment.", ""]
-    out += ["దేవుని వాక్యాన్ని బలపరచండి: ఛానెల్‌ను సబ్స్క్రైబ్ చేయండి, ఈ వీడియోను లైక్ చేసి షేర్ చేయండి.",
+    out += ["దేవుని వాక్యాన్ని బలపరచండి: ఛానెల్‌ను సబ్స్క్రైబ్ చేసి, ఈ వీడియోను లైక్ చేయండి, వాట్సాప్ లో షేర్ చేయండి.",
             "Strengthen God's word: subscribe to the channel, like this video and share it with someone who needs it.", ""]
     out += [DISCLOSURE]
     if playlist_url:

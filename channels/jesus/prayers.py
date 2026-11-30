@@ -35,8 +35,8 @@ def english() -> str:
 
 
 # 2026-11-29 owner request: every other Short asks viewers to subscribe, like and share ("strengthen God's word"); the rest keep the closing prayer.
-CTA_TE = "దేవుని వాక్యాన్ని బలపరచండి\nసబ్స్క్రైబ్  |  లైక్  |  షేర్"
-CTA_EN = "Strengthen God's word\nSubscribe • Like • Share"
+CTA_TE = "దేవుని వాక్యాన్ని బలపరచండి\nసబ్స్క్రైబ్ చేసి, లైక్ చేయండి\nవాట్సాప్ లో షేర్ చేయండి"
+CTA_EN = "Strengthen God's word\nSubscribe and Like\nShare on WhatsApp"
 
 
 def closing_telugu() -> str:
