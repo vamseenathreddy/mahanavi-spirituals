@@ -21,6 +21,17 @@ from mahanavi.publishers.youtube_shorts_uploader import YouTubeShortsUploader
 IST = ZoneInfo("Asia/Kolkata")
 
 
+def fit_title(title: str, limit: int = 100) -> str:
+    """YouTube rejects titles over 100 characters (invalidTitle, 2026-11-28). Cut the name part and keep the "#Shorts N" tail."""
+    if len(title) <= limit:
+        return title
+    head, sep, tail = title.rpartition(" #Shorts")
+    if not sep:
+        return title[:limit].rstrip(" |")
+    suffix = sep + tail
+    return head[: limit - len(suffix)].rstrip(" |(") + suffix
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("assets"); ap.add_argument("--date", default=""); ap.add_argument("--only", default="")
@@ -49,6 +60,7 @@ def main() -> int:
         if not nxt:
             break
     for e in plan:
+        e = {**e, "title": fit_title(e["title"]), "title_en": fit_title(e["title_en"])}
         if e["title"] in have:
             print(f"skip (already uploaded): {e['title']}"); continue
         h, m = map(int, e["slot"].split(":"))
