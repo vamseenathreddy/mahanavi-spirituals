@@ -20,15 +20,23 @@ SLOTS = {  # same windows as Channel A (IST); the day's target minute falls insi
 
 # Daily Rashi is retired (2026-10-09): the Hindi version becomes a WEEKLY Sunday table like Channel A's.
 # Until that is built the rashi slot never posts (manual FORCE_POST still works).
-DISABLED = {"rashi"}
+# 2026-11-30 weekly review: Sangam REACH COLLAPSE for the 3rd week (median 3 views on 39 settled posts, about 44 uploads a week).
+# Hindi Durmuhurat has been among the weakest posts in every weekly report (0 to 9 views), so it stops. The Purana story drops to
+# every other day. To restore, remove "durm" from DISABLED and "purana" from ALTERNATE_DAYS.
+DISABLED = {"rashi", "durm"}
+ALTERNATE_DAYS = {"purana"}  # posts when the date ordinal is even
 
 START_DATE = dt.date(2026, 10, 10)  # first day of regular posting (Saturday, from 12:05 AM IST)
+
+
+def is_off(kind: str, today: dt.date) -> bool:
+    return today < START_DATE or kind in DISABLED or (kind in ALTERNATE_DAYS and today.toordinal() % 2 == 1)
 
 if __name__ == "__main__":
     key, start, minutes, latest = SLOTS[os.environ["TIMING_KIND"]]
     today = dt.datetime.now(gate.IST).date()
-    if (today < START_DATE or os.environ["TIMING_KIND"] in DISABLED) and os.environ.get("FORCE_POST") != "true":
-        print(f"DECISION: skip (before {START_DATE} or this slot is retired)")
+    if is_off(os.environ["TIMING_KIND"], today) and os.environ.get("FORCE_POST") != "true":
+        print(f"DECISION: skip (before {START_DATE}, slot retired, or its off day)")
         out = os.environ.get("GITHUB_OUTPUT")
         if out:
             with open(out, "a") as f:
