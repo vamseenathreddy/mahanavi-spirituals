@@ -3,8 +3,7 @@ name: Tools | Post Campaign Shorts (Pulse TDP Fans)
 # Uploads the day's planned Chatrai campaign Shorts (4 a day, 24 Nov to 4 Dec) as scheduled publishes.
 # Videos live on the assets branch; the plan is content/campaign/shorts_plan.json.
 on:
-  schedule:
-    - cron: "30 0 * * *"        # 06:00 IST, before the 07:00 slot
+  # 2026-12-02: daily schedule removed, campaign ended (owner asked to stop). Manual dispatch only.
   workflow_dispatch:
     inputs:
       date:
