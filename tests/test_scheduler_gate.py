@@ -86,9 +86,15 @@ class TestWindowBoundaries:
         now = _ist(2026, 9, 30, 2, 59)
         assert scheduler_gate._decide(now, "") == "rahu_kalam"
 
-    def test_at_exactly_three_am_stops_firing(self, isolated_data_dir: Path) -> None:
+    def test_at_three_am_only_missed_shorts_are_retried(self, isolated_data_dir: Path) -> None:
         now = _ist(2026, 9, 30, 3, 0)
+        assert scheduler_gate._decide(now, "") == "rahu_kalam"   # catch-up of a missed Short until 9 AM
+        for w in ("rahu_kalam", "shubha_ghadiyalu", "durmuhurtham"):
+            (isolated_data_dir / f"last_run_date_{w}.txt").write_text("2026-09-30")
         assert scheduler_gate._decide(now, "") == "none"
+
+    def test_after_nine_am_nothing_is_retried(self, isolated_data_dir: Path) -> None:
+        assert scheduler_gate._decide(_ist(2026, 9, 30, 9, 0), "") == "none"
 
     def test_daytime_tick_never_fires(self, isolated_data_dir: Path) -> None:
         now = _ist(2026, 9, 30, 14, 30)

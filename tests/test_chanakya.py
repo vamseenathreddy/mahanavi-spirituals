@@ -100,14 +100,14 @@ def test_fan_mode_picks_fresh_only_and_plans_fan_niches():
     assert len(seen) == len(set(seen))
 
 
-def test_fan_mode_posts_three_shorts_a_day_after_the_silence_days():
+def test_fan_mode_posts_two_shorts_a_day_after_the_silence_days():
     import datetime as dt
 
     from channels.trending import config as cfg
     assert cfg.FAN_MODE
     assert cfg.slots_for(dt.date(2026, 11, 4)) == {"t6", "t10"} and cfg.slots_for(dt.date(2026, 11, 5)) == {"t2", "t6", "t10"}
     for d in (6, 7, 8, 9, 20):
-        assert cfg.slots_for(dt.date(2026, 11, d)) == {"t2", "t6", "t10"}
+        assert cfg.slots_for(dt.date(2026, 11, d)) == {"t6", "t10"}   # 2026-12-02 owner: 2 a day
 
 
 def test_telugu_daily_from_10_nov():

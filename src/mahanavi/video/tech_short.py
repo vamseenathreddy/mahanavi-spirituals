@@ -1,23 +1,26 @@
-"""Render one tech card as a silent-style 1080x1920 Short (text over a dark grid, soft music): hook, code panel, points, takeaway,
-revealed one after another. Safe area: x 70..940, y 190..1250 (clear of the Shorts buttons and title bar)."""
+"""Render one tech card as a 1080x1920 Short: a terminal-style card (window bar, prompt, code panel, points, takeaway) with ALL text
+visible from the first frame and completely static. Only the background scanline and the cursor move. Original synthesized music
+(tech_music.py), not the channel music of the other channels. Safe area: x 70..940, y 190..1290."""
 from __future__ import annotations
 
 import argparse
 import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from mahanavi.config import get_settings
 from mahanavi.content import tech_bank
+from mahanavi.video import tech_music
 
 W, H, FPS, SECONDS = 1080, 1920, 30, 14
-X0, X1, Y0, Y1 = 70, 940, 190, 1290
+X0, X1, Y0, Y1 = 70, 940, 235, 1470
 ROOT = Path(__file__).resolve().parents[3]
 BOLD = str(ROOT / "ramana/assets/fonts/Poppins-Bold.ttf")
 MED = str(ROOT / "ramana/assets/fonts/Poppins-Medium.ttf")
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+MONOB = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 ACCENT = {"Kubernetes": (80, 140, 255), "Docker": (60, 190, 255), "Terraform": (170, 120, 255), "Git": (255, 130, 80), "CI/CD": (90, 220, 150),
           "DevSecOps": (255, 90, 110), "Linux": (255, 210, 70), "Azure": (60, 160, 255), "AWS": (255, 170, 40), "GCP": (90, 200, 120),
           "LLM": (255, 110, 200), "Vertex AI": (110, 190, 255), "MLOps": (200, 140, 255), "Observability": (80, 230, 210), "DevOps": (120, 220, 120)}
@@ -50,7 +53,24 @@ def background(accent: tuple[int, int, int]) -> np.ndarray:
         bg[g:g + 1, :] += 7
     glow = np.exp(-(((np.arange(W)[None, :] - 900) / 520.0) ** 2 + ((np.arange(H)[:, None] - 250) / 420.0) ** 2))[..., None]
     bg += glow * np.array(accent, np.float32) * 0.22
+    bg[::4] *= 0.93   # faint scanlines
     return np.clip(bg, 0, 255)
+
+
+def chrome(img: np.ndarray, acc: tuple[int, int, int]) -> np.ndarray:
+    """Terminal window bar at the top and HUD corner brackets, drawn once into the static background."""
+    im = Image.fromarray(img.astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 150], fill=(8, 12, 24))
+    d.line([0, 150, W, 150], fill=acc, width=3)
+    for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
+        d.ellipse([40 + i * 46, 62, 66 + i * 46, 88], fill=c)
+    f = font(MONO, 34)
+    d.text((W // 2 - d.textlength("reddy@linux: ~", font=f) / 2 + 30, 58), "reddy@linux: ~", font=f, fill=(150, 165, 195))
+    for (x, y, dx, dy) in ((40, 185, 1, 1), (W - 40, 185, -1, 1), (40, H - 210, 1, -1), (W - 40, H - 210, -1, -1)):
+        d.line([x, y, x + 60 * dx, y], fill=acc, width=5)
+        d.line([x, y, x, y + 40 * dy], fill=acc, width=5)
+    return np.asarray(im, dtype=np.float32)
 
 
 class Layer:
@@ -62,7 +82,7 @@ def build(day: int) -> tuple[list[Layer], tuple[int, int, int]]:
     cat, hook, code, points, take = tech_bank.CARDS[day]
     acc = ACCENT.get(cat, (120, 200, 255))
     probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    for k in [1.4 - 0.05 * i for i in range(0, 19)]:
+    for k in [1.65 - 0.05 * i for i in range(0, 24)]:
         els = _elements(probe, cat, hook, code, points, take, acc, k)
         total = sum(e[0].height for e in els) + 36 * (len(els) - 1)
         if total <= Y1 - Y0:
@@ -87,19 +107,22 @@ def _elements(d, cat, hook, code, points, take, acc, k):
     chip = _strip(int(70 * k))
     cd = ImageDraw.Draw(chip)
     tw = cd.textlength(cat.upper(), font=f)
-    cd.rounded_rectangle([X0, 0, X0 + tw + 50, int(64 * k)], radius=int(32 * k), fill=acc + (255,))
+    cd.rounded_rectangle([X0, 0, X0 + tw + 50, int(64 * k)], radius=8, fill=acc + (255,))
     cd.text((X0 + 25, int(8 * k)), cat.upper(), font=f, fill=(10, 14, 28, 255))
     fl = font(MED, 36 * k)
     cd.text((X1 - cd.textlength("Reddy Linux", font=fl), int(12 * k)), "Reddy Linux", font=fl, fill=SOFT + (255,))
     els.append((chip, 0.0))
     # hook
-    fh = font(BOLD, 86 * k)
-    lines = wrap(d, hook, fh, X1 - X0)
-    lh = int(fh.size * 1.22)
+    fh = font(MONOB, 70 * k)
+    pw = int(d.textlength("$ ", font=fh))
+    lines = wrap(d, hook, fh, X1 - X0 - pw)
+    lh = int(fh.size * 1.25)
     hk = _strip(lh * len(lines))
     hd = ImageDraw.Draw(hk)
     for i, ln in enumerate(lines):
-        hd.text((X0, i * lh), ln, font=fh, fill=WHITE + (255,))
+        if i == 0:
+            hd.text((X0, 0), "$", font=fh, fill=acc + (255,))
+        hd.text((X0 + pw, i * lh), ln, font=fh, fill=WHITE + (255,))
     els.append((hk, 0.6))
     # code panel
     if code:
@@ -126,15 +149,15 @@ def _elements(d, cat, hook, code, points, take, acc, k):
         h = max(lhp * len(ls) + 30, 100)
         row = _strip(h)
         rd = ImageDraw.Draw(row)
-        rd.ellipse([X0, 10, X0 + 78, 88], fill=acc + (255,))
+        rd.rounded_rectangle([X0, 10, X0 + 78, 88], radius=10, fill=acc + (255,))
         fn = font(BOLD, 46 * k)
         rd.text((X0 + 39 - rd.textlength(str(n + 1), font=fn) / 2, 18), str(n + 1), font=fn, fill=(10, 14, 28, 255))
         for i, ln in enumerate(ls):
             rd.text((X0 + 110, 8 + i * lhp), ln, font=fp, fill=WHITE + (255,))
         els.append((row, 2.2 if n == 0 else 1.8))
     # takeaway
-    ft = font(BOLD, 52 * k)
-    ls = wrap(d, take, ft, X1 - X0 - 70)
+    ft = font(MONOB, 46 * k)
+    ls = wrap(d, "// " + take, ft, X1 - X0 - 70)
     lht = int(ft.size * 1.28)
     th = lht * len(ls) + 60
     tk = _strip(th)
@@ -146,32 +169,44 @@ def _elements(d, cat, hook, code, points, take, acc, k):
     return els
 
 
-def render(day: int, out: Path, music: Path | None = None) -> Path:
+def compose(day: int) -> tuple[np.ndarray, tuple[int, int, int]]:
+    """The whole card as one static frame: every text layer visible, nothing animated."""
     layers, acc = build(day)
-    bg = background(acc)
-    arrs = [(np.asarray(L.img, dtype=np.float32), L.t_on, L.y) for L in layers]
-    music = music or get_settings().alert_short_music_path
+    frame = chrome(background(acc), acc)
+    for L in layers:
+        a = np.asarray(L.img, dtype=np.float32)
+        h = a.shape[0]
+        reg = frame[L.y:L.y + h]
+        m = a[..., 3:4] / 255.0
+        reg[:] = reg * (1 - m) + a[..., :3] * m
+    return frame, acc
+
+
+def render(day: int, out: Path, music: Path | None = None, still: Path | None = None) -> Path:
+    base, acc = compose(day)
+    if still:
+        Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).save(still)
+        return still
     out.parent.mkdir(parents=True, exist_ok=True)
-    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-stream_loop", "-1", "-i", str(music), "-filter_complex", "[1:a]volume=0.5,afade=t=in:st=0:d=1[a]", "-map", "0:v", "-map", "[a]",
-           "-t", str(SECONDS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
-           "-movflags", "+faststart", str(out)]
-    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for f in range(SECONDS * FPS):
-        t = f / FPS
-        frame = bg.copy()
-        for a, t_on, y in arrs:
-            al = min(1.0, max(0.0, (t - t_on) / 0.45))
-            if al <= 0:
-                continue
-            h = a.shape[0]
-            reg = frame[y:y + h]
-            m = a[..., 3:4] / 255.0 * al
-            reg[:] = reg * (1 - m) + a[..., :3] * m
-        p.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
-    p.stdin.close()
-    if p.wait() != 0:
-        raise SystemExit("ffmpeg failed")
+    with tempfile.TemporaryDirectory() as td:
+        wav = music or tech_music.make(Path(td) / "tech.wav", SECONDS + 1)
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+               "-i", str(wav), "-filter_complex", "[1:a]volume=0.8,afade=t=in:st=0:d=0.3[a]", "-map", "0:v", "-map", "[a]",
+               "-t", str(SECONDS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+               "-movflags", "+faststart", str(out)]
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        acc_a = np.array(acc, np.float32)
+        for f in range(SECONDS * FPS):
+            t = f / FPS
+            frame = base.copy()
+            sy = int((t / 4.0 % 1.0) * (H - 150)) + 150          # slow scanline sweep over the background only
+            frame[sy:sy + 6] = frame[sy:sy + 6] * 0.85 + acc_a * 0.15
+            if int(t * 2) % 2 == 0:                               # blinking cursor in the window bar
+                frame[60:92, W - 90:W - 70] = (150, 165, 195)
+            p.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
+        p.stdin.close()
+        if p.wait() != 0:
+            raise SystemExit("ffmpeg failed")
     return out
 
 
@@ -179,8 +214,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--day", type=int, default=0)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--still", type=Path, default=None)
     a = ap.parse_args(argv)
-    print(render(a.day, a.out))
+    print(render(a.day, a.out, still=a.still))
     return 0
 
 
