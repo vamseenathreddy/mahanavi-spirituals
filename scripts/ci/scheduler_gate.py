@@ -66,6 +66,7 @@ from zoneinfo import ZoneInfo
 IST = ZoneInfo("Asia/Kolkata")
 DATA_DIR = Path("data")
 WINDOW_START = dt_time(0, 0)  # 12:00 AM IST -- never fire before this
+CATCHUP_END = dt_time(9, 0)  # missed Shorts are retried until 9:00 AM IST
 WINDOW_END = dt_time(3, 0)  # 3:00 AM IST -- exclusive upper bound (extended for the 3rd Short, Durmuhurtham)
 
 
@@ -79,6 +80,14 @@ def _decide(now: datetime, force_target: str) -> str:
 
     if force_target in ("rahu_kalam", "shubha_ghadiyalu", "durmuhurtham", "both"):
         return force_target
+
+    # Late catch-up: if a Short missed its hour (e.g. runner/apt failure on the last tick), the
+    # hourly and 10-minute pings retry it until CATCHUP_END instead of losing the day.
+    if WINDOW_END <= now.time() < CATCHUP_END:
+        for w in ("rahu_kalam", "shubha_ghadiyalu", "durmuhurtham"):
+            if not _posted_today(w, today):
+                return w
+        return "none"
 
     if not (WINDOW_START <= now.time() < WINDOW_END):
         return "none"
