@@ -89,7 +89,7 @@ _WEEKEND_POOLS = [("t4", "t5"), ("t6", "t7"), ("t8", "t9"), ("t10",), ("t11",), 
 COOLDOWN_UNTIL = "2026-11-02"
 # 2026-10-28 owner: stop all automatic Pulse TDP posting. Posts only when the owner gives the content (manual runs with
 # bypass_gate=true still work). Set back to True to resume the automatic schedule.
-AUTO_POSTING = False   # 2026-11-11 owner: stop the Pulse TDP Fans channel (not progressing). Set True to resume.
+AUTO_POSTING = True   # 2026-12-02 owner: resume Pulse TDP Fans, generic fan content, 2 posts a day (was off since 2026-11-11).
 
 
 ELECTION_WEEK = ("2026-11-02", "2026-11-08")   # MPTC/ZPTC polling 5 Nov, counting 7 Nov (AP SEC revised schedule)
@@ -107,7 +107,7 @@ def slots_for(day) -> set[str]:
     if d in ("2026-11-04", "2026-11-05"):   # news mode keeps the silence: no party card posts
         return set()
     if FAN_MODE:
-        return {"t2", "t6", "t10"}   # 2026-11-04 owner: 3 posts a day, every 8 hours from 02:00 IST (02:00, 10:00, 18:00)
+        return {"t6", "t10"}   # 2026-12-02 owner: 2 generic fan posts a day (10:00 and 18:00 IST)
     if ELECTION_WEEK[0] <= d <= ELECTION_WEEK[1]:
         return {"t4", "t6", "t8", "t10", "t11"}
     return {"t4", "t7", "t10", "t11"}
