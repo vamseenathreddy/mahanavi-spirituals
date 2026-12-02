@@ -161,5 +161,21 @@ CARDS: list[tuple[str, str, list[str], list[str], str]] = [
 LOW_CODE_MAX = 38
 
 
+def news_card(date_iso: str):
+    """The daily news card written by the research task: content/tech_news/YYYY-MM-DD.json, or None.
+    Fields: category, hook, code (list), points (1 to 3), take, source (outlet name, no link). Returns the card tuple plus the source."""
+    import json
+    from pathlib import Path
+
+    f = Path(__file__).resolve().parents[3] / "content" / "tech_news" / f"{date_iso}.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text(encoding="utf-8"))
+    code, points = list(d.get("code") or []), list(d["points"])
+    if not (1 <= len(points) <= 3) or len(code) > 5 or len(d["hook"]) > 70 or len(d["take"]) > 90 or any(len(c) > 44 for c in code):
+        raise ValueError(f"tech news card {date_iso} breaks the size limits")
+    return (d["category"], d["hook"], code, points, d["take"]), d.get("source", "")
+
+
 def count() -> int:
     return len(CARDS)

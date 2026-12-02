@@ -26,8 +26,8 @@ HASH = {"Kubernetes": "#Kubernetes #K8s", "Docker": "#Docker #Containers", "Terr
         "MLOps": "#MLOps #MachineLearning", "Observability": "#Observability #SRE", "DevOps": "#DevOps #SRE"}
 
 
-def metadata(idx: int) -> tuple[str, str, list[str]]:
-    cat, hook, code, points, take = tech_bank.CARDS[idx]
+def metadata(idx, source: str = "") -> tuple[str, str, list[str]]:
+    cat, hook, code, points, take = tech_bank.CARDS[idx] if isinstance(idx, int) else idx
     title = f"{hook} | {cat} #Shorts"
     if len(title) > 100:
         title = f"{hook[:70].rstrip()} | {cat} #Shorts"
@@ -35,7 +35,10 @@ def metadata(idx: int) -> tuple[str, str, list[str]]:
     if code:
         body += ["Commands:", *code, ""]
     body += [f"{i + 1}. {p}" for i, p in enumerate(points)]
-    body += ["", f"Takeaway: {take}", "", f"{HASH.get(cat, '#DevOps')} #DevOps #Cloud #TechTips #Shorts", "", "New tech tip every day. Subscribe to Reddy Linux."]
+    body += ["", f"Takeaway: {take}"]
+    if source:
+        body += ["", f"Source: {source}"]
+    body += ["", f"{HASH.get(cat, '#DevOps')} #DevOps #Cloud #TechTips #Shorts", "", "New tech tip every day. Subscribe to Reddy Linux."]
     tags = [cat, "devops", "cloud", "tech tips", "shorts", "kubernetes" if cat == "Kubernetes" else cat.lower(), "tutorial", "learn devops"]
     return title, "\n".join(body), list(dict.fromkeys(tags))
 
@@ -50,13 +53,19 @@ def main(argv: list[str] | None = None) -> int:
     settings = get_settings()
     today = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(ts.IST).date()
     idx = ts.card_index(today, a.slot, tech_bank.count())
-    if idx is None:
+    news = tech_bank.news_card(today.isoformat()) if a.slot == "pm" else None   # a researched news card takes the evening slot
+    if news is not None:
+        card, source = news
+        card_id = f"tech_news_{today.isoformat()}"
+    else:
+        card, source, card_id = idx, "", (f"tech_{idx + 1}" if idx is not None else "")
+    if card is None:
         print(f"Nothing to post on {today} ({a.slot}).")
         return 0
     try:
-        title, desc, tags = metadata(idx)
-        print(f"{today} {a.slot} card {idx + 1}\nTITLE: {title}\n{desc}\n")
-        video = tech_short.render(idx, settings.output_dir / "tech" / f"tech_{idx + 1:03d}.mp4")
+        title, desc, tags = metadata(card, source)
+        print(f"{today} {a.slot} {card_id}\nTITLE: {title}\n{desc}\n")
+        video = tech_short.render(card, settings.output_dir / "tech" / f"{card_id}.mp4")
         print(f"Rendered: {video}")
         if a.dry_run:
             return 0
@@ -84,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Uploaded: https://www.youtube.com/watch?v={video_id}")
         post_ledger.record(tok, title, desc, video_id)
         state = state_mod.load()
-        state_mod.mark_posted(state, today.isoformat(), f"tech_{idx + 1}", video_id, True, dt.datetime.now(ts.IST).isoformat())
+        state_mod.mark_posted(state, today.isoformat(), card_id, video_id, True, dt.datetime.now(ts.IST).isoformat())
         state_mod.save(state)
         try:
             from channels.beej import playlists as pl

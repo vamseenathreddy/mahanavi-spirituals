@@ -78,8 +78,9 @@ class Layer:
         self.img, self.t_on, self.y = img, t_on, y   # RGBA strip full width; y = top in frame
 
 
-def build(day: int) -> tuple[list[Layer], tuple[int, int, int]]:
-    cat, hook, code, points, take = tech_bank.CARDS[day]
+def build(day) -> tuple[list[Layer], tuple[int, int, int]]:
+    """day: index into tech_bank.CARDS, or a full card tuple (used for the daily news card)."""
+    cat, hook, code, points, take = tech_bank.CARDS[day] if isinstance(day, int) else day
     acc = ACCENT.get(cat, (120, 200, 255))
     probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     for k in [1.65 - 0.05 * i for i in range(0, 24)]:
@@ -169,7 +170,7 @@ def _elements(d, cat, hook, code, points, take, acc, k):
     return els
 
 
-def compose(day: int) -> tuple[np.ndarray, tuple[int, int, int]]:
+def compose(day) -> tuple[np.ndarray, tuple[int, int, int]]:
     """The whole card as one static frame: every text layer visible, nothing animated."""
     layers, acc = build(day)
     frame = chrome(background(acc), acc)
@@ -182,7 +183,7 @@ def compose(day: int) -> tuple[np.ndarray, tuple[int, int, int]]:
     return frame, acc
 
 
-def render(day: int, out: Path, music: Path | None = None, still: Path | None = None) -> Path:
+def render(day, out: Path, music: Path | None = None, still: Path | None = None) -> Path:
     base, acc = compose(day)
     if still:
         Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).save(still)
