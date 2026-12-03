@@ -156,7 +156,9 @@ def _elements(d, cat, hook, code, points, take, acc, k):
         for i, ln in enumerate(ls):
             rd.text((X0 + 110, 8 + i * lhp), ln, font=fp, fill=WHITE + (255,))
         els.append((row, 2.2 if n == 0 else 1.8))
-    # takeaway
+    # takeaway (optional: list-style cards have none)
+    if not take:
+        return els
     ft = font(MONOB, 46 * k)
     ls = wrap(d, "// " + take, ft, X1 - X0 - 70)
     lht = int(ft.size * 1.28)

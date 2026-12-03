@@ -172,9 +172,12 @@ def news_card(date_iso: str):
         return None
     d = json.loads(f.read_text(encoding="utf-8"))
     code, points = list(d.get("code") or []), list(d["points"])
-    if not (1 <= len(points) <= 3) or len(code) > 5 or len(d["hook"]) > 70 or len(d["take"]) > 90 or any(len(c) > 44 for c in code):
+    take = d.get("take", "")
+    # style "list": 4 to 6 short numbered lines, no code, no takeaway (trending list Shorts). Otherwise 1 to 3 points plus a takeaway.
+    ok_points = (4 <= len(points) <= 6 and not code and not take) if d.get("style") == "list" else 1 <= len(points) <= 3
+    if not ok_points or len(code) > 5 or len(d["hook"]) > 70 or len(take) > 90 or any(len(c) > 44 for c in code) or any(len(x) > 60 for x in points):
         raise ValueError(f"tech news card {date_iso} breaks the size limits")
-    return (d["category"], d["hook"], code, points, d["take"]), d.get("source", "")
+    return (d["category"], d["hook"], code, points, take), ""   # no source line on cards (owner, 2026-12-03)
 
 
 def count() -> int:

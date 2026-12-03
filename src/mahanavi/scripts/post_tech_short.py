@@ -35,7 +35,8 @@ def metadata(idx, source: str = "") -> tuple[str, str, list[str]]:
     if code:
         body += ["Commands:", *code, ""]
     body += [f"{i + 1}. {p}" for i, p in enumerate(points)]
-    body += ["", f"Takeaway: {take}"]
+    if take:
+        body += ["", f"Takeaway: {take}"]
     if source:
         body += ["", f"Source: {source}"]
     body += ["", f"{HASH.get(cat, '#DevOps')} #DevOps #Cloud #TechTips #Shorts", "", "New tech tip every day. Subscribe to Reddy Linux."]
