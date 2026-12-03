@@ -1,0 +1,12 @@
+{
+  "category": "Docker",
+  "hook": "One approval could leak your real API key to an attacker",
+  "code": ["sbx version     # need 0.55.0 or later", "sbx secret ls   # review stored keys"],
+  "points": [
+    "Docker Sandboxes flaw CVE-2026-136998, fixed in 0.55.0",
+    "A changed third-party agent kit could reuse your earlier approval",
+    "Review kit approvals in ~/.config/sbx/credentials.yaml"
+  ],
+  "take": "Upgrade to 0.55.0 and remove kit approvals you do not need.",
+  "source": "Endor Labs"
+}
