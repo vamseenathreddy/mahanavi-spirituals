@@ -16,7 +16,7 @@ def test_news_card_loads_and_builds_metadata(tmp_path, monkeypatch):
     try:
         card, source = tech_bank.news_card("2099-02-02")
         title, desc, _ = post_tech_short.metadata(card, source)
-        assert source == "Outlet" and "Source: Outlet" in desc and title.startswith("Hook |")
+        assert source == "" and "Source:" not in desc and title.startswith("Hook |")
     finally:
         p.unlink()
     assert tech_bank.news_card("2099-02-03") is None
