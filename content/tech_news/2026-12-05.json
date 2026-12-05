@@ -1,0 +1,15 @@
+{
+  "style": "list",
+  "category": "CI/CD",
+  "hook": "Running TeamCity on your own server? Check it today",
+  "code": [],
+  "points": [
+    "Update to 2026.1.7, 2026.2.3 or 2026.3",
+    "Cannot restart now? Install the security patch plugin",
+    "Allow /app/agents only from your agent IP addresses",
+    "Check server logs for agent token mismatches",
+    "Suspect a takeover? Keep logs and rotate build secrets",
+    "Verify build artifacts before you ship them"
+  ],
+  "take": ""
+}
