@@ -46,7 +46,7 @@ from __future__ import annotations
 import os
 import random
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from datetime import time as dt_time
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -60,6 +60,15 @@ WINDOW_START_HOUR = 17  # 5:00 PM IST
 # the 5:55 tick as a guaranteed catch before the 6:00 PM cutoff) -- same fix already applied to
 # gita_sloka_gate.py after its 2026-10-06 missed post.
 WINDOW_SPAN_MINUTES = 110  # target lands somewhere in 5:00-6:50 PM, posting completes before 7 PM
+
+
+# 2026-12-05 owner: the monthly Rashi Phalalu cards replace the Purana story in this slot, one a day, so the slot is daily
+# while the series runs (dates must match MONTHS in mahanavi/scripts/post_rashi_month_short.py). Purana stories stay Sunday only.
+RASHI_DAILY = (date(2026, 12, 7), date(2027, 1, 31))
+
+
+def _rashi_window(now: datetime) -> bool:
+    return RASHI_DAILY[0] <= now.date() <= RASHI_DAILY[1]
 
 
 def _already_posted_today(today: str) -> bool:
@@ -81,7 +90,7 @@ def _decide(now: datetime, bypass_gate: bool) -> tuple[str, dt_time]:
         return "post", target
 
     # 2026-11-11 owner: Purana stories get 70 to 150 views, so they post once a week (Sunday) instead of daily.
-    if now.weekday() != 6:
+    if now.weekday() != 6 and not _rashi_window(now):
         return "none", target
 
     if _already_posted_today(today):
@@ -116,6 +125,7 @@ def main() -> int:
     if gh_out:
         with open(gh_out, "a") as fh:
             fh.write(f"target={decision}\n")
+            fh.write(f"sunday={'true' if (now.weekday() == 6 or bypass_gate) else 'false'}\n")
     return 0
 
 

@@ -116,7 +116,7 @@ jobs:
       # 8-minute text video). Exit code 3 = none left / not started yet, so the normal Purana rotation below runs.
       - name: Bhavishya Purana story Short (if one is due)
         id: bhavishya
-        if: steps.gate.outputs.target == 'post' && inputs.force_story == '' && steps.rashi.outputs.posted != 'true'
+        if: steps.gate.outputs.target == 'post' && inputs.force_story == '' && steps.rashi.outputs.posted != 'true' && steps.gate.outputs.sunday == 'true'
         env:
           MAHANAVI_IMAGES_ROOT: ./Images
           MAHANAVI_ASSETS_DIR: ./assets
@@ -140,7 +140,7 @@ jobs:
           if [ "$rc" = "0" ]; then echo "posted=true" >> "$GITHUB_OUTPUT"; elif [ "$rc" = "3" ]; then echo "posted=false" >> "$GITHUB_OUTPUT"; else exit $rc; fi
 
       - name: Run Purana Story Short pipeline
-        if: steps.gate.outputs.target == 'post' && steps.rashi.outputs.posted != 'true' && steps.bhavishya.outputs.posted != 'true'
+        if: steps.gate.outputs.target == 'post' && steps.rashi.outputs.posted != 'true' && steps.bhavishya.outputs.posted != 'true' && steps.gate.outputs.sunday == 'true'
         env:
           MAHANAVI_IMAGES_ROOT: ./Images
           MAHANAVI_ASSETS_DIR: ./assets
