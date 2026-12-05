@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -37,8 +37,20 @@ TEASE = ["ఈ నెల అదృష్టం ఎవరికో ఇప్పు
          "ఇప్పటివరకు చెప్పినవి ఒక ఎత్తు. అదృష్టం పట్టే రాశులు చివర్లో, చూస్తూ ఉండండి."]
 
 
+_FONTS: dict = {}
+
+
 def tf(size, w="Bold"):
-    return rms.tf(size, w)
+    """Noto Sans Telugu: the channel's Ponnala font splits conjuncts such as మార్పులు ('మార్పు లు'), so this video uses Noto."""
+    key = (size, w)
+    if key not in _FONTS:
+        f = ImageFont.truetype(str(ROOT / "assets" / "fonts" / "NotoSansTelugu-Variable.ttf"), size)
+        try:
+            f.set_variation_by_name(w)
+        except Exception:  # noqa: BLE001
+            pass
+        _FONTS[key] = f
+    return _FONTS[key]
 
 
 def ctext(d, cx, y, text, font, fill, **kw):
@@ -64,7 +76,7 @@ def planets_line(signs: dict, r: int, voice: bool) -> list[str]:
         if voice:
             out.append(f"{rm.NAME_TE[k]} మీ రాశి నుంచి {ORD[h]} ఇంట ఉండటం వల్ల {_plain(eff)}")
         else:
-            out.append(f"{rm.NAME_TE[k]} {h}వ ఇంట: {eff}")
+            out.append(f"{rm.NAME_TE[k]} మీ {ORD[h]} ఇంట ఉండటం వల్ల, {_plain(eff)}.")
     return out
 
 
@@ -87,11 +99,18 @@ def rashi_chunks(c: dict, data: dict, lucky: bool = False) -> list[dict]:
         body = f"ఒకవైపు {pl_v[sel[0]]}. మరోవైపు {pl_v[sel[1]]}."
     else:
         body = ". ".join(pl_v[i] for i in sel) + "."
+    hello = {"good": f"{c['name']} రాశి వారూ, ఈ నెల మీకు శుభ సమయం!", "careful": f"{c['name']} రాశి వారూ, ఈ నెల కొంచెం జాగ్రత్తగా ఉంటే చాలు.",
+             "mixed": f"{c['name']} రాశి వారూ, ఈ నెల మీ ఫలితాలు ఇవి."}[c["level"]]
+    shows = [("why", pl_s[i]) for i in sel]
+    if adv.get("balanced"):
+        shows = [("why", "ఒకవైపు, " + pl_s[sel[0]]), ("why", "మరోవైపు, " + pl_s[sel[1]])]
     chunks = [{"voice": f"{opener}{c['name']} రాశి వారికి {data['month_te']} నెల ఎలా ఉంటుందో చూద్దాం. " + body,
-               "show": [("why", pl_s[i]) for i in sel]}]
+               "show": [("hello", hello)] + shows}]
     for key, (lab, line) in zip(keys, [(lab, row[2]) for lab, _ico, row in [(a[1], a[2], b) for a, b in zip(rm.AREAS, c["rows"])]]):
         chunks.append({"voice": f"{heads[key]}, {line}.", "show": [("area", f"{lab}|{line}")]})
-    chunks.append({"voice": f"ఈ నెల మీరు చేయాల్సింది ఏమిటంటే, {adv['do']}. అలాగే, {adv['avoid']}.", "show": [("do", adv["do"]), ("avoid", adv["avoid"])]})
+    bless = {"good": "ఈ మంచి సమయాన్ని బాగా వాడుకోండి, శుభం కలుగుతుంది.", "careful": "భయపడకండి, ఓపికతో ఉంటే అంతా సర్దుకుంటుంది.",
+             "mixed": "నమ్మకంతో ముందుకు సాగండి, మంచే జరుగుతుంది."}[c["level"]]
+    chunks.append({"voice": f"ఈ నెల మీరు చేయాల్సింది ఏమిటంటే, {adv['do']}. అలాగే, {adv['avoid']}.", "show": [("do", adv["do"]), ("avoid", adv["avoid"]), ("bless", bless)]})
     return chunks
 
 
@@ -172,7 +191,7 @@ ELEMENT = {0: (255, 130, 80), 4: (255, 130, 80), 8: (255, 130, 80),      # fire
            1: (120, 205, 130), 5: (120, 205, 130), 9: (120, 205, 130),   # earth
            2: (120, 185, 255), 6: (120, 185, 255), 10: (120, 185, 255),  # air
            3: (185, 140, 255), 7: (185, 140, 255), 11: (185, 140, 255)}  # water
-PANEL = (16, 12, 48, 222)
+PANEL = (16, 12, 48, 128)
 SYM = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
@@ -197,13 +216,19 @@ def rashi_block(d, page, c, s, y, draw: bool) -> int:
         if k == "why":
             ls = wrap(d, txt, tf(30, "Medium"), TW - 30)
             plan.append((k, txt, ls, len(ls) * 42 + 10))
+        elif k == "hello":
+            ls = wrap(d, txt, tf(38, "Bold"), TW)
+            plan.append((k, txt, ls, len(ls) * 50 + 14))
+        elif k == "bless":
+            ls = wrap(d, txt, tf(36, "Bold"), TW)
+            plan.append((k, txt, ls, len(ls) * 48 + 12))
         elif k == "area":
             lab, line = txt.split("|")
             ls = wrap(d, line, tf(38, "Bold"), TW - 100)
             plan.append((k, (lab, line), ls, 62 + len(ls) * 50 + 18))
         else:
             ls = wrap(d, txt, tf(36, "Bold"), TW - 70)
-            plan.append((k, txt, ls, len(ls) * 48 + 30))
+            plan.append((k, txt, ls, 44 + len(ls) * 48 + 24))
     total = sum(p[3] + 12 for p in plan)
     bottom = y + total + 24
     if not draw:
@@ -224,13 +249,19 @@ def rashi_block(d, page, c, s, y, draw: bool) -> int:
     d.line([TX, hy + 172, CX + CW - 50, hy + 172], fill=col + (120,), width=2)
     yy = y
     for k, txt, ls, h in plan:
-        if k == "why":
+        if k == "hello":
+            for i, ln in enumerate(ls):
+                d.text((TX, yy + i * 50), ln, font=tf(38, "Bold"), fill=(255, 235, 170))
+        elif k == "bless":
+            for i, ln in enumerate(ls):
+                ctext(d, CX + CW // 2, yy + i * 48, ln, tf(36, "Bold"), (255, 226, 150))
+        elif k == "why":
             d.ellipse([TX + 2, yy + 14, TX + 14, yy + 26], fill=col + (255,))
             for i, ln in enumerate(ls):
                 d.text((TX + 28, yy + i * 42), ln, font=tf(30, "Medium"), fill=(205, 205, 235))
         elif k == "area":
             lab, _line = txt
-            d.rounded_rectangle([TX - 14, yy, CX + CW - 36, yy + h], 22, fill=(34, 28, 80, 235))
+            d.rounded_rectangle([TX - 14, yy, CX + CW - 36, yy + h], 22, fill=(40, 34, 96, 190))
             ico = [i for a, l, i in rm.AREAS if l == lab]
             e = rms.emoji(ico[0], 54) if ico else None
             if e:
@@ -240,10 +271,11 @@ def rashi_block(d, page, c, s, y, draw: bool) -> int:
                 d.text((TX + 82, yy + 52 + i * 50), ln, font=tf(38, "Bold"), fill=WHITE)
         else:
             good = k == "do"
-            d.rounded_rectangle([TX - 14, yy, CX + CW - 36, yy + h], 22, fill=(24, 84, 56, 240) if good else (96, 32, 44, 240))
-            d.text((TX + 8, yy + h // 2 - 24), "✔" if good else "✖", font=ImageFont.truetype(SYM, 40), fill=GREEN if good else RED)
+            d.rounded_rectangle([TX - 14, yy, CX + CW - 36, yy + h], 22, fill=(24, 90, 60, 205) if good else (104, 34, 48, 205))
+            d.text((TX + 8, yy + 52), "✔" if good else "✖", font=ImageFont.truetype(SYM, 40), fill=GREEN if good else RED)
+            d.text((TX + 62, yy + 10), "ఇలా చేస్తే మంచిది" if good else "వీటి జోలికి వెళ్లకండి", font=tf(28, "Black"), fill=GREEN if good else RED)
             for i, ln in enumerate(ls):
-                d.text((TX + 62, yy + 14 + i * 48), ln, font=tf(36, "Bold"), fill=WHITE)
+                d.text((TX + 62, yy + 48 + i * 48), ln, font=tf(36, "Bold"), fill=WHITE)
         yy += h + 12
     return bottom
 
@@ -331,6 +363,33 @@ def progress_strip(done: set, cur: int | None) -> Image.Image:
     return st
 
 
+def sign_shapes(n: int = 700) -> np.ndarray:
+    """Star positions (13, n, 2) in [-1, 1]: the 12 zodiac glyphs (0 = Mesha ...) and a ring. Same ordering of points in every
+    shape (sorted by angle), so tweening point i to point i makes the stars flow from one sign into the next."""
+    fnt = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 640)
+    rng = np.random.default_rng(3)
+    out = []
+    for i in range(12):
+        m = Image.new("L", (760, 760), 0)
+        ImageDraw.Draw(m).text((380, 380), chr(0x2648 + i), font=fnt, fill=255, anchor="mm")
+        ys, xs = np.nonzero(np.asarray(m) > 128)
+        k = rng.choice(len(xs), n, replace=len(xs) < n)
+        pts = np.stack([xs[k], ys[k]], 1).astype(np.float32)
+        bb = np.array([xs.min(), ys.min()]), np.array([xs.max(), ys.max()])
+        pts = (pts - (bb[0] + bb[1]) / 2) / (max(bb[1] - bb[0]) / 2)
+        ang = np.arctan2(pts[:, 1], pts[:, 0])
+        out.append(pts[np.argsort(ang)])
+    t = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    ring = np.stack([np.cos(t), np.sin(t)], 1).astype(np.float32) * 0.92
+    out.append(ring)
+    return np.stack(out)
+
+
+def smooth(x: float) -> float:
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
 def thumbnail(data: dict, out: Path) -> None:
     im = sky()
     d = ImageDraw.Draw(im, "RGBA")
@@ -392,6 +451,10 @@ def main(argv=None) -> None:
     rng = np.random.default_rng(9)
     phase = np.kron(rng.uniform(0, 6.283, (H // 24 + 1, W // 24 + 1)), np.ones((24, 24)))[:H, :W].astype(np.float32)[..., None]
     wheel = wheel_layer()
+    shapes = sign_shapes()
+    sec_shape = [secs[i]["rashi"] if secs[i]["kind"] == "rashi" else 12 for i in range(len(secs))]
+    sec_col = [ELEMENT[secs[i]["rashi"]] if secs[i]["kind"] == "rashi" else (255, 214, 120) for i in range(len(secs))]
+    centers = [tops[i] + ((tops[i + 1] - 150 - tops[i]) if i + 1 < len(tops) else 400) / 2 for i in range(len(tops))]
     hdr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(hdr).text((40, 22), f"{data['month_te']} {data['year']} రాశి ఫలాలు", font=tf(28, "Bold"), fill=(255, 230, 160, 255))
     hdr = np.asarray(hdr, dtype=np.float32) / 255.0
@@ -437,8 +500,29 @@ def main(argv=None) -> None:
             wa[sy0:sy1, sx0:sx1] = np.asarray(wr, dtype=np.float32)[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0]
             tw = 0.62 + 0.38 * np.sin(tt * 1.7 + phase)
             bg = grad + stars * tw
-            al = wa[..., 3:4] / 255.0 * 0.22
+            al = wa[..., 3:4] / 255.0 * 0.10
             bg = bg * (1 - al) + wa[..., :3] * al
+            # the stars that make the sign of the rashi on screen, flowing into the next sign as the page scrolls
+            yp = yo + H / 2
+            kk = max(0, min(len(centers) - 2, int(np.searchsorted(centers, yp) - 1)))
+            ref = yo + 150                              # the line where a new card comes to rest
+            kk = max(0, min(len(tops) - 2, int(np.searchsorted(tops, ref, side="right") - 1)))
+            u = (ref - tops[kk]) / max(1.0, tops[kk + 1] - tops[kk])
+            pm = smooth((u - 0.62) / 0.38)
+            a_s, b_s = sec_shape[kk], sec_shape[kk + 1]
+            pts = shapes[a_s] * (1 - pm) + shapes[b_s] * pm
+            pts = pts + np.sin(np.arange(len(pts))[:, None] * 0.7 + tt * 1.3) * (0.035 + 0.12 * pm * (1 - pm))
+            colr = tuple(int(sec_col[kk][c] * (1 - pm) + sec_col[kk + 1][c] * pm) for c in range(3))
+            lay = Image.new("RGB", (W, H), (0, 0, 0))
+            ld = ImageDraw.Draw(lay)
+            R = 330
+            for j, (px, py) in enumerate(pts):
+                x, y = W / 2 + px * R, H / 2 + py * R
+                r = 2.6 + 2.0 * (0.5 + 0.5 * np.sin(tt * 2.1 + j))
+                ld.ellipse([x - r, y - r, x + r, y + r], fill=tuple(min(255, c + 60) for c in colr))
+            glow = lay.filter(ImageFilter.GaussianBlur(6))
+            bg = bg + np.asarray(lay, dtype=np.float32) * 0.85 + np.asarray(glow, dtype=np.float32) * 2.1
+            bg = np.minimum(bg, 255)
         yi = int(round(yo))
         view = np.zeros((H, W, 4), np.uint8)
         lo, hi = max(0, yi), min(total_h, yi + H)

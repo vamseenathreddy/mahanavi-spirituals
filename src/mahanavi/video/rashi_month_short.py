@@ -27,10 +27,19 @@ DISCLAIMER = "సాధారణ ఫలితాలు మాత్రమే, �
 _fm = None
 
 
+_NOTO = {}
+
+
 def tf(size: int, weight: str = "Bold"):
-    global _fm
-    _fm = _fm or FontManager(get_settings().telugu_font_path)
-    return _fm.get_font(size=size, weight=weight)
+    """Noto Sans Telugu (the channel's Ponnala font splits conjuncts such as మార్పులు into 'మార్పు లు')."""
+    if (size, weight) not in _NOTO:
+        f = ImageFont.truetype(str(PROJECT_ROOT / "assets" / "fonts" / "NotoSansTelugu-Variable.ttf"), size)
+        try:
+            f.set_variation_by_name(weight)
+        except Exception:  # noqa: BLE001
+            pass
+        _NOTO[(size, weight)] = f
+    return _NOTO[(size, weight)]
 
 
 def emoji(ch: str, h: int) -> Image.Image | None:
