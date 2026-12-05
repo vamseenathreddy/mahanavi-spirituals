@@ -164,86 +164,171 @@ def sky() -> Image.Image:
 
 
 # ---------- scrolling page ----------
-X0, COLW = 170, 940          # text column
+CX, CW = 100, 1080            # card column
+TX, TW = 150, 960             # text inside the card
 HOLD_START, HOLD_END = 2.5, 4.0   # seconds the page rests when a new rashi/section reaches the top and at the very end
 FPS = 30
+ELEMENT = {0: (255, 130, 80), 4: (255, 130, 80), 8: (255, 130, 80),      # fire
+           1: (120, 205, 130), 5: (120, 205, 130), 9: (120, 205, 130),   # earth
+           2: (120, 185, 255), 6: (120, 185, 255), 10: (120, 185, 255),  # air
+           3: (185, 140, 255), 7: (185, 140, 255), 11: (185, 140, 255)}  # water
+PANEL = (16, 12, 48, 222)
+SYM = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
-def draw_page(d, secs, data, draw: bool, im=None) -> tuple[int, list[int]]:
+def _glow(page, cx, cy, r, col):
+    g = Image.new("RGBA", (2 * r, 2 * r), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(g)
+    for k in range(r, 0, -4):
+        gd.ellipse([r - k, r - k, r + k, r + k], fill=col + (int(110 * (1 - k / r) ** 1.5) + 8,))
+    page.alpha_composite(g, (cx - r, cy - r))
+
+
+def rashi_block(d, page, c, s, y, draw: bool) -> int:
+    """One rashi as a glowing card. Returns the bottom y of the card."""
+    col = ELEMENT[c["index"]]
+    items = [it for ch in s["chunks"] for it in ch["show"]]
+    top = y
+    y += 28
+    hy = y
+    y += 190
+    plan = []                          # (kind, text, lines, height)
+    for k, txt in items:
+        if k == "why":
+            ls = wrap(d, txt, tf(30, "Medium"), TW - 30)
+            plan.append((k, txt, ls, len(ls) * 42 + 10))
+        elif k == "area":
+            lab, line = txt.split("|")
+            ls = wrap(d, line, tf(38, "Bold"), TW - 100)
+            plan.append((k, (lab, line), ls, 62 + len(ls) * 50 + 18))
+        else:
+            ls = wrap(d, txt, tf(36, "Bold"), TW - 70)
+            plan.append((k, txt, ls, len(ls) * 48 + 30))
+    total = sum(p[3] + 12 for p in plan)
+    bottom = y + total + 24
+    if not draw:
+        return bottom
+    for w, al in ((16, 22), (10, 40), (5, 80)):
+        d.rounded_rectangle([CX - w, top - w, CX + CW + w, bottom + w], 40 + w, outline=col + (al,), width=3)
+    d.rounded_rectangle([CX, top, CX + CW, bottom], 40, fill=PANEL, outline=col + (255,), width=3)
+    _glow(page, TX + 70, hy + 88, 120, col)
+    z = rms.emoji(rms.ZOD[c["index"]], 128)
+    if z:
+        page.alpha_composite(z, (TX + 70 - z.width // 2, hy + 88 - z.height // 2))
+    d.text((TX + 214, hy + 14), c["name"], font=tf(92, "Black"), fill=(20, 8, 40))
+    d.text((TX + 210, hy + 8), c["name"], font=tf(92, "Black"), fill=GOLD)
+    d.text((TX + 214, hy + 118), "★" * c["stars"] + "☆" * (5 - c["stars"]), font=ImageFont.truetype(SYM, 40), fill=STAR)
+    if s["lucky"]:
+        d.rounded_rectangle([CX + CW - 340, hy + 30, CX + CW - 40, hy + 92], 31, fill=(255, 200, 60, 255))
+        ctext(d, CX + CW - 190, hy + 38, "అదృష్ట రాశి", tf(36, "Black"), (40, 20, 0))
+    d.line([TX, hy + 172, CX + CW - 50, hy + 172], fill=col + (120,), width=2)
+    yy = y
+    for k, txt, ls, h in plan:
+        if k == "why":
+            d.ellipse([TX + 2, yy + 14, TX + 14, yy + 26], fill=col + (255,))
+            for i, ln in enumerate(ls):
+                d.text((TX + 28, yy + i * 42), ln, font=tf(30, "Medium"), fill=(205, 205, 235))
+        elif k == "area":
+            lab, _line = txt
+            d.rounded_rectangle([TX - 14, yy, CX + CW - 36, yy + h], 22, fill=(34, 28, 80, 235))
+            ico = [i for a, l, i in rm.AREAS if l == lab]
+            e = rms.emoji(ico[0], 54) if ico else None
+            if e:
+                page.alpha_composite(e, (TX + 6, yy + 12))
+            d.text((TX + 82, yy + 10), lab, font=tf(30, "Black"), fill=STAR)
+            for i, ln in enumerate(ls):
+                d.text((TX + 82, yy + 52 + i * 50), ln, font=tf(38, "Bold"), fill=WHITE)
+        else:
+            good = k == "do"
+            d.rounded_rectangle([TX - 14, yy, CX + CW - 36, yy + h], 22, fill=(24, 84, 56, 240) if good else (96, 32, 44, 240))
+            d.text((TX + 8, yy + h // 2 - 24), "✔" if good else "✖", font=ImageFont.truetype(SYM, 40), fill=GREEN if good else RED)
+            for i, ln in enumerate(ls):
+                d.text((TX + 62, yy + 14 + i * 48), ln, font=tf(36, "Bold"), fill=WHITE)
+        yy += h + 12
+    return bottom
+
+
+def plain_block(d, page, s, y, draw: bool) -> int:
+    items = [it for ch in s["chunks"] for it in ch["show"]]
+    top = y
+    y += 50
+    ops = []
+    for k, txt in items:
+        if k == "big":
+            f = tf(74, "Black")
+            for ln in wrap(d, txt, f, CW - 120):
+                ops.append((ln, f, GOLD, 100))
+            ops.append(("", f, GOLD, 14))
+        elif k == "sub":
+            ops.append((txt, tf(58, "Bold"), WHITE, 86))
+        elif k == "line":
+            ops.append((txt, tf(46, "Bold"), WHITE, 66))
+        elif k in ("good", "bad"):
+            ops.append((txt, tf(44, "Black"), GREEN if k == "good" else RED, 66))
+        elif k == "hint":
+            ops.append(("", tf(30), WHITE, 18))
+            for ln in wrap(d, txt, tf(36, "Medium"), CW - 160):
+                ops.append((ln, tf(36, "Medium"), (255, 235, 150), 52))
+    bottom = y + sum(o[3] for o in ops) + 40
+    if not draw:
+        return bottom
+    for w, al in ((14, 20), (8, 40), (4, 80)):
+        d.rounded_rectangle([CX - w, top - w, CX + CW + w, bottom + w], 40 + w, outline=(255, 214, 120, al), width=3)
+    d.rounded_rectangle([CX, top, CX + CW, bottom], 40, fill=PANEL, outline=(255, 214, 120, 255), width=3)
+    yy = y
+    for txt, f, colr, h in ops:
+        if txt:
+            ctext(d, CX + CW // 2, yy, txt, f, colr)
+        yy += h
+    return bottom
+
+
+def draw_page(scratch_or_d, secs, data, draw: bool, page=None) -> tuple[int, list[int]]:
     """Lay out every section down one tall page. Returns (total height, top y of each section)."""
-    y, tops = 60, []
+    d = scratch_or_d
+    y, tops = 100, []
     for s in secs:
         tops.append(y)
-        kind = s["kind"]
-        items = [it for ch in s["chunks"] for it in ch["show"]]
-        if kind == "rashi":
-            c = data["cards"][s["rashi"]]
-            if draw:
-                z = rms.emoji(rms.ZOD[c["index"]], 120)
-                if z:
-                    im.paste(z, (X0, y), z)
-                d.text((X0 + 150, y + 6), c["name"], font=tf(88, "Black"), fill=GOLD)
-                d.text((X0 + 152, y + 104), "రాశి", font=tf(34, "Bold"), fill=WHITE)
-                if s["lucky"]:
-                    d.rounded_rectangle([X0 + 420, y + 24, X0 + 700, y + 72], 24, fill=(255, 200, 60, 70), outline=STAR, width=3)
-                    d.text((X0 + 440, y + 28), "అదృష్ట రాశి", font=tf(32, "Black"), fill=(255, 235, 150))
-            y += 170
-            for k, txt in items:
-                if k == "why":
-                    for ln in wrap(d, txt, tf(30, "Medium"), COLW):
-                        if draw:
-                            d.text((X0, y), ln, font=tf(30, "Medium"), fill=(170, 170, 210))
-                        y += 42
-                    y += 10
-                elif k == "area":
-                    lab, line = txt.split("|")
-                    if draw:
-                        d.text((X0, y), lab, font=tf(32, "Black"), fill=STAR)
-                    y += 44
-                    for ln in wrap(d, line, tf(38, "Bold"), COLW):
-                        if draw:
-                            d.text((X0, y), ln, font=tf(38, "Bold"), fill=WHITE)
-                        y += 50
-                    y += 16
-                else:
-                    colr = GREEN if k == "do" else RED
-                    for ln in wrap(d, "• " + txt, tf(36, "Bold"), COLW):
-                        if draw:
-                            d.text((X0, y), ln, font=tf(36, "Bold"), fill=colr)
-                        y += 48
-                    y += 8
-            y += 230
+        if s["kind"] == "rashi":
+            y = rashi_block(d, page, data["cards"][s["rashi"]], s, y, draw)
         else:
-            y += 60
-            for k, txt in items:
-                if k == "big":
-                    if y > tops[-1] + 160:
-                        y += 50
-                    for ln in wrap(d, txt, tf(72, "Black"), W - 200):
-                        if draw:
-                            ctext(d, W // 2, y, ln, tf(72, "Black"), GOLD)
-                        y += 96
-                    y += 12
-                elif k == "sub":
-                    if draw:
-                        ctext(d, W // 2, y, txt, tf(58, "Bold"), WHITE)
-                    y += 84
-                elif k == "line":
-                    if draw:
-                        ctext(d, W // 2, y, txt, tf(46, "Bold"), WHITE)
-                    y += 66
-                elif k in ("good", "bad"):
-                    if draw:
-                        ctext(d, W // 2, y, txt, tf(44, "Black"), GREEN if k == "good" else RED)
-                    y += 66
-                elif k == "hint":
-                    y += 24
-                    for ln in wrap(d, txt, tf(36, "Medium"), W - 240):
-                        if draw:
-                            ctext(d, W // 2, y, ln, tf(36, "Medium"), (255, 235, 150))
-                        y += 50
-            y += 260
-    return y + 400, tops
+            y = plain_block(d, page, s, y, draw)
+        y += 150
+    return y + 500, tops
+
+
+def wheel_layer(size: int = 1100) -> Image.Image:
+    """A faint zodiac wheel (rings, spokes, the 12 signs) that turns slowly behind the text."""
+    import math
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = size // 2
+    for r, w in ((c - 6, 3), (c - 150, 2), (c - 300, 2), (c - 420, 2)):
+        d.ellipse([c - r, c - r, c + r, c + r], outline=(255, 214, 120, 150), width=w)
+    for i in range(12):
+        a = math.pi * 2 * i / 12
+        d.line([c + math.cos(a) * (c - 420), c + math.sin(a) * (c - 420), c + math.cos(a) * (c - 6), c + math.sin(a) * (c - 6)], fill=(255, 214, 120, 90), width=2)
+    for i in range(12):
+        a = math.pi * 2 * (i + 0.5) / 12
+        z = rms.emoji(rms.ZOD[i], 84)
+        if z:
+            im.alpha_composite(z, (int(c + math.cos(a) * (c - 78)) - z.width // 2, int(c + math.sin(a) * (c - 78)) - z.height // 2))
+    return im
+
+
+def progress_strip(done: set, cur: int | None) -> Image.Image:
+    """12 small dots along the bottom: where we are in the 12 rashis."""
+    st = Image.new("RGBA", (W, 50), (0, 0, 0, 0))
+    d = ImageDraw.Draw(st)
+    for i in range(12):
+        x = W // 2 - 11 * 18 + i * 36
+        if i == cur:
+            d.ellipse([x - 9, 14, x + 9, 32], fill=STAR + (255,), outline=(255, 255, 255, 255), width=2)
+        elif i in done:
+            d.ellipse([x - 5, 18, x + 5, 28], fill=ELEMENT[i] + (230,))
+        else:
+            d.ellipse([x - 5, 18, x + 5, 28], fill=(150, 150, 200, 110))
+    return st
 
 
 def thumbnail(data: dict, out: Path) -> None:
@@ -296,21 +381,29 @@ def main(argv=None) -> None:
     total_h, tops = draw_page(scratch, secs, data, False)
     page = Image.new("RGBA", (W, total_h), (0, 0, 0, 0))
     draw_page(ImageDraw.Draw(page), secs, data, True, page)
-    arr = np.asarray(page, dtype=np.uint16)
-    bg = np.asarray(sky().convert("RGB"), dtype=np.uint16)
-    hdr = Image.fromarray(bg.astype(np.uint8))
-    ImageDraw.Draw(hdr).text((40, 22), f"{data['month_te']} {data['year']} రాశి ఫలాలు", font=tf(28, "Bold"), fill=(255, 230, 160))
-    bg = np.asarray(hdr, dtype=np.uint16)
+    arr = np.asarray(page, dtype=np.uint8)
+    # animated background: gradient + twinkling stars + a slowly turning zodiac wheel
+    base = sky()
+    gradient = np.asarray(Image.fromarray(np.asarray(base)).copy(), dtype=np.float32)
+    grad = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+    grad = np.array((8, 10, 40), np.float32) * (1 - grad) + np.array((46, 20, 80), np.float32) * grad
+    grad = np.broadcast_to(grad, (H, W, 3))
+    stars = np.clip(gradient - grad, 0, 255)
+    rng = np.random.default_rng(9)
+    phase = np.kron(rng.uniform(0, 6.283, (H // 24 + 1, W // 24 + 1)), np.ones((24, 24)))[:H, :W].astype(np.float32)[..., None]
+    wheel = wheel_layer()
+    hdr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(hdr).text((40, 22), f"{data['month_te']} {data['year']} రాశి ఫలాలు", font=tf(28, "Bold"), fill=(255, 230, 160, 255))
+    hdr = np.asarray(hdr, dtype=np.float32) / 255.0
     fade = np.ones((H, 1, 1), np.float32)
-    fade[:90, 0, 0] = np.linspace(0, 1, 90)
+    fade[:110, 0, 0] = np.linspace(0, 1, 110)
     fade[H - 90:, 0, 0] = np.linspace(1, 0, 90)
     fade[:70, 0, 0] = 0
-    # timeline: the section top rests at screen y=150 for HOLD_START seconds when it arrives
     step = a.speed / FPS
-    y_off, t, frames_hold = -float(H) * 0.45, 0.0, []
+    y_off, t = -float(H) * 0.45, 0.0
     stops = {int(top - 150): i for i, top in enumerate(tops)}
     chapters, plan, held = [], [], set()
-    end_y = total_h - 400 - H + 380
+    end_y = total_h - 500 - H + 420
     while y_off < end_y:
         for sy, i in stops.items():
             if sy not in held and y_off >= sy:
@@ -324,21 +417,50 @@ def main(argv=None) -> None:
     plan += [y_off] * int(HOLD_END * FPS)
     music_path = music(work)
     total = len(plan) / FPS
+    rashi_tops = [(tops[i], secs[i]["rashi"]) for i in range(len(secs)) if secs[i]["kind"] == "rashi"]
+    strips = {}
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-stream_loop", "-1", "-i", str(music_path), "-filter_complex", f"[1:a]afade=t=in:st=0:d=2,afade=t=out:st={total - 3:.1f}:d=3,volume=0.9[a]",
            "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(work / "video.mp4")]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    pad_top = np.zeros((H, W, 4), np.uint16)
-    for yo in plan:
+    bg = None
+    cx, cy = W // 2, H // 2 + 20
+    for n, yo in enumerate(plan):
+        tt = n / FPS
+        if bg is None or n % 3 == 0:
+            ang = tt * 2.5
+            wr = wheel.rotate(ang, resample=Image.BICUBIC)
+            wa = np.zeros((H, W, 4), np.float32)
+            x0, y0 = cx - wr.width // 2, cy - wr.height // 2
+            sx0, sy0, sx1, sy1 = max(0, x0), max(0, y0), min(W, x0 + wr.width), min(H, y0 + wr.height)
+            wa[sy0:sy1, sx0:sx1] = np.asarray(wr, dtype=np.float32)[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0]
+            tw = 0.62 + 0.38 * np.sin(tt * 1.7 + phase)
+            bg = grad + stars * tw
+            al = wa[..., 3:4] / 255.0 * 0.22
+            bg = bg * (1 - al) + wa[..., :3] * al
         yi = int(round(yo))
-        view = np.zeros((H, W, 4), np.uint16)
+        view = np.zeros((H, W, 4), np.uint8)
         lo, hi = max(0, yi), min(total_h, yi + H)
         if hi > lo:
             view[lo - yi:hi - yi] = arr[lo:hi]
         al = view[..., 3:4].astype(np.float32) / 255.0 * fade
-        frame = (bg.astype(np.float32) * (1 - al) + view[..., :3].astype(np.float32) * al).astype(np.uint8)
-        pr.stdin.write(frame.tobytes())
+        frame = bg * (1 - al) + view[..., :3].astype(np.float32) * al
+        h4 = hdr[..., 3:4]
+        frame = frame * (1 - h4) + hdr[..., :3] * 255 * h4
+        cur = None
+        done = set()
+        for ty, ri in rashi_tops:
+            if ty - 150 <= yo + 40:
+                done.add(ri)
+                cur = ri
+        key = (cur, frozenset(done - {cur}))
+        if key not in strips:
+            strips[key] = np.asarray(progress_strip(set(key[1]), cur), dtype=np.float32)
+        sp = strips[key]
+        sa = sp[..., 3:4] / 255.0
+        frame[H - 56:H - 6] = frame[H - 56:H - 6] * (1 - sa) + sp[..., :3] * sa
+        pr.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
     pr.stdin.close()
     if pr.wait() != 0:
         raise SystemExit("ffmpeg failed")
