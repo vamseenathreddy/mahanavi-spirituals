@@ -131,7 +131,8 @@ def build_script(data: dict) -> list[dict]:
          "show": [("big", f"{m} {y}"), ("sub", "రాశి ఫలాలు"), ("hint", "అదృష్టం ఎవరికి? చివరి వరకు చూడండి")]}]},
         {"kind": "grahas", "title": "ఈ నెల గ్రహాల స్థితి", "chunks": [
             {"voice": f"ముందుగా ఈ నెల గ్రహాలు ఎక్కడ ఉన్నాయో చూద్దాం. శని {sign_loc(s['sat'])}, గురుడు {sign_loc(s['jup'])} ఉన్నారు. రాహువు {sign_loc(s['rahu'])}, కేతువు {sign_loc((s['rahu'] + 6) % 12)} సంచరిస్తున్నారు.",
-             "show": [("big", "గ్రహ సంచారం"), ("line", f"శని: {rm.RASHIS[s['sat']][0]}"), ("line", f"గురుడు: {rm.RASHIS[s['jup']][0]}"), ("line", f"రాహువు: {rm.RASHIS[s['rahu']][0]}"), ("line", f"కేతువు: {rm.RASHIS[(s['rahu'] + 6) % 12][0]}")]},
+             "show": [("big", "గ్రహ సంచారం"), ("gcards", [("shani", f"శని: {rm.RASHIS[s['sat']][0]}"), ("guru", f"గురుడు: {rm.RASHIS[s['jup']][0]}"),
+                                                                  ("rahu", f"రాహువు: {rm.RASHIS[s['rahu']][0]}"), ("ketu", f"కేతువు: {rm.RASHIS[(s['rahu'] + 6) % 12][0]}")])]},
             {"voice": "ఈ గ్రహాలు మీ రాశి నుంచి ఏ ఇంట ఉన్నాయో చూసి, ఒక్కో రాశికి ఫలితం చెబుతున్నాను. ఇవి సాధారణ ఫలితాలు మాత్రమే, మీ వ్యక్తిగత జాతకం కాదని గుర్తుంచుకోండి.",
              "show": [("big", "మీ రాశి నుంచి గ్రహాలు"), ("hint", "సాధారణ ఫలితాలు మాత్రమే, వ్యక్తిగత జాతకం కాదు")]}]}]
     t = 0
@@ -195,6 +196,40 @@ PANEL = (16, 12, 48, 128)
 SYM = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
+LORD = {0: ("mangala", "కుజుడు"), 1: ("shukra", "శుక్రుడు"), 2: ("budha", "బుధుడు"), 3: ("chandra", "చంద్రుడు"), 4: ("surya", "సూర్యుడు"), 5: ("budha", "బుధుడు"),
+        6: ("shukra", "శుక్రుడు"), 7: ("mangala", "కుజుడు"), 8: ("guru", "గురుడు"), 9: ("shani", "శని"), 10: ("shani", "శని"), 11: ("guru", "గురుడు")}
+_IMG: dict = {}
+
+
+def graha_img(key: str) -> Image.Image:
+    if key not in _IMG:
+        _IMG[key] = Image.open(ROOT / "assets" / "images" / "deities" / f"graha_{key}.jpg").convert("RGB")
+    return _IMG[key]
+
+
+def banner(key: str, w: int, h: int, label: str) -> Image.Image:
+    """The ruling graha's deity picture as a wide rounded banner with a soft fade at the bottom and a small caption chip."""
+    src = graha_img(key)
+    sw, sh = src.size
+    ch = int(sw * h / w)
+    top = max(0, min(sh - ch, int(sh * 0.04)))
+    im = src.crop((0, top, sw, top + ch)).resize((w, h), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 60, 3)).convert("RGBA")
+    fade = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fade)
+    for i in range(70):
+        fd.line([0, h - 1 - i, w, h - 1 - i], fill=(16, 12, 48, int(190 * (1 - i / 70) ** 1.4)))
+    im.alpha_composite(fade)
+    d = ImageDraw.Draw(im)
+    f = tf(30, "Bold")
+    tw = int(d.textlength(label, font=f))
+    d.rounded_rectangle([20, h - 62, 20 + tw + 40, h - 16], 23, fill=(16, 12, 48, 215), outline=(255, 214, 120, 255), width=2)
+    d.text((40, h - 58), label, font=f, fill=(255, 226, 150))
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], 28, fill=255)
+    im.putalpha(mask)
+    return im
+
+
 def _glow(page, cx, cy, r, col):
     g = Image.new("RGBA", (2 * r, 2 * r), (0, 0, 0, 0))
     gd = ImageDraw.Draw(g)
@@ -208,7 +243,9 @@ def rashi_block(d, page, c, s, y, draw: bool) -> int:
     col = ELEMENT[c["index"]]
     items = [it for ch in s["chunks"] for it in ch["show"]]
     top = y
-    y += 28
+    y += 24
+    by = y
+    y += 304
     hy = y
     y += 190
     plan = []                          # (kind, text, lines, height)
@@ -236,6 +273,8 @@ def rashi_block(d, page, c, s, y, draw: bool) -> int:
     for w, al in ((16, 22), (10, 40), (5, 80)):
         d.rounded_rectangle([CX - w, top - w, CX + CW + w, bottom + w], 40 + w, outline=col + (al,), width=3)
     d.rounded_rectangle([CX, top, CX + CW, bottom], 40, fill=PANEL, outline=col + (255,), width=3)
+    key, lord = LORD[c["index"]]
+    page.alpha_composite(banner(key, CW - 40, 288, f"రాశి అధిపతి: {lord}"), (CX + 20, by))
     _glow(page, TX + 70, hy + 88, 120, col)
     z = rms.emoji(rms.ZOD[c["index"]], 128)
     if z:
@@ -291,6 +330,8 @@ def plain_block(d, page, s, y, draw: bool) -> int:
             for ln in wrap(d, txt, f, CW - 120):
                 ops.append((ln, f, GOLD, 100))
             ops.append(("", f, GOLD, 14))
+        elif k == "gcards":
+            ops.append((txt, "gcards", None, 144 + 76))
         elif k == "sub":
             ops.append((txt, tf(58, "Bold"), WHITE, 86))
         elif k == "line":
@@ -309,7 +350,18 @@ def plain_block(d, page, s, y, draw: bool) -> int:
     d.rounded_rectangle([CX, top, CX + CW, bottom], 40, fill=PANEL, outline=(255, 214, 120, 255), width=3)
     yy = y
     for txt, f, colr, h in ops:
-        if txt:
+        if f == "gcards":
+            x = CX + (CW - (4 * 240 + 3 * 22)) // 2
+            for key, cap in txt:
+                im = graha_img(key).crop((20, 0, 529, 306)).resize((240, 144), Image.LANCZOS).convert("RGBA")
+                m = Image.new("L", (240, 144), 0)
+                ImageDraw.Draw(m).rounded_rectangle([0, 0, 239, 143], 18, fill=255)
+                im.putalpha(m)
+                page.alpha_composite(im, (x, yy))
+                d.rounded_rectangle([x, yy, x + 239, yy + 143], 18, outline=(255, 214, 120, 255), width=2)
+                ctext(d, x + 120, yy + 154, cap, tf(32, "Bold"), WHITE)
+                x += 262
+        elif txt:
             ctext(d, CX + CW // 2, yy, txt, f, colr)
         yy += h
     return bottom
@@ -392,6 +444,11 @@ def smooth(x: float) -> float:
 
 def thumbnail(data: dict, out: Path) -> None:
     im = sky()
+    for key, x in (("guru", 0), ("shani", W // 2)):        # the two big movers, Guru and Shani, glowing behind the words
+        src = graha_img(key)
+        half = src.crop((0, 0, src.width, src.height)).resize((W // 2, int(src.height * (W // 2) / src.width * 1.0)), Image.LANCZOS)
+        half = half.resize((W // 2, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(2))
+        im.paste(Image.blend(im.crop((x, 0, x + W // 2, H)), half, 0.45), (x, 0))
     d = ImageDraw.Draw(im, "RGBA")
     for i in range(12):                       # six zodiac signs down each side, the centre stays free for the words
         z = rms.emoji(rms.ZOD[i], 92)
@@ -434,7 +491,7 @@ def main(argv=None) -> None:
     secs = build_script(data)
     work = a.out or ROOT / "build" / "rashi_long" / f"{a.year}-{a.month:02d}"
     work.mkdir(parents=True, exist_ok=True)
-    (work / "onscreen.txt").write_text("\n\n".join(f"## {s['title']}\n" + "\n".join(t.replace("|", ": ") for ch in s["chunks"] for _k, t in ch["show"]) for s in secs), encoding="utf-8")
+    (work / "onscreen.txt").write_text("\n\n".join(f"## {s['title']}\n" + "\n".join((", ".join(c for _g, c in t) if isinstance(t, list) else t.replace("|", ": ")) for ch in s["chunks"] for _k, t in ch["show"]) for s in secs), encoding="utf-8")
     thumbnail(data, work / "thumb.jpg")
     scratch = ImageDraw.Draw(Image.new("RGBA", (W, 10)))
     total_h, tops = draw_page(scratch, secs, data, False)
