@@ -24,7 +24,7 @@ from mahanavi.publishers.recent_titles import is_posted, recent_titles
 from mahanavi.publishers.youtube_shorts_uploader import YouTubeShortsUploader
 from mahanavi.video import rashi_month_short as rms
 
-APPROVED = True   # owner approved the card style and Telugu wording on 2026-12-05 ("good, start it")
+APPROVED = False  # paused 2026-12-05: owner is considering one long monthly video instead of daily cards; set True to start
 # (year, month, judged-from day, first post date, last post date, with the Rahu-Ketu card)
 MONTHS = [(2026, 12, 7, date(2026, 12, 7), date(2026, 12, 31), True),
           (2027, 1, 1, date(2026, 12, 29), date(2027, 1, 31), False)]
