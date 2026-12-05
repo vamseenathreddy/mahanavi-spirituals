@@ -151,8 +151,8 @@ def card_detail(title: str, rows: list[dict], month_te: str, year: int, foot: st
         blocks = []
         for c in rows:
             lines = [("w", ln) for part in c["why"].split(" | ") for ln in _wrap(d, part, f, wd)]
-            lines += [("d", ln) for ln in _wrap(d, "చేయండి: " + c["do"], f, wd)]
-            lines += [("a", ln) for ln in _wrap(d, "వద్దు: " + c["avoid"], f, wd)]
+            lines += [("d", ln) for ln in _wrap(d, "• " + c["do"], f, wd)]
+            lines += [("a", ln) for ln in _wrap(d, "• " + c["avoid"], f, wd)]
             blocks.append(lines)
         lh = size + 9
         tot = sum((size + 22) + lh * len(b) + 16 for b in blocks)
