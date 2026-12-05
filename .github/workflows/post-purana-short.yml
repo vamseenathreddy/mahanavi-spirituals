@@ -80,7 +80,7 @@ jobs:
 
       - name: Install ffmpeg
         if: steps.gate.outputs.target == 'post'
-        run: bash scripts/ci/apt_install.sh ffmpeg
+        run: bash scripts/ci/apt_install.sh ffmpeg fonts-noto-color-emoji
 
       - name: Install full Python dependencies
         if: steps.gate.outputs.target == 'post'
@@ -89,11 +89,34 @@ jobs:
           pip install -r requirements.txt
           pip install -e .
 
+      # From 7 Dec 2026 the daily slot first posts the next monthly Rashi Phalalu card (Telugu, static): lucky and careful
+      # rashis, Rahu-Ketu, then one rashi a day. Exit code 3 = nothing due, so the story Shorts / Purana rotation run.
+      - name: Monthly Rashi Phalalu Short (if one is due)
+        id: rashi
+        if: steps.gate.outputs.target == 'post' && inputs.force_story == ''
+        env:
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token.json
+          MAHANAVI_BLOGGER_BLOG_ID: ${{ secrets.MAHANAVI_BLOGGER_BLOG_ID }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.public }}" = "true" ]; then ARGS="--public"; fi
+          set +e
+          python3 -m mahanavi.scripts.post_rashi_month_short $ARGS
+          rc=$?
+          set -e
+          if [ "$rc" = "0" ]; then echo "posted=true" >> "$GITHUB_OUTPUT"; elif [ "$rc" = "3" ]; then echo "posted=false" >> "$GITHUB_OUTPUT"; else exit $rc; fi
+
       # From 16 Nov 2026 the daily slot first posts the next Bhavishya Purana story Short (11 in all, sliced from the
       # 8-minute text video). Exit code 3 = none left / not started yet, so the normal Purana rotation below runs.
       - name: Bhavishya Purana story Short (if one is due)
         id: bhavishya
-        if: steps.gate.outputs.target == 'post' && inputs.force_story == ''
+        if: steps.gate.outputs.target == 'post' && inputs.force_story == '' && steps.rashi.outputs.posted != 'true'
         env:
           MAHANAVI_IMAGES_ROOT: ./Images
           MAHANAVI_ASSETS_DIR: ./assets
@@ -117,7 +140,7 @@ jobs:
           if [ "$rc" = "0" ]; then echo "posted=true" >> "$GITHUB_OUTPUT"; elif [ "$rc" = "3" ]; then echo "posted=false" >> "$GITHUB_OUTPUT"; else exit $rc; fi
 
       - name: Run Purana Story Short pipeline
-        if: steps.gate.outputs.target == 'post' && steps.bhavishya.outputs.posted != 'true'
+        if: steps.gate.outputs.target == 'post' && steps.rashi.outputs.posted != 'true' && steps.bhavishya.outputs.posted != 'true'
         env:
           MAHANAVI_IMAGES_ROOT: ./Images
           MAHANAVI_ASSETS_DIR: ./assets
