@@ -1,14 +1,14 @@
-"""Monthly Rashi Phalalu LONG video (Telugu narration, 1280x720) with a suspense order, plus thumbnail, description and script.
+"""Monthly Rashi Phalalu LONG video: Telugu text only, scrolling slowly upward over a night sky with soft music (no voice), 1280x720.
 
-Order: intro hook, this month's grahas, the rashis with a middling month, the rashis that must be careful, then the lucky
-rashis as the finale, then a recap. The lucky and careful lists are only named at the end.
-    python scripts/ci/rashi_month_long_build.py --year 2026 --month 12 --start-day 7 [--fake-tts]   -> build/rashi_long/<YYYY-MM>/
-Nothing is uploaded. --fake-tts uses silence of a matching length (layout checks without the speech service).
+Order (suspense): intro hook, this month's grahas, the rashis with a middling month, the rashis that must be careful, then the
+lucky rashis as the finale, then a recap. The lucky and careful lists are only named at the end. Also writes thumbnail,
+description with chapter timestamps, and the on-screen text for proofreading.
+    python scripts/ci/rashi_month_long_build.py --year 2026 --month 12 --start-day 7 [--speed 44]   -> build/rashi_long/<YYYY-MM>/
+Nothing is uploaded.
 """
 from __future__ import annotations
 
 import argparse
-import asyncio
 import calendar
 import re
 import subprocess
@@ -142,7 +142,7 @@ def build_script(data: dict) -> list[dict]:
     return secs
 
 
-# ---------- frames ----------
+# ---------- background ----------
 _SKY = None
 
 
@@ -163,89 +163,87 @@ def sky() -> Image.Image:
     return _SKY.copy()
 
 
-def panel(d, shown, cur, x0, wd, k, draw):
-    """Text panel of one rashi. Items before `cur` are dimmed (already spoken). Returns the bottom y."""
-    y = 96
-    fz = lambda n, w="Medium": tf(int(n * k), w)  # noqa: E731
-    for n, (kind, txt) in enumerate(shown):
-        new = n >= cur
-        col = WHITE if new else DIM
-        if kind == "why":
-            for ln in wrap(d, txt, fz(30), wd):
-                if draw:
-                    d.text((x0, y), ln, font=fz(30), fill=col if new else (160, 160, 195))
-                y += int(40 * k)
-            y += int(8 * k)
-        elif kind == "area":
-            lab, line = txt.split("|")
+# ---------- scrolling page ----------
+X0, COLW = 170, 940          # text column
+HOLD_START, HOLD_END = 2.5, 4.0   # seconds the page rests when a new rashi/section reaches the top and at the very end
+FPS = 30
+
+
+def draw_page(d, secs, data, draw: bool, im=None) -> tuple[int, list[int]]:
+    """Lay out every section down one tall page. Returns (total height, top y of each section)."""
+    y, tops = 60, []
+    for s in secs:
+        tops.append(y)
+        kind = s["kind"]
+        items = [it for ch in s["chunks"] for it in ch["show"]]
+        if kind == "rashi":
+            c = data["cards"][s["rashi"]]
             if draw:
-                d.text((x0, y), lab, font=fz(30, "Black"), fill=STAR if new else (170, 140, 70))
-            y += int(40 * k)
-            for ln in wrap(d, line, fz(34, "Bold"), wd):
-                if draw:
-                    d.text((x0, y), ln, font=fz(34, "Bold"), fill=col)
-                y += int(44 * k)
-            y += int(12 * k)
+                z = rms.emoji(rms.ZOD[c["index"]], 120)
+                if z:
+                    im.paste(z, (X0, y), z)
+                d.text((X0 + 150, y + 6), c["name"], font=tf(88, "Black"), fill=GOLD)
+                d.text((X0 + 152, y + 104), "రాశి", font=tf(34, "Bold"), fill=WHITE)
+                if s["lucky"]:
+                    d.rounded_rectangle([X0 + 420, y + 24, X0 + 700, y + 72], 24, fill=(255, 200, 60, 70), outline=STAR, width=3)
+                    d.text((X0 + 440, y + 28), "అదృష్ట రాశి", font=tf(32, "Black"), fill=(255, 235, 150))
+            y += 170
+            for k, txt in items:
+                if k == "why":
+                    for ln in wrap(d, txt, tf(30, "Medium"), COLW):
+                        if draw:
+                            d.text((X0, y), ln, font=tf(30, "Medium"), fill=(170, 170, 210))
+                        y += 42
+                    y += 10
+                elif k == "area":
+                    lab, line = txt.split("|")
+                    if draw:
+                        d.text((X0, y), lab, font=tf(32, "Black"), fill=STAR)
+                    y += 44
+                    for ln in wrap(d, line, tf(38, "Bold"), COLW):
+                        if draw:
+                            d.text((X0, y), ln, font=tf(38, "Bold"), fill=WHITE)
+                        y += 50
+                    y += 16
+                else:
+                    colr = GREEN if k == "do" else RED
+                    for ln in wrap(d, "• " + txt, tf(36, "Bold"), COLW):
+                        if draw:
+                            d.text((X0, y), ln, font=tf(36, "Bold"), fill=colr)
+                        y += 48
+                    y += 8
+            y += 230
         else:
-            colr = GREEN if kind == "do" else RED
-            for ln in wrap(d, "• " + txt, fz(32, "Bold"), wd):
-                if draw:
-                    d.text((x0, y), ln, font=fz(32, "Bold"), fill=colr if new else tuple(int(v * 0.65) for v in colr))
-                y += int(42 * k)
-            y += int(6 * k)
-    return y
-
-
-def frame(sec: dict, ci: int, data: dict, out: Path) -> None:
-    im = sky()
-    d = ImageDraw.Draw(im, "RGBA")
-    kind = sec["kind"]
-    d.text((40, 24), f"{data['month_te']} {data['year']} రాశి ఫలాలు", font=tf(28, "Bold"), fill=(255, 230, 160))
-    if kind == "rashi":
-        c = data["cards"][sec["rashi"]]
-        z = rms.emoji(rms.ZOD[c["index"]], 170)
-        if z:
-            im.paste(z, (80, 150), z)
-        d.text((60, 350), c["name"], font=tf(92, "Black"), fill=GOLD)
-        d.text((62, 470), "రాశి", font=tf(40, "Bold"), fill=WHITE)
-        if sec["lucky"]:
-            d.rounded_rectangle([60, 540, 420, 600], 30, fill=(255, 200, 60, 70), outline=STAR, width=3)
-            d.text((82, 548), "అదృష్ట రాశి", font=tf(38, "Black"), fill=(255, 235, 150))
-        shown = [it for ch in sec["chunks"][:ci + 1] for it in ch["show"]]
-        cur = sum(len(ch["show"]) for ch in sec["chunks"][:ci])
-        allitems = [it for ch in sec["chunks"] for it in ch["show"]]
-        x0, wd = 520, 700
-        d.rounded_rectangle([x0 - 24, 70, W - 30, H - 50], 26, fill=(10, 6, 30, 150), outline=(120, 110, 170, 160), width=2)
-        for k in (1.0, 0.92, 0.85, 0.78, 0.72, 0.66):          # one scale for the whole section, chosen so the finished panel fits
-            if panel(d, allitems, len(allitems), x0, wd, k, draw=False) <= H - 66:
-                break
-        panel(d, shown, cur, x0, wd, k, draw=True)
-    else:
-        items = sec["chunks"][ci]["show"]
-        y = 150
-        for k, txt in items:
-            if k == "big":
-                f = tf(76, "Black")
-                for ln in wrap(d, txt, f, W - 160):
-                    ctext(d, W // 2, y, ln, f, GOLD)
-                    y += 98
-                y += 10
-            elif k == "sub":
-                ctext(d, W // 2, y, txt, tf(60, "Bold"), WHITE)
-                y += 90
-            elif k == "line":
-                ctext(d, W // 2, y, txt, tf(48, "Bold"), WHITE)
-                y += 68
-            elif k in ("good", "bad"):
-                ctext(d, W // 2, y, txt, tf(46, "Black"), GREEN if k == "good" else RED)
-                y += 70
-            elif k == "hint":
-                y = max(y, 560)
-                ctext(d, W // 2, y, txt, tf(36, "Medium"), (255, 235, 150))
-                y += 50
-    _ft = "సాధారణ ఫలితాలు మాత్రమే, వ్యక్తిగత జాతకం కాదు"
-    d.text((W - 40 - d.textlength(_ft, font=tf(20, "Medium")), H - 40), _ft, font=tf(20, "Medium"), fill=(150, 150, 190))
-    im.convert("RGB").save(out, quality=90)
+            y += 60
+            for k, txt in items:
+                if k == "big":
+                    if y > tops[-1] + 160:
+                        y += 50
+                    for ln in wrap(d, txt, tf(72, "Black"), W - 200):
+                        if draw:
+                            ctext(d, W // 2, y, ln, tf(72, "Black"), GOLD)
+                        y += 96
+                    y += 12
+                elif k == "sub":
+                    if draw:
+                        ctext(d, W // 2, y, txt, tf(58, "Bold"), WHITE)
+                    y += 84
+                elif k == "line":
+                    if draw:
+                        ctext(d, W // 2, y, txt, tf(46, "Bold"), WHITE)
+                    y += 66
+                elif k in ("good", "bad"):
+                    if draw:
+                        ctext(d, W // 2, y, txt, tf(44, "Black"), GREEN if k == "good" else RED)
+                    y += 66
+                elif k == "hint":
+                    y += 24
+                    for ln in wrap(d, txt, tf(36, "Medium"), W - 240):
+                        if draw:
+                            ctext(d, W // 2, y, ln, tf(36, "Medium"), (255, 235, 150))
+                        y += 50
+            y += 260
+    return y + 400, tops
 
 
 def thumbnail(data: dict, out: Path) -> None:
@@ -270,30 +268,14 @@ def thumbnail(data: dict, out: Path) -> None:
     im.convert("RGB").save(out, quality=92)
 
 
-# ---------- audio ----------
-async def _tts(text, voice, out):
-    import edge_tts
-    await edge_tts.Communicate(text, voice, rate="-4%").save(str(out))
-
-
-def tts(text: str, out: Path, fake: bool) -> None:
-    if fake:
-        secs = max(2.0, len(text) / 11.0)
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{secs:.2f}", "-q:a", "9", str(out)], check=True)
-        return
-    for voice in VOICES:
-        for _ in range(3):
-            try:
-                asyncio.run(_tts(text, voice, out))
-                if out.exists() and out.stat().st_size > 800:
-                    return
-            except Exception as e:  # noqa: BLE001
-                print("tts retry:", e)
-    raise RuntimeError("tts failed: " + text[:40])
-
-
 def fmt(t: float) -> str:
     return f"{int(t // 60)}:{int(t % 60):02d}"
+
+
+def music(work: Path) -> Path:
+    from mahanavi.config import get_settings
+    m = get_settings().alert_short_music_path
+    return Path(m) if m and Path(m).exists() else A.pad_loop(work / "pad.wav")
 
 
 def main(argv=None) -> None:
@@ -301,47 +283,69 @@ def main(argv=None) -> None:
     ap.add_argument("--year", type=int, required=True)
     ap.add_argument("--month", type=int, required=True)
     ap.add_argument("--start-day", type=int, default=1)
-    ap.add_argument("--fake-tts", action="store_true")
+    ap.add_argument("--speed", type=float, default=44.0, help="scroll speed, pixels per second")
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args(argv)
     data = rm.build(a.year, a.month, a.start_day)
     secs = build_script(data)
     work = a.out or ROOT / "build" / "rashi_long" / f"{a.year}-{a.month:02d}"
     work.mkdir(parents=True, exist_ok=True)
-    (work / "script.txt").write_text("\n\n".join(f"## {s['title']}\n" + "\n".join(c["voice"] for c in s["chunks"]) for s in secs), encoding="utf-8")
+    (work / "onscreen.txt").write_text("\n\n".join(f"## {s['title']}\n" + "\n".join(t.replace("|", ": ") for ch in s["chunks"] for _k, t in ch["show"]) for s in secs), encoding="utf-8")
     thumbnail(data, work / "thumb.jpg")
-    frames, aud, n, t, chapters = [], [], 0, 0.0, []
-    for s in secs:
-        if s["kind"] == "rashi" or s["kind"] in ("intro", "recap"):
-            chapters.append((t, s["title"] if s["kind"] != "intro" else "పరిచయం"))
-        for ci, ch in enumerate(s["chunks"]):
-            n += 1
-            mp3 = work / f"n{n:03d}.mp3"
-            tts(ch["voice"], mp3, a.fake_tts)
-            seg = A.duration(mp3) + 0.7
-            wav = work / f"p{n:03d}.wav"
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-af", f"apad=whole_dur={seg:.2f}", "-ar", "44100", "-ac", "1", str(wav)], check=True)
-            jpg = work / f"f{n:03d}.jpg"
-            frame(s, ci, data, jpg)
-            aud.append(wav)
-            frames.append(f"file '{jpg.name}'\nduration {seg:.2f}")
-            t += seg
-    frames.append(f"file 'f{n:03d}.jpg'")
-    (work / "frames.txt").write_text("\n".join(frames))
-    (work / "voice.txt").write_text("\n".join(f"file '{p.name}'" for p in aud))
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(work / "voice.txt"), "-c:a", "pcm_s16le", str(work / "voice.wav")], check=True)
-    total = A.duration(work / "voice.wav")
-    pad = A.pad_loop(work / "pad.wav")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(work / "voice.wav"), "-stream_loop", "-1", "-i", str(pad),
-                    "-filter_complex", "[1:a]volume=0.14[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
-                    "-map", "[a]", "-t", f"{total:.2f}", "-c:a", "aac", "-b:a", "160k", str(work / "mix.m4a")], check=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(work / "frames.txt"), "-i", str(work / "mix.m4a"),
-                    "-vf", "fps=10,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "24",
-                    "-c:a", "copy", "-t", f"{total:.2f}", "-movflags", "+faststart", str(work / "video.mp4")], check=True)
+    scratch = ImageDraw.Draw(Image.new("RGBA", (W, 10)))
+    total_h, tops = draw_page(scratch, secs, data, False)
+    page = Image.new("RGBA", (W, total_h), (0, 0, 0, 0))
+    draw_page(ImageDraw.Draw(page), secs, data, True, page)
+    arr = np.asarray(page, dtype=np.uint16)
+    bg = np.asarray(sky().convert("RGB"), dtype=np.uint16)
+    hdr = Image.fromarray(bg.astype(np.uint8))
+    ImageDraw.Draw(hdr).text((40, 22), f"{data['month_te']} {data['year']} రాశి ఫలాలు", font=tf(28, "Bold"), fill=(255, 230, 160))
+    bg = np.asarray(hdr, dtype=np.uint16)
+    fade = np.ones((H, 1, 1), np.float32)
+    fade[:90, 0, 0] = np.linspace(0, 1, 90)
+    fade[H - 90:, 0, 0] = np.linspace(1, 0, 90)
+    fade[:70, 0, 0] = 0
+    # timeline: the section top rests at screen y=150 for HOLD_START seconds when it arrives
+    step = a.speed / FPS
+    y_off, t, frames_hold = -float(H) * 0.45, 0.0, []
+    stops = {int(top - 150): i for i, top in enumerate(tops)}
+    chapters, plan, held = [], [], set()
+    end_y = total_h - 400 - H + 380
+    while y_off < end_y:
+        for sy, i in stops.items():
+            if sy not in held and y_off >= sy:
+                held.add(sy)
+                chapters.append((t, secs[i]))
+                plan += [y_off] * int(HOLD_START * FPS)
+                t += HOLD_START
+        plan.append(y_off)
+        y_off += step
+        t += 1 / FPS
+    plan += [y_off] * int(HOLD_END * FPS)
+    music_path = music(work)
+    total = len(plan) / FPS
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+           "-stream_loop", "-1", "-i", str(music_path), "-filter_complex", f"[1:a]afade=t=in:st=0:d=2,afade=t=out:st={total - 3:.1f}:d=3,volume=0.9[a]",
+           "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(work / "video.mp4")]
+    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    pad_top = np.zeros((H, W, 4), np.uint16)
+    for yo in plan:
+        yi = int(round(yo))
+        view = np.zeros((H, W, 4), np.uint16)
+        lo, hi = max(0, yi), min(total_h, yi + H)
+        if hi > lo:
+            view[lo - yi:hi - yi] = arr[lo:hi]
+        al = view[..., 3:4].astype(np.float32) / 255.0 * fade
+        frame = (bg.astype(np.float32) * (1 - al) + view[..., :3].astype(np.float32) * al).astype(np.uint8)
+        pr.stdin.write(frame.tobytes())
+    pr.stdin.close()
+    if pr.wait() != 0:
+        raise SystemExit("ffmpeg failed")
     en = calendar.month_name[a.month]
     lucky = ", ".join(data["cards"][r]["name"] for r in data["best5"])
     careful = ", ".join(data["cards"][r]["name"] for r in data["worst3"])
-    chap = "\n".join(f"{fmt(ts)} {title}" for ts, title in chapters)
+    chap = "\n".join(f"{fmt(ts)} {'పరిచయం' if sc['kind'] == 'intro' else sc['title']}" for ts, sc in chapters if sc["kind"] in ("intro", "rashi", "recap"))
     desc = (f"{data['month_te']} {a.year} నెల రాశి ఫలాలు: 12 రాశులకు గ్రహ సంచారం ఆధారంగా ఉద్యోగం, ధనం, ఆరోగ్యం, కుటుంబం ఫలితాలు, ఏం చేయాలి, ఏం చేయకూడదు. "
             f"ఈ నెల అదృష్టం పట్టే రాశులు ఎవరో వీడియో చివర్లో చెబుతాం.\n\n{chap}\n\n"
             "ఇవి గ్రహ సంచారం ఆధారంగా చెప్పే సాధారణ ఫలితాలు, మీ వ్యక్తిగత జాతకం కాదు.\n\n"
@@ -350,7 +354,7 @@ def main(argv=None) -> None:
             "#రాశిఫలాలు #MonthlyHoroscope #TeluguAstrology #MahanaviSpirituals")
     (work / "description.txt").write_text(desc, encoding="utf-8")
     (work / "title.txt").write_text(f"{data['month_te']} {a.year} రాశి ఫలాలు: ఏ రాశులకు అదృష్టం? | {en} {a.year} Rasi Phalalu Telugu", encoding="utf-8")
-    print(f"{total / 60:.1f} min, {n} frames, lucky [{lucky}] careful [{careful}] -> {work}")
+    print(f"{total / 60:.1f} min, lucky [{lucky}] careful [{careful}] -> {work}")
 
 
 if __name__ == "__main__":

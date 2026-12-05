@@ -35,8 +35,7 @@ jobs:
           bash scripts/ci/apt_install.sh ffmpeg libraqm0 libfribidi0 libharfbuzz0b fonts-noto-color-emoji
           pip install -r requirements.txt
           pip install -e .
-          pip install edge-tts
-      - name: Build video, thumbnail, description, script
+      - name: Build scrolling video, thumbnail, description, on-screen text
         env:
           MAHANAVI_TIMEZONE: Asia/Kolkata
         run: python scripts/ci/rashi_month_long_build.py --year "${{ inputs.year }}" --month "${{ inputs.month }}" --start-day "${{ inputs.start_day }}"
@@ -47,7 +46,7 @@ jobs:
           B="assets-rashi-long-${{ inputs.year }}-$M"
           S="build/rashi_long/${{ inputs.year }}-$M"
           D=$(mktemp -d)
-          cp "$S/thumb.jpg" "$S/description.txt" "$S/title.txt" "$S/script.txt" "$D/"
+          cp "$S/thumb.jpg" "$S/description.txt" "$S/title.txt" "$S/onscreen.txt" "$D/"
           split -b 90m -d "$S/video.mp4" "$D/video.mp4.part"
           cd "$D"
           git init -q -b "$B"
