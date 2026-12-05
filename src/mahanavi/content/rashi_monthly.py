@@ -37,6 +37,7 @@ LINES = {
                "careful": ["కుటుంబంలో మాట తూలకండి", "వాదనలకు దూరంగా ఉండండి"]},
 }
 LEVEL_STARS = {"good": 4, "mixed": 3, "careful": 2}
+GOOD_T, CAREFUL_T = 0.0, -5.5   # a rashi is "favourable" when its month score is >= 0 and "be careful" when <= -5.5 (so the counts vary by month)
 
 
 def _signs(day: dt.date) -> dict[str, int]:
@@ -83,7 +84,8 @@ def reasons(signs: dict[str, int], r: int) -> str:
 def build(year: int, month: int, start_day: int = 1) -> dict:
     scores, signs = month_scores(year, month, start_day)
     order = sorted(range(12), key=lambda r: -scores[r])
-    best5, worst3 = order[:5], order[-3:]
+    best5 = [r for r in order if scores[r] >= GOOD_T]                         # however many the sky gives (name kept for callers)
+    worst3 = [r for r in reversed(order) if scores[r] <= CAREFUL_T]
     cards = []
     for r in range(12):
         lvl = "good" if r in best5 else "careful" if r in worst3 else "mixed"

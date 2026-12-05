@@ -144,10 +144,16 @@ def make_card(kind: str, data: dict, index: int = 0) -> Image.Image:
         return card_rashi(data["cards"][index], m, y)
     if kind == "lucky5":
         rows = [(data["cards"][r]["name"], short_reason(data["cards"][r])) for r in data["best5"]]
-        return card_list("ఈ 5 రాశుల వారికి అదృష్టం పట్టబోతోంది", "గ్రహ సంచారం ప్రకారం కొంత మెరుగైన రాశులు", rows, m, y, "శుభ సమయాన్ని సద్వినియోగం చేసుకోండి")
+        if not rows:
+            raise ValueError("no favourable rashi this month")
+        title = f"ఈ {len(rows)} రాశుల వారికి అదృష్టం పట్టబోతోంది" if len(rows) > 1 else f"{rows[0][0]} రాశి వారికి అదృష్టం పట్టబోతోంది"
+        return card_list(title, "గ్రహ సంచారం ప్రకారం కొంత మెరుగైన రాశులు", rows, m, y, "శుభ సమయాన్ని సద్వినియోగం చేసుకోండి")
     if kind == "careful3":
         rows = [(data["cards"][r]["name"], short_reason(data["cards"][r])) for r in data["worst3"]]
-        return card_list("ఈ 3 రాశుల వారు జాగ్రత్తగా ఉండాలి", "తొందరపాటు నిర్ణయాలు వద్దు, ఓపిక ముఖ్యం", rows, m, y, "పరిహారం: శనివారం శని, గురువారం గురు మంత్రం")
+        if not rows:
+            raise ValueError("no rashi needs a warning this month")
+        title = f"ఈ {len(rows)} రాశుల వారు జాగ్రత్తగా ఉండాలి" if len(rows) > 1 else f"{rows[0][0]} రాశి వారు జాగ్రత్తగా ఉండాలి"
+        return card_list(title, "తొందరపాటు నిర్ణయాలు వద్దు, ఓపిక ముఖ్యం", rows, m, y, "పరిహారం: శనివారం శని, గురువారం గురు మంత్రం")
     if kind == "rahu":
         good = ", ".join(rm.RASHIS[r][0] for r in data["rahu_good"])
         bad = ", ".join(rm.RASHIS[r][0] for r in data["rahu_bad"])
