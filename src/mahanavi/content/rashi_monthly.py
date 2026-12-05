@@ -39,6 +39,46 @@ LINES = {
 LEVEL_STARS = {"good": 4, "mixed": 3, "careful": 2}
 GOOD_T, CAREFUL_T = 0.0, -5.5   # a rashi is "favourable" when its month score is >= 0 and "be careful" when <= -5.5 (so the counts vary by month)
 
+# (effect, do, avoid) by planet and house counted from the rashi. Classical gochara meanings, kept short for a card.
+EFFECT = {
+    "sat": {1: ("శ్రమ, పనుల్లో ఆలస్యం", "క్రమశిక్షణ, వ్యాయామం", "అలసత్వం, తొందరపాటు"),
+            2: ("ధనం, కుటుంబంలో ఒత్తిడి", "ఖర్చుల లెక్క, మృదువైన మాట", "కఠినంగా మాట్లాడటం"),
+            3: ("ధైర్యం, ప్రయత్నాలకు ఫలితం", "కొత్త పనులు మొదలుపెట్టండి", "అతి నమ్మకం"),
+            4: ("మనశ్శాంతి లోపం, ఇంటి చింత", "ఇంట్లో పెద్దలతో సమయం", "ఆస్తి, వాహన నిర్ణయాల తొందర"),
+            5: ("సంతానం, చదువులో ఆలస్యం", "పిల్లల చదువుపై శ్రద్ధ", "ఊహాత్మక పెట్టుబడులు"),
+            6: ("శత్రు జయం, అప్పుల నుంచి ఉపశమనం", "అప్పులు తీర్చండి, ఆగిన పనులు ముగించండి", "సోమరితనం"),
+            7: ("భాగస్వామ్యంలో ఒత్తిడి", "జీవిత భాగస్వామితో సమయం", "వాదనలు"),
+            8: ("అష్టమ శని, ఆటంకాలు", "ఓపిక, శనివారం శని పూజ", "రిస్క్ పనులు, హామీలు"),
+            9: ("భాగ్యం ఆలస్యం, ప్రయాణ ఆటంకం", "పెద్దల ఆశీస్సులు తీసుకోండి", "దూర ప్రయాణాలు"),
+            10: ("పనిలో భారం, ఒత్తిడి", "బాధ్యతగా పని చేయండి", "ఉద్యోగ మార్పు తొందర"),
+            11: ("ఆదాయం, లాభం", "ఆదాయ మార్గాలు పెంచండి", "అతి ఖర్చు"),
+            12: ("ఏలినాటి శని, ఖర్చులు, నిద్రలేమి", "పొదుపు, ధ్యానం", "అనవసర ప్రయాణం, అప్పులు")},
+    "jup": {1: ("తొందరపాటు, ఆరోగ్యంపై శ్రద్ధ", "ఆరోగ్య పరీక్షలు", "అతి విశ్వాసం"),
+            2: ("ధన లాభం, కుటుంబ సౌఖ్యం", "పొదుపు, శుభకార్య ప్రణాళిక", "మాటలో గర్వం"),
+            3: ("ప్రయత్నాల్లో ఆటంకం", "సోదరులతో సఖ్యత", "అనవసర ప్రయాణ శ్రమ"),
+            4: ("మనశ్శాంతి లోపం", "ఇంట్లో కుటుంబంతో సమయం", "ఆస్తి నిర్ణయాల తొందర"),
+            5: ("సంతానం, విద్య, శుభ ఫలం", "పిల్లల చదువు, పుణ్యకార్యం", "అతి నమ్మకంతో పెట్టుబడి"),
+            6: ("ఆరోగ్యం, అప్పులు, శత్రు బాధ", "ఆరోగ్యం జాగ్రత్త, గురు మంత్రం", "హామీలు, కొత్త అప్పులు"),
+            7: ("వివాహ, భాగస్వామ్య యోగం", "శుభ చర్చలు మొదలుపెట్టండి", "నిర్ణయాల్లో ఆలస్యం"),
+            8: ("ఆకస్మిక ఖర్చులు, చింత", "గురు మంత్రం, ఓపిక", "రిస్క్ పనులు"),
+            9: ("భాగ్యం, పెద్దల ఆశీస్సులు", "దైవ దర్శనం, శుభ ప్రయాణం", "బద్ధకం"),
+            10: ("ఉద్యోగంలో ఒత్తిడి", "పనిలో నిలకడ", "ఉద్యోగ మార్పు తొందర"),
+            11: ("ఆదాయం, లాభం, కోరికలు నెరవేరడం", "వచ్చిన అవకాశాలు వాడుకోండి", "అతి ఖర్చు"),
+            12: ("ఖర్చులు పెరుగుదల", "పొదుపు, దానం", "ఆడంబర ఖర్చులు")},
+    "rahu": {1: ("మానసిక అలజడి", "ధ్యానం, ప్రశాంతత", "తొందరపాటు మాటలు"),
+             2: ("ధనం, మాటలో ఇబ్బంది", "మాట అదుపు", "అనవసర ఖర్చు"),
+             3: ("ధైర్యం, పనుల్లో విజయం", "కొత్త ప్రయత్నాలు", "అతి సాహసం"),
+             4: ("మనశ్శాంతి, ఇంటి ఆందోళన", "ఇంటి పెద్దల సలహా", "వాహన నిర్ణయాల తొందర"),
+             5: ("సంతానం, పెట్టుబడిలో గందరగోళం", "చదువుపై శ్రద్ధ", "ఊహాత్మక పెట్టుబడి"),
+             6: ("శత్రు జయం, ఆరోగ్యం మెరుగు", "ఆగిన పనులు పూర్తి చేయండి", "అలసత్వం"),
+             7: ("భాగస్వామ్యంలో అపార్థాలు", "మనసు విప్పి మాట్లాడండి", "వాదనలు"),
+             8: ("ఆకస్మిక చింతలు", "ఆరోగ్య జాగ్రత్త", "రిస్క్ పనులు"),
+             9: ("భాగ్యానికి ఆటంకం", "పెద్దల సలహా", "దూర ప్రయాణం"),
+             10: ("పనిలో గుర్తింపు, పురోగతి", "ఉద్యోగ ప్రయత్నాలు", "అతి ఆశ"),
+             11: ("ఆదాయం, లాభం", "ఆదాయ అవకాశాలు వాడుకోండి", "అతి ఖర్చు"),
+             12: ("ఖర్చులు, నిద్రలేమి", "ధ్యానం, నిద్ర క్రమం", "అనవసర ఖర్చు")},
+}
+
 
 def _signs(day: dt.date) -> dict[str, int]:
     swe.set_sid_mode(swe.SIDM_LAHIRI)
@@ -81,6 +121,20 @@ def reasons(signs: dict[str, int], r: int) -> str:
     return ", ".join(parts)
 
 
+def advice(signs: dict[str, int], r: int, level: str) -> dict:
+    """Why (which planet in which house), what to do, what to avoid. Good rashis: the helpful planets. Careful rashis: the troubling ones."""
+    ph = [(k, house(signs, k, r)) for k in ("sat", "jup", "rahu")]
+    helpful = [(k, h) for k, h in ph if h in GOOD[k] and not (k == "sat" and h in SAT_SPECIAL)]
+    trouble = [(k, h) for k, h in ph if h not in GOOD[k] or (k == "sat" and h in SAT_SPECIAL)]
+    pick = (helpful if level == "good" else trouble) or ph
+    if level == "mixed":
+        pick = helpful or trouble
+    pick = sorted(pick, key=lambda t: -WEIGHT[t[0]])
+    why = " | ".join(f"{NAME_TE[k]} {h}వ ఇంట: {EFFECT[k][h][0]}" for k, h in pick[:2])
+    k, h = pick[0]
+    return {"why": why, "do": EFFECT[k][h][1], "avoid": EFFECT[k][h][2]}
+
+
 def build(year: int, month: int, start_day: int = 1) -> dict:
     scores, signs = month_scores(year, month, start_day)
     order = sorted(range(12), key=lambda r: -scores[r])
@@ -94,7 +148,7 @@ def build(year: int, month: int, start_day: int = 1) -> dict:
         _pid, m_te, _m_hi, _en, _fav = PLANETS[MANTRA_KEY[planet]]
         cards.append({"index": r, "name": RASHIS[r][0], "name_en": RASHIS[r][2], "level": lvl, "stars": LEVEL_STARS[lvl] + (1 if r == order[0] else 0),
                       "rows": [(lab, ico, LINES[a][lvl][(r + i) % 2]) for i, (a, lab, ico) in enumerate(AREAS)],
-                      "reason": reasons(signs, r), "mantra": m_te, "score": round(scores[r], 1)})
+                      "reason": reasons(signs, r), **advice(signs, r, lvl), "mantra": m_te, "score": round(scores[r], 1)})
     rahu_good = [r for r in range(12) if house(signs, "rahu", r) in GOOD["rahu"]]
     rahu_bad = [r for r in range(12) if house(signs, "rahu", r) in {1, 5, 8, 12}]
     return {"year": year, "month": month, "month_te": TE_MONTHS[month], "best5": best5, "worst3": worst3, "cards": cards,

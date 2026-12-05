@@ -134,6 +134,53 @@ def card_list(title: str, sub: str, rows: list[tuple[str, str]], month_te: str, 
     return img
 
 
+def card_detail(title: str, rows: list[dict], month_te: str, year: int, foot: str, good: bool) -> Image.Image:
+    """Summary card with, for every rashi: the planet and house behind it, what to do, what to avoid."""
+    img = sky()
+    d = ImageDraw.Draw(img)
+    y = _chip(d, X0, TOP - 40, f"{month_te} {year}", tf(30)) + 18
+    tl = _wrap(d, title, tf(50, "Black"), X1 - X0)
+    for i, ln in enumerate(tl):
+        d.text((X0, y + i * 64), ln, font=tf(50, "Black"), fill=GOLD)
+    y += 64 * len(tl) + 14
+    room = LIMIT - 70 - y
+    accent = (255, 200, 60) if good else (255, 130, 110)
+    for size in (26, 25, 24, 23, 22, 21, 20):
+        f, fb = tf(size, "Medium"), tf(size + 14, "Black")
+        wd = X1 - X0 - 22
+        blocks = []
+        for c in rows:
+            lines = [("w", ln) for part in c["why"].split(" | ") for ln in _wrap(d, part, f, wd)]
+            lines += [("d", ln) for ln in _wrap(d, "చేయండి: " + c["do"], f, wd)]
+            lines += [("a", ln) for ln in _wrap(d, "వద్దు: " + c["avoid"], f, wd)]
+            blocks.append(lines)
+        lh = size + 9
+        tot = sum((size + 22) + lh * len(b) + 16 for b in blocks)
+        if tot <= room:
+            break
+    for c, lines in zip(rows, blocks):
+        bh = (size + 22) + lh * len(lines)
+        d.rounded_rectangle([X0, y + 4, X0 + 6, y + bh], radius=3, fill=accent)
+        d.text((X0 + 22, y - 6), c["name"], font=fb, fill=WHITE)
+        yy = y + size + 22
+        for kind, ln in lines:
+            col = {"w": (200, 200, 235), "d": (150, 235, 170), "a": (255, 165, 150)}[kind]
+            d.text((X0 + 22, yy), ln, font=f, fill=col)
+            yy += lh
+        y += bh + 16
+    d.text((X0, LIMIT - 62), foot, font=tf(24, "Bold"), fill=(255, 235, 150))
+    d.text((X0, LIMIT - 26), DISCLAIMER, font=tf(20, "Medium"), fill=(160, 160, 200))
+    return img
+
+
+PER_PAGE = 2   # rashis per summary card, so the reasons stay readable
+
+
+def pages(kind: str, data: dict) -> int:
+    n = len(data["best5"] if kind == "lucky5" else data["worst3"] if kind == "careful3" else [0])
+    return max(1, -(-n // PER_PAGE)) if kind in ("lucky5", "careful3") else 1
+
+
 def short_reason(c: dict) -> str:
     return c["reason"].split(", ")[1] if ", " in c["reason"] else c["reason"]
 
@@ -143,17 +190,21 @@ def make_card(kind: str, data: dict, index: int = 0) -> Image.Image:
     if kind == "rashi":
         return card_rashi(data["cards"][index], m, y)
     if kind == "lucky5":
-        rows = [(data["cards"][r]["name"], short_reason(data["cards"][r])) for r in data["best5"]]
-        if not rows:
+        allrows = [data["cards"][r] for r in data["best5"]]
+        if not allrows:
             raise ValueError("no favourable rashi this month")
-        title = f"ఈ {len(rows)} రాశుల వారికి అదృష్టం పట్టబోతోంది" if len(rows) > 1 else f"{rows[0][0]} రాశి వారికి అదృష్టం పట్టబోతోంది"
-        return card_list(title, "గ్రహ సంచారం ప్రకారం కొంత మెరుగైన రాశులు", rows, m, y, "శుభ సమయాన్ని సద్వినియోగం చేసుకోండి")
+        rows = allrows[index * PER_PAGE:(index + 1) * PER_PAGE]
+        title = f"ఈ {len(allrows)} రాశుల వారికి అదృష్టం పట్టబోతోంది" if len(allrows) > 1 else f"{rows[0]['name']} రాశి వారికి అదృష్టం పట్టబోతోంది"
+        title += f" ({index + 1}/{pages(kind, data)})" if pages(kind, data) > 1 else ""
+        return card_detail(title, rows, m, y, "శుభ సమయాన్ని సద్వినియోగం చేసుకోండి", True)
     if kind == "careful3":
-        rows = [(data["cards"][r]["name"], short_reason(data["cards"][r])) for r in data["worst3"]]
-        if not rows:
+        allrows = [data["cards"][r] for r in data["worst3"]]
+        if not allrows:
             raise ValueError("no rashi needs a warning this month")
-        title = f"ఈ {len(rows)} రాశుల వారు జాగ్రత్తగా ఉండాలి" if len(rows) > 1 else f"{rows[0][0]} రాశి వారు జాగ్రత్తగా ఉండాలి"
-        return card_list(title, "తొందరపాటు నిర్ణయాలు వద్దు, ఓపిక ముఖ్యం", rows, m, y, "పరిహారం: శనివారం శని, గురువారం గురు మంత్రం")
+        rows = allrows[index * PER_PAGE:(index + 1) * PER_PAGE]
+        title = f"ఈ {len(allrows)} రాశుల వారు జాగ్రత్తగా ఉండాలి" if len(allrows) > 1 else f"{rows[0]['name']} రాశి వారు జాగ్రత్తగా ఉండాలి"
+        title += f" ({index + 1}/{pages(kind, data)})" if pages(kind, data) > 1 else ""
+        return card_detail(title, rows, m, y, "పరిహారం: శనివారం శని, గురువారం గురు మంత్రం", False)
     if kind == "rahu":
         good = ", ".join(rm.RASHIS[r][0] for r in data["rahu_good"])
         bad = ", ".join(rm.RASHIS[r][0] for r in data["rahu_bad"])
