@@ -1,0 +1,56 @@
+name: Mahanavi | Build monthly Rashi Phalalu long video (manual, sample only, nothing is uploaded)
+
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Year, e.g. 2026"
+        required: true
+        type: string
+      month:
+        description: "Month number, e.g. 12"
+        required: true
+        type: string
+      start_day:
+        description: "Judge the month from this day (1 for a full month; 7 for December 2026)"
+        required: false
+        default: "1"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          bash scripts/ci/apt_install.sh ffmpeg libraqm0 libfribidi0 libharfbuzz0b fonts-noto-color-emoji
+          pip install -r requirements.txt
+          pip install -e .
+          pip install edge-tts
+      - name: Build video, thumbnail, description, script
+        env:
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+        run: python scripts/ci/rashi_month_long_build.py --year "${{ inputs.year }}" --month "${{ inputs.month }}" --start-day "${{ inputs.start_day }}"
+      - name: Publish sample to assets branch
+        run: |
+          set -e
+          M=$(printf "%02d" "${{ inputs.month }}")
+          B="assets-rashi-long-${{ inputs.year }}-$M"
+          S="build/rashi_long/${{ inputs.year }}-$M"
+          D=$(mktemp -d)
+          cp "$S/thumb.jpg" "$S/description.txt" "$S/title.txt" "$S/script.txt" "$D/"
+          split -b 90m -d "$S/video.mp4" "$D/video.mp4.part"
+          cd "$D"
+          git init -q -b "$B"
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A; git commit -qm "sample ${{ inputs.year }}-$M"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"

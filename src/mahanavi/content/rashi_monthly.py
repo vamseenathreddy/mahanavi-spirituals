@@ -23,18 +23,18 @@ SAT_SPECIAL = {12: "ఏలినాటి శని ఆరంభం", 1: "ఏల
 
 AREAS = [("career", "ఉద్యోగం", "💼"), ("money", "ధనం", "💰"), ("health", "ఆరోగ్యం", "💚"), ("family", "కుటుంబం", "🏠")]
 LINES = {
-    "career": {"good": ["పనిలో మంచి గుర్తింపు వస్తుంది, కొత్త అవకాశాలు కనిపిస్తాయి", "మీ ప్రయత్నాలకు మంచి ఫలితం దక్కుతుంది"],
-               "mixed": ["పని నెమ్మదిగా సాగుతుంది, ఓపికగా ఉండండి", "మార్పుల ముందు బాగా ఆలోచించండి"],
-               "careful": ["పనిలో ఒత్తిడి ఉంటుంది, తొందరపడకండి", "పై అధికారులతో మాట జాగ్రత్తగా మాట్లాడండి"]},
-    "money": {"good": ["ఆదాయం పెరిగే అవకాశం ఉంది", "ఆగిపోయిన డబ్బు చేతికి వస్తుంది"],
-              "mixed": ["ఖర్చులు ఆదాయానికి సమానంగా ఉంటాయి", "పొదుపుపై దృష్టి పెట్టండి"],
-              "careful": ["అనవసర ఖర్చులు, అప్పులు చేయకండి", "పెట్టుబడుల్లో తొందరపడకండి"]},
-    "health": {"good": ["ఆరోగ్యం బాగుంటుంది", "ఉత్సాహంగా ఉంటారు"],
-               "mixed": ["కొంచెం అలసట ఉంటుంది, విశ్రాంతి తీసుకోండి", "ఆహారం సమయానికి తీసుకోండి"],
-               "careful": ["ఆరోగ్యంపై శ్రద్ధ పెట్టండి", "నిద్ర, ఆహారం విషయంలో నిర్లక్ష్యం వద్దు"]},
-    "family": {"good": ["ఇంట్లో ఆనందం, శుభవార్త వింటారు", "బంధువులతో సంబంధాలు బలపడతాయి"],
-               "mixed": ["చిన్న చిన్న అభిప్రాయ భేదాలు రావచ్చు", "మాటల్లో సంయమనం పాటించండి"],
-               "careful": ["కుటుంబంలో మాట తూలకండి", "వాదనలకు దూరంగా ఉండండి"]},
+    "career": {"good": ["పనిలో మంచి గుర్తింపు వస్తుంది, కొత్త అవకాశాలు కనిపిస్తాయి", "మీ ప్రయత్నాలకు మంచి ఫలితం దక్కుతుంది", "సహోద్యోగుల సహకారం దొరుకుతుంది", "కొత్త బాధ్యతలు, పదోన్నతి వచ్చే అవకాశం ఉంది"],
+               "mixed": ["పని నెమ్మదిగా సాగుతుంది, ఓపికగా ఉండండి", "మార్పుల ముందు బాగా ఆలోచించండి", "పనిలో స్థిరత్వం ఉంటుంది, పెద్ద మార్పులు ఉండవు", "కష్టపడితే గుర్తింపు నెమ్మదిగా వస్తుంది"],
+               "careful": ["పనిలో ఒత్తిడి ఉంటుంది, తొందరపడకండి", "పై అధికారులతో మాట జాగ్రత్తగా మాట్లాడండి", "పనిభారం పెరుగుతుంది, ప్రశాంతంగా ఉండండి", "ఉద్యోగంలో ఒత్తిడి ఉన్నా ఓర్పుతో నెగ్గుకురండి"]},
+    "money": {"good": ["ఆదాయం పెరిగే అవకాశం ఉంది", "ఆగిపోయిన డబ్బు చేతికి వస్తుంది", "చేతికి డబ్బు ఆడుతుంది, పొదుపు కూడా పెరుగుతుంది", "కొత్త ఆదాయ మార్గం కనిపిస్తుంది"],
+              "mixed": ["ఖర్చులు ఆదాయానికి సమానంగా ఉంటాయి", "పొదుపుపై దృష్టి పెట్టండి", "రాబడి స్థిరంగా ఉంటుంది, పెద్ద లాభం లేదు, నష్టం కూడా లేదు", "అవసరమైన ఖర్చులకు డబ్బు సరిపోతుంది"],
+              "careful": ["అనవసర ఖర్చులు, అప్పులు చేయకండి", "పెట్టుబడుల్లో తొందరపడకండి", "చేతిలో డబ్బు నిలవదు, ఖర్చులు అదుపులో పెట్టుకోండి", "అప్పు ఇవ్వడం, తీసుకోవడం రెండూ మానండి"]},
+    "health": {"good": ["అంతా బాగుంటుంది", "ఉత్సాహంగా ఉంటారు", "శక్తి, ఉత్సాహం బాగా ఉంటాయి", "పాత ఆరోగ్య సమస్యలు తగ్గుముఖం పడతాయి"],
+               "mixed": ["కొంచెం అలసట ఉంటుంది, విశ్రాంతి తీసుకోండి", "ఆహారం సమయానికి తీసుకోండి", "పర్వాలేదు, కానీ నిర్లక్ష్యం చేయకండి", "రోజూ కొంచెం నడవండి, నీళ్లు ఎక్కువగా తాగండి"],
+               "careful": ["ఆరోగ్యంపై శ్రద్ధ పెట్టండి", "నిద్ర, ఆహారం విషయంలో నిర్లక్ష్యం వద్దు", "నీరసం, ఒళ్లు నొప్పులు వేధించవచ్చు, అవసరమైతే డాక్టర్‌ను కలవండి", "ప్రయాణాల్లో, భోజనంలో జాగ్రత్తగా ఉండండి"]},
+    "family": {"good": ["ఇంట్లో ఆనందం, శుభవార్త వింటారు", "బంధువులతో సంబంధాలు బలపడతాయి", "పెద్దల ఆశీస్సులు, ఇంట్లో శాంతి ఉంటాయి", "కుటుంబంతో సరదాగా గడిపే సమయం దొరుకుతుంది"],
+               "mixed": ["చిన్న చిన్న అభిప్రాయ భేదాలు రావచ్చు", "మాటల్లో సంయమనం పాటించండి", "ఇంట్లో అంతా మామూలుగానే ఉంటుంది", "జీవిత భాగస్వామితో మనసు విప్పి మాట్లాడండి"],
+               "careful": ["కుటుంబంలో మాట తూలకండి", "వాదనలకు దూరంగా ఉండండి", "ఇంట్లో కోపాన్ని అదుపులో పెట్టుకోండి", "చిన్న విషయాలు పెద్దవి కాకుండా చూసుకోండి"]},
 }
 LEVEL_STARS = {"good": 4, "mixed": 3, "careful": 2}
 GOOD_T, CAREFUL_T = 0.0, -5.5   # a rashi is "favourable" when its month score is >= 0 and "be careful" when <= -5.5 (so the counts vary by month)
@@ -127,9 +127,15 @@ def advice(signs: dict[str, int], r: int, level: str) -> dict:
     helpful = [(k, h) for k, h in ph if h in GOOD[k] and not (k == "sat" and h in SAT_SPECIAL)]
     trouble = [(k, h) for k, h in ph if h not in GOOD[k] or (k == "sat" and h in SAT_SPECIAL)]
     pick = (helpful if level == "good" else trouble) or ph
+    key = lambda t: -WEIGHT[t[0]]  # noqa: E731
+    if level == "mixed" and helpful and trouble:      # a balanced month: say what helps and what holds back, advice from each
+        gk, gh = sorted(helpful, key=key)[0]
+        bk, bh = sorted(trouble, key=key)[0]
+        why = f"{NAME_TE[gk]} {gh}వ ఇంట ఉండటం వల్ల {EFFECT[gk][gh][0]} | {NAME_TE[bk]} {bh}వ ఇంట ఉండటం వల్ల {EFFECT[bk][bh][0]}"
+        return {"why": why, "do": EFFECT[gk][gh][1], "avoid": EFFECT[bk][bh][2], "balanced": True}
     if level == "mixed":
         pick = helpful or trouble
-    pick = sorted(pick, key=lambda t: -WEIGHT[t[0]])
+    pick = sorted(pick, key=key)
     why = " | ".join(f"{NAME_TE[k]} {h}వ ఇంట ఉండటం వల్ల {EFFECT[k][h][0]}" for k, h in pick[:2])
     k, h = pick[0]
     return {"why": why, "do": EFFECT[k][h][1], "avoid": EFFECT[k][h][2]}
@@ -147,7 +153,7 @@ def build(year: int, month: int, start_day: int = 1) -> dict:
         planet = "sat" if sat_h in SAT_SPECIAL else ("rahu" if house(signs, "rahu", r) not in GOOD["rahu"] else "jup")   # remedy planet
         _pid, m_te, _m_hi, _en, _fav = PLANETS[MANTRA_KEY[planet]]
         cards.append({"index": r, "name": RASHIS[r][0], "name_en": RASHIS[r][2], "level": lvl, "stars": LEVEL_STARS[lvl] + (1 if r == order[0] else 0),
-                      "rows": [(lab, ico, LINES[a][lvl][(r + i) % 2]) for i, (a, lab, ico) in enumerate(AREAS)],
+                      "rows": [(lab, ico, LINES[a][lvl][(r + i) % len(LINES[a][lvl])]) for i, (a, lab, ico) in enumerate(AREAS)],
                       "reason": reasons(signs, r), **advice(signs, r, lvl), "mantra": m_te, "score": round(scores[r], 1)})
     rahu_good = [r for r in range(12) if house(signs, "rahu", r) in GOOD["rahu"]]
     rahu_bad = [r for r in range(12) if house(signs, "rahu", r) in {1, 5, 8, 12}]
