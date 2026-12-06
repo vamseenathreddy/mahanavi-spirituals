@@ -57,9 +57,9 @@ DEITY_CONTENT: dict[Deity, DeityContent] = {
         mantra="ఓం నమః శివాయ",
         beeja_mantrams=[
             "ఓం హౌం నమః శివాయ",   # Haum + the core mantra, fuller than a bare syllable
-            "ఓం నమః శివాయ",         # the Panchakshari mantra itself, also used as a seed chant
-            "ఓం సాంబశివాయ నమః",     # Sambashiva form, commonly chanted on Mondays
-        ],
+            "ఓం హౌం జూం సః",          # Haum Joom Sah, the Shiva / Mrityunjaya seed syllables
+            "ఓం హౌం శివాయ నమః",
+        ],   # owner 2026-12-07: the plain Panchakshari "ఓం నమః శివాయ" is a name mantra, not a beeja, so it is not in this pool
         mantra_namalu=[
             "ఓం నమః శివాయ",
             "ఓం సాంబశివాయ నమః",
@@ -82,8 +82,8 @@ DEITY_CONTENT: dict[Deity, DeityContent] = {
         mantra="ఓం హనుమతే నమః",
         beeja_mantrams=[
             "ఓం హ్రాం హనుమతే నమః",   # Hraam + full mantra, fuller than a bare syllable
-            "ఓం హనుమతే నమః",           # base form
-            "ఓం ఆంజనేయాయ నమః",        # Anjaneya form, equally common
+            "ఓం హ్రాం ఆంజనేయాయ నమః",
+            "ఓం హ్రాం హ్రీం హ్రూం హనుమతే నమః",
         ],
         mantra_namalu=[
             "ఓం హనుమతే నమః",
@@ -107,8 +107,8 @@ DEITY_CONTENT: dict[Deity, DeityContent] = {
         mantra="వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ నిర్విఘ్నం కురు మే దేవ సర్వ కార్యేషు సర్వదా",
         beeja_mantrams=[
             "ఓం గం గణపతయే నమః",     # full traditional Ganesha bija mantra (Om Gam Ganapataye Namaha)
-            "ఓం వక్రతుండాయ నమః",     # Vakratunda form
-            "ఓం శ్రీ గణేశాయ నమః",
+            "ఓం గం గణేశాయ నమః",
+            "ఓం గ్లౌం గం గణపతయే నమః",
         ],
         mantra_namalu=[
             "ఓం గం గణపతయే నమః",
@@ -201,8 +201,8 @@ DEITY_CONTENT: dict[Deity, DeityContent] = {
         mantra="ఓం ఘృణి సూర్యాయ నమః",
         beeja_mantrams=[
             "ఓం హ్రాం సూర్యాయ నమః",   # Hraam + full mantra, fuller than a bare syllable
-            "ఓం ఘృణి సూర్యాయ నమః",     # matches the main mantra, also valid as a seed chant
-            "ఓం సూర్యాయ నమః",
+            "ఓం హ్రీం సూర్యాయ నమః",
+            "ఓం హ్రాం హ్రీం హ్రౌం సః సూర్యాయ నమః",
         ],
         mantra_namalu=[
             "ఓం ఘృణి సూర్యాయ నమః",
@@ -232,8 +232,8 @@ DEITY_CONTENT: dict[Deity, DeityContent] = {
         # above.
         beeja_mantrams=[
             "ఓం ద్రాం దత్తాత్రేయాయ నమః",   # classical beeja (Om Draam Dattatreyaya Namaha)
-            "ఓం శ్రీ గురుదేవ దత్త",          # most common simple chant among devotees
-            "దిగంబరా దిగంబరా శ్రీపాద వల్లభ దిగంబరా",  # very popular Datta-tradition chant
+            "ఓం ద్రాం గురుదేవ దత్తాయ నమః",
+            "ఓం ద్రాం ద్రీం దత్తాత్రేయాయ నమః",
         ],
         mantra_namalu=[
             "ఓం శ్రీ గురుదేవ దత్త",

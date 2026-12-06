@@ -297,6 +297,13 @@ def _pick_comment_prompt(pool: list[str], for_date: date, offset: int) -> str:
     return pool[(for_date.toordinal() + offset) % len(pool)]
 
 
+_SEEDS = ("హౌం", "జూం", "హ్రాం", "హ్రీం", "హ్రూం", "హ్రౌం", "శ్రీం", "క్లీం", "గం", "గ్లౌం", "ద్రాం", "ద్రీం", "ఐం", "క్రీం", "దుం", "ఖ్రీం")
+
+
+def _has_seed_syllable(text: str) -> bool:
+    return any(w in _SEEDS for w in text.split())
+
+
 def _mantra_lines(for_date: date, offset: int) -> list[tuple[str, str]]:
     """Mantra + beeja-mantram line for one alert card, rotated BOTH
     day-to-day AND across the three alert Shorts posted on the same day
@@ -324,9 +331,11 @@ def _mantra_lines(for_date: date, offset: int) -> list[tuple[str, str]]:
     beeja = pick_beeja_mantram(today_content, for_date)
     namalu = [n for n in today_content.mantra_namalu if n != beeja] or list(today_content.mantra_namalu)
     mantra = namalu[(for_date.toordinal() + offset * max(1, len(namalu) // 3)) % len(namalu)]   # a different line on each of the day's 3 Shorts
+    # Only a line with real seed syllables is labelled "beeja"; a name chant (the Venkateswara rotation) is not.
+    label = "బీజ మంత్రం" if _has_seed_syllable(beeja) else "నామ జపం"
     return [
         ("మంత్రం", mantra),
-        ("బీజ మంత్రం (శుభఫలితాల కోసం 11 సార్లు పఠించండి)", beeja),
+        (f"{label} (శుభఫలితాల కోసం 11 సార్లు పఠించండి)", beeja),
     ]
 
 
