@@ -127,8 +127,8 @@ def build_script(data: dict) -> list[dict]:
     s = data["signs"]
     nl, nc = len(lucky), len(careful)
     secs = [{"kind": "intro", "title": "పరిచయం", "chunks": [
-        {"voice": f"నమస్కారం. {m} నెల రాశి ఫలాలు ఇవి. ఈ నెల కొన్ని రాశుల వారికి నిజంగా అదృష్టం తలుపు తడుతోంది. ఇంకొన్ని రాశుల వారు మాత్రం కొంచెం జాగ్రత్తగా ఉండాలి. ఏ రాశులో ఇప్పుడే చెప్పను. చివరి వరకు చూడండి, చివర్లో అసలు విషయం చెబుతాను.",
-         "show": [("big", f"{m} {y}"), ("sub", "రాశి ఫలాలు"), ("hint", "అదృష్టం ఎవరికి? చివరి వరకు చూడండి")]}]},
+        {"voice": f"నమస్కారం అండి! {m} నెల రాశి ఫలాలకు స్వాగతం. ఈ నెల కొందరికి అదృష్టం తలుపు తడుతోంది. కొందరు మాత్రం కొంచెం జాగ్రత్తగా ఉండాలి. మరి మీ రాశి ఎటు వైపు ఉందో చూద్దాం రండి. చివరి వరకు మాతోనే ఉండండి, చివర్లో శుభవార్త చెబుతాను.",
+         "show": [("big", f"{m} {y}"), ("sub", "రాశి ఫలాలు"), ("hint", "మీ రాశి ఏమంటుందో చూద్దాం రండి")]}]},
         {"kind": "grahas", "title": "ఈ నెల గ్రహాల స్థితి", "chunks": [
             {"voice": f"ముందుగా ఈ నెల గ్రహాలు ఎక్కడ ఉన్నాయో చూద్దాం. శని {sign_loc(s['sat'])}, గురుడు {sign_loc(s['jup'])} ఉన్నారు. రాహువు {sign_loc(s['rahu'])}, కేతువు {sign_loc((s['rahu'] + 6) % 12)} సంచరిస్తున్నారు.",
              "show": [("big", "గ్రహ సంచారం"), ("gcards", [("shani", f"శని: {rm.RASHIS[s['sat']][0]}"), ("guru", f"గురుడు: {rm.RASHIS[s['jup']][0]}"),
@@ -140,14 +140,14 @@ def build_script(data: dict) -> list[dict]:
         secs.append({"kind": "rashi", "title": f"{cards[r]['name']} రాశి", "rashi": r, "lucky": False, "chunks": rashi_chunks(cards[r], data)})
         t += 1
         if t % 2 == 0 and t < len(mixed) + len(careful):
-            secs.append({"kind": "tease", "title": "చివరి వరకు చూడండి", "chunks": [{"voice": TEASE[(t // 2 - 1) % len(TEASE)], "show": [("big", "అదృష్టం ఎవరికి?"), ("hint", "చివరి వరకు చూడండి")]}]})
+            secs.append({"kind": "tease", "title": "ఇంకొంచెం ఓపిక", "chunks": [{"voice": TEASE[(t // 2 - 1) % len(TEASE)], "show": [("big", "ఇంకొంచెం ఓపిక పట్టండి"), ("hint", "మీ రాశి కోసం చూస్తూ ఉండండి")]}]})
     if careful:
-        secs.append({"kind": "tease", "title": "జాగ్రత్త రాశులు", "chunks": [{"voice": f"ఇప్పుడు కొంచెం జాగ్రత్తగా ఉండాల్సిన రాశుల గురించి చెబుతాను. భయపడకండి, ఏం చేయాలో కూడా చెబుతాను.", "show": [("big", "జాగ్రత్త అవసరం"), ("hint", "ఏం చేయాలో కూడా చెబుతాను")]}]})
+        secs.append({"kind": "tease", "title": "జాగ్రత్త రాశులు", "chunks": [{"voice": f"ఇప్పుడు కొంచెం జాగ్రత్తగా ఉండాల్సిన రాశుల గురించి చెబుతాను. భయపడకండి, ఏం చేయాలో కూడా చెబుతాను.", "show": [("big", "కొంచెం జాగ్రత్త"), ("hint", "భయపడకండి, ఏం చేయాలో చెబుతాను")]}]})
     for r in careful:
         secs.append({"kind": "rashi", "title": f"{cards[r]['name']} రాశి", "rashi": r, "lucky": False, "chunks": rashi_chunks(cards[r], data)})
     if lucky:
-        secs.append({"kind": "tease", "title": "అదృష్ట రాశులు", "chunks": [{"voice": f"ఇప్పుడు మీరు ఎదురు చూస్తున్న క్షణం వచ్చింది. {m} నెలలో అదృష్టం పట్టే రాశులు.",
-                                                                   "show": [("big", "అదృష్టం పట్టే రాశులు"), ("hint", f"{m} {y}")]}]})
+        secs.append({"kind": "tease", "title": "అదృష్ట రాశులు", "chunks": [{"voice": f"ఇదిగో, మీరు ఎదురు చూస్తున్న శుభవార్త. {m} నెలలో అదృష్టం పట్టే రాశులు ఇవే.",
+                                                                   "show": [("big", "శుభవార్త మీ కోసం"), ("hint", f"{m} {y} అదృష్ట రాశులు")]}]})
         for r in lucky:
             secs.append({"kind": "rashi", "title": f"{cards[r]['name']} రాశి", "rashi": r, "lucky": True, "chunks": rashi_chunks(cards[r], data, True)})
     ln = " మరియు ".join(cards[r]["name"] for r in lucky)
@@ -160,6 +160,17 @@ def build_script(data: dict) -> list[dict]:
         {"voice": "జాగ్రత్తగా ఉండాల్సిన రాశుల వారు శనివారం శని మంత్రం, గురువారం గురు మంత్రం జపించండి. మీ రాశి ఫలితం మీకు నచ్చితే ఈ వీడియోకు లైక్ చేయండి, ఛానల్‌ను సబ్‌స్క్రైబ్ చేయండి. మీ రాశి పేరు కింద కామెంట్‌లో రాయండి. ధన్యవాదాలు.",
          "show": [("big", "పరిహారం"), ("line", "శనివారం: శని మంత్రం"), ("line", "గురువారం: గురు మంత్రం"), ("hint", "మీ రాశి కామెంట్‌లో రాయండి")]}]})
     return secs
+
+
+def voice_script(secs: list[dict], data: dict) -> str:
+    """The lines to read aloud, in order, numbered per section (S1-1 = section 1, line 1)."""
+    out = [f"{data['month_te']} {data['year']} రాశి ఫలాలు: చదవడానికి స్క్రిప్ట్", "ప్రతి సెక్షన్ ఒక్కో ఆడియో ఫైల్‌గా రికార్డ్ చేయండి. లైన్ల మధ్య చిన్న విరామం ఇవ్వండి.", ""]
+    for n, s in enumerate(secs, 1):
+        out.append(f"=== సెక్షన్ {n}: {s['title']} ===")
+        for k, ch in enumerate(s["chunks"], 1):
+            out.append(f"[{n}-{k}] {ch['voice']}")
+        out.append("")
+    return "\n".join(out)
 
 
 # ---------- background ----------
@@ -486,12 +497,17 @@ def main(argv=None) -> None:
     ap.add_argument("--start-day", type=int, default=1)
     ap.add_argument("--speed", type=float, default=44.0, help="scroll speed, pixels per second")
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--script-only", action="store_true", help="write onscreen.txt and script.txt, skip rendering")
     a = ap.parse_args(argv)
     data = rm.build(a.year, a.month, a.start_day)
     secs = build_script(data)
     work = a.out or ROOT / "build" / "rashi_long" / f"{a.year}-{a.month:02d}"
     work.mkdir(parents=True, exist_ok=True)
     (work / "onscreen.txt").write_text("\n\n".join(f"## {s['title']}\n" + "\n".join((", ".join(c for _g, c in t) if isinstance(t, list) else t.replace("|", ": ")) for ch in s["chunks"] for _k, t in ch["show"]) for s in secs), encoding="utf-8")
+    (work / "script.txt").write_text(voice_script(secs, data), encoding="utf-8")
+    if a.script_only:
+        print(f"script -> {work / 'script.txt'}")
+        return
     thumbnail(data, work / "thumb.jpg")
     scratch = ImageDraw.Draw(Image.new("RGBA", (W, 10)))
     total_h, tops = draw_page(scratch, secs, data, False)
@@ -510,6 +526,7 @@ def main(argv=None) -> None:
     wheel = wheel_layer()
     shapes = sign_shapes()
     sec_shape = [secs[i]["rashi"] if secs[i]["kind"] == "rashi" else 12 for i in range(len(secs))]
+    sec_vis = [1.0 if secs[i]["kind"] == "rashi" else 0.0 for i in range(len(secs))]
     sec_col = [ELEMENT[secs[i]["rashi"]] if secs[i]["kind"] == "rashi" else (255, 214, 120) for i in range(len(secs))]
     centers = [tops[i] + ((tops[i + 1] - 150 - tops[i]) if i + 1 < len(tops) else 400) / 2 for i in range(len(tops))]
     hdr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -570,6 +587,7 @@ def main(argv=None) -> None:
             pts = shapes[a_s] * (1 - pm) + shapes[b_s] * pm
             pts = pts + np.sin(np.arange(len(pts))[:, None] * 0.7 + tt * 1.3) * (0.035 + 0.12 * pm * (1 - pm))
             colr = tuple(int(sec_col[kk][c] * (1 - pm) + sec_col[kk + 1][c] * pm) for c in range(3))
+            vis = sec_vis[kk] * (1 - pm) + sec_vis[kk + 1] * pm      # no shape between rashis, so no ring
             lay = Image.new("RGB", (W, H), (0, 0, 0))
             ld = ImageDraw.Draw(lay)
             R = 330
@@ -578,7 +596,7 @@ def main(argv=None) -> None:
                 r = 2.6 + 2.0 * (0.5 + 0.5 * np.sin(tt * 2.1 + j))
                 ld.ellipse([x - r, y - r, x + r, y + r], fill=tuple(min(255, c + 60) for c in colr))
             glow = lay.filter(ImageFilter.GaussianBlur(6))
-            bg = bg + np.asarray(lay, dtype=np.float32) * 0.85 + np.asarray(glow, dtype=np.float32) * 2.1
+            bg = bg + (np.asarray(lay, dtype=np.float32) * 0.85 + np.asarray(glow, dtype=np.float32) * 2.1) * vis
             bg = np.minimum(bg, 255)
         yi = int(round(yo))
         view = np.zeros((H, W, 4), np.uint8)
