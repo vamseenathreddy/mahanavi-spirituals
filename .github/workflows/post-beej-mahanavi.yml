@@ -32,6 +32,9 @@ permissions:
 
 jobs:
   post-beej:
+    # PAUSED 2026-12-08 on the owner's instruction (stop the daily databank mantra Short on Mahanavi).
+    # To resume: delete the next line. The 6 AM cron-job.org pings can stay; they now end as skipped runs.
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
