@@ -29,6 +29,9 @@ permissions:
 
 jobs:
   post-calendar:
+    # PAUSED 2026-12-08 on the owner's instruction (stop posting the daily pooja-rules tips Short).
+    # To resume: delete the next line. The 8:30 PM cron-job.org pings can stay; they now end as skipped runs.
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
