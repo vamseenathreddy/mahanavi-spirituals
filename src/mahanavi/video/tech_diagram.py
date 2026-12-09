@@ -341,8 +341,9 @@ def make_scene(spec):
             cv.box(x - w / 2, y - h / 2, w, h, fill=PANEL2 if col == "R" else PANEL, outline=c, width=4, alpha=al)
             lines = _label(n, ph).split("\n")
             has_bar = isinstance(mark, tuple)
-            mx = max(len(l) for l in lines)
-            fs = 36 if mx <= 9 else 32 if mx <= 12 else 27 if mx <= 15 else 23
+            fs = 36
+            while fs > 18 and max(cv.d.textlength(l, font=F(BOLD, fs)) / SS for l in lines) > w - 26:   # largest text that fits the box
+                fs -= 1
             for j, l in enumerate(lines):
                 yy = y + (j - (len(lines) - 1) / 2) * fs * 1.2 - (14 if has_bar else 0)
                 cv.text(x, yy, l, F(BOLD, fs), WHITE, al)
