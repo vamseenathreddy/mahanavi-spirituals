@@ -58,7 +58,7 @@ class Cv:
 
     def box(self, x, y, w, h, fill=PANEL, outline=BLUE, width=4, r=22, alpha=255):
         a, b = self.p(x, y), self.p(x + w, y + h)
-        self.d.rounded_rectangle([a, b], radius=r * SS, fill=fill + (alpha,), outline=outline + (255,), width=width * SS)
+        self.d.rounded_rectangle([a, b], radius=r * SS, fill=fill + (alpha,), outline=outline + (alpha,), width=width * SS)
 
     def text(self, x, y, s, font, fill=WHITE, alpha=255):
         self.d.text(self.p(x, y), s, font=font, fill=fill + (alpha,), anchor="mm")
@@ -71,12 +71,12 @@ class Cv:
         self.d.ellipse([cx - r * SS, cy - r * SS, cx + r * SS, cy + r * SS], fill=(fill + (alpha,)) if fill else None,
                        outline=(outline + (255,)) if outline else None, width=int(width * SS))
 
-    def pill(self, x, y, s, color, font=None, pad=22, h=46, text_color=(8, 12, 24)):
+    def pill(self, x, y, s, color, font=None, pad=22, h=46, text_color=(8, 12, 24), alpha=255):
         font = font or F(BOLD, 26)
         w = self.d.textlength(s, font=font) / SS + pad * 2
         a, b = self.p(x - w / 2, y - h / 2), self.p(x + w / 2, y + h / 2)
-        self.d.rounded_rectangle([a, b], radius=h / 2 * SS, fill=color + (255,))
-        self.text(x, y, s, font, text_color)
+        self.d.rounded_rectangle([a, b], radius=h / 2 * SS, fill=color + (alpha,))
+        self.text(x, y, s, font, text_color, alpha)
 
 
 def pt(a, b, u):
@@ -239,10 +239,145 @@ def scene_probes(cv: Cv, t: float):
     # ---- fail counter for the liveness phase
     if ph == 1 and hung:
         n = min(3, 1 + int((u - 1.4) / 0.7))
-        cv.pill(760, 1190, f"liveness fail {n} of 3", RED, F(BOLD, 28), pad=22, h=48)
+        cv.pill(760, 1212, f"liveness fail {n} of 3", RED, F(BOLD, 28), pad=22, h=48)
     # ---- startup note
     if ph == 2 and not liv_active:
-        cv.pill(735, 1190, "startupProbe: wait for it", BLUE, F(BOLD, 26), pad=22, h=48)
+        cv.pill(735, 1212, "startupProbe: wait for it", BLUE, F(BOLD, 26), pad=22, h=48)
+
+
+
+# ---------------------------------------------------------------- generic data-driven scenes
+COL = {"G": GREEN, "R": RED, "A": AMBER, "B": BLUE, ".": GREY}
+MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+_CMDS = {"kubectl", "docker", "az", "aws", "terraform", "git", "ssh", "ssh-add", "openssl", "timedatectl", "curl", "tail", "ulimit", "lsof",
+         "chmod", "FROM", "COPY", "USER", "LimitNOFILE=65535", "permissions:", "set-context", "requests:", "kubectl"}
+
+
+def N(id, label, x, y, w=224, h=124, st=None):
+    """A node. label: text ('\\n' splits lines) or a list of 3 (one per phase). st: {phase: (colour, badge, mark)}; a phase that is
+    missing from st hides the node. colour G/R/A/B; badge: short text under the node; mark: 'x', 'tick', 'spin' or ('bar', fraction, colour)."""
+    return dict(id=id, label=label, x=x, y=y, w=w, h=h, st=st)
+
+
+def E(a, b, st=None, off=0):
+    """An edge a to b. st: {phase: code}; G/R/A/B = packets keep flowing in that colour, 'x' = traffic stops half way (blocked),
+    '.' = idle. A phase missing from st hides the edge."""
+    return dict(a=a, b=b, st=st, off=off)
+
+
+def _norm(v):
+    v = v if isinstance(v, tuple) else (v,)
+    return (v + (None, None))[:3]
+
+
+def _label(n, ph):
+    return n["label"][ph] if isinstance(n["label"], (list, tuple)) else n["label"]
+
+
+def _ends(na, nb, off):
+    dx, dy = nb["x"] - na["x"], nb["y"] - na["y"]
+    ln = math.hypot(dx, dy)
+    ux, uy = dx / ln, dy / ln
+
+    def k(n, sx, sy):
+        tx = (n["w"] / 2) / abs(sx) if abs(sx) > 1e-6 else 1e9
+        ty = (n["h"] / 2) / abs(sy) if abs(sy) > 1e-6 else 1e9
+        return min(tx, ty) + 10
+
+    px, py = -uy * off, ux * off
+    a = (na["x"] + ux * k(na, ux, uy) + px, na["y"] + uy * k(na, ux, uy) + py)
+    b = (nb["x"] - ux * k(nb, -ux, -uy) + px, nb["y"] - uy * k(nb, -ux, -uy) + py)
+    return a, b
+
+
+def make_scene(spec):
+    nodes = {n["id"]: n for n in spec["nodes"]}
+    cmds, notes = spec.get("cmd", [None] * 3), spec.get("note", [None] * 3)
+
+    def vis(item, p):
+        return item["st"] is None or p in item["st"]
+
+    def nstate(n, p):
+        return _norm(n["st"][p]) if n["st"] and p in n["st"] else ("B", None, None)
+
+    def draw(cv: Cv, t: float):
+        ph, u = int(t // PHASE_S), t % PHASE_S
+        prev = (ph - 1) % PHASES
+        # ---- edges
+        for i, e in enumerate(spec["edges"]):
+            na, nb = nodes[e["a"]], nodes[e["b"]]
+            if not (vis(e, ph) and vis(na, ph) and vis(nb, ph)):
+                continue
+            code = e["st"][ph] if e["st"] else "B"
+            new = not (vis(e, prev) and vis(na, prev) and vis(nb, prev))
+            if new and u < 0.3:
+                continue
+            a, b = _ends(na, nb, e["off"])
+            t0 = 0.15 + 0.2 * i
+            if code == "x":
+                arrow(cv, a, b, RED, u, False, width=5, head=18)
+                for kk in range(int(u // 0.9) + 1):
+                    uu = (u - kk * 0.9) / 0.8
+                    if t0 <= kk * 0.9 + t0 and 0 <= uu <= 1 and kk * 0.9 >= 0:
+                        packet(cv, a, b, uu * 0.46, BLUE, 9)
+                mid = pt(a, b, 0.5)
+                cross(cv, mid[0], mid[1], 18, RED, width=8)
+            elif code == ".":
+                arrow(cv, a, b, GREY, u, False, width=5, head=18)
+            else:
+                c = COL[code]
+                arrow(cv, a, b, c, u, True, width=5, head=18)
+                packets(cv, a, b, u, c, period=0.9, t0=t0, travel=0.75, r=9)
+        # ---- nodes
+        for n in spec["nodes"]:
+            if not vis(n, ph):
+                continue
+            col, badge, mark = nstate(n, ph)
+            was = vis(n, prev)
+            pc = COL[nstate(n, prev)[0]] if was else COL[col]
+            c = mix(pc, COL[col], smooth(u / 0.5))
+            al = 255 if was else int(255 * smooth(u / 0.4))
+            x, y, w, h = n["x"], n["y"], n["w"], n["h"]
+            cv.box(x - w / 2, y - h / 2, w, h, fill=PANEL2 if col == "R" else PANEL, outline=c, width=4, alpha=al)
+            lines = _label(n, ph).split("\n")
+            has_bar = isinstance(mark, tuple)
+            mx = max(len(l) for l in lines)
+            fs = 36 if mx <= 9 else 32 if mx <= 12 else 27 if mx <= 15 else 23
+            for j, l in enumerate(lines):
+                yy = y + (j - (len(lines) - 1) / 2) * fs * 1.2 - (14 if has_bar else 0)
+                cv.text(x, yy, l, F(BOLD, fs), WHITE, al)
+            if has_bar:
+                bar(cv, x - w / 2 + 22, y + h / 2 - 38, w - 44, 22, mark[1] * smooth(u / 2.2), COL.get(mark[2], GREEN) if isinstance(mark[2], str) else mark[2])
+            elif mark in ("x", "tick"):
+                cx, cy = x + w / 2 - 16, y - h / 2 + 4
+                cv.circle(cx, cy, 25, c, al)
+                (cross if mark == "x" else tick)(cv, cx, cy + (0 if mark == "x" else -2), 11, (8, 12, 24), width=6)
+            elif mark == "spin":
+                spinner(cv, x + w / 2 - 16, y - h / 2 + 4, 16, u, c, width=7)
+            if badge:
+                bw = cv.d.textlength(badge, font=F(BOLD, 25)) / SS + 32
+                bx = min(max(x, RX + 6 + bw / 2), RX + RW - 6 - bw / 2)          # keep the badge inside the picture
+                cv.pill(bx, y + h / 2 + 34, badge, c, F(BOLD, 25), pad=16, h=42, alpha=al)
+        # ---- command chip and note
+        cm = cmds[ph]
+        if cm:
+            is_cmd = cm.split()[0] in _CMDS or cm.startswith("-")
+            txt, fp, fg = ("$ " + cm, MONO, (170, 255, 190)) if is_cmd else (cm, MED, SOFT)   # real commands get a prompt, hints do not
+            sz = 30
+            while sz > 20 and cv.d.textlength(txt, font=F(fp, sz)) / SS + 56 > 880:
+                sz -= 1
+            f = F(fp, sz)
+            wd = cv.d.textlength(txt, font=f) / SS + 56
+            cv.box(490 - wd / 2, 1138, wd, 58, fill=(8, 12, 22), outline=(80, 100, 140) if is_cmd else (60, 72, 100), width=3, r=14)
+            cv.text(490, 1167, txt, f, fg)
+        nt = notes[ph]
+        if nt:
+            cv.pill(490, 1095, nt[0], COL[nt[1]], F(BOLD, 26), pad=24, h=46)
+
+    return draw
 
 
 SCENES = {"Readiness vs liveness probes": scene_probes}
+from mahanavi.video import tech_specs  # noqa: E402  (registers the data-driven scenes)
+
+SCENES.update({k: make_scene(v) for k, v in tech_specs.SPECS.items()})

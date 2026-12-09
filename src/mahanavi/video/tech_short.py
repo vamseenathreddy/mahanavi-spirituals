@@ -185,7 +185,7 @@ def compose(day) -> tuple[np.ndarray, tuple[int, int, int]]:
     return frame, acc
 
 
-DIAGRAMS_APPROVED = False   # owner has not approved the animated style yet (2026-12-09); posts stay text cards until this is True
+DIAGRAMS_APPROVED = True    # owner approved the animated concept-diagram style on 2026-12-09; cards without a scene stay text cards
 
 
 def has_diagram(day) -> bool:
@@ -196,8 +196,11 @@ def has_diagram(day) -> bool:
 def _caption(text: str, n: int, acc) -> Image.Image:
     """One numbered caption strip (the diagram phase it belongs to)."""
     probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    f = font(MED, 44)
-    ls = wrap(probe, text, f, X1 - X0 - 120)
+    for size in (44, 40, 37, 34):                       # a long caption shrinks to stay within two lines
+        f = font(MED, size)
+        ls = wrap(probe, text, f, X1 - X0 - 120)
+        if len(ls) <= 2:
+            break
     lh = int(f.size * 1.28)
     im = _strip(lh * len(ls) + 20)
     d = ImageDraw.Draw(im)
