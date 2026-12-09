@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from mahanavi.content import tech_bank
-from mahanavi.video import tech_music
+from mahanavi.video import tech_diagram, tech_music
 
 W, H, FPS, SECONDS = 1080, 1920, 30, 14
 X0, X1, Y0, Y1 = 70, 940, 235, 1470
@@ -185,7 +185,116 @@ def compose(day) -> tuple[np.ndarray, tuple[int, int, int]]:
     return frame, acc
 
 
+DIAGRAMS_APPROVED = False   # owner has not approved the animated style yet (2026-12-09); posts stay text cards until this is True
+
+
+def has_diagram(day) -> bool:
+    card = tech_bank.CARDS[day] if isinstance(day, int) else day
+    return DIAGRAMS_APPROVED and card[1] in tech_diagram.SCENES
+
+
+def _caption(text: str, n: int, acc) -> Image.Image:
+    """One numbered caption strip (the diagram phase it belongs to)."""
+    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    f = font(MED, 44)
+    ls = wrap(probe, text, f, X1 - X0 - 120)
+    lh = int(f.size * 1.28)
+    im = _strip(lh * len(ls) + 20)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([X0, 6, X0 + 66, 72], radius=10, fill=acc + (255,))
+    fn = font(BOLD, 42)
+    d.text((X0 + 33 - d.textlength(str(n), font=fn) / 2, 12), str(n), font=fn, fill=(10, 14, 28, 255))
+    for i, ln in enumerate(ls):
+        d.text((X0 + 92, 8 + i * lh), ln, font=f, fill=WHITE + (255,))
+    return im
+
+
+def compose_diagram(day):
+    """Static layer of a diagram card: window bar, chip, hook (at most 2 lines), takeaway, plus the 3 phase captions."""
+    cat, hook, code, points, take = tech_bank.CARDS[day] if isinstance(day, int) else day
+    acc = ACCENT.get(cat, (120, 200, 255))
+    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    for k in (0.95, 0.88, 0.8, 0.72, 0.65):
+        chip, hk = (e[0] for e in _elements(probe, cat, hook, [], [], "", acc, k))
+        if hk.height <= 2 * int(70 * k * 1.25) + 4:
+            break
+    frame = chrome(background(acc), acc)
+
+    def put(img, y):
+        a = np.asarray(img, dtype=np.float32)
+        reg = frame[y:y + a.shape[0]]
+        m = a[..., 3:4] / 255.0
+        reg[:] = reg * (1 - m) + a[..., :3] * m
+
+    put(chip, Y0)
+    put(hk, Y0 + chip.height + 16)
+    if take:
+        ft = font(MONOB, 32)
+        ls = wrap(probe, "// " + take, ft, X1 - X0 - 60)
+        lht, th = int(ft.size * 1.3), int(32 * 1.3) * len(ls) + 40
+        tk = _strip(th)
+        td = ImageDraw.Draw(tk)
+        td.rounded_rectangle([X0, 0, X1, th - 6], radius=20, fill=acc + (60,), outline=acc + (255,), width=3)
+        for i, ln in enumerate(ls):
+            td.text((X0 + 28, 18 + i * lht), ln, font=ft, fill=(255, 235, 150, 255))
+        put(tk, 1395)
+    caps = [_caption(p, i + 1, acc) for i, p in enumerate(points[:tech_diagram.PHASES])]
+    return frame, acc, caps
+
+
+def render_diagram(day, out: Path, music: Path | None = None, still: Path | None = None, still_t: float = 2.0) -> Path:
+    base, acc, caps = compose_diagram(day)
+    hook = (tech_bank.CARDS[day] if isinstance(day, int) else day)[1]
+    scene = tech_diagram.SCENES[hook]
+    loop = tech_diagram.PHASES * tech_diagram.PHASE_S
+    RX, RY, RW, RH = tech_diagram.RX, tech_diagram.RY, tech_diagram.RW, tech_diagram.RH
+
+    def frame_at(t: float) -> np.ndarray:
+        t = t % loop
+        ph = int(t // tech_diagram.PHASE_S)
+        fr = base.copy()
+        cv = tech_diagram.Cv()
+        scene(cv, t)
+        im = np.asarray(cv.im.resize((RW, RH), Image.LANCZOS), dtype=np.float32)
+        m = im[..., 3:4] / 255.0
+        reg = fr[RY:RY + RH, RX:RX + RW]
+        reg[:] = reg * (1 - m) + im[..., :3] * m
+        u = t - ph * tech_diagram.PHASE_S
+        a = min(1.0, u / 0.35)                                   # caption fades in at the start of each phase
+        cap = np.asarray(caps[ph], dtype=np.float32)
+        y = 1235
+        m2 = cap[..., 3:4] / 255.0 * a
+        r2 = fr[y:y + cap.shape[0]]
+        r2[:] = r2 * (1 - m2) + cap[..., :3] * m2
+        for i in range(tech_diagram.PHASES):                     # phase dots
+            x0 = X0 + i * 70
+            col = np.array(acc if i == ph else (60, 70, 96), np.float32)
+            fr[1362:1372, x0:x0 + (56 if i == ph else 28)] = col
+        return fr
+
+    if still:
+        Image.fromarray(np.clip(frame_at(still_t), 0, 255).astype(np.uint8)).save(still)
+        return still
+    secs = int(loop)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        wav = music or tech_music.make(Path(td) / "tech.wav", secs + 1)
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+               "-i", str(wav), "-filter_complex", "[1:a]volume=0.8,afade=t=in:st=0:d=0.3[a]", "-map", "0:v", "-map", "[a]",
+               "-t", str(secs), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+               "-movflags", "+faststart", str(out)]
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        for f in range(secs * FPS):
+            p.stdin.write(np.clip(frame_at(f / FPS), 0, 255).astype(np.uint8).tobytes())
+        p.stdin.close()
+        if p.wait() != 0:
+            raise SystemExit("ffmpeg failed")
+    return out
+
+
 def render(day, out: Path, music: Path | None = None, still: Path | None = None) -> Path:
+    if has_diagram(day):
+        return render_diagram(day, out, music, still)
     base, acc = compose(day)
     if still:
         Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).save(still)
