@@ -252,23 +252,35 @@ def render_diagram(day, out: Path, music: Path | None = None, still: Path | None
     loop = tech_diagram.PHASES * tech_diagram.PHASE_S
     RX, RY, RW, RH = tech_diagram.RX, tech_diagram.RY, tech_diagram.RW, tech_diagram.RH
 
-    def frame_at(t: float) -> np.ndarray:
-        t = t % loop
-        ph = int(t // tech_diagram.PHASE_S)
-        fr = base.copy()
+    PS = tech_diagram.PHASE_S
+    XF = 0.45                                                    # cross-fade at every phase boundary, including the wrap, so the loop has no visible seam
+
+    def region(t: float) -> np.ndarray:
         cv = tech_diagram.Cv()
         scene(cv, t)
-        im = np.asarray(cv.im.resize((RW, RH), Image.LANCZOS), dtype=np.float32)
-        m = im[..., 3:4] / 255.0
-        reg = fr[RY:RY + RH, RX:RX + RW]
+        return np.asarray(cv.im.resize((RW, RH), Image.LANCZOS), dtype=np.float32)
+
+    def put(reg, im, w=1.0):
+        m = im[..., 3:4] / 255.0 * w
         reg[:] = reg * (1 - m) + im[..., :3] * m
-        u = t - ph * tech_diagram.PHASE_S
-        a = min(1.0, u / 0.35)                                   # caption fades in at the start of each phase
-        cap = np.asarray(caps[ph], dtype=np.float32)
-        y = 1235
-        m2 = cap[..., 3:4] / 255.0 * a
-        r2 = fr[y:y + cap.shape[0]]
-        r2[:] = r2 * (1 - m2) + cap[..., :3] * m2
+
+    def frame_at(t: float) -> np.ndarray:
+        t = t % loop
+        ph = int(t // PS)
+        u = t - ph * PS
+        fr = base.copy()
+        reg = fr[RY:RY + RH, RX:RX + RW]
+        im = region(t)
+        if u < XF:                                               # blend from the end of the previous phase (phase 3 -> phase 1 at the wrap)
+            k = u / XF
+            old_im = region((ph * PS - 0.02) % loop)
+            im = old_im * (1 - k) + im * k
+        put(reg, im)
+        for p_, w_ in ((ph, min(1.0, u / XF)), ((ph - 1) % tech_diagram.PHASES, max(0.0, 1 - u / XF))):
+            if w_ > 0:
+                cap = np.asarray(caps[p_], dtype=np.float32)
+                y = 1235
+                put(fr[y:y + cap.shape[0]], cap, w_)
         for i in range(tech_diagram.PHASES):                     # phase dots
             x0 = X0 + i * 70
             col = np.array(acc if i == ph else (60, 70, 96), np.float32)
@@ -281,9 +293,9 @@ def render_diagram(day, out: Path, music: Path | None = None, still: Path | None
     secs = int(loop)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
-        wav = music or tech_music.make(Path(td) / "tech.wav", secs + 1)
+        wav = music or tech_music.make(Path(td) / "tech.wav", secs, seamless=True)
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-               "-i", str(wav), "-filter_complex", "[1:a]volume=0.8,afade=t=in:st=0:d=0.3[a]", "-map", "0:v", "-map", "[a]",
+               "-i", str(wav), "-filter_complex", "[1:a]volume=0.8[a]", "-map", "0:v", "-map", "[a]",
                "-t", str(secs), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                "-movflags", "+faststart", str(out)]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

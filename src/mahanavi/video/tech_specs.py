@@ -401,6 +401,287 @@ card("Fix: no space left but df shows free space",
      cmd=["df -h  looks fine", "df -i", "find / -xdev -type f | wc -l"])
 
 
+# ---------------------------------------------------------------- batch 3: remaining cards
+card("Scan your image in one command",
+     [N("i", "Image", L, 800, st={0: ("B", "myapp:1.0"), 1: ("B", "myapp:1.0"), 2: ("B", "every build")}),
+      N("t", "Trivy", M, 800, st={0: ("A", "scanning", "spin"), 1: ("R", "CVE found", "x"), 2: ("G", "clean", "tick")}),
+      N("p", "Pipeline", R, 800, st={0: ("B", "waiting"), 1: ("R", "exit code 1"), 2: ("G", "continues")})],
+     [E("i", "t", {0: "B", 1: "B", 2: "B"}), E("t", "p", {0: ".", 1: "x", 2: "G"})],
+     cmd=["trivy image myapp:1.0", "--severity HIGH,CRITICAL --exit-code 1", "scan on build and on a schedule"])
+
+card("Where secrets should live",
+     [N("g", "Git repo", L, 660, st={0: ("R", "secret inside", "x"), 1: ("R", "secret inside", "x")}),
+      N("v", "Vault", R, 800, st={1: ("G", "central store"), 2: ("G", "rotated + logged", "tick")}),
+      N("a", "App", L, 940, st={1: ("B", "asks at runtime"), 2: ("B", "asks at runtime")})],
+     [E("g", "v", {0: "x"}), E("a", "v", {1: "G", 2: "G"})],
+     cmd=["not in Git, .env or images", "Key Vault, Secrets Manager, Secret Manager", "rotate and log every access"])
+
+card("Find what is eating your disk",
+     [N("d", "Disk", L, 800, st={0: ("R", "100% full", ("bar", 1.0, "R")), 1: ("A", "per mount", ("bar", 1.0, "A")), 2: ("A", "inodes too", ("bar", 1.0, "A"))}),
+      N("b", "Biggest\npaths", R, 800, st={0: ("A", "du | sort -rh")}),
+      N("m", "Mounts", R, 800, st={1: ("B", "df -h")}),
+      N("i", "Inodes", R, 800, st={2: ("B", "df -i")})],
+     [E("d", "b", {0: "A"}), E("d", "m", {1: "B"}), E("d", "i", {2: "B"})],
+     cmd=["du -ah / | sort -rh | head -20", "df -h", "df -i"])
+
+card("Who is using port 8080?",
+     [N("a", "Your app", L, 800), N("pt", "Port\n8080", M, 800, st={0: ("R", "busy"), 1: ("R", "busy"), 2: ("R", "busy")}),
+      N("o", "nginx", R, 800, st={0: ("A", "who?"), 1: ("A", "PID 1234"), 2: ("A", "sudo shows all")})],
+     [E("a", "pt", {0: "x", 1: "x", 2: "x"}), E("o", "pt", {0: "R", 1: "R", 2: "R"})],
+     cmd=["ss -tulpn | grep :8080", "-p shows the process name", "sudo ss -tulpn"])
+
+card("Read service logs like a pro",
+     [N("s", "nginx\nservice", L, 800, st={0: ("G", "running"), 1: ("G", "running"), 2: ("R", "errors")}),
+      N("j", "journald", M, 800, st={0: ("B", "all logs"), 1: ("B", "all logs"), 2: ("B", "all logs")}),
+      N("y", "You", R, 800, st={0: ("G", "follow live"), 1: ("A", "last hour"), 2: ("R", "errors only")})],
+     [E("s", "j", {0: "G", 1: "G", 2: "R"}), E("j", "y", {0: "G", 1: "A", 2: "R"})],
+     cmd=["journalctl -u nginx -f", "journalctl -u nginx --since '1 hour ago'", "journalctl -p err -b"])
+
+card("Five commands for a slow server",
+     [N("c", "CPU", L, 660, st={0: ("R", "top", ("bar", 0.9, "R")), 1: ("G", "ok", ("bar", 0.3, "G")), 2: ("G", "ok", ("bar", 0.3, "G"))}),
+      N("m", "Memory", M, 660, st={0: ("G", "ok", ("bar", 0.4, "G")), 1: ("R", "free -h", ("bar", 0.95, "R")), 2: ("G", "ok", ("bar", 0.4, "G"))}),
+      N("d", "Disk wait", R, 660, st={0: ("G", "ok", ("bar", 0.2, "G")), 1: ("G", "ok", ("bar", 0.2, "G")), 2: ("R", "iostat %util", ("bar", 1.0, "R"))}),
+      N("s", "Slow\nserver", M, 940, st={0: ("A", "check CPU"), 1: ("A", "check memory"), 2: ("A", "check disk")})],
+     [E("s", "c", {0: "R"}), E("s", "m", {1: "R"}), E("s", "d", {2: "R"})],
+     cmd=["top", "free -h", "iostat -x 1"])
+
+card("Managed identity beats secrets",
+     [N("a", "Web app", L, 800, st={0: ("B", "no password"), 1: ("B", "no password"), 2: ("B", "no password")}),
+      N("i", "Identity", M, 800, st={0: ("G", "auto rotated", "spin"), 1: ("G", "role granted"), 2: ("G", "token only")}),
+      N("k", "Key Vault", R, 800, st={0: ("A", "locked"), 1: ("A", "locked"), 2: ("G", "opens", "tick")})],
+     [E("a", "i", {0: "G", 1: "G", 2: "G"}), E("i", "k", {0: ".", 1: "A", 2: "G"})],
+     cmd=["az webapp identity assign -g rg -n myapp", "give it a role on Key Vault", "no connection string in config"])
+
+card("Three Azure CLI commands to know",
+     [N("c", "az CLI", L, 800),
+      N("s", "Subscription", R, 660, w=230, st={0: ("G", "which one?")}),
+      N("g", "Resources", R, 800, st={1: ("B", "-o table")}),
+      N("v", "VMs", R, 940, st={2: ("G", "state + IPs")})],
+     [E("c", "s", {0: "G"}), E("c", "g", {1: "B"}), E("c", "v", {2: "G"})],
+     cmd=["az account show", "az group list -o table", "az vm list -d"])
+
+card("Private Endpoint vs Service Endpoint",
+     [N("v", "Your VNet", L, 800),
+      N("p", "Private IP\n10.0.0.5", M, 660, st={0: ("G", "stays inside"), 1: ("G", "stays inside"), 2: ("G", "strongest")}),
+      N("pub", "Public IP", M, 940, st={1: ("A", "still exists"), 2: ("A", "still exists")}),
+      N("s", "Storage", R, 800, st={0: ("G", "private"), 1: ("A", "backbone"), 2: ("G", "locked down")})],
+     [E("v", "p", {0: "G", 2: "G"}), E("p", "s", {0: "G", 2: "G"}), E("v", "pub", {1: "A"}), E("pub", "s", {1: "A"})],
+     cmd=["Private Endpoint: private IP in VNet", "Service Endpoint: public IP remains", "use Private for sensitive data"])
+
+card("Protect resources with locks",
+     [N("u", "Admin", L, 800),
+      N("l", "Lock", M, 800, st={0: ("A", "CanNotDelete"), 1: ("A", "ReadOnly"), 2: ("A", "remove first")}),
+      N("r", "Resource", R, 800, st={0: ("G", "delete blocked", "tick"), 1: ("G", "edit blocked", "tick"), 2: ("A", "unlocked")})],
+     [E("u", "l", {0: "x", 1: "x", 2: "A"}), E("l", "r", {0: "A", 1: "A", 2: "."})],
+     cmd=["az lock create --lock-type CanNotDelete", "ReadOnly blocks changes too", "even Owners remove the lock first"])
+
+card("Stop public IPs with Azure Policy",
+     [N("u", "Create\npublic IP", L, 800),
+      N("p", "Azure Policy", M, 800, w=250, st={0: ("A", "Audit first"), 1: ("R", "Deny"), 2: ("R", "Deny")}),
+      N("r", "Result", R, 800, st={0: ("A", "report only"), 1: ("R", "blocked", "x"), 2: ("G", "all subscriptions")}),
+      N("mg", "Mgmt group", M, 940, st={2: ("B", "assign here")})],
+     [E("u", "p", {0: "A", 1: "G", 2: "G"}), E("p", "r", {0: "A", 1: "x", 2: "G"}), E("mg", "p", {2: "B"})],
+     cmd=["effect: Audit, see what breaks", "effect: Deny, block creation", "assign at the management group"])
+
+card("IAM least privilege in practice",
+     [N("r", "Role", L, 800, st={0: ("B", "no access"), 1: ("A", "too broad"), 2: ("G", "trimmed", "tick")}),
+      N("a", "Last accessed", M, 800, w=250, st={1: ("B", "unused list")}),
+      N("x", "Access\nAnalyzer", R, 800, st={2: ("G", "flags public")}),
+      N("p", "Permissions", M, 940, st={0: ("G", "add one by one"), 1: ("R", "remove unused", "x")})],
+     [E("p", "r", {0: "G"}), E("a", "r", {1: "R"}), E("x", "r", {2: "G"})],
+     cmd=["start with no access", "generate-service-last-accessed-details", "IAM Access Analyzer"])
+
+card("Block public S3 access account-wide",
+     [N("w", "Internet", L, 800),
+      N("b", "Account\nblock", M, 800, st={0: ("A", "4 settings on"), 1: ("G", "overrides"), 2: ("G", "active", "tick")}),
+      N("s", "Bucket", R, 800, st={0: ("A", "policy mistake"), 1: ("G", "still private"), 2: ("G", "allow by exception")})],
+     [E("w", "b", {0: "G", 1: "G", 2: "G"}), E("b", "s", {0: ".", 1: "x", 2: "x"})],
+     cmd=["s3control put-public-access-block", "overrides bucket policy mistakes", "block at account, allow by exception"])
+
+card("Spot instances can cut cost a lot",
+     [N("s", "Spot\ninstance", L, 800, st={0: ("G", "up to 90% off"), 1: ("A", "2 min warning"), 2: ("G", "stateless job")}),
+      N("w", "Spare\ncapacity", R, 660, st={0: ("B", "AWS has extra"), 1: ("R", "AWS wants it", "x")}),
+      N("j", "Batch + CI", R, 940, st={2: ("G", "safe to repeat", "tick")})],
+     [E("w", "s", {0: "G", 1: "R"}), E("s", "j", {2: "G"})],
+     cmd=["spare capacity, large discount", "reclaimed with a 2 minute warning", "batch, CI runners, stateless workers"])
+
+card("ALB vs NLB",
+     [N("u", "Users", L, 800),
+      N("a", "ALB", M, 660, st={0: ("B", "layer 7"), 1: ("B", "paths, hosts")}),
+      N("n", "NLB", M, 940, st={1: ("G", "layer 4"), 2: ("G", "static IPs")}),
+      N("t", "Targets", R, 800)],
+     [E("u", "a", {0: "B", 1: "B"}), E("a", "t", {0: "B", 1: "B"}), E("u", "n", {1: "G", 2: "G"}), E("n", "t", {1: "G", 2: "G"})],
+     cmd=["ALB: paths, hosts, headers", "NLB: TCP and UDP, very low latency", "NLB gives static IPs"])
+
+card("Who am I? The first AWS check",
+     [N("c", "You", L, 800),
+      N("s", "sts", M, 800, st={0: ("B", "who am I?", "spin"), 1: ("G", "answers"), 2: ("G", "answers")}),
+      N("a", "prod-account\nrole admin", R, 800, w=230, st={1: ("G", "ARN shown"), 2: ("R", "wrong profile!", "x")})],
+     [E("c", "s", {0: "G", 1: "G", 2: "G"}), E("s", "a", {1: "G", 2: "A"})],
+     cmd=["aws sts get-caller-identity", "account, user or role ARN", "catches the wrong profile at once"])
+
+card("Set your project the safe way",
+     [N("g", "gcloud", L, 800),
+      N("p", "dev project", R, 660, st={0: ("G", "active"), 1: ("G", "configuration dev"), 2: ("G", "safe")}),
+      N("q", "prod project", R, 940, st={1: ("A", "configuration prod"), 2: ("A", "separate")})],
+     [E("g", "p", {0: "G", 1: "G", 2: "G"}), E("g", "q", {1: "A", 2: "A"})],
+     cmd=["gcloud config list", "named configuration per environment", "gcloud config configurations create prod"])
+
+card("Cloud Run or GKE?",
+     [N("c", "Container", L, 800),
+      N("r", "Cloud Run", R, 660, st={0: ("G", "scales to zero"), 1: ("G", "no cluster"), 2: ("G", "start here")}),
+      N("k", "GKE", R, 940, st={0: ("A", "full control"), 1: ("A", "more to operate"), 2: ("A", "only if needed")})],
+     [E("c", "r", {0: "G", 1: "G", 2: "G"}), E("c", "k", {0: "A", 1: "A", 2: "A"})],
+     cmd=["Cloud Run: containers, no cluster", "GKE: control, more to operate", "start on Cloud Run"])
+
+card("No service account keys: Workload Identity Federation",
+     [N("e", "GitHub Actions\nAWS, Azure", L, 800, w=230, st={0: ("B", "own token"), 1: ("B", "own token"), 2: ("G", "no JSON key")}),
+      N("w", "WIF", M, 800, st={0: ("A", "exchange", "spin"), 1: ("G", "short-lived"), 2: ("G", "expires")}),
+      N("g", "Google\nCloud", R, 800, st={0: ("A", "waiting"), 1: ("G", "access", "tick"), 2: ("G", "no key to leak")})],
+     [E("e", "w", {0: "B", 1: "B", 2: "B"}), E("w", "g", {0: ".", 1: "G", 2: "G"})],
+     cmd=["trade your own token", "works with GitHub, AWS, Azure", "removes JSON key files"])
+
+card("Set a budget alert before you build",
+     [N("b", "Budget", L, 800, st={0: ("G", "50%", ("bar", 0.5, "G")), 1: ("A", "90%", ("bar", 0.9, "A")), 2: ("R", "100%", ("bar", 1.0, "R"))}),
+      N("e", "Email alert", R, 660, st={0: ("G", "sent"), 1: ("A", "sent"), 2: ("R", "sent")}),
+      N("q", "Quota", R, 940, st={2: ("G", "hard limit", "tick")})],
+     [E("b", "e", {0: "G", 1: "A", 2: "R"}), E("q", "b", {2: "G"})],
+     cmd=["alerts at 50, 90, 100 percent", "alerts do not stop spending", "pair with quotas for hard limits"])
+
+card("What is a token?",
+     [N("t", "Tokenizer", M, 660, st={0: ("B", "splits text"), 1: ("B", "about 4 chars"), 2: ("B", "counted")}),
+      N("a", "deploy", L, 800, w=170, st={0: ("G", "1 token"), 1: ("G", "1 token"), 2: ("G", "1 token")}),
+      N("b", "ment", M, 800, w=170, st={0: ("G", "1 token"), 1: ("G", "1 token"), 2: ("G", "1 token")}),
+      N("c", "Price", R, 800, w=170, st={2: ("A", "per token")}),
+      N("d", "Limit", M, 940, st={2: ("A", "per call")})],
+     [E("t", "a", {0: "G", 1: "G", 2: "G"}), E("t", "b", {0: "G", 1: "G", 2: "G"}), E("b", "c", {2: "A"}), E("b", "d", {2: "A"})],
+     cmd=["text becomes pieces", "English: about 4 characters", "price and limit count tokens"])
+
+card("How tokenization works: BPE",
+     [N("a", "d e p l o y", L, 800, w=230, st={0: ("B", "single letters")}),
+      N("b", "de ploy", M, 800, st={1: ("A", "merge pairs", "spin")}),
+      N("c", "deploy", R, 800, st={2: ("G", "1 token", "tick")}),
+      N("z", "xylograph", R, 940, w=230, st={2: ("A", "splits in pieces")})],
+     [E("a", "b", {1: "A"}), E("b", "c", {2: "G"}), E("c", "z", {2: "."})],
+     cmd=["start with single characters", "merge the most frequent pairs", "common words become one token"])
+
+card("The context window",
+     [N("p", "Prompt", L, 800, st={0: ("B", "your text"), 1: ("A", "very long"), 2: ("G", "trimmed")}),
+      N("w", "Window", M, 800, st={0: ("G", "fits", ("bar", 0.5, "G")), 1: ("R", "full", ("bar", 1.0, "R")), 2: ("G", "fits", ("bar", 0.6, "G"))}),
+      N("a", "Answer", R, 800, st={0: ("G", "fits"), 1: ("R", "old text dropped", "x"), 2: ("G", "stays focused")})],
+     [E("p", "w", {0: "G", 1: "R", 2: "G"}), E("w", "a", {0: "G", 1: "x", 2: "G"})],
+     cmd=["prompt plus answer must fit", "past the limit, old text is dropped", "send only what the task needs"])
+
+card("Temperature, simply",
+     [N("m", "Model", L, 800),
+      N("lo", "0.2", R, 660, st={0: ("B", "same answer"), 1: ("G", "code and facts")}),
+      N("hi", "1.0", R, 940, st={1: ("A", "ideas"), 2: ("A", "varied")}),
+      N("k", "Same\nknowledge", M, 940, st={2: ("G", "only sampling")})],
+     [E("m", "lo", {0: "B", 1: "G"}), E("m", "hi", {1: "A", 2: "A"})],
+     cmd=["low: predictable", "high: varied", "changes sampling, not knowledge"])
+
+card("RAG vs fine-tuning",
+     [N("q", "Question", L, 800),
+      N("d", "Your docs", M, 660, st={0: ("G", "fetched live"), 2: ("G", "fresh facts")}),
+      N("f", "Fine-tuned\nmodel", M, 940, st={1: ("A", "style, format"), 2: ("A", "tone")}),
+      N("a", "Answer", R, 800)],
+     [E("q", "d", {0: "G", 2: "G"}), E("d", "a", {0: "G", 2: "G"}), E("q", "f", {1: "A", 2: "A"}), E("f", "a", {1: "A", 2: "A"})],
+     cmd=["RAG fetches documents at question time", "fine-tuning changes behaviour", "facts in RAG, style in fine-tuning"])
+
+card("Embeddings and vector search",
+     [N("t", "Text", L, 800, st={0: ("B", "to numbers", "spin"), 1: ("B", "[0.2, 0.9]"), 2: ("B", "your question")}),
+      N("v", "Vectors", M, 800, st={0: ("G", "[0.2, 0.9]"), 1: ("G", "close = similar"), 2: ("G", "nearest chunks")}),
+      N("r", "Match", R, 800, st={1: ("G", "same meaning"), 2: ("G", "not keywords", "tick")})],
+     [E("t", "v", {0: "G", 1: "G", 2: "G"}), E("v", "r", {1: "G", 2: "G"})],
+     cmd=["embedding = list of numbers", "similar meaning, nearby vectors", "finds closest chunks"])
+
+card("Reduce hallucinations",
+     [N("m", "Model", M, 800, st={0: ("R", "guessing", "x"), 1: ("G", "grounded"), 2: ("G", "honest")}),
+      N("s", "Source text", L, 660, w=230, st={1: ("G", "answer from this")}),
+      N("q", "Quote", R, 660, st={1: ("G", "line used", "tick")}),
+      N("n", "I do not know", R, 940, w=230, st={2: ("G", "allowed", "tick")})],
+     [E("s", "m", {1: "G"}), E("m", "q", {1: "G"}), E("m", "n", {2: "G"})],
+     cmd=["give source, answer only from it", "ask it to quote the line", "allow I do not know"])
+
+card("A prompt structure that works",
+     [N("r", "Role", L, 660, st={0: ("B", "who it is")}),
+      N("t", "Task", L, 800, st={0: ("B", "what to do"), 1: ("B", "what to do")}),
+      N("f", "Format", L, 940, st={0: ("B", "shape"), 1: ("B", "shape")}),
+      N("x", "Example", M, 800, st={1: ("G", "one good answer")}),
+      N("i", "Long input", R, 800, st={2: ("G", "goes last", "tick")})],
+     [E("r", "t", {0: "B"}), E("t", "f", {0: "B"}), E("f", "x", {1: "G"}), E("x", "i", {2: "G"})],
+     cmd=["role, task, format", "add one example", "long input last"])
+
+card("Why output tokens cost more",
+     [N("i", "Input", L, 800, st={0: ("G", "cheap, parallel"), 1: ("G", "cheap"), 2: ("G", "cheap")}),
+      N("m", "Model", M, 800, st={0: ("B", "reads at once"), 1: ("A", "one step per token", "spin"), 2: ("G", "short answer")}),
+      N("o", "Output", R, 800, st={0: ("A", "costs more"), 1: ("R", "slow + costly"), 2: ("G", "cheap + fast")})],
+     [E("i", "m", {0: "G", 1: "G", 2: "G"}), E("m", "o", {0: "A", 1: "R", 2: "G"})],
+     cmd=["output is priced higher", "each token needs a model step", "ask for short answers, cap max tokens"])
+
+card("How an AI agent loops",
+     [N("m", "Model", M, 660, st={0: ("B", "picks a tool"), 1: ("A", "reads result"), 2: ("G", "next step")}),
+      N("c", "Your code", R, 800, st={0: ("B", "runs it"), 1: ("B", "returns result"), 2: ("G", "runs next")}),
+      N("t", "Tool", M, 940, st={0: ("G", "args"), 1: ("G", "result"), 2: ("G", "result")})],
+     [E("m", "c", {0: "B", 2: "G"}), E("c", "t", {0: "G", 2: "G"}), E("t", "m", {1: "A"})],
+     cmd=["model picks a tool and arguments", "your code runs it, returns result", "model decides the next step"])
+
+card("What is Vertex AI?",
+     [N("v", "Vertex AI", M, 800, w=250, st={0: ("B", "one platform"), 1: ("B", "one platform"), 2: ("B", "one platform")}),
+      N("g", "Model Garden", L, 660, w=230, st={1: ("G", "Gemini + open")}),
+      N("t", "Training", L, 940, st={0: ("G", "build")}),
+      N("e", "Endpoints", R, 660, st={0: ("G", "serve"), 2: ("G", "pipelines")}),
+      N("o", "Monitoring", R, 940, st={2: ("G", "watch")})],
+     [E("t", "v", {0: "G"}), E("v", "e", {0: "G", 2: "G"}), E("g", "v", {1: "G"}), E("v", "o", {2: "G"})],
+     cmd=["build and run ML and gen AI", "Model Garden: Gemini and open models", "training, endpoints, pipelines, monitoring"])
+
+card("Call Gemini on Vertex AI",
+     [N("c", "Your code", L, 800, st={0: ("B", "no API key"), 1: ("B", "no API key"), 2: ("B", "no API key")}),
+      N("i", "IAM", M, 660, st={0: ("G", "your identity"), 1: ("G", "your identity")}),
+      N("g", "Gemini", R, 800, st={0: ("G", "answers"), 1: ("G", "answers"), 2: ("G", "answers")}),
+      N("r", "Region", M, 940, st={1: ("A", "near users"), 2: ("A", "check models")})],
+     [E("c", "i", {0: "G", 1: "G"}), E("i", "g", {0: "G", 1: "G"}), E("c", "g", {2: "G"}), E("r", "g", {1: "A", 2: "A"})],
+     cmd=["uses your project and IAM", "pick a region close to users", "check current model names in docs"])
+
+card("Model drift in one minute",
+     [N("t", "Training\ndata", L, 800, st={0: ("G", "matches")}),
+      N("w", "Real data", L, 800, st={1: ("A", "slowly changes"), 2: ("A", "slowly changes")}),
+      N("m", "Model", R, 800, st={0: ("G", "accurate", ("bar", 0.9, "G")), 1: ("A", "silently worse", ("bar", 0.6, "A")), 2: ("G", "retrained", ("bar", 0.9, "G"))})],
+     [E("t", "m", {0: "G"}), E("w", "m", {1: "A", 2: "G"})],
+     cmd=["real data differs from training", "accuracy drops, no error", "monitor, then retrain on a trigger"])
+
+card("The three signals",
+     [N("s", "Service", L, 800),
+      N("m", "Metrics", R, 660, st={0: ("B", "when"), 1: ("B", "when"), 2: ("B", "when")}),
+      N("l", "Logs", R, 800, st={1: ("A", "the details")}),
+      N("t", "Traces", R, 940, st={2: ("G", "where")})],
+     [E("s", "m", {0: "B", 1: "B", 2: "B"}), E("s", "l", {1: "A"}), E("s", "t", {2: "G"})],
+     cmd=["metrics: what, in numbers", "logs: one event in detail", "traces: path across services"])
+
+card("The four golden signals",
+     [N("l", "Latency", L, 660, st={0: ("A", "slow?", ("bar", 0.7, "A")), 1: ("R", "pain", ("bar", 0.9, "R")), 2: ("R", "pain", ("bar", 0.9, "R"))}),
+      N("t", "Traffic", R, 660, st={0: ("B", "requests", ("bar", 0.6, "B")), 1: ("B", "requests", ("bar", 0.6, "B"))}),
+      N("e", "Errors", L, 940, st={0: ("G", "low", ("bar", 0.1, "G")), 1: ("R", "high", ("bar", 0.8, "R")), 2: ("R", "high", ("bar", 0.8, "R"))}),
+      N("s", "Saturation", R, 940, w=230, st={0: ("G", "ok", ("bar", 0.3, "G")), 1: ("A", "filling", ("bar", 0.7, "A"))}),
+      N("p", "Page", M, 800, st={2: ("R", "act now", "tick")})],
+     [E("l", "p", {2: "R"}), E("e", "p", {2: "R"})],
+     cmd=["latency, traffic, errors, saturation", "alert on what users feel", "page only for what needs action"])
+
+card("What is a good deployment frequency?",
+     [N("b", "One big\nrelease", L, 660, st={0: ("R", "risky", "x"), 1: ("R", "risky", "x")}),
+      N("s", "Small\nchange", L, 940, st={0: ("G", "safe"), 1: ("G", "many a day"), 2: ("G", "many a day")}),
+      N("d", "DORA", R, 800, st={0: ("B", "4 metrics"), 1: ("B", "4 metrics"), 2: ("G", "elite teams", "tick")})],
+     [E("b", "d", {0: "x"}), E("s", "d", {1: "G", 2: "G"})],
+     cmd=["frequency, lead time, failures, recovery", "elite teams deploy many times a day", "small changes are safer"])
+
+card("Infrastructure as Code in one idea",
+     [N("f", "Code files", L, 800, st={0: ("B", "describe it"), 1: ("B", "describe it"), 2: ("B", "same files")}),
+      N("p", "Pull request", M, 660, w=250, st={1: ("G", "reviewed", "tick")}),
+      N("e", "Environment", R, 800, w=230, st={0: ("G", "built"), 1: ("G", "built"), 2: ("G", "rebuilt")})],
+     [E("f", "e", {0: "G", 2: "G"}), E("f", "p", {1: "G"}), E("p", "e", {1: "G"})],
+     cmd=["servers and networks in files", "review them in pull requests", "rebuild on demand"])
+
+
 def _spread_rows() -> None:
     """A main row at y=800 plus a second row at y=940 leaves no room for the badges; lift the main row to 680 in those scenes."""
     for spec in SPECS.values():

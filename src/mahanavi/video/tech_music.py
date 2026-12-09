@@ -1,5 +1,5 @@
 """Original synthesized background music for the Reddy Linux tech Shorts (numpy only, no samples, so no copyright issues).
-110 bpm, A minor: saw sub bass, square-wave arpeggio, kick, snare, hats. Loops every 8 bars of 4 beats (about 17.5 s)."""
+128 bpm, A minor: saw sub bass, square-wave arpeggio, kick, snare, hats. Loops every 8 bars of 4 beats (exactly 15 s)."""
 from __future__ import annotations
 
 import wave
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 44100
-BPM = 110
+BPM = 128   # 8 bars x 4 beats = exactly 15.0 s, the length of one diagram loop, so the music repeats with no seam
 BARS = 8
 
 
@@ -18,7 +18,7 @@ def _lp(x: np.ndarray, fc: float) -> np.ndarray:
     return np.fft.irfft(X / np.sqrt(1 + (f / fc) ** 4), len(x))
 
 
-def make(path: Path, seconds: float = 14.0) -> Path:
+def make(path: Path, seconds: float = 14.0, seamless: bool = False) -> Path:
     B = 60 / BPM
     n = int(BARS * 4 * B * SR)
     L = np.zeros(n + 2 * SR)
@@ -73,9 +73,10 @@ def make(path: Path, seconds: float = 14.0) -> Path:
     x = np.tile(x, reps)[:int(seconds * SR)]
     x = np.tanh(x * 1.1)
     x = x / np.abs(x).max() * 0.8
-    fade = int(0.04 * SR)
-    x[:fade] *= np.linspace(0, 1, fade)
-    x[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
+    if not seamless:
+        fade = int(0.04 * SR)
+        x[:fade] *= np.linspace(0, 1, fade)
+        x[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
     pcm = (np.stack([x, x], 1) * 32767).astype(np.int16)
     with wave.open(str(path), "wb") as w:
         w.setnchannels(2)
