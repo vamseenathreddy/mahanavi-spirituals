@@ -26,12 +26,30 @@ HASH = {"Kubernetes": "#Kubernetes #K8s", "Docker": "#Docker #Containers", "Terr
         "MLOps": "#MLOps #MachineLearning", "Observability": "#Observability #SRE", "DevOps": "#DevOps #SRE"}
 
 
+_WORDS = {"Kubernetes": "Kubernetes tutorial", "Docker": "Docker tutorial", "Terraform": "Terraform tutorial", "Git": "Git tutorial",
+          "CI/CD": "CI CD pipeline tutorial", "DevSecOps": "DevSecOps tutorial", "Linux": "Linux commands tutorial", "Azure": "Azure tutorial",
+          "AWS": "AWS tutorial", "GCP": "Google Cloud tutorial", "LLM": "LLM explained", "Vertex AI": "Vertex AI tutorial",
+          "MLOps": "MLOps explained", "Observability": "Observability explained", "DevOps": "DevOps explained"}
+_ASK = {"Kubernetes": "Which Kubernetes error costs you the most time?", "Docker": "What is the Docker problem you hit most?",
+        "Terraform": "Which Terraform mistake have you made?", "Git": "What is your worst Git moment? Tell us below.",
+        "CI/CD": "How does your team ship to production? Tell us below.", "DevSecOps": "What is the first security check in your pipeline?",
+        "Linux": "Which Linux command do you use every day?", "Azure": "Do you work on Azure? Tell us what you build.",
+        "AWS": "Do you work on AWS? Tell us what you build.", "GCP": "Do you work on Google Cloud? Tell us what you build.",
+        "LLM": "What do you use LLMs for at work?", "Vertex AI": "Have you tried Vertex AI yet?",
+        "MLOps": "How do you monitor models in production?", "Observability": "Which tool do you use for monitoring?",
+        "DevOps": "What is the one DevOps habit that changed your work?"}
+
+
 def metadata(idx, source: str = "") -> tuple[str, str, list[str]]:
+    """Search-first metadata: the keyword phrase leads the title and the first line of the description (the part search results show),
+    a subscribe ask comes before the details, one question invites comments, three hashtags at the end, tags cover the long tail. No links."""
     cat, hook, code, points, take = tech_bank.CARDS[idx] if isinstance(idx, int) else idx
-    title = f"{hook} | {cat} #Shorts"
+    kw = _WORDS.get(cat, "DevOps tutorial")
+    title = f"{hook} | {cat} Tutorial #Shorts"
     if len(title) > 100:
-        title = f"{hook[:70].rstrip()} | {cat} #Shorts"
-    body = [hook, ""]
+        title = f"{hook[:66].rstrip()} | {cat} #Shorts"
+    body = [f"{hook}. A quick {kw.lower()} for engineers, in under 20 seconds.", "",
+            "Subscribe to Reddy Linux for a new DevOps, Cloud and LLM tip every day, and tap the bell so you do not miss one.", ""]
     if code:
         body += ["Commands:", *code, ""]
     body += [f"{i + 1}. {p}" for i, p in enumerate(points)]
@@ -39,9 +57,21 @@ def metadata(idx, source: str = "") -> tuple[str, str, list[str]]:
         body += ["", f"Takeaway: {take}"]
     if source:
         body += ["", f"Source: {source}"]
-    body += ["", f"{HASH.get(cat, '#DevOps')} #DevOps #Cloud #TechTips #Shorts", "", "New tech tip every day. Subscribe to Reddy Linux."]
-    tags = [cat, "devops", "cloud", "tech tips", "shorts", "kubernetes" if cat == "Kubernetes" else cat.lower(), "tutorial", "learn devops"]
-    return title, "\n".join(body), list(dict.fromkeys(tags))
+    body += ["", _ASK.get(cat, "What would you like us to explain next? Comment below."),
+             "Like and share this with a teammate who needs it.", "",
+             f"{HASH.get(cat, '#DevOps').split()[0]} #DevOps #Shorts", "",
+             "More: devops for beginners, cloud engineer, sre, kubernetes, docker, terraform, git, ci cd, aws, azure, gcp, llm, generative ai."]
+    words = [w for w in hook.replace(":", " ").replace(",", " ").split() if len(w) > 3]
+    cand = [hook.lower()[:60], kw.lower(), f"{cat.lower()} tips", f"learn {cat.lower()}", f"{cat.lower()} for beginners", "devops tutorial",
+            "devops for beginners", "cloud engineer", "reddy linux", "tech tips", "shorts", "interview questions devops",
+            "sre", "learn devops", " ".join(words[:3]).lower()]
+    tags, used = [], 0
+    for t in dict.fromkeys(c.strip() for c in cand if c.strip()):
+        cost = len(t) + (2 if " " in t else 0) + 1
+        if used + cost <= 420:
+            tags.append(t)
+            used += cost
+    return title, "\n".join(body), tags
 
 
 def main(argv: list[str] | None = None) -> int:

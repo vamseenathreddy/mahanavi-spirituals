@@ -241,6 +241,16 @@ def compose_diagram(day):
         for i, ln in enumerate(ls):
             td.text((X0 + 28, 18 + i * lht), ln, font=ft, fill=(255, 235, 150, 255))
         put(tk, 1395)
+    sub = _strip(70)                                             # on-screen subscribe ask, above the Shorts button area
+    sd = ImageDraw.Draw(sub)
+    fs = font(MONOB, 30)
+    msg = "Subscribe for a daily DevOps tip"
+    sw = int(sd.textlength(msg, font=fs)) + 90
+    sx = (W - sw) // 2
+    sd.rounded_rectangle([sx, 6, sx + sw, 62], radius=28, fill=(255, 0, 0, 235))
+    sd.polygon([(sx + 26, 22), (sx + 26, 48), (sx + 48, 35)], fill=(255, 255, 255, 255))
+    sd.text((sx + 62, 14), msg, font=fs, fill=(255, 255, 255, 255))
+    put(sub, 1560)
     caps = [_caption(p, i + 1, acc) for i, p in enumerate(points[:tech_diagram.PHASES])]
     return frame, acc, caps
 
