@@ -57,7 +57,6 @@ jobs:
         env:
           STATE_FILE: data/tech_state.json
           POST_SLOT: tech_pm
-          HOOK: ${{ inputs.hook }}
           FORCE_POST: ${{ inputs.bypass_gate && 'true' || 'false' }}
         run: python -m channels.tech_series --slot pm
 
@@ -77,6 +76,7 @@ jobs:
         env:
           STATE_FILE: data/tech_state.json
           POST_SLOT: tech_pm
+          HOOK: ${{ inputs.hook }}
           MAHANAVI_IMAGES_ROOT: ./Images
           MAHANAVI_ASSETS_DIR: ./assets
           MAHANAVI_OUTPUT_DIR: ./data/generated
