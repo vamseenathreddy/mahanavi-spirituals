@@ -82,6 +82,8 @@ CARDS: list[tuple[str, str, list[str], list[str], str]] = [
      ["The pipeline gets a short-lived token", "No secret to store or rotate", "AWS, Azure and GCP all support it"], "The best secret is the one that does not exist."),
     ("CI/CD", "Blue-green vs canary", [],
      ["Blue-green: two full environments, switch traffic at once", "Canary: send 5 percent first, then grow", "Blue-green rolls back instantly, canary limits the damage"], "Pick by how costly a bad release is."),
+    ("CI/CD", "Monorepo with many apps: build only what changed", ["on:", "  push:", "    paths: ['apps/api/**']"],
+     ["One repo holds many apps: web, api and worker", "Path filters build only the app that changed", "Each app ships alone, shared code rebuilds its users"], "One repo, many pipelines, build only what changed."),
     ("DevSecOps", "Scan your image in one command", ["trivy image myapp:1.0", "trivy image --severity HIGH,CRITICAL \\", "  --exit-code 1 myapp:1.0"],
      ["Finds known CVEs in OS packages and libraries", "Exit code 1 fails the pipeline", "Scan on build and again on a schedule"], "Shift security left, into the pipeline."),
     ("DevSecOps", "Where secrets should live", [],

@@ -50,11 +50,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--public", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--date", default="")
+    ap.add_argument("--hook", default="", help="Post this exact card (its hook text) instead of the one picked by date.")
     a = ap.parse_args(argv)
     settings = get_settings()
     today = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(ts.IST).date()
     idx = ts.card_index(today, a.slot, tech_bank.count())
-    news = tech_bank.news_card(today.isoformat()) if a.slot == "pm" else None   # a researched news card takes the evening slot
+    if a.hook:
+        found = [i for i, c in enumerate(tech_bank.CARDS) if c[1] == a.hook]
+        if not found:
+            print(f"No card with hook: {a.hook}")
+            return 1
+        idx = found[0]
+    news = tech_bank.news_card(today.isoformat()) if (a.slot == "pm" and not a.hook) else None   # a researched news card takes the evening slot
     if news is not None:
         card, source = news
         card_id = f"tech_news_{today.isoformat()}"

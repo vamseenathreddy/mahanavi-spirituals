@@ -14,6 +14,10 @@ on:
         required: false
         type: boolean
         default: false
+      hook:
+        description: "Optional exact card hook to post instead of the card picked by date."
+        required: false
+        default: ''
       date:
         description: "Optional ISO date to build the Short for (testing). Blank = today."
         required: false
@@ -53,6 +57,7 @@ jobs:
         env:
           STATE_FILE: data/tech_state.json
           POST_SLOT: tech_pm
+          HOOK: ${{ inputs.hook }}
           FORCE_POST: ${{ inputs.bypass_gate && 'true' || 'false' }}
         run: python -m channels.tech_series --slot pm
 
@@ -83,7 +88,7 @@ jobs:
           ARGS="--slot pm"
           if [ "${{ inputs.public }}" != "false" ]; then ARGS="$ARGS --public"; fi
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
-          python3 -m mahanavi.scripts.post_tech_short $ARGS
+          python3 -m mahanavi.scripts.post_tech_short $ARGS ${HOOK:+--hook "$HOOK"}
 
       - name: Push state to Drive
         if: always() && steps.gate.outputs.post == 'true'

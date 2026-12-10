@@ -682,6 +682,19 @@ card("Infrastructure as Code in one idea",
      cmd=["servers and networks in files", "review them in pull requests", "rebuild on demand"])
 
 
+card("Monorepo with many apps: build only what changed",
+     [N("c", "Commit", L, 800, st={0: ("B", "one push"), 1: ("B", "touches api"), 2: ("B", "touches api")}),
+      N("r", "Monorepo", M, 800, st={0: ("B", "apps/ + libs/"), 1: ("G", "path filter", "spin"), 2: ("G", "own CI")}),
+      N("w", "web", R, 630, w=200, h=100, st={0: ("B", "idle"), 1: ("B", "unchanged"), 2: ("B", "untouched")}),
+      N("a", "api", R, 800, w=200, h=100, st={0: ("B", "idle"), 1: ("A", "changed", "spin"), 2: ("G", "deployed", "tick")}),
+      N("k", "worker", R, 970, w=200, h=100, st={0: ("B", "idle"), 1: ("B", "unchanged"), 2: ("B", "untouched")}),
+      N("l", "shared lib", M, 970, w=230, st={2: ("A", "rebuilds users")})],
+     [E("c", "r", {0: "B", 1: "G", 2: "G"}),
+      E("r", "w", {0: "B"}), E("r", "a", {0: "B", 1: "A", 2: "G"}), E("r", "k", {0: "B"}),
+      E("l", "a", {2: "A"})],
+     cmd=["one repo, many apps", "paths: apps/api/**", "shared code triggers its users"])
+
+
 def _spread_rows() -> None:
     """A main row at y=800 plus a second row at y=940 leaves no room for the badges; lift the main row to 680 in those scenes."""
     for spec in SPECS.values():
