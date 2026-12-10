@@ -295,7 +295,7 @@ def render_diagram(day, out: Path, music: Path | None = None, still: Path | None
     with tempfile.TemporaryDirectory() as td:
         wav = music or tech_music.make(Path(td) / "tech.wav", secs, seamless=True)
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-               "-i", str(wav), "-filter_complex", "[1:a]volume=0.8[a]", "-map", "0:v", "-map", "[a]",
+               "-i", str(wav), "-filter_complex", "[1:a]volume=0.3[a]", "-map", "0:v", "-map", "[a]",
                "-t", str(secs), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                "-movflags", "+faststart", str(out)]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
