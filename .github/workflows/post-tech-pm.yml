@@ -33,6 +33,9 @@ permissions:
 
 jobs:
   post-tech-pm:
+    # PAUSED 2026-12-10 at the owner's request: Reddy Linux now posts long videos (up to 8 min), no Shorts.
+    # To resume the Shorts, delete the next line.
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
