@@ -1,0 +1,15 @@
+{
+  "style": "list",
+  "category": "Terraform",
+  "hook": "HCP Terraform is suspended. Is your Terraform setup safe?",
+  "code": [],
+  "points": [
+    "Review activity logs for anything suspicious",
+    "Check them against HashiCorp's listed indicators",
+    "Pin providers with the dependency lock file",
+    "Download only from official channels",
+    "Pause automatic Terraform and provider upgrades",
+    "Follow HashiCorp's bulletin for new guidance"
+  ],
+  "take": ""
+}
