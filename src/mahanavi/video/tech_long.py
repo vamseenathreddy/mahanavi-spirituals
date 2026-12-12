@@ -152,6 +152,10 @@ def render(key: str, out: Path, still: Path | None = None, still_t: float = 30.0
         raise SystemExit(f"video would be {total:.0f}s, limit {MAX_S}s")
     base = _base(acc)
     n_ch = len(g["chapters"])
+    from mahanavi.video import subscribe_cta as CTA
+
+    mid_cta = min((s["t0"] for s in segs if s["kind"] == "step"), key=lambda a: abs(a - total * 0.45)) + 7.0
+    end_cta = segs[-1]["t0"] + 6.5
     ch_total = [sum(s["t1"] - s["t0"] for s in segs if s["kind"] == "step" and s["ci"] == i) for i in range(n_ch)]
     cache: dict = {"key": None, "frames": {}}
 
@@ -183,6 +187,10 @@ def render(key: str, out: Path, still: Path | None = None, still_t: float = 30.0
             _outro(d, g, acc, u)
         else:
             _step(img, d, g, acc, seg, u, diagram, t, segs, ch_total)
+        from mahanavi.video import subscribe_cta as CTA   # imported here: subscribe_cta uses this module's fonts
+
+        CTA.draw(img, 730, 470, t - mid_cta)
+        CTA.draw(img, 74, 570, t - end_cta, hold=True)
         return np.asarray(img.convert("RGB"))
 
     if still:
@@ -192,8 +200,9 @@ def render(key: str, out: Path, still: Path | None = None, still_t: float = 30.0
     secs = int(np.ceil(total))
     with tempfile.TemporaryDirectory() as td:
         wav = music or tech_music.make(Path(td) / "tech.wav", secs + 1)
-        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
-               "-filter_complex", "[1:a]volume=0.25,afade=t=in:st=0:d=1.5[a]", "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
+        sfx = CTA.sounds(Path(td) / "sfx.wav", total, [mid_cta, end_cta])
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-i", str(sfx),
+               "-filter_complex", "[1:a]volume=0.25,afade=t=in:st=0:d=1.5[m];[m][2:a]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         for f in range(int(total * FPS)):
@@ -245,13 +254,7 @@ def _outro(d, g, acc, u):
         _text_a(img, (74, 190 + i * 58), a_, font(BOLD, 30), acc, a)
         _text_a(img, (420, 192 + i * 58), b_, font(MED, 28), SOFT, a)
     _text_a(img, (74, 500), g["ask"], font(MED, 28), WHITE, _fade(u, 4.5))
-    a = _fade(u, 6.5)
-    if a > 0:
-        lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        _subscribe(ImageDraw.Draw(lay), 74, 590, 36)
-        lay.putalpha(lay.getchannel("A").point(lambda v: int(v * a)))
-        img.alpha_composite(lay)
-    _text_a(img, (74, 664), "Turn on the bell and like the video if it saved you time.", font(MED, 24), SOFT, _fade(u, 7.2))
+    _text_a(img, (74, 684), "Turn on the bell and like the video if it saved you time.", font(MED, 24), SOFT, _fade(u, 7.2))
 
 
 def _color_line(s: str):

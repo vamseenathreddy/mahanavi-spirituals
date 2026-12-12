@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageStat
 
+from mahanavi.video import subscribe_cta as CTA
 from mahanavi.video import tech_long as T
 from mahanavi.video import tech_music
 
@@ -81,6 +82,16 @@ def chapters(g: dict) -> list[tuple[float, str]]:
         t += slide_seconds(s)
     out.append((t, "Recap"))
     return out
+
+
+def reminders(g: dict) -> list[float]:
+    """When the animated subscribe reminder starts: at a slide near the middle, and on the recap."""
+    t, starts = INTRO_S, []
+    for s in g["slides"]:
+        starts.append(t)
+        t += slide_seconds(s)
+    mid = min(starts, key=lambda a: abs(a - t * 0.45))
+    return [mid + 7.0, t + 5.0]
 
 
 def shot_path(shots: Path, i: int) -> Path:
@@ -175,6 +186,7 @@ def render(g: dict, shots: Path, out: Path, stills: Path | None = None) -> Path:
     base = Image.fromarray(T._base(acc))
     slides = g["slides"]
     total = total_seconds(g)
+    mid_cta, end_cta = reminders(g)
     spans, t = [], INTRO_S
     for s in slides:
         spans.append((t, t + slide_seconds(s)))
@@ -195,8 +207,7 @@ def render(g: dict, shots: Path, out: Path, stills: Path | None = None) -> Path:
             for i, line in enumerate(g["recap"]):
                 d.text((74, 180 + i * 52), f"{i + 1}.  {line}", font=T.font(T.MED, 30), fill=T.SOFT)
             for k, ln in enumerate(T.wrap(d, g["ask"], T.font(T.BOLD, 28), W - 150)):
-                d.text((74, 520 + k * 40), ln, font=T.font(T.BOLD, 28), fill=acc)
-            T._subscribe(d, 74, 620, 32)
+                d.text((74, 492 + k * 40), ln, font=T.font(T.BOLD, 28), fill=acc)
         else:
             i = next(n for n, (a, b) in enumerate(spans) if t < b)
             s, v, u = slides[i], slides[i]["visual"], t - spans[i][0]
@@ -219,20 +230,25 @@ def render(g: dict, shots: Path, out: Path, stills: Path | None = None) -> Path:
                 else:
                     {"net": _net, "flow": _flow, "code": _code}[v["type"]](d, v, acc, u)
         _bottom(d, acc, t / total)
-        return img
+        img = img.convert("RGBA")
+        CTA.draw(img, 40, 560, t - mid_cta)
+        CTA.draw(img, 40, 580, t - end_cta, hold=True)
+        return img.convert("RGB")
 
     if stills:
         stills.mkdir(parents=True, exist_ok=True)
         frame_at(INTRO_S - 1).save(stills / "00_intro.jpg")
         for i, (a, b) in enumerate(spans):
             frame_at(b - 1).save(stills / f"{i + 1:02d}.jpg", quality=80)
+        frame_at(mid_cta + CTA.CLICK_BELL + 0.2).save(stills / "97_reminder.jpg")
         frame_at(total - 1).save(stills / "99_recap.jpg")
         return stills
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         wav = tech_music.make(Path(td) / "tech.wav", int(np.ceil(total)) + 1)
-        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
-               "-filter_complex", "[1:a]volume=0.25,afade=t=in:st=0:d=1.5[a]", "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
+        sfx = CTA.sounds(Path(td) / "sfx.wav", total, [mid_cta, end_cta])
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-i", str(sfx),
+               "-filter_complex", "[1:a]volume=0.25,afade=t=in:st=0:d=1.5[m];[m][2:a]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                "-movflags", "+faststart", str(out)]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
