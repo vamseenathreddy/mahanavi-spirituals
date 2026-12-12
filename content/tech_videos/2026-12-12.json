@@ -1,0 +1,302 @@
+{
+ "title": "How a Neural Network Actually Learns, Step by Step (With Live Demos)",
+ "headline": [
+  "How does a",
+  "neural network",
+  "really learn?"
+ ],
+ "sub": "One neuron, one mistake, one correction. Then watch it happen live.",
+ "accent": [
+  150,
+  110,
+  255
+ ],
+ "category": "LLM",
+ "ask": "Which part was new to you? Comment it, and say what should be explained next.",
+ "tags": [
+  "neural network",
+  "how neural networks work",
+  "deep learning",
+  "backpropagation",
+  "gradient descent",
+  "machine learning",
+  "ai explained",
+  "llm",
+  "transformers",
+  "tensorflow playground",
+  "reddy linux",
+  "technology explained"
+ ],
+ "recap": [
+  "A neuron multiplies, adds, then filters",
+  "The knobs are called weights and biases",
+  "Loss measures how wrong the guess is",
+  "Backpropagation finds which knob to turn",
+  "Gradient descent turns it a little, again and again",
+  "Nobody writes the rules. They are learned."
+ ],
+ "slides": [
+  {
+   "heading": "Nobody types the rules in",
+   "points": [
+    "Normal code: a person writes if this, then that.",
+    "A neural network is given examples and answers instead.",
+    "It adjusts numbers until its guesses match the answers."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Examples + answers",
+     "Guess",
+     "Measure the mistake",
+     "Adjust the numbers"
+    ]
+   },
+   "chapter": "The big idea"
+  },
+  {
+   "heading": "It is layers of tiny calculators",
+   "points": [
+    "Each circle is a neuron. It holds one number.",
+    "Numbers flow from the input layer to the output layer.",
+    "The layers in between are called hidden layers."
+   ],
+   "visual": {
+    "type": "net",
+    "layers": [
+     5,
+     7,
+     7,
+     3
+    ]
+   }
+  },
+  {
+   "heading": "What one neuron does",
+   "points": [
+    "Multiply each input by a weight.",
+    "Add them up, then add a bias.",
+    "Negative result? ReLU turns it into zero."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# one neuron, two inputs",
+     "inputs  = 0.5 , 0.8",
+     "weights = 0.9 , -0.4",
+     "bias    = 0.1",
+     "",
+     "sum = 0.5*0.9 + 0.8*(-0.4) + 0.1",
+     "sum = 0.45 - 0.32 + 0.1",
+     "sum = 0.23",
+     "",
+     "# ReLU keeps positives, zeroes negatives",
+     "output = max(0, 0.23) = 0.23"
+    ]
+   },
+   "chapter": "Inside one neuron"
+  },
+  {
+   "heading": "A small network has many knobs",
+   "points": [
+    "Reading a 28 x 28 digit image needs 784 inputs.",
+    "Two hidden layers of 16 and 10 outputs give 13,002 knobs.",
+    "Training means finding good values for all of them."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# layers: 784 -> 16 -> 16 -> 10",
+     "",
+     "weights",
+     "  784 x 16 = 12544",
+     "   16 x 16 =   256",
+     "   16 x 10 =   160",
+     "biases",
+     "  16 + 16 + 10 = 42",
+     "",
+     "total = 13002"
+    ]
+   }
+  },
+  {
+   "heading": "Step 1: make a guess",
+   "points": [
+    "At the start the weights are random.",
+    "So the first answers are mostly nonsense.",
+    "This left to right pass is called the forward pass."
+   ],
+   "visual": {
+    "type": "net",
+    "layers": [
+     5,
+     7,
+     7,
+     3
+    ]
+   },
+   "chapter": "How it learns"
+  },
+  {
+   "heading": "Step 2: measure how wrong it is",
+   "points": [
+    "The loss is one number for the size of the mistake.",
+    "Big mistake, big loss. Perfect answer, zero loss.",
+    "Here we square the difference."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# smallest possible network: guess = w * x",
+     "x = 2",
+     "target = 4",
+     "w = 1",
+     "",
+     "guess = 1 * 2 = 2",
+     "loss  = (2 - 4) ** 2 = 4"
+    ]
+   }
+  },
+  {
+   "heading": "Step 3: find which way to turn",
+   "points": [
+    "The gradient says how the loss changes if a weight changes.",
+    "Backpropagation computes it for every weight.",
+    "It works backwards, from the output to the input."
+   ],
+   "visual": {
+    "type": "net",
+    "layers": [
+     5,
+     7,
+     7,
+     3
+    ],
+    "backward": true
+   }
+  },
+  {
+   "heading": "Step 4: turn the knob a little",
+   "points": [
+    "Move the weight against the gradient.",
+    "The step size is called the learning rate.",
+    "One update here cuts the loss from 4 to 1.44."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "gradient = 2 * (guess - target) * x",
+     "         = 2 * (2 - 4) * 2 = -8",
+     "",
+     "learning_rate = 0.05",
+     "w = 1 - 0.05 * (-8) = 1.4",
+     "",
+     "guess = 1.4 * 2 = 2.8",
+     "loss  = (2.8 - 4) ** 2 = 1.44",
+     "",
+     "# repeat: the guess keeps moving toward 4"
+    ]
+   }
+  },
+  {
+   "heading": "Watch it learn live",
+   "points": [
+    "This is TensorFlow Playground. It runs in your browser.",
+    "Blue and orange dots are the two classes to separate.",
+    "Press play and the background reshapes itself."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://playground.tensorflow.org/",
+    "wait": 6,
+    "click": "#play-pause-button"
+   },
+   "chapter": "See it happen"
+  },
+  {
+   "heading": "Harder shapes need more",
+   "points": [
+    "Try the spiral dataset in the Playground.",
+    "One small layer struggles with it.",
+    "Add layers, neurons and inputs, then compare."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://playground.tensorflow.org/#dataset=spiral&networkShape=8,8,6&learningRate=0.03&activation=tanh",
+    "wait": 6,
+    "click": "#play-pause-button"
+   }
+  },
+  {
+   "heading": "See inside an image network",
+   "points": [
+    "CNN Explainer shows each layer of an image model.",
+    "Early layers react to simple patterns like edges.",
+    "Later layers combine them into bigger shapes."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://poloclub.github.io/cnn-explainer/",
+    "wait": 15
+   }
+  },
+  {
+   "heading": "Chatbots use the same training idea",
+   "points": [
+    "A large language model guesses the next token.",
+    "The mistake is measured and the weights are adjusted.",
+    "This 3D page walks through a small model, step by step."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://bbycroft.net/llm",
+    "wait": 20
+   },
+   "chapter": "From this to chatbots"
+  },
+  {
+   "heading": "Attention: which words matter",
+   "points": [
+    "The Transformer design was published in 2017.",
+    "Attention lets each word weigh the other words.",
+    "Transformer Explainer lets you type and watch it."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://poloclub.github.io/transformer-explainer/",
+    "wait": 30
+   }
+  },
+  {
+   "heading": "The part that surprises people",
+   "points": [
+    "Training gives numbers, not readable rules.",
+    "One neuron can react to several unrelated things.",
+    "Explaining why a model answered is still active research."
+   ],
+   "visual": {
+    "type": "net",
+    "layers": [
+     5,
+     7,
+     7,
+     3
+    ]
+   },
+   "chapter": "What is still unsolved"
+  },
+  {
+   "heading": "A tiny change can fool it",
+   "points": [
+    "Researchers added small, crafted noise to a picture.",
+    "The image model then gave a confident wrong answer.",
+    "These are called adversarial examples."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Adversarial_machine_learning",
+    "wait": 4
+   }
+  }
+ ]
+}

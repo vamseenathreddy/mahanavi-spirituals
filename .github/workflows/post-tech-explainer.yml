@@ -1,0 +1,114 @@
+name: Reddy Linux | Daily Explainer Video
+
+# Posts the explainer video described in content/tech_videos/YYYY-MM-DD.json. Run by hand, or by pushing that file to main.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date of the content/tech_videos file"
+        required: true
+      public:
+        description: "Upload as public. Uncheck for an unlisted test run."
+        required: false
+        type: boolean
+        default: true
+      preview:
+        description: "Upload nothing: push one frame per slide to the video-preview branch."
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: post-tech-long
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  post-tech-explainer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Find the video file
+        id: pick
+        env:
+          DATE: ${{ inputs.date }}
+        run: |
+          if [ -z "$DATE" ]; then DATE=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'content/tech_videos/*.json' | tail -1 | xargs -r basename -s .json); fi
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+
+      - name: Install ffmpeg, fonts and Python dependencies
+        if: steps.pick.outputs.date != ''
+        run: |
+          bash scripts/ci/apt_install.sh ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt playwright google-auth google-api-python-client
+          pip install -e .
+          python -m playwright install --with-deps chromium
+
+      - name: Restore persistent state from Google Drive
+        if: steps.pick.outputs.date != ''
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+
+      - name: Screenshot the websites
+        if: steps.pick.outputs.date != ''
+        env:
+          DATE: ${{ steps.pick.outputs.date }}
+        run: python scripts/ci/capture_shots.py "content/tech_videos/$DATE.json" data/generated/shots
+
+      - name: Build and upload
+        if: steps.pick.outputs.date != ''
+        env:
+          DATE: ${{ steps.pick.outputs.date }}
+          STATE_FILE: data/tech_state.json
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token_reddy_linux.json
+        run: |
+          ARGS="--date $DATE"
+          if [ "${{ inputs.preview }}" = "true" ]; then ARGS="$ARGS --stills data/generated/preview"
+          elif [ "${{ inputs.public }}" != "false" ]; then ARGS="$ARGS --public"; fi
+          python -m mahanavi.scripts.post_explainer $ARGS
+
+      - name: Publish preview frames
+        if: inputs.preview
+        run: |
+          cp -r data/generated/preview /tmp/preview
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout -q --orphan video-preview
+          git rm -rfq . && mkdir preview && cp /tmp/preview/* preview/ && git add preview
+          git commit -qm "Preview frames"
+          git push -f origin video-preview
+
+      - name: Push state to Drive
+        if: always() && steps.pick.outputs.date != '' && !inputs.preview
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/ci/notify_failure.py "Reddy Linux | Daily Explainer Video"
