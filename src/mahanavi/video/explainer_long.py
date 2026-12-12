@@ -104,7 +104,7 @@ def _shot(img, d, v, path, acc, u, dur):
     with Image.open(path) as src:
         src = src.convert("RGB")
         k = min(1.0, u / dur)
-        zoom = 1.0 + 0.22 * (0.5 - 0.5 * math.cos(math.pi * k))
+        zoom = 1.0 + 0.12 * (0.5 - 0.5 * math.cos(math.pi * k))
         cw = src.width / zoom
         ch = cw * bh / bw
         if ch > src.height:

@@ -2,6 +2,9 @@ name: Reddy Linux | Daily Explainer Video
 
 # Posts the explainer video described in content/tech_videos/YYYY-MM-DD.json. Run by hand, or by pushing that file to main.
 on:
+  push:
+    branches: [main]
+    paths: ['content/tech_videos/*.json']
   workflow_dispatch:
     inputs:
       date:
@@ -88,7 +91,7 @@ jobs:
           python -m mahanavi.scripts.post_explainer $ARGS
 
       - name: Publish preview frames
-        if: inputs.preview
+        if: ${{ inputs.preview }}
         run: |
           cp -r data/generated/preview /tmp/preview
           git config user.name github-actions
