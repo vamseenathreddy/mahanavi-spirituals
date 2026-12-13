@@ -1,0 +1,269 @@
+{
+ "title": "Leap Second Abolished: Why One Extra Second Broke Websites",
+ "headline": [
+  "One extra second",
+  "broke the internet.",
+  "Now it is ending."
+ ],
+ "sub": "In October 2026 the world voted to change how clocks work. Here is why.",
+ "accent": [
+  0,
+  170,
+  160
+ ],
+ "category": "Internet",
+ "ask": "Did you know some minutes had 61 seconds? Comment yes or no, and your next topic.",
+ "tags": [
+  "leap second",
+  "leap second abolished",
+  "UTC",
+  "atomic clock",
+  "unix time",
+  "earth rotation",
+  "negative leap second",
+  "how computers keep time",
+  "NTP",
+  "CGPM 2026",
+  "reddy linux",
+  "technology explained"
+ ],
+ "recap": [
+  "Atomic clocks and the spinning Earth do not quite agree",
+  "27 leap seconds were added from 1972 to 2016",
+  "Software often handled the extra second badly",
+  "The CGPM voted to stop on 15 October 2026",
+  "From 20 May 2027 the gap may grow up to one hour"
+ ],
+ "slides": [
+  {
+   "heading": "Some minutes had 61 seconds",
+   "points": [
+    "Official world time has sometimes shown 23:59:60.",
+    "This extra step is called a leap second.",
+    "On 15 October 2026 the world voted to stop adding them."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# 31 December 2016, UTC",
+     "",
+     "23:59:58",
+     "23:59:59",
+     "23:59:60   <- the leap second",
+     "00:00:00"
+    ]
+   },
+   "chapter": "The strange second"
+  },
+  {
+   "heading": "Your phone follows atomic clocks",
+   "points": [
+    "World time is called UTC.",
+    "Its seconds are counted by atomic clocks, not by the Sun.",
+    "This official US page shows the time live."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.time.gov/",
+    "wait": 8
+   },
+   "chapter": "Two kinds of time"
+  },
+  {
+   "heading": "The Earth is a second clock",
+   "points": [
+    "A day is also one turn of the Earth.",
+    "Astronomers call this Earth based time UT1.",
+    "The turning is not perfectly steady."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/DUT1",
+    "wait": 4
+   }
+  },
+  {
+   "heading": "The old rule: stay within 0.9 seconds",
+   "points": [
+    "UTC was never allowed to drift more than 0.9 s from UT1.",
+    "When the gap grew, one second was added.",
+    "From 1972 to 2016 this happened 27 times."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Leap_second",
+    "wait": 4
+   }
+  },
+  {
+   "heading": "Atomic time is now 37 seconds ahead",
+   "points": [
+    "TAI is atomic time with no leap seconds at all.",
+    "UTC is now exactly 37 seconds behind TAI.",
+    "GPS uses its own time, 18 seconds ahead of UTC."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# the offsets today",
+     "",
+     "TAI - UTC      = 37 seconds",
+     "TAI - GPS time = 19 seconds",
+     "GPS time - UTC = 18 seconds",
+     "",
+     "last leap second: 31 December 2016"
+    ]
+   }
+  },
+  {
+   "heading": "Computers count days of 86,400 seconds",
+   "points": [
+    "Unix time is how most servers count time.",
+    "It pretends every day has exactly 86,400 seconds.",
+    "So there is no number for the leap second."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Unix_time",
+    "wait": 4
+   },
+   "chapter": "Why software breaks"
+  },
+  {
+   "heading": "The same number, twice",
+   "points": [
+    "At a leap second the Unix counter repeats a value.",
+    "One number then means two different moments.",
+    "Software that expects time to only move forward gets confused."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# end of 2016",
+     "",
+     "UTC                 Unix time",
+     "23:59:59            1483228799",
+     "23:59:60            1483228800",
+     "00:00:00            1483228800",
+     "",
+     "# 1483228800 is ambiguous"
+    ]
+   }
+  },
+  {
+   "heading": "2012: big websites went down",
+   "points": [
+    "The 2012 leap second hit a bug in Linux systems.",
+    "Sites including Reddit and LinkedIn had outages.",
+    "Qantas flights in Australia were delayed."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Extra second",
+     "Linux bug",
+     "Servers overload",
+     "Sites and check-in fail"
+    ]
+   }
+  },
+  {
+   "heading": "2017: time went backwards",
+   "points": [
+    "Cloudflare's DNS software subtracted two clock readings.",
+    "During the leap second the result came out negative.",
+    "Some website lookups failed until it was fixed."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# the hidden assumption",
+     "",
+     "start = now()",
+     "... do some work ...",
+     "elapsed = now() - start",
+     "",
+     "# assumed: elapsed >= 0",
+     "# during the leap second: elapsed < 0",
+     "",
+     "# lesson: measure durations with a",
+     "# monotonic clock, not the wall clock"
+    ]
+   }
+  },
+  {
+   "heading": "The workaround: smear it",
+   "points": [
+    "Some cloud companies never show 23:59:60.",
+    "They slow their clocks slightly over many hours.",
+    "The schemes differ, so clocks can disagree meanwhile."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Leap_second",
+    "wait": 4,
+    "scroll": 5200
+   },
+   "chapter": "The workaround"
+  },
+  {
+   "heading": "Then the Earth sped up",
+   "points": [
+    "In 2020 Earth had its 28 shortest days since 1960.",
+    "29 June 2022 ended 1.59 milliseconds early.",
+    "That raised the chance of removing a second, never done before."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Day_length_fluctuations",
+    "wait": 4
+   },
+   "chapter": "The surprise"
+  },
+  {
+   "heading": "The vote in Versailles",
+   "points": [
+    "The General Conference on Weights and Measures decided it.",
+    "The allowed gap grows from 0.9 seconds to 3600 seconds.",
+    "The new rule starts on 20 May 2027."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/General_Conference_on_Weights_and_Measures",
+    "wait": 4
+   },
+   "chapter": "What was decided"
+  },
+  {
+   "heading": "So will noon drift away?",
+   "points": [
+    "Slowly, clock time and Earth time may move apart.",
+    "The rule is meant to keep UTC continuous for centuries.",
+    "A one hour difference is something we already live with."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "No more leap seconds",
+     "Small gap builds up",
+     "Centuries pass",
+     "Fix decided later"
+    ]
+   }
+  },
+  {
+   "heading": "What this means for your code",
+   "points": [
+    "Use a monotonic clock to measure how long things take.",
+    "Use UTC timestamps, and keep time synced with NTP.",
+    "Do not assume every clock handled old leap seconds the same."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Network_Time_Protocol",
+    "wait": 4
+   },
+   "chapter": "What you can do"
+  }
+ ]
+}
