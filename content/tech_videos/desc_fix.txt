@@ -1,0 +1,20 @@
+This video explains what a leap second is, in simple words.
+
+The Earth does not spin at a perfectly steady speed, while atomic clocks do. To keep the two close, one extra second was sometimes added to the world's official time. Some computer systems had problems because of it. In October 2026 it was decided to stop adding leap seconds from 20 May 2027.
+
+Chapters:
+0:00 Intro
+0:11 The strange second
+0:30 Two kinds of time
+1:49 Why software breaks
+3:03 The workaround
+3:20 The surprise
+3:40 What was decided
+4:20 What you can do
+4:42 Recap
+
+Websites shown (all rights with their owners): time.gov, nist.gov, man7.org, pkg.go.dev, lilting.ch, docs.python.org
+
+Question for you: had you heard of the leap second before?
+
+#LeapSecond #Technology #Explained
