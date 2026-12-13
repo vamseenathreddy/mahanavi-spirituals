@@ -79,7 +79,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/DUT1",
-    "wait": 4
+    "wait": 4,
+    "scroll": 420
    }
   },
   {
@@ -92,7 +93,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/Leap_second",
-    "wait": 4
+    "wait": 4,
+    "scroll": 420
    }
   },
   {
@@ -125,7 +127,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/Unix_time",
-    "wait": 4
+    "wait": 4,
+    "scroll": 420
    },
    "chapter": "Why software breaks"
   },
@@ -216,7 +219,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/Day_length_fluctuations",
-    "wait": 4
+    "wait": 4,
+    "scroll": 420
    },
    "chapter": "The surprise"
   },
@@ -230,7 +234,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/General_Conference_on_Weights_and_Measures",
-    "wait": 4
+    "wait": 4,
+    "scroll": 420
    },
    "chapter": "What was decided"
   },
@@ -261,7 +266,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/Network_Time_Protocol",
-    "wait": 4
+    "wait": 4,
+    "scroll": 420
    },
    "chapter": "What you can do"
   }
