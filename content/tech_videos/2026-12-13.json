@@ -77,10 +77,13 @@
     "The turning is not perfectly steady."
    ],
    "visual": {
-    "type": "shot",
-    "url": "https://en.wikipedia.org/wiki/DUT1",
-    "wait": 4,
-    "scroll": 420
+    "type": "flow",
+    "steps": [
+     "Earth turns once",
+     "That gives UT1",
+     "Atomic clocks give UTC",
+     "The two slowly differ"
+    ]
    }
   },
   {
@@ -92,9 +95,8 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://en.wikipedia.org/wiki/Leap_second",
-    "wait": 4,
-    "scroll": 420
+    "url": "https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs",
+    "wait": 6
    }
   },
   {
@@ -126,9 +128,8 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://en.wikipedia.org/wiki/Unix_time",
-    "wait": 4,
-    "scroll": 420
+    "url": "https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html#tag_04_16",
+    "wait": 4
    },
    "chapter": "Why software breaks"
   },
@@ -178,20 +179,9 @@
     "Some website lookups failed until it was fixed."
    ],
    "visual": {
-    "type": "code",
-    "lines": [
-     "# the hidden assumption",
-     "",
-     "start = now()",
-     "... do some work ...",
-     "elapsed = now() - start",
-     "",
-     "# assumed: elapsed >= 0",
-     "# during the leap second: elapsed < 0",
-     "",
-     "# lesson: measure durations with a",
-     "# monotonic clock, not the wall clock"
-    ]
+    "type": "shot",
+    "url": "https://pkg.go.dev/time#hdr-Monotonic_Clocks",
+    "wait": 6
    }
   },
   {
@@ -202,10 +192,13 @@
     "The schemes differ, so clocks can disagree meanwhile."
    ],
    "visual": {
-    "type": "shot",
-    "url": "https://en.wikipedia.org/wiki/Leap_second",
-    "wait": 4,
-    "scroll": 5200
+    "type": "flow",
+    "steps": [
+     "Leap second is due",
+     "Stretch each second a little",
+     "Spread it over hours",
+     "Never show 23:59:60"
+    ]
    },
    "chapter": "The workaround"
   },
@@ -217,10 +210,20 @@
     "That raised the chance of removing a second, never done before."
    ],
    "visual": {
-    "type": "shot",
-    "url": "https://en.wikipedia.org/wiki/Day_length_fluctuations",
-    "wait": 4,
-    "scroll": 420
+    "type": "code",
+    "lines": [
+     "# length of one day",
+     "",
+     "normal day    = 86,400 seconds",
+     "29 June 2022  = 1.59 ms shorter",
+     "",
+     "a faster Earth could have needed",
+     "a NEGATIVE leap second:",
+     "",
+     "23:59:58 -> 00:00:00",
+     "",
+     "# never done before"
+    ]
    },
    "chapter": "The surprise"
   },
@@ -233,9 +236,8 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://en.wikipedia.org/wiki/General_Conference_on_Weights_and_Measures",
-    "wait": 4,
-    "scroll": 420
+    "url": "https://lilting.ch/en/articles/leap-second-abolition-adopted-cgpm",
+    "wait": 6
    },
    "chapter": "What was decided"
   },
@@ -265,9 +267,8 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://en.wikipedia.org/wiki/Network_Time_Protocol",
-    "wait": 4,
-    "scroll": 420
+    "url": "https://docs.python.org/3/library/time.html#time.monotonic",
+    "wait": 4
    },
    "chapter": "What you can do"
   }
