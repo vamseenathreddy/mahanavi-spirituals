@@ -13,10 +13,11 @@ _TOPICS = {
     "default": "రేపటి వీడియో కోసం",
 }
 _BELL = "ఆల్ నోటిఫికేషన్స్ బెల్ ఐకాన్ నొక్కండి"
+_SECOND = {"muhurtam": "నోటిఫికేషన్ ఆల్ ఆన్ చేయండి"}
 
 
 def lines_for(topic: str = "default") -> tuple[str, str]:
-    return (f"{_TOPICS.get(topic, _TOPICS['default'])} సబ్‌స్క్రైబ్ చేసి", _BELL)
+    return (f"{_TOPICS.get(topic, _TOPICS['default'])} సబ్‌స్క్రైబ్ చేసి", _SECOND.get(topic, _BELL))
 
 
 OPINION_LINES = lines_for("muhurtam")

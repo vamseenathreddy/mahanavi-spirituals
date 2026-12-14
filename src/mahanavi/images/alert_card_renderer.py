@@ -266,7 +266,7 @@ class AlertCardRenderer:
                 footer_bottom = min(footer_bottom + comment_h + footer_line_gap, int(height * 0.75))  # 2026-10-21: was 0.84; Super Thanks button overlapped the subscribe line
             # Fixed engagement line at the very bottom of the footer block (2026-10-08 request).
             # 2026-11-14: subscribe + bell/opinion lines removed (empty text -> zero height) so the main text can be bigger.
-            has_op = bool(OPINION_LINES) and has_sub
+            has_op = bool(OPINION_LINES)   # 2026-12-14 (owner): the subscribe + notifications reminder is back on every muhurta Short
             if has_op:
                 opinion_font = self._fit_font_to_width(
                     draw, max(OPINION_LINES, key=len), max_width=content_width, start_size=int(width * OPINION_SIZE_FRAC), weight="Bold",
