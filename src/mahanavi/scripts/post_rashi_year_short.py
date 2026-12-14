@@ -22,6 +22,7 @@ from mahanavi.publishers.youtube_shorts_uploader import YouTubeShortsUploader
 from mahanavi.video import rashi_year_short as rys
 
 SERIES_START = date(2026, 12, 14)          # Mesha goes out on this day, then one rashi a day
+SERIES_DAYS = 12                            # owner 2026-12-14: one pass through the 12 rashis, then stop
 SERIES = "2027 రాశి ఫలితాలు | 2027 Rasi Phalalu"
 
 
@@ -70,6 +71,9 @@ def main() -> int:
     a = ap.parse_args()
     settings = get_settings()
     today = date.fromisoformat(a.date) if a.date else datetime.now(ZoneInfo(settings.timezone)).date()
+    if a.rashi is None and not 0 <= (today - SERIES_START).days < SERIES_DAYS:
+        print("SKIP: outside the 12-day series window.")
+        return 0
     rashi = a.rashi if a.rashi is not None else rashi_for(today)
     seo = build_seo(rashi)
     print(f"Rashi {rashi}: {seo.title}")
