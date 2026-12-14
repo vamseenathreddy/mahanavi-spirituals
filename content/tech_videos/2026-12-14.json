@@ -1,0 +1,289 @@
+{
+ "title": "Voyager 1 Is One Light-Day Away: How NASA Still Fixes Its 1977 Computer",
+ "headline": [
+  "One full day away.",
+  "A 1977 computer.",
+  "NASA still fixes it."
+ ],
+ "sub": "Voyager 1 went silent in November 2026. Here is how it came back.",
+ "accent": [
+  235,
+  140,
+  40
+ ],
+ "category": "Space",
+ "ask": "Would you dare to update code with a two day wait for the reply? Comment yes or no.",
+ "tags": [
+  "voyager 1",
+  "voyager 1 light day",
+  "voyager 1 2026",
+  "nasa voyager",
+  "voyager 1 computer",
+  "how nasa talks to voyager",
+  "deep space network",
+  "interstellar space",
+  "old computers",
+  "space technology",
+  "reddy linux",
+  "technology explained"
+ ],
+ "recap": [
+  "Voyager 1 passed one light-day on 18 November 2026",
+  "Its computers have about 69.63 KB of memory each",
+  "In 2024 NASA moved code around a dead memory chip",
+  "In December 2026 a reset brought engineering data back",
+  "Only two science instruments are still switched on"
+ ],
+ "slides": [
+  {
+   "heading": "A message takes one whole day",
+   "points": [
+    "Voyager 1 is now one light-day away from Earth.",
+    "A radio signal needs 24 hours to reach it, moving at light speed.",
+    "A question and its answer take two full days."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Earth sends a command",
+     "24 hours of travel",
+     "Voyager 1 receives it",
+     "24 hours back"
+    ]
+   },
+   "chapter": "One light-day away"
+  },
+  {
+   "heading": "It happened on 18 November 2026",
+   "points": [
+    "No human made object had ever been this far.",
+    "One light-day is about 16.1 billion miles, or 25.9 billion km."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+    "wait": 8
+   }
+  },
+  {
+   "heading": "Launched in 1977 and still going",
+   "points": [
+    "Voyager 1 left Earth on 5 September 1977.",
+    "It travels at nearly 38,000 miles per hour.",
+    "It entered interstellar space in August 2012."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+    "wait": 8
+   }
+  },
+  {
+   "heading": "Smaller memory than one phone photo",
+   "points": [
+    "IEEE Spectrum reports 69.63 kilobytes of memory per computer.",
+    "The data computer is still programmed in assembly language.",
+    "An 8-track digital tape recorder stores data on board."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# Voyager 1 on-board computing",
+     "",
+     "computers           : 3",
+     "memory in each      : 69.63 KB",
+     "data computer code  : assembly, 16-bit words",
+     "data storage        : 8-track digital tape",
+     "",
+     "# source: IEEE Spectrum, May 2024"
+    ]
+   },
+   "chapter": "A computer from the 1970s"
+  },
+  {
+   "heading": "Slower than an old dial-up modem",
+   "points": [
+    "At Jupiter, Voyager 1 sent 115.2 kilobits every second.",
+    "By 2024, IEEE Spectrum reported just 40 bits per second.",
+    "At that speed, one megabyte needs more than two days."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# data speed from Voyager 1",
+     "",
+     "at Jupiter      115,200 bits/second",
+     "in 2024              40 bits/second",
+     "",
+     "1 megabyte = 8,000,000 bits",
+     "8,000,000 / 40 = 200,000 seconds",
+     "                = about 2.3 days"
+    ]
+   }
+  },
+  {
+   "heading": "2023: one chip broke",
+   "points": [
+    "In November 2023 the probe stopped sending readable data.",
+    "The team traced it to one failed chip in a computer's memory.",
+    "Nobody can go there to replace a chip."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://hackaday.com/2024/04/22/nasas-voyager-1-resumes-sending-engineering-updates-to-earth",
+    "wait": 8
+   },
+   "chapter": "The 2024 rescue"
+  },
+  {
+   "heading": "The fix: move the code elsewhere",
+   "points": [
+    "No single free space was big enough for the affected code.",
+    "Engineers split it into pieces and put them in other places.",
+    "They sent it on 18 April 2024 and heard back on 20 April."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Dead memory chip",
+     "Split the code",
+     "Move each piece",
+     "Wait two days",
+     "Data returns"
+    ]
+   }
+  },
+  {
+   "heading": "Watch NASA's antennas live",
+   "points": [
+    "NASA talks to its probes through the Deep Space Network.",
+    "Big dishes sit at three places around the world.",
+    "This public page shows which dish is talking right now."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://eyes.nasa.gov/dsn/dsn.html",
+    "wait": 8
+   },
+   "chapter": "Talking across space"
+  },
+  {
+   "heading": "The power is slowly running out",
+   "points": [
+    "Voyager runs on heat from radioactive material, not sunlight.",
+    "Each probe loses about 4 watts of power every year.",
+    "In April 2026, one more instrument was switched off."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
+    "wait": 8
+   },
+   "chapter": "Running out of power"
+  },
+  {
+   "heading": "The Big Bang power swap",
+   "points": [
+    "In September 2026 three devices were switched off together.",
+    "Three devices that use less power took their place.",
+    "Only two of the ten science instruments are still on."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Turn 3 devices off",
+     "Turn 3 thriftier ones on",
+     "Save some power",
+     "Science lasts longer"
+    ]
+   }
+  },
+  {
+   "heading": "November 2026: the data stopped",
+   "points": [
+    "On 14 November only an empty radio carrier signal arrived.",
+    "It was like a phone call where nobody speaks.",
+    "This was days before the light-day milestone."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Carrier signal arrives",
+     "No science data",
+     "No engineering data",
+     "Something is wrong"
+    ]
+   },
+   "chapter": "The 2026 blackout"
+  },
+  {
+   "heading": "8 December: it spoke again",
+   "points": [
+    "Engineers reset the computer that packages the data.",
+    "They also corrected settings called state vectors.",
+    "Engineering data returned after 24 days."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Data stops on 14 November",
+     "Team studies old records",
+     "Reset the data computer",
+     "Correct the state vectors",
+     "Data returns on 8 December"
+    ]
+   }
+  },
+  {
+   "heading": "The mystery is not fully solved",
+   "points": [
+    "As of 11 December, science data was still switched off.",
+    "Nobody yet knows why those settings went wrong.",
+    "NASA plans to read back the computer's memory to learn more."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# status, reports of 10-11 December 2026",
+     "",
+     "engineering data   : back",
+     "science data       : still off",
+     "root cause         : unknown",
+     "next step          : read full memory",
+     "reply to a command : about 2 days later"
+    ]
+   }
+  },
+  {
+   "heading": "Where is it going?",
+   "points": [
+    "Voyager 1 will not stop, even after its radio goes quiet.",
+    "In about 40,000 years it passes near a star, 1.7 light-years off.",
+    "Its twin, Voyager 2, reaches one light-day in November 2035."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://eyes.nasa.gov/apps/solar-system/#/sc_voyager_1",
+    "wait": 15
+   },
+   "chapter": "The long journey"
+  },
+  {
+   "heading": "What your code can learn from it",
+   "points": [
+    "Keep spare room, and know exactly where every byte lives.",
+    "Make sure a system can be repaired from far away.",
+    "Keep old records: a 1981 case helped solve the 2026 one."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Keep it simple",
+     "Design for remote repair",
+     "Write things down",
+     "Test before sending"
+    ]
+   }
+  }
+ ]
+}
