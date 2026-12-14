@@ -4,8 +4,9 @@ name: Channel A | 2027 Rashi Year Short (daily, one rashi per day)
 # The rashi is picked from the date (post_rashi_year_short.rashi_for) and the script skips if that title is already
 # on the channel, so a re-run on the same day never double-posts. Schedule is best-effort; dispatch also works.
 on:
-  schedule:
-    - cron: "30 12 * * *"
+  # PAUSED 2026-12-14: owner wants to approve the example card first. Re-enable the schedule below after approval.
+  # schedule:
+  #   - cron: "30 12 * * *"
   workflow_dispatch:
     inputs:
       public:
