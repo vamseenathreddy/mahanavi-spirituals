@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Callable
 from zoneinfo import ZoneInfo
 
-from . import common, pick, render
+from . import common, exhausted, pick, render
 from . import state as state_mod
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -86,9 +86,21 @@ def run(ch: ChannelPipeline, argv=None) -> int:
             row, reason = next((r for r in rows if r["id"] == args.row), None), "forced"
         else:
             row, reason = pick.choose_row(rows, date, st["used_ids"], ch.rotation, ch.sensitive_words, ch.warmup_days)
-        if row is None:
-            print("::error::Content bank is empty or the row id is unknown.")
+        if row is None and args.row:
+            print("::error::Unknown content row id.")
             return 1
+        if row is None:  # every row has been used: never repeat, stop cleanly (owner rule)
+            if not args.dry_run:
+                # Mark today done so the other pings of the same window skip, and alert only once.
+                st["posted"][state_mod.slot_key(date.isoformat())] = {"row": "none-left", "video_id": "", "at": now.isoformat(timespec="seconds")}
+                first = not st.get("exhausted_alerted")
+                st["exhausted_alerted"] = True
+                state_mod.save(st)
+                if first:
+                    return exhausted.stop(ch.channel_key, "every row in its content bank has been used")
+            print(f"No new content left for {ch.channel_key}; nothing posted.")
+            return 0
+        st.pop("exhausted_alerted", None)
     print(f"Date {date} | row {row['id']} ({row['category']}) | {reason} | special={special.get('label_primary') if special else '-'}")
 
     out = Path(args.out)

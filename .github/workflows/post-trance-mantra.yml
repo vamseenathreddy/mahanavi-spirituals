@@ -110,6 +110,8 @@ jobs:
           MAHANAVI_TRANCE_MANTRA_PLAYLIST_ID: ${{ secrets.MAHANAVI_TRANCE_MANTRA_PLAYLIST_ID }}
           MAHANAVI_TRANCE_BEATS_BLOGGER_BLOG_ID: ${{ secrets.MAHANAVI_TRANCE_BEATS_BLOGGER_BLOG_ID }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           ARGS=""
           if [ "${{ inputs.public }}" = "true" ]; then

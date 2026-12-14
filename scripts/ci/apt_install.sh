@@ -11,6 +11,8 @@ for pkg in "$@"; do dpkg -s "$pkg" >/dev/null 2>&1 || missing=1; done
 if [ "$missing" -eq 0 ]; then echo "all packages already installed"; exit 0; fi
 for attempt in 1 2 3; do
   if [ "$attempt" -ge 2 ]; then
+    # 2026-12-12: packages.microsoft.com answered 403 and failed "apt-get update" on all attempts. Nothing here needs it.
+    sudo grep -ls "packages.microsoft.com" /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
     for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list; do
       [ -f "$f" ] && sudo sed -i 's#http://azure.archive.ubuntu.com#http://archive.ubuntu.com#g' "$f"
     done

@@ -83,7 +83,21 @@ def hindi(channel: str):
     return fn
 
 
-SERIES = [("Gita verse Shorts", gita), ("Purana Concept Shorts", concepts), ("Temple Secrets", temples),
+def bank(state_key: str, csv_name: str):
+    """Channel C daily series: one row a day from a CSV bank, never repeated."""
+    def fn() -> tuple[int, int]:
+        from channels.engine import common
+        rows = common.load_rows(Path(__file__).resolve().parents[2] / "channels/trance_beats/data" / csv_name)
+        f = DATA / f"{state_key}_state.json"
+        used = json.loads(f.read_text(encoding="utf-8") or "{}").get("used_ids", [])  # unreadable -> "could not read"
+        return len(common.unused_pool(rows, used)), len(rows)
+    return fn
+
+
+SERIES = [("Gita Shloka (Trance Beats)", bank("trance_beats", "gita.csv")),
+          ("Bhagavatam (Trance Beats)", bank("trance_bhagavatam", "bhagavatam.csv")),
+          ("Krishna Mantra (Trance Beats)", bank("trance_mantra", "mantra.csv")),
+          ("Gita verse Shorts", gita), ("Purana Concept Shorts", concepts), ("Temple Secrets", temples),
           ("Hindi Purana Concepts (Mantra Sangam)", hindi("sangam")), ("Hindi Purana Concepts (Trance Beats)", hindi("trance")),
           ("Chanakya Neeti", chanakya), ("Lakshmi 108 Names", lakshmi)]
 

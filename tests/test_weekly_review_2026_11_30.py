@@ -15,7 +15,8 @@ def test_sangam_slots() -> None:
     days = [dt.date(2026, 12, 1) + dt.timedelta(days=i) for i in range(14)]
     assert all(g.is_off("durm", d) for d in days)
     assert sum(not g.is_off("purana", d) for d in days) == 7
-    assert not any(g.is_off(k, d) for k in ("rahu", "shubh") for d in days)
+    assert not any(g.is_off(k, d) for k in ("rahu",) for d in days)
+    assert sum(not g.is_off("shubh", d) for d in days) == 7
 
 
 def test_campaign_titles_fit() -> None:

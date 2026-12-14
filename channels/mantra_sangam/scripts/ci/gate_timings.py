@@ -23,8 +23,10 @@ SLOTS = {  # same windows as Channel A (IST); the day's target minute falls insi
 # 2026-11-30 weekly review: Sangam REACH COLLAPSE for the 3rd week (median 3 views on 39 settled posts, about 44 uploads a week).
 # Hindi Durmuhurat has been among the weakest posts in every weekly report (0 to 9 views), so it stops. The Purana story drops to
 # every other day. To restore, remove "durm" from DISABLED and "purana" from ALTERNATE_DAYS.
+# 2026-12-14 weekly review: REACH COLLAPSE again (median 10 views on 32 settled posts). Shubh Muhurat, which overlaps the Rahu Kaal
+# card and was 3 of the weak timing posts in recent reports, drops to every other day. To restore, remove "shubh" from ALTERNATE_DAYS.
 DISABLED = {"rashi", "durm"}
-ALTERNATE_DAYS = {"purana"}  # posts when the date ordinal is even
+ALTERNATE_DAYS = {"purana", "shubh"}  # posts when the date ordinal is even
 
 START_DATE = dt.date(2026, 10, 10)  # first day of regular posting (Saturday, from 12:05 AM IST)
 
