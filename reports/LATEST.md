@@ -1,61 +1,67 @@
-# Weekly channel review, week ending 2026-12-07
+# Weekly channel review, week ending 2026-12-14
 
 ## Flags
-- Devotional Trance Beats: RECENT REACH COLLAPSE: posts from the last 4 days have a median of 14 views, while older posts did far better
-- Jesus Worship Waves: VIEWS DOWN 46%: 3458 vs 6445 the week before
-- Pulse Boosting: POSTING STALLED: last public upload 4 days ago
+- Divine Mantra Sangam: REACH COLLAPSE: median views of 32 settled posts is 10
+- Divine Mantra Sangam: VIEWS DOWN 73%: 1305 vs 4796 the week before
+- Devotional Trance Beats: REACH COLLAPSE: median views of 38 settled posts is 12
+- Jesus Worship Waves: REACH COLLAPSE: median views of 24 settled posts is 16
+- Jesus Worship Waves: VIEWS DOWN 68%: 667 vs 2068 the week before
+- Pulse Boosting: VIEWS DOWN 78%: 75 vs 345 the week before
+- Pulse Boosting: POSTING STALLED: last public upload 11 days ago
 
 ## Mahanavi Spirituals
-- subscribers 4320 (+67 this week)
-- views 79064 (previous week 51526), 42 uploads, about 1882 views per upload
-- median views of settled posts: 556
-- best: 2372 views, బహుళ ఏకాదశి రాహు కాలం 10:43 AM-12:06 PM | శుక్రవారం | Mahanavi Spiritu
-- best: 1556 views, శ్రీ దక్షిణామూర్తి శ్లోకం | శనివారం | Mantra | Mahanavi Spirituals
-- weakest: 11 views, జీవిత సత్యం | స్నేహం | మంచి స్నేహితుడు దీపం లాంటివాడు
-- weakest: 15 views, LIVE Friday Lakshmi Devi Meditation | Mantras for Abundance & Success 
+- subscribers 4370 (+50 this week)
+- views 67172 (previous week 51225), 49 uploads, about 1371 views per upload
+- median views of settled posts: 550.5
+- best: 11423 views, శనివారం దుర్ముహూర్తం 08:08 AM-08:51 AM | 12 డిసెంబర్, శుద్ధ తృతీయ | Ma
+- best: 2484 views, బుధవారం 9 డిసెంబర్ - దుర్ముహూర్తం 11:46 AM-12:30 PM | Mahanavi Spiritu
+- weakest: 4 views, LIVE Friday Lakshmi Devi Meditation | Mantras for Abundance & Success 
+- weakest: 10 views, LIVE Friday Lakshmi Devi Meditation | Mantras for Abundance & Success 
 
 ## Divine Mantra Sangam
-- subscribers 70 (+11 this week)
-- views 4959 (previous week 371), 39 uploads, about 127 views per upload
-- median views of settled posts: 63
-- best: 444 views, भगवान दत्तात्रेय मूल मंत्र | गुरुवार | Mantra
-- best: 413 views, आज का राहु काल 3 दिसंबर गुरुवार, कृष्ण दशमी | Rahu Kaal Today
-- weakest: 1 views, दुर्मुहूर्त आज कब है? 29 नवंबर रविवार, कृष्ण षष्ठी | Panchang
-- weakest: 2 views, शनिवार 28 नवंबर, कृष्ण पंचमी - दुर्मुहूर्त का समय | Durmuhurat Time
+- subscribers 71 (+5 this week)
+- views 1305 (previous week 4796), 31 uploads, about 42 views per upload
+- median views of settled posts: 10.5
+- best: 117 views, राहु काल आज कब है? 5 दिसंबर शनिवार, कृष्ण द्वादशी | Rahu Kalam
+- best: 93 views, कृष्ण त्रयोदशी 6 दिसंबर रविवार - आज का शुभ मुहूर्त | Shubh Muhurat
+- weakest: 1 views, आज मासिक शिवरात्रि 7 दिसंबर: क्या करें, क्या न करें | Masik Shivaratri
+- weakest: 2 views, शुभ मुहूर्त आज 11 दिसंबर शुक्रवार, शुक्ल द्वितीया | Good Time Today
+- FLAG: REACH COLLAPSE: median views of 32 settled posts is 10
+- FLAG: VIEWS DOWN 73%: 1305 vs 4796 the week before
 
 ## Devotional Trance Beats
-- subscribers 65 (+4 this week)
-- views 4109 (previous week 2002), 48 uploads, about 86 views per upload
-- median views of settled posts: 30
-- best: 284 views, भगवान दत्तात्रेय मूल मंत्र | गुरुवार | Mantra
-- best: 237 views, गीता श्लोक: मैं ही सबका उद्गम हूँ, सब कुछ मुझसे ही चलता है। | Bhagavad
-- weakest: 1 views, आज एकादशी 4 दिसंबर: क्या करें, क्या न करें | Ekadashi Niyam
-- weakest: 2 views, गीता श्लोक: शुभ कर्म करने वाले की कभी दुर्गति नहीं होती। | Bhagavad Gi
-- FLAG: RECENT REACH COLLAPSE: posts from the last 4 days have a median of 14 views, while older posts did far better
+- subscribers 65 (+0 this week)
+- views 1679 (previous week 2212), 32 uploads, about 52 views per upload
+- median views of settled posts: 12.0
+- best: 87 views, भगवान विष्णु श्लोक | मार्गशीर्ष मास आरंभ | Mantra
+- best: 78 views, गीता श्लोक: ज्ञान के समान पवित्र इस संसार में कुछ नहीं। | Bhagavad Git
+- weakest: 0 views, लक्ष्मी देवी 108 नाम 37/108 | Lokashokavinashini - Remover of the worl
+- weakest: 0 views, इस हफ़्ते आपने जो लक्ष्मी नाम जाने 29-35 | 35/108
+- FLAG: REACH COLLAPSE: median views of 38 settled posts is 12
 
 ## Jesus Worship Waves
-- subscribers 32 (+5 this week)
-- views 3458 (previous week 6445), 24 uploads, about 144 views per upload
-- median views of settled posts: 132.5
-- best: 384 views, లూకా 6:31 | మనుష్యులు మీకేమి చేయవలెనని కోరుదురో మీరును వారికి… | ధైర్య
-- best: 306 views, లూకా 6:38 | ఇచ్చుడి, మీకియ్యబడును; అణగద్రొక్కి కుదిలించి పొర్లి పారునట
-- weakest: 9 views, ప్రకటన 21:4 | ఆయన వారి ప్రతి కన్నీటి బొట్టును తుడిచివేయును;… | శాంతి ఇ
-- weakest: 9 views, యాకోబు 4:8 | దేవునియొద్దకు చేరుడి, అప్పుడాయన మీయొద్దకు చేరును.… | ఆశీర
-- FLAG: VIEWS DOWN 46%: 3458 vs 6445 the week before
+- subscribers 32 (+0 this week)
+- views 667 (previous week 2068), 23 uploads, about 29 views per upload
+- median views of settled posts: 16.5
+- best: 136 views, ఆదికాండము 28:15 | ఇదిగో నేను నీకు తోడైయుండి, నీవు వెళ్లు… | దేవుని వాక
+- best: 59 views, ఆదికాండము 1:1 | ఆదియందు దేవుడు ఆకాశమును భూమిని సృజించెను.… | బలం ఇచ్చే
+- weakest: 1 views, కీర్తనలు 32:8 | నీవు నడువవలసిన మార్గమును నీకు బోధించి నేర్పెదను;… | ఆద
+- weakest: 3 views, నెహెమ్యా 8:10 | యెహోవాయందలి ఆనందమే మీకు బలము.… | ఆశీర్వాద వచనం | Nehem
+- FLAG: REACH COLLAPSE: median views of 24 settled posts is 16
+- FLAG: VIEWS DOWN 68%: 667 vs 2068 the week before
 
 ## Ramana Maharshi TV
-- subscribers 81 (+5 this week)
-- views 5719 (previous week 4613), 26 uploads, about 220 views per upload
-- median views of settled posts: 168.0
-- best: 1876 views, డిసెంబర్ పౌర్ణమి గిరి ప్రదక్షిణ 24 డిసెంబర్: విశేషం | December Pournam
-- best: 892 views, He sat with visitors and ate the same food as everyone. | Ramana Mahar
-- weakest: 16 views, When the ego fades, peace grows. | Ramana Maharshi | అహంకారం తగ్గినపుడ
-- weakest: 25 views, Fate or free will? Find out to whom the question… | Ramana Maharshi | 
+- subscribers 82 (+4 this week)
+- views 3864 (previous week 4091), 23 uploads, about 168 views per upload
+- median views of settled posts: 26
+- best: 1064 views, He had great love for Lakshmi, the ashram cow. | Ramana Maharshi | ఆశ్
+- best: 559 views, 'Akshara Mana Malai' is a devotional hymn he wrote… | Ramana Maharshi 
+- weakest: 7 views, Peace is close to those who have patience. | Ramana Maharshi | సహనం ఉన
+- weakest: 8 views, A prayer made with faith steadies the mind. | Ramana Maharshi | నమ్మకం
 
 ## Pulse Boosting
-- subscribers 74 (+4 this week)
-- views 546 (previous week 407), 1 uploads, about 546 views per upload
-- median views of settled posts: 137
-- best: 137 views, చాట్రాయిలో టీడీపీ నాయకుడి ఇంటిపై దాడి | బాబు గారూ, ఈ అన్యాయాన్ని చూశార
-- weakest: 137 views, చాట్రాయిలో టీడీపీ నాయకుడి ఇంటిపై దాడి | బాబు గారూ, ఈ అన్యాయాన్ని చూశార
-- FLAG: POSTING STALLED: last public upload 4 days ago
+- subscribers 74 (+0 this week)
+- views 75 (previous week 345), 0 uploads, about 0 views per upload
+- median views of settled posts: None
+- FLAG: VIEWS DOWN 78%: 75 vs 345 the week before
+- FLAG: POSTING STALLED: last public upload 11 days ago
