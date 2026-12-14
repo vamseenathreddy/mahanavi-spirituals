@@ -1,0 +1,90 @@
+name: Channel A | 2027 Rashi Year Short (daily, one rashi per day)
+
+# 2026-12-14 (owner): one 2027 yearly-horoscope Short per day, a 12-day cycle (Mesha first, then Vrishabha ...).
+# The rashi is picked from the date (post_rashi_year_short.rashi_for) and the script skips if that title is already
+# on the channel, so a re-run on the same day never double-posts. Schedule is best-effort; dispatch also works.
+on:
+  schedule:
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+    inputs:
+      public:
+        description: "Upload as public."
+        required: false
+        type: boolean
+        default: true
+      rashi:
+        description: "Force one rashi (0 = Mesha ... 11 = Meena). Leave empty for today's rashi."
+        required: false
+        default: ""
+
+concurrency:
+  group: post-rashi-year
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  post-rashi-year:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install minimal deps for state sync
+        run: pip install google-auth google-api-python-client
+
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+
+      - name: Install ffmpeg
+        run: bash scripts/ci/apt_install.sh ffmpeg
+
+      - name: Install full Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Build and upload the 2027 Rashi Short
+        env:
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token.json
+          MAHANAVI_BLOGGER_BLOG_ID: ${{ secrets.MAHANAVI_BLOGGER_BLOG_ID }}
+          PUBLIC: ${{ github.event_name == 'schedule' && 'true' || inputs.public }}
+          RASHI: ${{ inputs.rashi }}
+        run: |
+          ARGS=""
+          if [ "$PUBLIC" = "true" ]; then ARGS="$ARGS --public"; fi
+          if [ -n "$RASHI" ]; then ARGS="$ARGS --rashi $RASHI"; fi
+          python3 -m mahanavi.scripts.post_rashi_year_short $ARGS
+
+      - name: Push state to Drive
+        if: always()
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/ci/notify_failure.py "Channel A | 2027 Rashi Year Short"
