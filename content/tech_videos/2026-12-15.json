@@ -1,0 +1,299 @@
+{
+ "title": "Your Browser Already Uses Quantum-Safe Encryption: What Changed and Why",
+ "headline": [
+  "Quantum computers",
+  "may read old data.",
+  "Your browser moved."
+ ],
+ "sub": "About 70 percent of browser traffic to Cloudflare uses post-quantum key exchange. Here is how it works.",
+ "accent": [
+  90,
+  170,
+  255
+ ],
+ "category": "Security",
+ "ask": "Did you know your browser already did this? Open the test page and tell us the result in the comments.",
+ "tags": [
+  "post quantum cryptography",
+  "quantum safe encryption",
+  "ML-KEM",
+  "harvest now decrypt later",
+  "X25519MLKEM768",
+  "TLS 1.3",
+  "cloudflare post quantum",
+  "NIST FIPS 203",
+  "quantum computer security",
+  "how web encryption works",
+  "reddy linux",
+  "technology explained"
+ ],
+ "recap": [
+  "About 70% of browser traffic to Cloudflare is hybrid ML-KEM",
+  "Data recorded today could be opened by future machines",
+  "NIST published FIPS 203 (ML-KEM) in August 2024",
+  "Only about 15% of origin servers use it so far",
+  "Signatures are the harder half of the move"
+ ],
+ "slides": [
+  {
+   "heading": "Your browser already uses new secret codes",
+   "points": [
+    "Most browser traffic to Cloudflare now uses quantum-safe key exchange.",
+    "Cloudflare's own blog puts it at about 70 percent.",
+    "Most people never noticed the change."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "You open a website",
+     "Browser and server agree on a key",
+     "The key is quantum-safe now",
+     "Page loads as usual"
+    ]
+   },
+   "chapter": "The quiet upgrade"
+  },
+  {
+   "heading": "The numbers on a public page",
+   "points": [
+    "Cloudflare Radar shows the share of encrypted web traffic that is post-quantum.",
+    "The chart is public, and you can open it yourself.",
+    "The page says modern Chrome, Edge and Firefox support it."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# Cloudflare Radar (public page)",
+     "",
+     "metric : share of HTTPS traffic",
+     "         that is post-quantum",
+     "source : radar.cloudflare.com",
+     "",
+     "# Cloudflare blog, Sept 2026:",
+     "# about 70% of browser traffic"
+    ]
+   }
+  },
+  {
+   "heading": "The problem: quantum computers",
+   "points": [
+    "A large quantum computer could break the math behind today's key exchange.",
+    "Shor's algorithm is the known method for doing this.",
+    "No such machine exists today, but planning takes years."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Shor%27s_algorithm",
+    "wait": 8
+   },
+   "chapter": "Why this matters"
+  },
+  {
+   "heading": "Harvest now, decrypt later",
+   "points": [
+    "An attacker can record encrypted traffic today and store it.",
+    "Years later, a quantum computer might open those old recordings.",
+    "So secrets that must stay private for years need protection now."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Record encrypted traffic",
+     "Store it for years",
+     "Build a quantum computer",
+     "Open the old data"
+    ]
+   }
+  },
+  {
+   "heading": "What is a key exchange?",
+   "points": [
+    "Before a page loads, your browser and the server agree on a secret key.",
+    "Both sides then use that key to scramble everything they send.",
+    "The key exchange is the part quantum computers threaten."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Browser says hello",
+     "Server replies",
+     "Both make a shared key",
+     "Data is encrypted"
+    ]
+   },
+   "chapter": "How the handshake works"
+  },
+  {
+   "heading": "NIST picked new standards in 2024",
+   "points": [
+    "In August 2024 NIST published its first post-quantum standards.",
+    "FIPS 203 is called ML-KEM and is used to agree on keys.",
+    "FIPS 204 and 205 cover digital signatures."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "FIPS 203: ML-KEM",
+     "Agree on a key",
+     "FIPS 204 and 205",
+     "Digital signatures"
+    ]
+   },
+   "chapter": "The new standards"
+  },
+  {
+   "heading": "What the name ML-KEM means",
+   "points": [
+    "ML-KEM stands for Module-Lattice Key Encapsulation Mechanism.",
+    "It is based on lattice math problems that are hard to solve.",
+    "It grew out of an earlier design called Kyber."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Kyber",
+    "wait": 8
+   }
+  },
+  {
+   "heading": "The hybrid trick: two locks, not one",
+   "points": [
+    "Browsers combine old X25519 with new ML-KEM in one handshake.",
+    "The combined name is X25519MLKEM768.",
+    "Cloudflare says it stays safe if either part holds."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# TLS 1.3 key exchange group",
+     "",
+     "classical part : X25519",
+     "new part       : ML-KEM-768",
+     "combined name  : X25519MLKEM768",
+     "",
+     "# an attacker must break BOTH",
+     "# to read the traffic"
+    ]
+   },
+   "chapter": "Hybrid encryption"
+  },
+  {
+   "heading": "Cloudflare turned it on everywhere",
+   "points": [
+    "Cloudflare's Radar page says hybrid post-quantum key agreement is on for all domains.",
+    "Chrome 131, Edge 131 and Firefox 132 or newer support it.",
+    "Your visit may already use it without any setting."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# Cloudflare Radar page says",
+     "",
+     "hybrid post-quantum key agreement",
+     "enabled on all domains",
+     "",
+     "supported by",
+     "  Chrome 131 or newer",
+     "  Edge 131 or newer",
+     "  Firefox 132 or newer"
+    ]
+   }
+  },
+  {
+   "heading": "Test your own browser",
+   "points": [
+    "Cloudflare runs a public page to check your connection.",
+    "Open it and see whether your browser uses post-quantum key agreement.",
+    "It takes only a few seconds."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://pq.cloudflareresearch.com/",
+    "wait": 10
+   },
+   "chapter": "Try it yourself"
+  },
+  {
+   "heading": "The weak spot: servers behind the CDN",
+   "points": [
+    "Cloudflare's September 2026 blog post says only about 15 percent of origin servers use it.",
+    "The hop from Cloudflare to the website's own server is often still old.",
+    "Turning on TLS 1.3 is the first step for site owners."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://blog.cloudflare.com/post-quantum-visibility/",
+    "wait": 10
+   },
+   "chapter": "The gap"
+  },
+  {
+   "heading": "New: see it in your own logs",
+   "points": [
+    "Cloudflare added fields that show which key exchange each connection used.",
+    "One field covers the link from Cloudflare to the origin server.",
+    "You can now measure the gap instead of guessing."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# new log fields (Cloudflare, Sept 2026)",
+     "",
+     "key exchange used by the visitor",
+     "OriginTLSKeyExchangeGroup",
+     "  = link from Cloudflare to origin",
+     "",
+     "# measure the gap, do not guess"
+    ]
+   }
+  },
+  {
+   "heading": "Part two: signatures are harder",
+   "points": [
+    "Certificates still use RSA or elliptic curve signatures.",
+    "New signature types such as ML-DSA are the replacement.",
+    "Cloudflare says encryption is ahead of signatures in adoption."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Key exchange",
+     "Mostly done",
+     "Signatures",
+     "Still in progress"
+    ]
+   },
+   "chapter": "The harder half"
+  },
+  {
+   "heading": "What happens next",
+   "points": [
+    "Cloudflare says it aims for full post-quantum security by 2029.",
+    "Old traffic using draft algorithms is slowly disappearing.",
+    "Wikipedia lists the other algorithm families under study."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography",
+    "wait": 10
+   },
+   "chapter": "The road ahead"
+  },
+  {
+   "heading": "What you can do today",
+   "points": [
+    "Update your browser so it supports the new key exchange.",
+    "Site owners should enable TLS 1.3 on every server they run.",
+    "Ask which of your data must stay secret for ten years."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Update browsers",
+     "Enable TLS 1.3",
+     "Check your logs",
+     "Plan for signatures"
+    ]
+   }
+  }
+ ]
+}
