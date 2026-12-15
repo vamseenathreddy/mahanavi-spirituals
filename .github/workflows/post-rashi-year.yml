@@ -15,7 +15,7 @@ on:
         type: boolean
         default: true
       rashi:
-        description: "Force one rashi (0 = Mesha ... 11 = Meena). Leave empty for today's rashi."
+        description: "Force rashis, comma separated (0 = Mesha ... 11 = Meena), e.g. 1,2,3. Leave empty for today's rashi."
         required: false
         default: ""
 
@@ -30,7 +30,7 @@ permissions:
 jobs:
   post-rashi-year:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -72,8 +72,13 @@ jobs:
         run: |
           ARGS=""
           if [ "$PUBLIC" = "true" ]; then ARGS="$ARGS --public"; fi
-          if [ -n "$RASHI" ]; then ARGS="$ARGS --rashi $RASHI"; fi
-          python3 -m mahanavi.scripts.post_rashi_year_short $ARGS
+          if [ -z "$RASHI" ]; then
+            python3 -m mahanavi.scripts.post_rashi_year_short $ARGS
+          else
+            for r in $(echo "$RASHI" | tr ',' ' '); do
+              python3 -m mahanavi.scripts.post_rashi_year_short $ARGS --rashi "$r"
+            done
+          fi
 
       - name: Push state to Drive
         if: always()
