@@ -75,9 +75,13 @@ def card(rashi: int) -> Image.Image:
     d.text(((CW - d.textlength(DISCLAIMER, font=fd)) / 2, y + 52), DISCLAIMER, font=fd, fill=(160, 160, 200))
     # reminder (same place and size as on the muhurta Shorts)
     l1, l2 = lines_for("rashi_year")
-    fr = tf(38, "Black")
+    # 2026-12-15 (owner): bigger subscribe text; the size shrinks only if a line would not fit the width
+    size = 54
+    while size > 30 and max(d.textlength(ln, font=tf(size, "Black")) for ln in (l1, l2)) > CW - 80:
+        size -= 1
+    fr = tf(size, "Black")
     for k, ln in enumerate((l1, l2)):
-        d.text(((CW - d.textlength(ln, font=fr)) / 2, 1440 + k * 58), ln, font=fr, fill=WHITE)
+        d.text(((CW - d.textlength(ln, font=fr)) / 2, 1425 + k * int(size * 1.5)), ln, font=fr, fill=WHITE)
     return img.resize((W, H), Image.LANCZOS)
 
 
