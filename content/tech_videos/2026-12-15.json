@@ -63,7 +63,7 @@
    "visual": {
     "type": "shot",
     "url": "https://radar.cloudflare.com/post-quantum",
-    "wait": 12
+    "wait": 25
    }
   },
   {
@@ -124,7 +124,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://csrc.nist.gov/pubs/fips/203/final",
+    "url": "https://en.wikipedia.org/wiki/NIST_Post-Quantum_Cryptography_Standardization",
     "wait": 10
    },
    "chapter": "The new standards"
@@ -172,9 +172,18 @@
     "Your visit may already use it without any setting."
    ],
    "visual": {
-    "type": "shot",
-    "url": "https://radar.cloudflare.com/post-quantum",
-    "wait": 12
+    "type": "code",
+    "lines": [
+     "# Cloudflare Radar page says",
+     "",
+     "hybrid post-quantum key agreement",
+     "enabled on all domains",
+     "",
+     "supported by",
+     "  Chrome 131 or newer",
+     "  Edge 131 or newer",
+     "  Firefox 132 or newer"
+    ]
    }
   },
   {
@@ -213,9 +222,16 @@
     "You can now measure the gap instead of guessing."
    ],
    "visual": {
-    "type": "shot",
-    "url": "https://blog.cloudflare.com/post-quantum-visibility/",
-    "wait": 10
+    "type": "code",
+    "lines": [
+     "# new log fields (Cloudflare, Sept 2026)",
+     "",
+     "key exchange used by the visitor",
+     "OriginTLSKeyExchangeGroup",
+     "  = link from Cloudflare to origin",
+     "",
+     "# measure the gap, do not guess"
+    ]
    }
   },
   {
