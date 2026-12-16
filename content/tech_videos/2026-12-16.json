@@ -149,7 +149,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12586140/",
+    "url": "https://www.orc.soton.ac.uk/news/7210",
     "wait": 10
    },
    "chapter": "The record"
@@ -184,7 +184,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://datacenters.microsoft.com/?p=3577",
+    "url": "https://www.networkworld.com/article/4049666/microsofts-hollow-core-fiber-delivers-the-lowest-signal-loss-ever.html",
     "wait": 10
    },
    "chapter": "Real deployments"
@@ -198,7 +198,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://www.orc.soton.ac.uk/news/7210",
+    "url": "https://datacenters.microsoft.com/?p=3577",
     "wait": 10
    },
    "chapter": "Making it at scale"
