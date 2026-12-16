@@ -1,0 +1,271 @@
+{
+ "title": "Internet Light Through Air, Not Glass: How Hollow-Core Fiber Works",
+ "headline": [
+  "Your internet",
+  "crawls in glass.",
+  "New fiber uses air."
+ ],
+ "sub": "Light loses about a third of its speed inside glass. Hollow-core fiber lets it travel through air.",
+ "accent": [
+  255,
+  170,
+  70
+ ],
+ "category": "Networking",
+ "ask": "Which would you notice more, faster games or faster AI replies? Tell us in the comments.",
+ "tags": [
+  "hollow core fiber",
+  "how fiber optic internet works",
+  "speed of light in glass",
+  "network latency",
+  "DNANF",
+  "microsoft azure fiber",
+  "optical fiber",
+  "internet technology",
+  "data center network",
+  "Lumenisity",
+  "reddy linux",
+  "technology explained"
+ ],
+ "recap": [
+  "Light in glass moves at about two thirds of its top speed",
+  "Hollow-core fiber guides light through an air core",
+  "Microsoft states up to 47% faster transmission",
+  "A lab record of 0.091 dB/km was published in 2025",
+  "Cost, splicing and testing are still hard problems"
+ ],
+ "slides": [
+  {
+   "heading": "Your data travels as flashes of light",
+   "points": [
+    "Long-distance internet traffic mostly moves through hair-thin optical fibers.",
+    "For decades the center of those fibers has been solid glass.",
+    "A newer design removes the glass from the middle and sends light through air."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Your request",
+     "Becomes light pulses",
+     "Travels down fiber",
+     "Server replies"
+    ]
+   },
+   "chapter": "The surprise"
+  },
+  {
+   "heading": "Glass slows light down",
+   "points": [
+    "Light moves at about 300,000 km per second in empty space.",
+    "Inside normal fiber glass it moves at only about 200,000 km per second.",
+    "In air it moves almost as fast as in empty space."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# speed of light, rounded",
+     "",
+     "empty space : 300,000 km per second",
+     "air         : very close to that",
+     "fiber glass : about 200,000 km per second",
+     "",
+     "# same light, different material"
+    ]
+   },
+   "chapter": "Why glass is slow"
+  },
+  {
+   "heading": "Do the delay math yourself",
+   "points": [
+    "Glass adds about 4.9 microseconds of delay for every kilometer.",
+    "Air needs only about 3.3 microseconds for the same kilometer.",
+    "Over 1,000 km that saves about 1.5 milliseconds in each direction."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# one way, 1,000 km of fiber",
+     "",
+     "glass core : about 4.9 ms",
+     "air core   : about 3.4 ms",
+     "saved      : about 1.5 ms",
+     "",
+     "# round trip: about 3 ms saved",
+     "# cable routes add their own distance"
+    ]
+   }
+  },
+  {
+   "heading": "What Microsoft says about speed",
+   "points": [
+    "Microsoft says hollow-core fiber is up to 47 percent faster than glass fiber.",
+    "It also states about 33 percent lower latency than standard single-mode fiber.",
+    "These are the company's own figures, published on its Azure pages."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://azure.microsoft.com/en-us/blog/how-hollow-core-fiber-is-accelerating-ai/",
+    "wait": 10
+   },
+   "chapter": "The claim"
+  },
+  {
+   "heading": "The trick: a tube made of tiny tubes",
+   "points": [
+    "The middle of the fiber is an empty channel filled with air.",
+    "Around it sit nested rings of very thin glass membranes.",
+    "Those membranes reflect light back toward the center, so it stays in the air."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Outer glass jacket",
+     "Nested thin tubes",
+     "Air core",
+     "Light stays inside"
+    ]
+   },
+   "chapter": "How it works"
+  },
+  {
+   "heading": "It works a bit like a soap bubble",
+   "points": [
+    "Normal fiber traps light with total internal reflection inside solid glass.",
+    "Hollow fiber uses anti-resonance from glass walls about 500 nanometers thick.",
+    "Physics World compares the effect to the colors of a soap bubble."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Photonic-crystal_fiber",
+    "wait": 10
+   }
+  },
+  {
+   "heading": "A 40-year limit was finally broken",
+   "points": [
+    "The best solid glass fibers lose about 0.14 decibels per kilometer.",
+    "That figure had barely moved for about four decades.",
+    "In 2025 a hollow fiber was measured at only 0.091 decibels per kilometer."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.orc.soton.ac.uk/news/7210",
+    "wait": 10
+   },
+   "chapter": "The record"
+  },
+  {
+   "heading": "What that number means",
+   "points": [
+    "A loss of 3 decibels means half of the light is gone.",
+    "At 0.14 decibels per km, half the light is lost after about 21 km.",
+    "At 0.091 decibels per km, it takes about 33 km to lose half."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# distance until half the light is lost",
+     "",
+     "distance = 3 dB / loss per km",
+     "",
+     "old glass best : 3 / 0.14  = about 21 km",
+     "hollow record  : 3 / 0.091 = about 33 km",
+     "",
+     "# less loss, fewer amplifiers needed"
+    ]
+   }
+  },
+  {
+   "heading": "It is already carrying live traffic",
+   "points": [
+    "In September 2025 Microsoft said it had deployed it in several Azure regions.",
+    "The research team reported over 1,200 km installed and carrying live traffic.",
+    "Microsoft announced a plan in 2024 to deploy 15,000 km across Azure."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Lab research",
+     "Installed in the ground",
+     "Azure regions",
+     "Live traffic today"
+    ]
+   },
+   "chapter": "Real deployments"
+  },
+  {
+   "heading": "From one lab to factories",
+   "points": [
+    "Microsoft bought Lumenisity, a University of Southampton spin-out, in 2022.",
+    "In September 2025 it named Corning and Heraeus as manufacturing partners.",
+    "Corning says its North Carolina facilities will produce the fiber."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://datacenters.microsoft.com/?p=3577",
+    "wait": 10
+   },
+   "chapter": "Making it at scale"
+  },
+  {
+   "heading": "China tested it over 1,007 km",
+   "points": [
+    "China Telecom, YOFC and ZTE reported a test link of 1,007 km in November 2026.",
+    "The test carried 64 terabits per second in each direction at once.",
+    "A signal crossed the link one way in just 3.43 milliseconds."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://english.news.cn/20261111/cc08ec7a98be4419bfbf4725b9526d6e/c.html",
+    "wait": 10
+   },
+   "chapter": "The 2026 test"
+  },
+  {
+   "heading": "Why AI and gamers care",
+   "points": [
+    "AI systems split work across many machines that must keep talking.",
+    "Lower delay means data centers can sit farther apart with the same waiting time.",
+    "Microsoft also lists cloud gaming and real-time AI replies as uses."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Data center A",
+     "Hollow fiber link",
+     "Data center B",
+     "Same delay, more distance"
+    ]
+   },
+   "chapter": "Who benefits"
+  },
+  {
+   "heading": "Why it is not in your home yet",
+   "points": [
+    "Joining these fibers needs special equipment and careful handling.",
+    "Gas and moisture inside the hollow channel can absorb part of the light.",
+    "It costs far more than normal fiber, and common connectors are still missing."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://arxiv.org/html/2606.23511v1",
+    "wait": 10
+   },
+   "chapter": "The hard parts"
+  },
+  {
+   "heading": "Will it replace glass fiber?",
+   "points": [
+    "Normal fiber is cheap, proven and already laid around the world.",
+    "Hollow fiber is likely to appear first on routes where every millisecond matters.",
+    "Your home connection will probably stay glass for a long time."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.submarinecablemap.com/",
+    "wait": 10
+   },
+   "chapter": "What comes next"
+  }
+ ]
+}
