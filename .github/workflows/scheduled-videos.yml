@@ -1,0 +1,37 @@
+name: Tools | Scheduled videos (list or delete)
+on:
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: "Delete every scheduled (private, future publishAt) video. Leave off to only list."
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  scheduled:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - run: pip install google-auth google-api-python-client
+      - name: Restore state from Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+      - name: Install full Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+      - name: List or delete scheduled videos
+        env:
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token.json
+          DEL: ${{ inputs.delete && '--delete' || '' }}
+        run: python3 scripts/ci/scheduled_videos.py $DEL
