@@ -104,7 +104,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://techcommunity.microsoft.com/blog/azurenetworkingblog/-/4455953",
+    "url": "https://azure.microsoft.com/en-us/blog/how-hollow-core-fiber-is-accelerating-ai/",
     "wait": 10
    },
    "chapter": "The claim"
@@ -136,7 +136,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://physicsworld.com/a/new-hollow-core-fibres-break-a-40-year-limit-on-light-transmission/",
+    "url": "https://en.wikipedia.org/wiki/Photonic-crystal_fiber",
     "wait": 10
    }
   },
@@ -149,7 +149,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://eprints.soton.ac.uk/504565/",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12586140/",
     "wait": 10
    },
    "chapter": "The record"
@@ -184,7 +184,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://azure.microsoft.com/en-us/blog/how-hollow-core-fiber-is-accelerating-ai/",
+    "url": "https://datacenters.microsoft.com/?p=3577",
     "wait": 10
    },
    "chapter": "Real deployments"
@@ -198,7 +198,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://www.corning.com/optical-communications/worldwide/en/home/the-signal-network-blog/corning-collaborates-with-microsoft-to-advance-performance-and-reliability-of-ai-networks.html",
+    "url": "https://www.orc.soton.ac.uk/news/7210",
     "wait": 10
    },
    "chapter": "Making it at scale"
@@ -257,13 +257,9 @@
     "Your home connection will probably stay glass for a long time."
    ],
    "visual": {
-    "type": "flow",
-    "steps": [
-     "Data center links",
-     "Trading and AI routes",
-     "Long haul routes",
-     "Homes, much later"
-    ]
+    "type": "shot",
+    "url": "https://www.submarinecablemap.com/",
+    "wait": 10
    },
    "chapter": "What comes next"
   }
