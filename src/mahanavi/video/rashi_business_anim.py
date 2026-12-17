@@ -125,13 +125,20 @@ class Scene:
 
     def frame(self, t: float) -> Image.Image:
         img = self.base.copy()
-        # month rows appear with their stars' launch
-        for i, (y, crop) in enumerate(self.rows):
-            a = _ease((t - (T0 + i * GAP - 0.2)) / 0.6)
-            if a > 0:
-                layer = crop.copy()
-                layer.putalpha(layer.getchannel("A").point(lambda v, a=a: int(v * a)))
-                img.alpha_composite(layer, (0, y))
+        flying = []
+        # jumbled, dim, twinkling stars sit UNDER the static text so the Aries symbol stays readable
+        for st in self.stars:
+            p = (t - st["t0"]) / FLY
+            if p > 0:
+                flying.append((st, p))
+                continue
+            x, y = st["p0"]
+            x += 5 * math.sin(t * 1.3 + st["ph"]); y += 5 * math.cos(t * 1.1 + st["ph"])
+            a = 0.42 + 0.25 * math.sin(t * 2.1 + st["ph"] * 2)
+            self._paste(img, self.fill, x, y, 14 + 3 * math.sin(t * 1.7 + st["ph"]), a, rot=t * 0.3 + st["ph"])
+        # all text and month rows are static from the first frame; only the stars animate
+        for y, crop in self.rows:
+            img.alpha_composite(crop, (0, y))
         # empty slots appear once a row's stars have arrived
         for i, m in enumerate(self.c["months"]):
             a = _ease((t - (T0 + i * GAP + FLY)) / 0.5)
@@ -139,14 +146,7 @@ class Scene:
                 for s in range(m["stars"], 5):
                     x, y = one.slot_xy(i, s)
                     self._paste(img, self.empty, x, y, 21, a)
-        for st in self.stars:
-            p = (t - st["t0"]) / FLY
-            if p <= 0:                                   # jumbled, dim, twinkling in the glyph
-                x, y = st["p0"]
-                x += 5 * math.sin(t * 1.3 + st["ph"]); y += 5 * math.cos(t * 1.1 + st["ph"])
-                a = 0.42 + 0.25 * math.sin(t * 2.1 + st["ph"] * 2)
-                self._paste(img, self.fill, x, y, 14 + 3 * math.sin(t * 1.7 + st["ph"]), a, rot=t * 0.3 + st["ph"])
-                continue
+        for st, p in flying:
             e = _ease(p)
             (x0, y0), (x1, y1) = st["p0"], st["p1"]
             mx, my = (x0 + x1) / 2 + st["bend"], (y0 + y1) / 2 - abs(st["bend"]) * 0.4
