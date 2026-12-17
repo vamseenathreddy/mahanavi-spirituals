@@ -20,7 +20,7 @@ GREEN, AMBER = (150, 235, 170), (255, 205, 130)
 DISCLAIMER = "సాధారణ అంచనాలు మాత్రమే, వ్యక్తిగత సలహా కాదు"
 
 
-Y0, ROWH = 490, 56      # owner 2026-12-18: content sits higher so nothing touches the Shorts buttons
+Y0, ROWH = 472, 52      # owner 2026-12-18: content sits higher so nothing touches the Shorts buttons
 
 
 def slot_xy(i: int, s: int) -> tuple[float, float]:
@@ -56,10 +56,13 @@ def card(rashi: int, rows: bool = True) -> Image.Image:
     t2 = "2027 లో ఎలా ఉంటుంది?"
     d.text(((CW - d.textlength(t2, font=f1)) / 2, 148), t2, font=f1, fill=WHITE)
     # businesses that suit
-    d.text((60, 238), "మీకు సరిపోయే వ్యాపారాలు", font=tf(36, "Black"), fill=GOLD)
+    d.text((60, 226), "మీకు సరిపోయే వ్యాపారాలు", font=tf(36, "Black"), fill=GOLD)
+    fl = tf(34, "Bold")
+    tl = f"రాశి అధిపతి: {c['lord']}"
+    d.text((CW - 60 - d.textlength(tl, font=fl), 228), tl, font=fl, fill=(255, 235, 170))
     fb = tf(32, "Bold")
     for k, b in enumerate(c["business"]):           # two columns, three rows
-        d.text((84 + (k // 3) * 480, 290 + (k % 3) * 44), "•  " + b, font=base._fit(d, "•  " + b, 32, "Bold", 440), fill=WHITE)
+        d.text((84 + (k // 3) * 480, 276 + (k % 3) * 42), "•  " + b, font=base._fit(d, "•  " + b, 32, "Bold", 440), fill=WHITE)
     # months
     y0 = Y0
     d.text((60, y0 - 50), "నెలవారీ వ్యాపార ఫలితం", font=tf(36, "Black"), fill=GOLD)
@@ -70,7 +73,12 @@ def card(rashi: int, rows: bool = True) -> Image.Image:
     y = y0 + 12 * rowh + 14
     d.text((60, y), "తీసుకోవాల్సిన జాగ్రత్తలు", font=tf(36, "Black"), fill=AMBER)
     for t in c["tips"]:
-        y += 46
+        y += 44
+        d.text((84, y), "•  " + t, font=base._fit(d, "•  " + t, 29, "Medium", CW - 140), fill=WHITE)
+    y += 50
+    d.text((60, y), "ఎవరితో జాగ్రత్తగా ఉండాలి", font=tf(36, "Black"), fill=AMBER)
+    for t in c["people"]:
+        y += 44
         d.text((84, y), "•  " + t, font=base._fit(d, "•  " + t, 29, "Medium", CW - 140), fill=WHITE)
     l1, l2 = lines_for("rashi_year")
     size = 54

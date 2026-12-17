@@ -31,3 +31,9 @@ def test_animation_frames(tmp_path):
     early, late = sc.frame(1.0), sc.frame(12.0)
     assert early.size == late.size and early.tobytes() != late.tobytes()
     assert len(sc.stars) == sum(m["stars"] for m in sc.c["months"])
+
+
+def test_lord_and_people():
+    c = rb.one(0)
+    assert c["lord"] == "కుజుడు" and len(c["people"]) >= 2
+    assert all(rb.one(r)["lord"] and rb.one(r)["people"] for r in range(12))

@@ -50,7 +50,12 @@ def build(rashi: int) -> dict:
 
 # ---- single-rashi business card (owner 2026-12-18: one rashi per card, Mesha first, shown for approval before posting) ----
 BIZ_LIST = {0: ["ఇంజినీరింగ్, ఫ్యాబ్రికేషన్", "నిర్మాణ రంగం", "రియల్ ఎస్టేట్", "వాహనాలు, మెషినరీ", "ఫిట్‌నెస్, స్పోర్ట్స్"]}
-TIPS3 = {0: ["పెట్టుబడికి ముందు లెక్కలు చూసుకోండి", "భాగస్వామ్య ఒప్పందాలను రాతపూర్వకంగా చేసుకోండి"]}
+TIPS3 = {0: ["పెట్టుబడికి ముందు లెక్కలు చూసుకోండి"]}
+# ruling planet (rashi adhipati) of Mesha..Meena, and whom to be careful with (owner 2026-12-18; Telugu to be proofread by the owner)
+LORD = ["కుజుడు", "శుక్రుడు", "బుధుడు", "చంద్రుడు", "సూర్యుడు", "బుధుడు", "శుక్రుడు", "కుజుడు", "గురుడు", "శని", "శని", "గురుడు"]
+PEOPLE = {0: ["తొందరపెట్టి వెంటనే సంతకం కోరే వారితో జాగ్రత్తగా ఉండండి",
+              "తక్కువ సమయంలో ఎక్కువ లాభం అని ఆశ చూపే వారితో జాగ్రత్తగా ఉండండి"]}
+PEOPLE_DEFAULT = ["తొందరపెట్టి నిర్ణయాలు తీసుకోమనే వారితో జాగ్రత్తగా ఉండండి", "ఒప్పందాలను రాతపూర్వకంగా చేయని వారితో జాగ్రత్తగా ఉండండి"]
 BIZ_PHRASE = {          # two wordings per level, alternated by month so a card does not repeat one line
     5: ["విస్తరణకు, కొత్త ప్రారంభాలకు అనుకూలం", "కొత్త ప్రణాళికలకు ఇదే మంచి సమయం"],
     4: ["లాభాలు పెరిగే నెల", "కొత్త ఒప్పందాలకు మంచి సమయం"],
@@ -70,4 +75,4 @@ def one(rashi: int) -> dict:
     return {"rashi": rashi, "disp": c["disp"], "name_en": c["name_en"],
             "business": BIZ_LIST.get(rashi) or [b.strip() for b in BUSINESS[rashi].split(",")],
             "months": [{"month_te": m["month_te"], "stars": m["stars"], "phrase": BIZ_PHRASE[m["stars"]][i % 2]} for i, m in enumerate(ms)],
-            "tips": tips}
+            "tips": tips, "lord": LORD[rashi], "people": PEOPLE.get(rashi, PEOPLE_DEFAULT)}
