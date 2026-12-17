@@ -76,7 +76,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-early-warning-overview",
+    "url": "https://earthquake.ca.gov/how-it-works/",
     "wait": 10
    },
    "chapter": "Two waves"
@@ -221,7 +221,8 @@
    "visual": {
     "type": "shot",
     "url": "https://research.google/blog/android-earthquake-alerts-a-global-system-for-early-warning/",
-    "wait": 10
+    "wait": 10,
+    "scroll": 1100
    },
    "chapter": "False alarms"
   },
@@ -233,9 +234,13 @@
     "Elsewhere, the phones themselves form the detection network."
    ],
    "visual": {
-    "type": "shot",
-    "url": "https://www.shakealert.org/",
-    "wait": 10
+    "type": "flow",
+    "steps": [
+     "Ground sensors",
+     "ShakeAlert system",
+     "Android alert",
+     "Your phone"
+    ]
    },
    "chapter": "Not only phones"
   },
