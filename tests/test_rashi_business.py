@@ -50,11 +50,26 @@ def test_animation_order_text_static_and_sound():
     assert sc.row_land[sc.best] == max(sc.row_land.values())
     # text is static: effects only ever add light, so text pixels never get darker (checked where no star is passing over text)
     st = sc.static.astype(int)
-    for t in (1.8, A.SECONDS - 0.1):
+    for t in (1.0, sc.t_final + 1.0, sc.seconds - 0.1):
         f = sc.frame_arr(t).astype(int)
         assert (f[:, :110] >= st[:, :110] - 1).all() and (f[:, 372:] >= st[:, 372:] - 1).all()
     # one ding per star, sound cues sorted, mix is finite and under the ceiling
     assert sum(1 for e in sc.sfx if e[1] == "ding") == len(sc.stars)
     assert [e[0] for e in sc.sfx] == sorted(e[0] for e in sc.sfx)
-    y = A._sfx(sc.sfx, A.SECONDS)
-    assert np.isfinite(y).all() and np.abs(y).max() > 0.05
+    y = A._sfx(sc.sfx, sc.seconds)
+    assert len(y) == int(A.SR * sc.seconds) and np.isfinite(y).all() and np.abs(y).max() > 0.05
+
+
+def test_animation_loops_seamlessly():
+    """the last frame equals the first (the stars have flown slowly back into the symbol), so the Short never feels finished"""
+    import numpy as np
+    from mahanavi.video import rashi_business_anim as A
+    from mahanavi.video.lakshmi_name_short import FPS
+    sc = A.Scene(0)
+    assert abs(sc.seconds * FPS - round(sc.seconds * FPS)) < 1e-6                 # whole frames
+    d = np.abs(sc.frame_arr(0.0).astype(int) - sc.frame_arr(sc.seconds).astype(int)).max(axis=2)
+    assert d.mean() < 0.1 and d.max() < 60
+    # reverse mirrors the reveal: the best month sets off first, the weakest arrives last, every star is home again before the end
+    assert sc.row_rs[sc.best] == min(sc.row_rs.values()) and sc.row_ra[sc.order[0]] == max(sc.row_ra.values())
+    assert all(st["tra"] < sc.seconds - A.SETTLE + 1e-6 for st in sc.stars)
+    assert sc.t_r0 > sc.t_final
