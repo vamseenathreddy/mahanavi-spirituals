@@ -102,7 +102,7 @@ class Scene:
         self.fill, self.empty = _sprites()
         rnd = random.Random(7 + rashi)
         total = sum(m["stars"] for m in self.c["months"])
-        glyph = _glyph_points(total, rnd, 362, 826, 196, 333)   # inside the empty star column, between month names and lines
+        glyph = _glyph_points(total, rnd, 362, one.Y0 + 6 * one.ROWH - 0.265 * 333, 196, 333)   # inside the empty star column, between month names and lines
         rnd.shuffle(glyph)
         self.stars = []          # (row, slot, start xy, launch time, phase)
         k = 0

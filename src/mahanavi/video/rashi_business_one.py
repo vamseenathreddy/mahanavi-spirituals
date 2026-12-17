@@ -20,7 +20,7 @@ GREEN, AMBER = (150, 235, 170), (255, 205, 130)
 DISCLAIMER = "సాధారణ అంచనాలు మాత్రమే, వ్యక్తిగత సలహా కాదు"
 
 
-Y0, ROWH = 548, 61
+Y0, ROWH = 490, 56      # owner 2026-12-18: content sits higher so nothing touches the Shorts buttons
 
 
 def slot_xy(i: int, s: int) -> tuple[float, float]:
@@ -50,19 +50,19 @@ def card(rashi: int, rows: bool = True) -> Image.Image:
     w1 = d.textlength(t1, font=f1) + (z.width + 18 if z else 0)
     x = int((CW - w1) / 2)
     if z:
-        img.paste(z, (x, 84), z)
+        img.paste(z, (x, 62), z)
         x += z.width + 18
-    d.text((x, 82), t1, font=f1, fill=GOLD)
+    d.text((x, 60), t1, font=f1, fill=GOLD)
     t2 = "2027 లో ఎలా ఉంటుంది?"
-    d.text(((CW - d.textlength(t2, font=f1)) / 2, 172), t2, font=f1, fill=WHITE)
+    d.text(((CW - d.textlength(t2, font=f1)) / 2, 148), t2, font=f1, fill=WHITE)
     # businesses that suit
-    d.text((60, 282), "మీకు సరిపోయే వ్యాపారాలు", font=tf(36, "Black"), fill=GOLD)
+    d.text((60, 238), "మీకు సరిపోయే వ్యాపారాలు", font=tf(36, "Black"), fill=GOLD)
     fb = tf(32, "Bold")
     for k, b in enumerate(c["business"]):           # two columns, three rows
-        d.text((84 + (k // 3) * 480, 338 + (k % 3) * 46), "•  " + b, font=base._fit(d, "•  " + b, 32, "Bold", 440), fill=WHITE)
+        d.text((84 + (k // 3) * 480, 290 + (k % 3) * 44), "•  " + b, font=base._fit(d, "•  " + b, 32, "Bold", 440), fill=WHITE)
     # months
     y0 = Y0
-    d.text((60, y0 - 52), "నెలవారీ వ్యాపార ఫలితం", font=tf(36, "Black"), fill=GOLD)
+    d.text((60, y0 - 50), "నెలవారీ వ్యాపార ఫలితం", font=tf(36, "Black"), fill=GOLD)
     rowh = ROWH
     for i in range(12 if rows else 0):
         draw_row(d, c, i)
@@ -78,9 +78,9 @@ def card(rashi: int, rows: bool = True) -> Image.Image:
         size -= 1
     fr = tf(size, "Black")
     for k, ln in enumerate((l1, l2)):
-        d.text(((CW - d.textlength(ln, font=fr)) / 2, 1520 + k * int(size * 1.5)), ln, font=fr, fill=WHITE)
+        d.text(((CW - d.textlength(ln, font=fr)) / 2, 1400 + k * int(size * 1.5)), ln, font=fr, fill=WHITE)
     fd = tf(24, "Medium")
-    d.text(((CW - d.textlength(DISCLAIMER, font=fd)) / 2, 1692), DISCLAIMER, font=fd, fill=(160, 160, 200))
+    d.text(((CW - d.textlength(DISCLAIMER, font=fd)) / 2, 1572), DISCLAIMER, font=fd, fill=(160, 160, 200))
     return img.resize((W, H), Image.LANCZOS)
 
 
