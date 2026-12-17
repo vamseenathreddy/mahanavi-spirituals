@@ -1,0 +1,48 @@
+"""2027 business outlook per rashi (Telugu, one card for all 12): which businesses suit the rashi, which months look good,
+which months need care, and one friendly tip. Months come from the same real transit scores as the yearly rashi Short
+(content.rashi_year). General results by Moon sign, never a personal horoscope. Wording is positive and addressed to the reader."""
+from __future__ import annotations
+
+from mahanavi.content import rashi_year as ry
+
+BUSINESS = [
+    "ఇంజినీరింగ్, నిర్మాణం, రియల్ ఎస్టేట్",
+    "బంగారం, వస్త్రాలు, ఆహార వ్యాపారం",
+    "ఆన్‌లైన్ వ్యాపారం, మీడియా, ట్రేడింగ్",
+    "హోటల్, పాల ఉత్పత్తులు, క్యాటరింగ్",
+    "కన్సల్టింగ్, ఈవెంట్స్, ప్రభుత్వ కాంట్రాక్టులు",
+    "మెడికల్, అకౌంటింగ్, సేవా రంగం",
+    "ఫ్యాషన్, బ్యూటీ, ఇంటీరియర్",
+    "ఫార్మసీ, పరిశోధన, బీమా",
+    "విద్య, ట్రావెల్, ఆర్థిక సలహా",
+    "తయారీ, వ్యవసాయం, రవాణా",
+    "ఐటీ, ఎలక్ట్రానిక్స్, టెక్ సేవలు",
+    "ఆధ్యాత్మికం, ఆరోగ్యం, ఆహార ఉత్పత్తులు",
+]
+TIPS = [
+    "పెట్టుబడికి ముందు లెక్కలు చూసుకోండి",
+    "ఖర్చులను ప్లాన్ ప్రకారం ఉంచండి",
+    "ఒప్పందాలను రాతపూర్వకంగా చేసుకోండి",
+    "చేతిలో కొంత నగదు నిల్వ ఉంచుకోండి",
+    "భాగస్వాములతో స్పష్టంగా మాట్లాడండి",
+    "చిన్న వివరాలను రెండుసార్లు చూడండి",
+    "పెద్ద నిర్ణయాలకు సలహా తీసుకోండి",
+    "అప్పు తీసుకునే ముందు బాగా ఆలోచించండి",
+    "ఒక్కో పని పూర్తి చేస్తూ ముందుకు సాగండి",
+    "ఆరోగ్యాన్ని, విశ్రాంతిని చూసుకోండి",
+    "కొత్త సాంకేతికతను ముందు పరీక్షించండి",
+    "లాభాలను సురక్షితంగా దాచుకోండి",
+]
+
+
+def build(rashi: int) -> dict:
+    c = ry.build(rashi)
+    ms = c["months"]
+    order = sorted(range(12), key=lambda i: (-ms[i]["score"], i))
+    good = [i for i in order if ms[i]["stars"] >= 4][:3]
+    good = good + [i for i in order if i not in good][: max(0, 2 - len(good))]   # at least two good months on the card
+    low = sorted(range(12), key=lambda i: (ms[i]["score"], i))
+    care = [i for i in low if ms[i]["stars"] <= 2][:2] or low[:1]
+    names = lambda ix: ", ".join(ms[i]["month_te"] for i in sorted(ix))
+    return {"rashi": rashi, "disp": c["disp"], "name_en": c["name_en"], "business": BUSINESS[rashi], "good": names(good),
+            "care": names(care), "tip": TIPS[rashi]}
