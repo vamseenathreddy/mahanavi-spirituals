@@ -20,7 +20,27 @@ GREEN, AMBER = (150, 235, 170), (255, 205, 130)
 DISCLAIMER = "సాధారణ అంచనాలు మాత్రమే, వ్యక్తిగత సలహా కాదు"
 
 
-def card(rashi: int) -> Image.Image:
+Y0, ROWH = 548, 61
+
+
+def slot_xy(i: int, s: int) -> tuple[float, float]:
+    """Centre of star slot s (0..4) in month row i, on the 1080x1920 canvas."""
+    return 300 + s * 46, Y0 + i * ROWH + 25
+
+
+def draw_row(d, c: dict, i: int, stars: bool = True) -> None:
+    m = c["months"][i]
+    yy = Y0 + i * ROWH
+    if i % 2 == 0:
+        d.rounded_rectangle([40, yy - 3, CW - 40, yy + ROWH - 8], radius=14, fill=(255, 255, 255, 14))
+    d.text((62, yy + 3), m["month_te"], font=tf(34, "Bold"), fill=WHITE)
+    if stars:
+        for s in range(5):
+            _star(d, 300 + s * 46, yy + 25, 18, s < m["stars"])
+    d.text((540, yy + 10), m["phrase"], font=tf(27, "Medium"), fill=(255, 235, 170) if m["stars"] >= 4 else WHITE)
+
+
+def card(rashi: int, rows: bool = True) -> Image.Image:
     c = rb.one(rashi)
     img = sky().resize((CW, CH), Image.LANCZOS)
     d = ImageDraw.Draw(img, "RGBA")
@@ -41,18 +61,11 @@ def card(rashi: int) -> Image.Image:
     for k, b in enumerate(c["business"]):           # two columns, three rows
         d.text((84 + (k // 3) * 480, 338 + (k % 3) * 46), "•  " + b, font=base._fit(d, "•  " + b, 32, "Bold", 440), fill=WHITE)
     # months
-    y0 = 548
+    y0 = Y0
     d.text((60, y0 - 52), "నెలవారీ వ్యాపార ఫలితం", font=tf(36, "Black"), fill=GOLD)
-    rowh = 61
-    fm, fp = tf(34, "Bold"), tf(27, "Medium")
-    for i, m in enumerate(c["months"]):
-        yy = y0 + i * rowh
-        if i % 2 == 0:
-            d.rounded_rectangle([40, yy - 3, CW - 40, yy + rowh - 8], radius=14, fill=(255, 255, 255, 14))
-        d.text((62, yy + 3), m["month_te"], font=fm, fill=WHITE)
-        for s in range(5):
-            _star(d, 300 + s * 46, yy + 25, 18, s < m["stars"])
-        d.text((540, yy + 10), m["phrase"], font=fp, fill=(255, 235, 170) if m["stars"] >= 4 else WHITE)
+    rowh = ROWH
+    for i in range(12 if rows else 0):
+        draw_row(d, c, i)
     # precautions
     y = y0 + 12 * rowh + 14
     d.text((60, y), "తీసుకోవాల్సిన జాగ్రత్తలు", font=tf(36, "Black"), fill=AMBER)

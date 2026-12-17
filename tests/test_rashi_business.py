@@ -23,3 +23,11 @@ def test_one_card_mesha(tmp_path):
     assert not any(b in m["phrase"] for m in c["months"] for b in BAD)
     V.render(0, tmp_path / "a.mp4", still=tmp_path / "a.png")
     assert (tmp_path / "a.png").exists()
+
+
+def test_animation_frames(tmp_path):
+    from mahanavi.video import rashi_business_anim as A
+    sc = A.Scene(0)
+    early, late = sc.frame(1.0), sc.frame(12.0)
+    assert early.size == late.size and early.tobytes() != late.tobytes()
+    assert len(sc.stars) == sum(m["stars"] for m in sc.c["months"])
