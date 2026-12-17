@@ -126,7 +126,7 @@ class Scene:
     def frame(self, t: float) -> Image.Image:
         img = self.base.copy()
         flying = []
-        # jumbled, dim, twinkling stars sit UNDER the static text so the Aries symbol stays readable
+        # jumbled, bright, twinkling stars sit UNDER the static text so the Aries symbol stays readable
         for st in self.stars:
             p = (t - st["t0"]) / FLY
             if p > 0:
@@ -134,7 +134,7 @@ class Scene:
                 continue
             x, y = st["p0"]
             x += 5 * math.sin(t * 1.3 + st["ph"]); y += 5 * math.cos(t * 1.1 + st["ph"])
-            a = 0.42 + 0.25 * math.sin(t * 2.1 + st["ph"] * 2)
+            a = 0.88 + 0.12 * math.sin(t * 2.1 + st["ph"] * 2)
             self._paste(img, self.fill, x, y, 14 + 3 * math.sin(t * 1.7 + st["ph"]), a, rot=t * 0.3 + st["ph"])
         # all text and month rows are static from the first frame; only the stars animate
         for y, crop in self.rows:
@@ -153,7 +153,7 @@ class Scene:
             x = (1 - e) ** 2 * x0 + 2 * (1 - e) * e * mx + e * e * x1
             y = (1 - e) ** 2 * y0 + 2 * (1 - e) * e * my + e * e * y1
             size = 14 + (21 - 14) * e
-            a = 0.35 + 0.65 * e
+            a = 1.0
             rot = t * 0.3 + st["ph"] if p < 1 else (t - st["t0"] - FLY) * 0.55 + st["ph"]   # slow rotation after arriving
             self._paste(img, self.fill, x, y, size, a, rot=rot)
         return img.convert("RGB")
