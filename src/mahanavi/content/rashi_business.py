@@ -74,5 +74,5 @@ def one(rashi: int) -> dict:
     tips.append(f"{', '.join(ms[i]['month_te'] for i in sorted(care))} నెలల్లో పెద్ద ఖర్చులను ఆలోచించి చేయండి")
     return {"rashi": rashi, "disp": c["disp"], "name_en": c["name_en"],
             "business": BIZ_LIST.get(rashi) or [b.strip() for b in BUSINESS[rashi].split(",")],
-            "months": [{"month_te": m["month_te"], "stars": m["stars"], "phrase": BIZ_PHRASE[m["stars"]][i % 2]} for i, m in enumerate(ms)],
+            "months": [{"month_te": m["month_te"], "stars": m["stars"], "score": m["score"], "phrase": BIZ_PHRASE[m["stars"]][i % 2]} for i, m in enumerate(ms)],
             "tips": tips, "lord": LORD[rashi], "people": PEOPLE.get(rashi, PEOPLE_DEFAULT)}
