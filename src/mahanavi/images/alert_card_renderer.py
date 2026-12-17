@@ -327,7 +327,9 @@ class AlertCardRenderer:
                 total_lines_height = sum(h for _, _, h in wrapped_lines)
                 needed_at_min_gap = title_h + secondary_h + n_gaps * min_gap + total_lines_height
 
-                if needed_at_min_gap <= available_height or font_scale <= 0.8:
+                # 2026-12-17 (owner screenshot: Varjyam line ran into the subscribe reminder): keep shrinking until the
+                # content really fits above the footer (floor 0.5), instead of stopping at 0.8 and overlapping.
+                if needed_at_min_gap <= available_height or font_scale <= 0.5:
                     break
                 font_scale -= 0.05
 
