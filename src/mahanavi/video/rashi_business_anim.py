@@ -51,7 +51,7 @@ def _sprites():
     return make("fill"), make("empty")
 
 
-def _glyph_points(n: int, rnd: random.Random, cx: float, cy: float, size: float) -> list[tuple[float, float]]:
+def _glyph_points(n: int, rnd: random.Random, cx: float, cy: float, size: float, sy: float | None = None) -> list[tuple[float, float]]:
     """n points along the Aries glyph (two curled horns and a stem), 1080x1920 canvas."""
     strokes = []
     for sgn in (-1, 1):
@@ -76,7 +76,7 @@ def _glyph_points(n: int, rnd: random.Random, cx: float, cy: float, size: float)
                 x, y = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
                 break
             acc += ln
-        out.append((cx + x * size + rnd.uniform(-7, 7), cy + y * size + rnd.uniform(-7, 7)))
+        out.append((cx + x * size + rnd.uniform(-3, 3), cy + y * (sy or size) + rnd.uniform(-3, 3)))
     return out
 
 
@@ -102,7 +102,7 @@ class Scene:
         self.fill, self.empty = _sprites()
         rnd = random.Random(7 + rashi)
         total = sum(m["stars"] for m in self.c["months"])
-        glyph = _glyph_points(total, rnd, 540, 880, 390)
+        glyph = _glyph_points(total, rnd, 390, 852, 137, 233)   # inside the empty star column, between month names and lines
         rnd.shuffle(glyph)
         self.stars = []          # (row, slot, start xy, launch time, phase)
         k = 0
@@ -133,9 +133,9 @@ class Scene:
                 flying.append((st, p))
                 continue
             x, y = st["p0"]
-            x += 5 * math.sin(t * 1.3 + st["ph"]); y += 5 * math.cos(t * 1.1 + st["ph"])
+            x += 2 * math.sin(t * 1.3 + st["ph"]); y += 2 * math.cos(t * 1.1 + st["ph"])
             a = 0.88 + 0.12 * math.sin(t * 2.1 + st["ph"] * 2)
-            self._paste(img, self.fill, x, y, 14 + 3 * math.sin(t * 1.7 + st["ph"]), a, rot=t * 0.3 + st["ph"])
+            self._paste(img, self.fill, x, y, 9 + 1.5 * math.sin(t * 1.7 + st["ph"]), a, rot=t * 0.3 + st["ph"])
         # all text and month rows are static from the first frame; only the stars animate
         for y, crop in self.rows:
             img.alpha_composite(crop, (0, y))
@@ -152,7 +152,7 @@ class Scene:
             mx, my = (x0 + x1) / 2 + st["bend"], (y0 + y1) / 2 - abs(st["bend"]) * 0.4
             x = (1 - e) ** 2 * x0 + 2 * (1 - e) * e * mx + e * e * x1
             y = (1 - e) ** 2 * y0 + 2 * (1 - e) * e * my + e * e * y1
-            size = 14 + (21 - 14) * e
+            size = 9 + (21 - 9) * e
             a = 1.0
             rot = t * 0.3 + st["ph"] if p < 1 else (t - st["t0"] - FLY) * 0.55 + st["ph"]   # slow rotation after arriving
             self._paste(img, self.fill, x, y, size, a, rot=rot)
