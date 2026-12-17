@@ -1,0 +1,292 @@
+{
+ "title": "Your Android Phone Is an Earthquake Detector: How the Alerts Work",
+ "headline": [
+  "Your phone can",
+  "feel earthquakes.",
+  "Here is how."
+ ],
+ "sub": "Android phones work together to spot quakes and warn people before strong shaking.",
+ "accent": [
+  255,
+  110,
+  90
+ ],
+ "category": "Phones",
+ "ask": "Have you ever received an earthquake alert on your phone? Tell us where in the comments.",
+ "tags": [
+  "android earthquake alerts",
+  "how phones detect earthquakes",
+  "earthquake early warning",
+  "accelerometer",
+  "shakealert",
+  "P wave and S wave",
+  "android safety",
+  "smartphone sensors",
+  "google android",
+  "earthquake alert setting",
+  "reddy linux",
+  "technology explained"
+ ],
+ "recap": [
+  "A still Android phone can sense earthquake waves",
+  "Many phones must agree before a quake is declared",
+  "Alerts start at an estimated magnitude of 4.5",
+  "It badly underestimated Turkey in 2023, then improved",
+  "Check your Earthquake alerts setting today"
+ ],
+ "slides": [
+  {
+   "heading": "Your phone can feel an earthquake",
+   "points": [
+    "Android phones can act as tiny earthquake sensors while they sit still.",
+    "Together they can spot a quake and warn people before strong shaking arrives.",
+    "Google says these warnings are based on millions of phones working together."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Ground shakes",
+     "Phones feel it",
+     "Servers check",
+     "You get an alert"
+    ]
+   },
+   "chapter": "The surprise"
+  },
+  {
+   "heading": "The sensor you already carry",
+   "points": [
+    "Every smartphone has a small accelerometer that senses motion and vibration.",
+    "It is the same kind of sensor that notices when you turn the screen.",
+    "A phone lying still can notice the sudden jolt of an earthquake wave."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://crisisresponse.google/android-early-earthquake-warnings",
+    "wait": 10
+   },
+   "chapter": "The sensor"
+  },
+  {
+   "heading": "Earthquakes send two kinds of waves",
+   "points": [
+    "The P wave travels faster and usually shakes the ground more gently.",
+    "The S wave follows behind it and tends to do more of the damage.",
+    "The gap between them is the precious time used for a warning."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-early-warning-overview",
+    "wait": 10
+   },
+   "chapter": "Two waves"
+  },
+  {
+   "heading": "Your alert races the shaking",
+   "points": [
+    "Internet signals travel far faster than earthquake waves move through rock.",
+    "So a phone near the quake can warn people who are farther away.",
+    "People very close to the source may get little or no warning at all."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# the idea, not exact timings",
+     "",
+     "quake starts",
+     "  -> nearby phones feel the P wave",
+     "  -> signal reaches the server",
+     "  -> server estimates place and size",
+     "  -> alert sent to phones farther out",
+     "  -> strong S wave arrives there later"
+    ]
+   },
+   "chapter": "The race"
+  },
+  {
+   "heading": "One shaking phone proves nothing",
+   "points": [
+    "A dropped phone or a slammed door can also cause a sudden jolt.",
+    "The server looks for many triggers that fit one source in time and place.",
+    "It also uses reports from people who search after they feel shaking."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Phone trigger",
+     "Many nearby triggers",
+     "Pattern fits a quake",
+     "Estimate and alert"
+    ]
+   },
+   "chapter": "How it decides"
+  },
+  {
+   "heading": "What your phone sends",
+   "points": [
+    "A triggered phone sends a shaking signal and an approximate location.",
+    "Google says the location is made coarse on purpose to protect privacy.",
+    "The system runs inside Google Play services and is on by default on most phones."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://research.google/blog/android-earthquake-alerts-a-global-system-for-early-warning/",
+    "wait": 10
+   },
+   "chapter": "Privacy"
+  },
+  {
+   "heading": "The numbers from three years",
+   "points": [
+    "From April 2021 to March 2024 the system detected 11,231 earthquakes.",
+    "That is about 312 earthquakes every month, according to the Science paper.",
+    "Alerts were sent for 1,279 of those events in the same period."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://research.google/pubs/global-earthquake-detection-and-warning-using-android-phones/",
+    "wait": 10
+   },
+   "chapter": "The evidence"
+  },
+  {
+   "heading": "Three kinds of alerts",
+   "points": [
+    "Alerts are sent only for quakes estimated at magnitude 4.5 or higher.",
+    "Be Aware and Be Ready are for lighter to medium expected shaking.",
+    "Take Action fills the screen and plays a loud sound for stronger shaking."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# from Google's Android alert page",
+     "",
+     "Be Aware    : light shaking (MMI 3 or 4)",
+     "Be Ready    : MMI 4 shaking",
+     "Take Action : MMI 5 and above",
+     "",
+     "# Take Action breaks through Do Not Disturb"
+    ]
+   },
+   "chapter": "Three alerts"
+  },
+  {
+   "heading": "It has made serious mistakes",
+   "points": [
+    "In February 2023 a magnitude 7.8 earthquake struck Turkey.",
+    "The system first estimated only 4.5, and at most 4.9 during the event.",
+    "About half a million gentle alerts went out instead of the loud warning."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# Turkey, 6 February 2023, main shock",
+     "",
+     "real magnitude      : 7.8",
+     "first estimate      : 4.5",
+     "highest estimate    : 4.9",
+     "Be Aware alerts     : about 512,000"
+    ]
+   },
+   "chapter": "The big miss"
+  },
+  {
+   "heading": "What changed after that",
+   "points": [
+    "The team gave the estimate longer to update and handled noisy phones better.",
+    "A replay with the newer method reached 7.4 for the same Turkey quake.",
+    "That replay would have sent the loud alert to about 10 million phones."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# same quake, replayed with newer method",
+     "",
+     "first estimate      : 4.6",
+     "highest estimate    : 7.4",
+     "Take Action reach   : about 10 million phones",
+     "",
+     "# a simulation, not what happened in 2023"
+    ]
+   },
+   "chapter": "The fix"
+  },
+  {
+   "heading": "How often does it cry wolf?",
+   "points": [
+    "Out of 1,279 alert events up to March 2024, three were false alarms.",
+    "Two were caused by thunderstorms and one by a mass phone notification.",
+    "The researchers say they made changes after each of those cases."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://research.google/blog/android-earthquake-alerts-a-global-system-for-early-warning/",
+    "wait": 10
+   },
+   "chapter": "False alarms"
+  },
+  {
+   "heading": "In some places it uses real seismometers",
+   "points": [
+    "In California, Oregon and Washington, Android alerts come from ShakeAlert.",
+    "ShakeAlert is built on ground seismic sensors run with the US Geological Survey.",
+    "Elsewhere, the phones themselves form the detection network."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.shakealert.org/",
+    "wait": 10
+   },
+   "chapter": "Not only phones"
+  },
+  {
+   "heading": "Now in more than 200 regions",
+   "points": [
+    "In October 2026 Google said the alerts were expanding from 98 to over 200.",
+    "Google also said more than one billion alerts have been sent since 2021.",
+    "The rollout to the new countries and regions started the same day."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://blog.google/products-and-platforms/platforms/android/android-earthquake-alerts-expansion-2026/",
+    "wait": 10
+   },
+   "chapter": "Where it works"
+  },
+  {
+   "heading": "Check your own phone",
+   "points": [
+    "On many phones, open Settings, then Safety and emergency, then Earthquake alerts.",
+    "Menus differ between phone makers, so you can also search Settings for earthquake.",
+    "Keep location and mobile data or Wi-Fi on so that alerts can reach you."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Settings",
+     "Safety and emergency",
+     "Earthquake alerts",
+     "Turn on"
+    ]
+   },
+   "chapter": "Turn it on"
+  },
+  {
+   "heading": "When it rings, act first",
+   "points": [
+    "Drop to the ground, take cover under something sturdy, and hold on.",
+    "Do not wait to read every detail before protecting yourself.",
+    "Follow your local disaster agency, because a phone alert can miss or be late."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Drop",
+     "Cover",
+     "Hold on"
+    ]
+   },
+   "chapter": "What to do"
+  }
+ ]
+}
