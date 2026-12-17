@@ -278,7 +278,7 @@ def dated_title(kind: str, d: date, tithi: str, ordinal: int, tm: str = "") -> s
     """Date + weekday + tithi title for a muhurta Short; stays well under 100 chars.
     With `tm` (the time range) the title leads with the actual time in Telugu."""
     te_tithi, special = telugu_tithi(tithi)
-    date_s = f"{d.day} {_TELUGU_MONTHS[d.month]}"
+    date_s = f"{d.day} {_TELUGU_MONTHS[d.month]} {d.year}"   # 2026-12-17 (owner): the year is in the title, people search "ఈరోజు ముహూర్తం 2026"
     wd = _TELUGU_WEEKDAYS[d.weekday()]
     tm = _short_time(tm)
     if tm:
@@ -294,6 +294,22 @@ def dated_title(kind: str, d: date, tithi: str, ordinal: int, tm: str = "") -> s
         fmt = _TITLE_FORMATS[kind][ordinal % 3]
         title = fmt.format(d=date_s, wd=wd, t=f", {te_tithi}" if te_tithi else "")
     return title[:100]
+
+
+_KIND_SEARCH = {
+    "rahu_kalam": ("రాహు కాలం", "Rahu Kalam"),
+    "shubha_ghadiyalu": ("శుభ ముహూర్తం, శుభ ఘడియలు", "Subha Muhurtham"),
+    "durmuhurtham": ("దుర్ముహూర్తం", "Durmuhurtham"),
+}
+
+
+def search_line(kind: str, d: date) -> str:
+    """2026-12-17 (owner): a plain searchable line with the full date and YEAR, so "ఈరోజు ముహూర్తం" and "... 2026" searches match."""
+    te, en = _KIND_SEARCH[kind]
+    date_te = f"{d.day} {_TELUGU_MONTHS[d.month]} {d.year}"
+    date_en = f"{d.day} {d.strftime('%B')} {d.year}"
+    return (f"{date_te} {_TELUGU_WEEKDAYS[d.weekday()]} - ఈరోజు {te} {d.year} | "
+            f"{en} today, {date_en} {_ENGLISH_WEEKDAYS[d.weekday()]}")
 
 
 # Opening hook line, prepended to each description -- this is the part
@@ -490,7 +506,7 @@ def build_rahu_kalam_seo(
     )
     description_en = f"{hook_en}\n\nToday's ({weekday_en}) Rahu Kalam: {rahu_kalam_range} — {cta_en}\n\n{comment_en}"
     description = (
-        f"{brand_tagline('rahu_kalam')}\n\n{description_te}\n\n{_CHANNEL_FOOTER_TE}"
+        f"{brand_tagline('rahu_kalam')}\n\n{search_line('rahu_kalam', d)}\n\n{description_te}\n\n{_CHANNEL_FOOTER_TE}"
         f"\n\n---\n\n{description_en}\n\n{_CHANNEL_FOOTER_EN}"
     )
 
@@ -526,7 +542,7 @@ def build_shubha_ghadiyalu_seo(
         f"{hook_en}\n\nToday's ({weekday_en}) auspicious timings: {lines} — {cta_en}\n\n{comment_en}"
     )
     description = (
-        f"{brand_tagline('shubha_ghadiyalu')}\n\n{description_te}\n\n{_CHANNEL_FOOTER_TE}"
+        f"{brand_tagline('shubha_ghadiyalu')}\n\n{search_line('shubha_ghadiyalu', d)}\n\n{description_te}\n\n{_CHANNEL_FOOTER_TE}"
         f"\n\n---\n\n{description_en}\n\n{_CHANNEL_FOOTER_EN}"
     )
 
@@ -562,7 +578,7 @@ def build_durmuhurtham_seo(
         f"{hook_en}\n\nToday's ({weekday_en}) Durmuhurtham: {durmuhurtham_range} — {cta_en}\n\n{comment_en}"
     )
     description = (
-        f"{brand_tagline('durmuhurtham')}\n\n{description_te}\n\n{_CHANNEL_FOOTER_TE}"
+        f"{brand_tagline('durmuhurtham')}\n\n{search_line('durmuhurtham', d)}\n\n{description_te}\n\n{_CHANNEL_FOOTER_TE}"
         f"\n\n---\n\n{description_en}\n\n{_CHANNEL_FOOTER_EN}"
     )
 
