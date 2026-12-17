@@ -14,3 +14,12 @@ def test_card_renders(tmp_path):
     from mahanavi.video import rashi_business_short as V
     V.render(tmp_path / "a.mp4", still=tmp_path / "a.png")
     assert (tmp_path / "a.png").exists()
+
+
+def test_one_card_mesha(tmp_path):
+    from mahanavi.video import rashi_business_one as V
+    c = rb.one(0)
+    assert len(c["months"]) == 12 and len(c["business"]) >= 3 and len(c["tips"]) >= 2
+    assert not any(b in m["phrase"] for m in c["months"] for b in BAD)
+    V.render(0, tmp_path / "a.mp4", still=tmp_path / "a.png")
+    assert (tmp_path / "a.png").exists()

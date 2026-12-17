@@ -46,3 +46,28 @@ def build(rashi: int) -> dict:
     names = lambda ix: ", ".join(ms[i]["month_te"] for i in sorted(ix))
     return {"rashi": rashi, "disp": c["disp"], "name_en": c["name_en"], "business": BUSINESS[rashi], "good": names(good),
             "care": names(care), "tip": TIPS[rashi]}
+
+
+# ---- single-rashi business card (owner 2026-12-18: one rashi per card, Mesha first, shown for approval before posting) ----
+BIZ_LIST = {0: ["ఇంజినీరింగ్, ఫ్యాబ్రికేషన్", "నిర్మాణ రంగం", "రియల్ ఎస్టేట్", "వాహనాలు, మెషినరీ", "ఫిట్‌నెస్, స్పోర్ట్స్"]}
+TIPS3 = {0: ["పెట్టుబడికి ముందు లెక్కలు చూసుకోండి", "భాగస్వామ్య ఒప్పందాలను రాతపూర్వకంగా చేసుకోండి"]}
+BIZ_PHRASE = {          # two wordings per level, alternated by month so a card does not repeat one line
+    5: ["విస్తరణకు, కొత్త ప్రారంభాలకు అనుకూలం", "కొత్త ప్రణాళికలకు ఇదే మంచి సమయం"],
+    4: ["లాభాలు పెరిగే నెల", "కొత్త ఒప్పందాలకు మంచి సమయం"],
+    3: ["స్థిరంగా సాగే నెల", "పనులు క్రమంగా ముందుకు సాగుతాయి"],
+    2: ["ఖర్చులపై కొంచెం దృష్టి పెట్టండి", "ఆచితూచి అడుగులు వేయండి"],
+    1: ["పెద్ద నిర్ణయాలను కొంచెం ఆలస్యం చేయండి", "ఓపికతో ఎదురుచూసే నెల"],
+}
+
+
+def one(rashi: int) -> dict:
+    c = ry.build(rashi)
+    ms = c["months"]
+    low = sorted(range(12), key=lambda i: (ms[i]["score"], i))
+    care = [i for i in low if ms[i]["stars"] <= 2][:2] or low[:1]
+    tips = list(TIPS3.get(rashi, [TIPS[rashi]]))
+    tips.append(f"{', '.join(ms[i]['month_te'] for i in sorted(care))} నెలల్లో పెద్ద ఖర్చులను ఆలోచించి చేయండి")
+    return {"rashi": rashi, "disp": c["disp"], "name_en": c["name_en"],
+            "business": BIZ_LIST.get(rashi) or [b.strip() for b in BUSINESS[rashi].split(",")],
+            "months": [{"month_te": m["month_te"], "stars": m["stars"], "phrase": BIZ_PHRASE[m["stars"]][i % 2]} for i, m in enumerate(ms)],
+            "tips": tips}
