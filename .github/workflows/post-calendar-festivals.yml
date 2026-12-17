@@ -1,6 +1,6 @@
-name: Mahanavi | Monthly Festival List Short (28th, 7 PM IST)
+name: Mahanavi | Monthly Festival List Short (20th, 7 PM IST)
 
-# 28th of each month: next month's festival list. cron-job.org pings every 10 min. Posts PUBLIC by default.
+# 20th of each month: next month's festival list. cron-job.org pings every 10 min. Posts PUBLIC by default.
 on:
   workflow_dispatch:
     inputs:
@@ -99,4 +99,4 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/ci/notify_failure.py "Mahanavi | Monthly Festival List Short (28th, 7 PM IST)"
+        run: python scripts/ci/notify_failure.py "Mahanavi | Monthly Festival List Short (20th, 7 PM IST)"

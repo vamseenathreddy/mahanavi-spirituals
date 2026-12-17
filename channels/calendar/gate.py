@@ -3,8 +3,8 @@
   tips      : every day 20:30-21:10 IST, one pooja rule (content/calendar_days.TIPS)
   today     : daily 05:00-06:00 IST, only when today has a festival / vrata (same content as tomorrow, "today" wording)
   tomorrow  : daily 19:30-20:10 IST, only when tomorrow has a festival / vrata
-  festivals : the 28th of the month (monthly festival list for NEXT month), 19:00-19:40 IST
-  vratas    : the 30th (or last day of a shorter month), Ekadashi / Pradosham / Sankashti list for NEXT month, 19:00-19:40 IST
+  festivals : the 20th of the month (monthly festival list for NEXT month), 19:00-19:40 IST
+  vratas    : the 20th too (owner 2026-12-17), Ekadashi / Pradosham / Sankashti list for NEXT month, 18:00-18:40 IST (an hour before the festival card so the two never queue)
 
   CAL_KIND=tomorrow|festivals|vratas POST_SLOT=cal_<kind> STATE_FILE=data/beej_state.json python -m channels.calendar.gate
 """
@@ -21,7 +21,7 @@ WINDOWS = {"tips": (dt.time(20, 30), 90, dt.time(22, 30)),
            "tomorrow": (dt.time(19, 30), 110, dt.time(22, 0)),
            "today": (dt.time(5, 0), 55, dt.time(6, 15)),
            "festivals": (dt.time(19, 0), 110, dt.time(22, 0)),
-           "vratas": (dt.time(19, 0), 110, dt.time(22, 0))}
+           "vratas": (dt.time(18, 0), 110, dt.time(22, 0))}
 
 
 TIPS_MORNING = (dt.time(9, 0), 50, dt.time(9, 55))
@@ -57,7 +57,7 @@ def eligible(kind: str, today: dt.date, channel: str = "mahanavi") -> bool:
             return calendar_days_hi.next_special(today) is not None
         return calendar_days.next_special(today) is not None
     last = calendar.monthrange(today.year, today.month)[1]
-    return today.day == (min(28, last) if kind == "festivals" else min(30, last))
+    return today.day == min(20, last)   # owner 2026-12-17: both monthly lists on the 20th
 
 
 def main() -> int:

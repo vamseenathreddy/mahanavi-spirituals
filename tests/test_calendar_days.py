@@ -23,8 +23,8 @@ def test_tomorrow_and_lists():
 
 
 def test_gate_eligibility():
-    assert gate.eligible("festivals", dt.date(2026, 10, 28)) and not gate.eligible("festivals", dt.date(2026, 10, 29))
-    assert gate.eligible("vratas", dt.date(2026, 11, 30)) and gate.eligible("vratas", dt.date(2026, 2, 28))
+    assert gate.eligible("festivals", dt.date(2026, 10, 20)) and not gate.eligible("festivals", dt.date(2026, 10, 28))
+    assert gate.eligible("vratas", dt.date(2026, 11, 20)) and gate.eligible("vratas", dt.date(2026, 2, 20)) and not gate.eligible("vratas", dt.date(2026, 11, 30))
     assert gate.next_month(dt.date(2026, 12, 28)) == (2027, 1)
 
 
