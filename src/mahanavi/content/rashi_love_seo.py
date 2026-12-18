@@ -32,7 +32,15 @@ BEST_TELUGU = "{name} రాశి వారికి అద్భుతమై�
 NAMES_TE = ["మేష", "వృషభ", "మిథున", "కర్కాటక", "సింహ", "కన్య", "తుల", "వృశ్చిక", "ధనుస్సు", "మకర", "కుంభ", "మీన"]
 
 
+# Owner 2026-12-18: two rashis get a gentle "be careful in love matters" title. They are the two with the lowest average stars on their cards (Simha,
+# Karkataka and Dhanussu all average 2.6; the sum of the monthly scores decides: Simha -29.0, Karkataka -28.0, Dhanussu -23.9). Warm wording, no fear.
+CAUTION = (3, 4)
+CAUTION_TELUGU = "{name} రాశి వారు 2027లో ప్రేమ వ్యవహారాలలో జాగ్రత్త"
+
+
 def title(rashi: int) -> str:
+    if rashi in CAUTION:
+        return f"{CAUTION_TELUGU.format(name=NAMES_TE[rashi])} | {ENGLISH[rashi]} Rasi Love 2027 | {BRAND}"
     if rashi in BEST:
         return f"{BEST_TELUGU.format(name=NAMES_TE[rashi])} | {ENGLISH[rashi]} Love | {BRAND}"
     return f"{TELUGU[rashi]} | {ENGLISH[rashi]} Rasi Love 2027 | {BRAND}"
