@@ -24,5 +24,15 @@ TELUGU = [
 ]
 
 
+# Owner 2026-12-18: the two rashis with the best love life on the cards get the "wonderful love life is waiting for you" title. Picked by the average
+# stars of the 12 months, then the number of 5 star months (Makara 3.5 and five 5-star months, Meena 3.5 and four; Vruschika also 3.5 but has none).
+# A test keeps this list equal to what the data says.
+BEST = (9, 11)
+BEST_TELUGU = "{name} రాశి వారికి అద్భుతమైన ప్రేమ జీవితం 2027లో ఎదురుచూస్తుంది"
+NAMES_TE = ["మేష", "వృషభ", "మిథున", "కర్కాటక", "సింహ", "కన్య", "తుల", "వృశ్చిక", "ధనుస్సు", "మకర", "కుంభ", "మీన"]
+
+
 def title(rashi: int) -> str:
+    if rashi in BEST:
+        return f"{BEST_TELUGU.format(name=NAMES_TE[rashi])} | {ENGLISH[rashi]} Love | {BRAND}"
     return f"{TELUGU[rashi]} | {ENGLISH[rashi]} Rasi Love 2027 | {BRAND}"

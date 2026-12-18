@@ -12,3 +12,14 @@ def test_titles_have_english_name_year_and_brand_and_no_dashes():
         t = s.title(r)
         assert s.ENGLISH[r] in t and "2027" in t and t.endswith(s.BRAND)
         assert "\u2014" not in t and "\u2013" not in t
+
+
+def test_the_two_best_love_rashis_get_the_wonderful_love_title():
+    from mahanavi.content import rashi_love as rl
+    stat = []
+    for r in range(12):
+        ms = rl.build(r)["months"]
+        stat.append((-sum(m["stars"] for m in ms) / 12, -sum(m["stars"] == 5 for m in ms), r))
+    assert tuple(sorted(r for *_x, r in sorted(stat)[:2])) == s.BEST
+    for r in s.BEST:
+        assert "అద్భుతమైన ప్రేమ జీవితం" in s.title(r) and len(s.title(r)) <= 100
