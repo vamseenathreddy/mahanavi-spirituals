@@ -27,9 +27,9 @@ SUBSCRIBE = "మీ రాశి వ్యాపార అంచనాల కో
 ENGAGE = "మీరు ఏ వ్యాపారం చేస్తున్నారో, లేదా మొదలుపెట్టాలనుకుంటున్నారో కామెంట్ చేయండి."
 DISCLAIMER = ("ఈ అంచనాలు గ్రహాల గోచారం ఆధారంగా చంద్ర రాశి వారికి చెప్పే సాధారణ సూచనలు మాత్రమే. "
               "వ్యాపారం, పెట్టుబడి నిర్ణయాలకు మీ సొంత లెక్కలు, నిపుణుల సలహా ముఖ్యం.")
-STAR_WORD = {5: "5 నక్షత్రాలు", 4: "4 నక్షత్రాలు", 3: "3 నక్షత్రాలు", 2: "2 నక్షత్రాలు", 1: "1 నక్షత్రం"}
-# what each rating means for a business, the same ideas as the lines on the card
-TIER_NOTE = {5: "విస్తరణకు అనుకూలం", 4: "లాభాలు పెరిగే నెలలు", 3: "స్థిరంగా సాగే నెలలు", 2: "ఆచితూచి అడుగులు", 1: "పెద్ద నిర్ణయాలు ఆలస్యం చేయండి"}
+# One line per rating, worded for a business like the lines on the card, in the owner's format "విస్తరణకు అనుకూల కాలం: జూలై" (2026-12-18)
+TIER_LINE = {5: "విస్తరణకు అనుకూల కాలం", 4: "లాభాలు పెరిగే కాలం", 3: "స్థిరంగా సాగే కాలం", 2: "ఆచితూచి అడుగులు వేయాల్సిన కాలం",
+             1: "పెద్ద నిర్ణయాలు ఆలస్యం చేయాల్సిన కాలం"}
 
 
 def labels(rashi: int) -> tuple[str, str]:
@@ -51,7 +51,7 @@ def build_seo(rashi: int) -> ShortSeoContent:
     _needle, title = labels(rashi)
     tiers = _months_by_stars(d)
     best = max(range(12), key=lambda i: (d["months"][i]["score"], i))          # the month the video saves for last
-    rows = [f"{STAR_WORD[s]} ({TIER_NOTE[s]}): {', '.join(tiers[s])}" for s in sorted(tiers, reverse=True)]
+    rows = [f"{TIER_LINE[s]}: {', '.join(tiers[s])}" for s in sorted(tiers, reverse=True)]
     te = [
         f"{YEAR} లో {d['disp']} రాశి వారి వ్యాపారం ఎలా ఉంటుంది? ఏ వ్యాపారం కలిసొస్తుంది, ఏ నెలలో లాభాలు పెరుగుతాయి, ఎప్పుడు జాగ్రత్త పడాలి? "
         "నెలవారీ వ్యాపార రేటింగ్ కూడా ఈ వీడియోలో చూడండి.",

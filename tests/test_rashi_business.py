@@ -225,9 +225,10 @@ def test_business_description_matches_the_card_and_the_video():
         text = S.build_seo(r).description
         assert all(b in text for b in d["business"]) and f"రాశి అధిపతి: {d['lord']}" in text
         assert all(t in text for t in d["tips"] + d["people"])
-        for m in d["months"]:                           # every month sits in the tier line of its own rating
-            line = next(ln for ln in text.splitlines() if ln.startswith(S.STAR_WORD[m["stars"]]))
+        for m in d["months"]:                           # every month sits in the line of its own rating, written like "విస్తరణకు అనుకూల కాలం: జూలై"
+            line = next(ln for ln in text.splitlines() if ln.startswith(S.TIER_LINE[m["stars"]] + ": "))
             assert m["month_te"] in line.split(": ", 1)[1].split(", ")
+        assert "నక్షత్రాలు (" not in text
         best = d["months"][A.Scene(r).best]["month_te"]
         assert f"వ్యాపారానికి బెస్ట్ నెల: {best}" in text
 
