@@ -5,6 +5,8 @@ name: Channel A | 2027 Rashi Business Short (daily, one rashi per day, in the go
 # The rashi is picked from the date (post_rashi_business_short.rashi_for). The script renders the video, uploads it private with a
 # go-live time inside the first clean window left today, and skips if that rashi is already on the channel, so a second run on the
 # same day (the backup cron below, or a manual dispatch) never double-posts. Schedule is best-effort; dispatch also works.
+# 2026-12-18 14:57 IST (owner): "post remaining all 11 rasi business series now": dispatch with publish_now and rashi 1 (then 2,3,...,11)
+# posts them public at once; the title style for those is the luck one (content/rashi_business_seo.py).
 on:
   schedule:
     - cron: "47 0 * * *"      # 06:17 IST, early enough for a morning Amrit hour
@@ -22,9 +24,14 @@ on:
         type: boolean
         default: false
       rashi:
-        description: "Force ONE rashi (0 = Mesha ... 11 = Meena). Leave empty for today's rashi."
+        description: "Force ONE rashi (0 = Mesha ... 11 = Meena). With publish_now: one number or a list such as 2,3,4. Leave empty for today's rashi."
         required: false
         default: ""
+      publish_now:
+        description: "Publish at once as PUBLIC, outside the good-time windows (owner's call, 18 Dec 2026). Needs rashi. The duplicate guard still runs, so a re-run never double-posts."
+        required: false
+        type: boolean
+        default: false
       check:
         description: "A video id: only show how that Short is set up on YouTube (read-only)."
         required: false
@@ -108,8 +115,22 @@ jobs:
           PLAN: ${{ github.event_name == 'workflow_dispatch' && inputs.plan || 'false' }}
           RASHI: ${{ inputs.rashi }}
           CHECK: ${{ inputs.check }}
+          PUBLISH_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_now || 'false' }}
         run: |
           if [ -n "$CHECK" ]; then python3 -m mahanavi.scripts.post_rashi_business_short --check "$CHECK"; exit $?; fi
+          if [ "$PUBLISH_NOW" = "true" ]; then
+            if [ -z "$RASHI" ]; then echo "::error::publish_now needs the rashi number or a list such as 2,3,4"; exit 1; fi
+            FAILED=""
+            for R in ${RASHI//,/ }; do
+              echo "::group::Rashi $R"
+              if python3 -m mahanavi.scripts.post_rashi_business_short --publish-now --rashi "$R"; then RC=0; else RC=$?; fi
+              echo "::endgroup::"
+              if [ "$RC" -eq 2 ]; then FAILED="$FAILED $R(quota or upload limit, the rest was not tried)"; break; fi
+              if [ "$RC" -ne 0 ]; then FAILED="$FAILED $R"; fi
+            done
+            if [ -n "$FAILED" ]; then echo "::error::Not posted:$FAILED"; exit 1; fi
+            exit 0
+          fi
           ARGS=""
           if [ "$PUBLIC" = "true" ]; then ARGS="$ARGS --public"; fi
           if [ "$PLAN" = "true" ]; then ARGS="$ARGS --plan"; fi

@@ -1,10 +1,14 @@
 """YouTube title, description and hashtags for the 2027 BUSINESS Short of ONE rashi (owner 2026-12-18).
 
 The 2027 yearly rashi Shorts already on the channel are titled "{rashi} రాశి 2027 ఫలితాలు | Aries Rasi 2027 Yearly Horoscope Telugu #Shorts" and
-describe 12 star rows. The business Short must not match them: its title is a business question (which month pays, in the owner's words "change
-completely, as a business point of view", year 2027 kept), it has no "ఫలితాలు / ఫలాలు / Horoscope / Phalalu" words, and the description is
-built around businesses, rating tiers and precautions. tests/test_rashi_business.py checks that the two never overlap (titles, duplicate-guard
-needles and word sequences in the descriptions).
+describe 12 star rows. The business Short must not match them: year 2027 kept, none of the "ఫలితాలు / ఫలాలు / Horoscope / Phalalu" words, and the
+description is built around businesses, rating tiers and precautions. tests/test_rashi_business.py checks that the two never overlap (titles,
+duplicate-guard needles and word sequences in the descriptions).
+
+Titles: Mesha went out on 18 Dec 2026 with a business question ("which month is the profit month?") and keeps it. For every other rashi the owner
+asked, on 18 Dec 2026 at 14:57 IST, for luck titles, in his words "me rasivariki adrushtam gattiga kodutundi" and "laksmidevi talupu
+tattinatle": "2027లో వృషభ రాశికి అదృష్టం గట్టిగా కొడుతుంది! లక్ష్మీదేవి తలుపు తట్టినట్లే". The channel name is added after it (22 characters), so the
+title stays within 78 characters; the English search words live in the description, the tags and the English localization.
 
 Rules that hold for every description: no links, no "tomorrow", no promise about how often the series posts, and a plain note that these
 are general guidance by Moon sign, not financial advice.
@@ -74,11 +78,28 @@ PEOPLE_EN = {
 }
 
 
+HOOK_LUCK = "అదృష్టం గట్టిగా కొడుతుంది!"            # owner 2026-12-18: "me rasivariki adrushtam gattiga kodutundi"
+HOOK_LAKSHMI = "లక్ష్మీదేవి తలుపు తట్టినట్లే"          # owner 2026-12-18: "laksmidevi talupu tattinatle"
+QUESTION_TITLE_RASHIS = {0}                         # Mesha is already public with the question title: it keeps it and the guards must still know it
+
+
+def question_needle(rashi: int) -> str:
+    """The first title style (the business question); what the duplicate guards look for to recognise a Short posted with it."""
+    return f"{rb.one(rashi)['disp']} రాశి వారి వ్యాపారంలో లాభాల నెల"
+
+
 def labels(rashi: int) -> tuple[str, str]:
     """(needle, title). The needle is what a duplicate guard looks for in the channel's recent titles; it never occurs in a yearly rashi title."""
     d = rb.one(rashi)
-    needle = f"{d['disp']} రాశి వారి వ్యాపారంలో లాభాల నెల"
-    return needle, f"{YEAR} లో {needle} ఏది? | {TRANSLIT[rashi]} Rasi Business"
+    if rashi in QUESTION_TITLE_RASHIS:
+        needle = question_needle(rashi)
+        return needle, f"{YEAR} లో {needle} ఏది? | {TRANSLIT[rashi]} Rasi Business"
+    return f"{d['disp']} రాశికి {HOOK_LUCK[:-1]}", f"{YEAR}లో {d['disp']} రాశికి {HOOK_LUCK} {HOOK_LAKSHMI}"
+
+
+def needles(rashi: int) -> list[str]:
+    """Every needle that means "this rashi's business Short is already on the channel": the current title style and the first one."""
+    return list(dict.fromkeys([labels(rashi)[0], question_needle(rashi)]))
 
 
 def _months_by_stars(d: dict) -> dict[int, list[str]]:
@@ -101,7 +122,7 @@ def _en_months(d: dict, keep) -> list[str]:
 
 def english_title(rashi: int) -> str:
     """Title shown to viewers whose YouTube language is English (the English localization)."""
-    return f"{TRANSLIT[rashi]} Rasi Business {YEAR}: Best Month to Start or Expand (Telugu)"
+    return f"{TRANSLIT[rashi]} Rasi {YEAR} Business: Luck Hits Hard, Goddess Lakshmi Knocks at Your Door (Telugu)"
 
 
 def english_block(rashi: int, d: dict) -> str:

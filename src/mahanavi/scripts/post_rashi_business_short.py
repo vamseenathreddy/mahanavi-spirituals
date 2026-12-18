@@ -6,9 +6,11 @@ private with a go-live time inside the first clean window left today (good_time:
 local ephemeris, then Shubh/Labh as the backup; never inside Rahu Kalam, Yamagandam, Gulika, Durmuhurtham or Varjyam). The channel's own
 recent titles and the post ledger stop a second post of the same rashi, so a re-run on the same day does nothing.
 
-    python -m mahanavi.scripts.post_rashi_business_short [--public] [--plan] [--dry-run] [--rashi N] [--date YYYY-MM-DD]
+    python -m mahanavi.scripts.post_rashi_business_short [--public] [--publish-now] [--plan] [--dry-run] [--rashi N] [--date YYYY-MM-DD]
 
 Without --public the video is uploaded unlisted and not scheduled (a test run). --plan only prints the windows and the chosen time.
+--publish-now (owner 2026-12-18 14:57 IST: "post remaining all 11 rasi business series now") uploads the Short as PUBLIC at once, outside the
+good-time windows, and still runs the duplicate guard, so running it twice for the same rashi posts it once.
 """
 from __future__ import annotations
 
@@ -28,6 +30,7 @@ from mahanavi.publishers.youtube_shorts_uploader import YouTubeShortsUploader
 SERIES_START = date(2026, 12, 18)          # Mesha goes out on this day, then one rashi a day
 SERIES_DAYS = 12                            # one pass through the 12 rashis, then stop
 THEME = "emerald"
+STOP_REASONS = ("quotaExceeded", "uploadLimitExceeded", "rateLimitExceeded")      # YouTube answers that no further upload will work today
 
 
 def rashi_for(day: date) -> int:
@@ -67,7 +70,7 @@ def sync_series_playlist(uploader: YouTubeShortsUploader, yt, say=print, max_pag
             token = r.get("nextPageToken")
             if not token:
                 break
-        needles = [seo_mod.labels(r)[0] for r in range(12)]
+        needles = [n for r in range(12) for n in seo_mod.needles(r)]
         uploads = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
         added, token = 0, None
         for _ in range(max_pages):
@@ -128,6 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--public", action="store_true", help="schedule the Short to go public inside today's window (otherwise unlisted, not scheduled)")
     ap.add_argument("--plan", action="store_true", help="print today's windows and the chosen go-live time, then stop")
     ap.add_argument("--dry-run", action="store_true", help="render the video and print the text, no upload")
+    ap.add_argument("--publish-now", action="store_true", help="upload as PUBLIC at once, outside the good-time windows (the owner's call); the duplicate guard still runs")
     ap.add_argument("--rashi", type=int, default=None, help="force one rashi (0 = Mesha), ignoring the series window and the duplicate check")
     ap.add_argument("--date", default=None, help="act as if today were this date (YYYY-MM-DD)")
     ap.add_argument("--now", default=None, help="act as if it were this ISO time (with offset); plan and tests only")
@@ -151,26 +155,32 @@ def main(argv: list[str] | None = None) -> int:
     seo = seo_mod.build_seo(rashi)
     print(f"Rashi {rashi}: {title}")
 
-    srcs = gt.sources(today, settings)
-    pick = gt.choose_from(srcs, now)
-    print(f"Go-live: {pick[2]:%a %d %b %I:%M %p} IST, inside {pick[1].text()} ({pick[0]})" if pick else "Go-live: no clean window is left today.")
-    if a.plan:
-        return 0 if pick else 1
-    if a.public and not pick and not a.dry_run:
-        print(f"::error::No Abhijit, Amrit or Shubh/Labh window is left today for {title}. Nothing was uploaded.", file=sys.stderr)
-        return 1
+    srcs, pick = None, None
+    if a.publish_now:
+        print("Go-live: at once, public now (the owner asked for it; the good-time windows are not used).")
+        if a.plan:
+            return 0
+    else:
+        srcs = gt.sources(today, settings)
+        pick = gt.choose_from(srcs, now)
+        print(f"Go-live: {pick[2]:%a %d %b %I:%M %p} IST, inside {pick[1].text()} ({pick[0]})" if pick else "Go-live: no clean window is left today.")
+        if a.plan:
+            return 0 if pick else 1
+        if a.public and not pick and not a.dry_run:
+            print(f"::error::No Abhijit, Amrit or Shubh/Labh window is left today for {title}. Nothing was uploaded.", file=sys.stderr)
+            return 1
 
     uploader = YouTubeShortsUploader(settings)
     yt = None
     if not a.dry_run:
         yt = uploader._build_service()  # noqa: SLF001
-        if a.rashi is None:
+        if a.rashi is None or a.publish_now:                # a forced rashi skips the guard, except when posting now: then a re-run must not double-post
             from mahanavi.content.branding import brand_title
             from mahanavi.publishers import post_ledger
 
             try:
                 post_ledger.check(settings.youtube_token_file, brand_title(seo.title), seo.description)
-                posted = is_posted(recent_titles(yt), needle)
+                posted = is_posted(recent_titles(yt), *seo_mod.needles(rashi))
             except post_ledger.DuplicatePost as dup:
                 print(f"SKIP: {dup}")
                 posted = True
@@ -191,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     publish_at = ""
-    if a.public:
+    if a.public and not a.publish_now:
         pick = gt.choose_from(srcs, now if a.now else datetime.now(tz))     # rendering took a while: take the first slot that is still ahead
         if not pick:
             print(f"::error::The window closed while the video was rendering ({title}). Nothing was uploaded.", file=sys.stderr)
@@ -199,14 +209,15 @@ def main(argv: list[str] | None = None) -> int:
         publish_at = utc_stamp(pick[2])
         print(f"Scheduled go-live: {pick[2]:%a %d %b %I:%M %p} IST inside {pick[1].text()} ({pick[0]})")
 
-    res = uploader.upload(out, seo, privacy_status="unlisted", publish_at=publish_at, language="te", localizations=seo_mod.localizations(rashi))
+    res = uploader.upload(out, seo, privacy_status="public" if a.publish_now else "unlisted", publish_at=publish_at, language="te",
+                          localizations=seo_mod.localizations(rashi))
     if not res.success:
         if "DUPLICATE BLOCKED" in (res.error_message or ""):     # the ledger already holds this exact Short: nothing to do, not a failure
             print(f"SKIP: {res.error_message}")
             sync_series_playlist(uploader, yt)
             return 0
         print(f"Upload FAILED: {res.error_message}", file=sys.stderr)
-        return 1
+        return 2 if any(k in (res.error_message or "") for k in STOP_REASONS) else 1     # 2: the daily quota or upload limit is used up, trying more rashis is pointless
     print(f"Uploaded: {res.post_url}")
     if res.video_id:
         set_thumbnail(yt, res.video_id, thumb)
@@ -217,6 +228,10 @@ def main(argv: list[str] | None = None) -> int:
             from mahanavi.notifications.telegram_alert import send_telegram_alert
 
             send_telegram_alert(f"Business Short ready: {title}\nGoes live {pick[2]:%a %d %b %I:%M %p} IST, inside {pick[1].text()}.\n{res.post_url}", settings)
+        elif a.publish_now:
+            from mahanavi.notifications.telegram_alert import send_telegram_alert
+
+            send_telegram_alert(f"Business Short is live now: {title}\n{res.post_url}", settings)
     sync_series_playlist(uploader, yt)               # yesterday's Short is public by now: put it in the series playlist
     return 0
 

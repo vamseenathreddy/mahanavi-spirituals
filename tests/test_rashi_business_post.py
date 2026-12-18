@@ -144,3 +144,153 @@ def test_sync_never_raises(settings: Settings) -> None:
     up = YouTubeShortsUploader(settings)
     with patch("channels.engine.upload.find_or_create_playlist", return_value="PL1"):
         assert poster.sync_series_playlist(up, yt, say=lambda _m: None) == 0
+
+
+# ---------------------------------------------------------------- luck titles and publishing now (owner, 18 Dec 2026, 14:57 IST)
+
+def test_titles_use_the_owners_luck_style_and_mesha_keeps_the_posted_question() -> None:
+    from mahanavi.content.branding import BRAND_TITLE_SUFFIX
+
+    assert seo.labels(0)[1] == "2027 లో మేష రాశి వారి వ్యాపారంలో లాభాల నెల ఏది? | Mesha Rasi Business"      # public since 18 Dec: never changes
+    for r in range(1, 12):
+        needle, title = seo.labels(r)
+        disp = rb.one(r)["disp"]
+        assert title == f"2027లో {disp} రాశికి అదృష్టం గట్టిగా కొడుతుంది! లక్ష్మీదేవి తలుపు తట్టినట్లే"
+        assert needle == f"{disp} రాశికి అదృష్టం గట్టిగా కొడుతుంది" and needle in title            # the guard finds the title it made
+        assert seo.question_needle(r) not in title and "ఫలితాలు" not in title
+        assert len(title) + len(BRAND_TITLE_SUFFIX) <= 100
+    assert len({seo.labels(r)[1] for r in range(12)}) == 12
+
+
+def test_english_title_follows_the_luck_hook_and_fits() -> None:
+    for r in range(12):
+        t = seo.english_title(r)
+        assert seo.TRANSLIT[r] in t and "2027" in t and "Lakshmi" in t and "Business" in t and len(t) <= 100
+
+
+def test_guards_know_both_title_styles() -> None:
+    from mahanavi.publishers.recent_titles import is_posted
+
+    for r in range(12):
+        new_style, old_style = seo.labels(r)[1], f"2027 లో {seo.question_needle(r)} ఏది? | {seo.TRANSLIT[r]} Rasi Business"
+        for title in (new_style, old_style):
+            assert is_posted([title + " | Mahanavi Spirituals"], *seo.needles(r))
+            assert not any(is_posted([title], *seo.needles(o)) for o in range(12) if o != r)             # and never another rashi's
+
+
+def test_playlist_sync_files_shorts_of_both_title_styles(settings: Settings) -> None:
+    yt = _yt_for_sync(in_playlist=[], uploads=[("old", seo.labels(0)[1] + " | Mahanavi Spirituals", "public"),
+                                               ("new", seo.labels(1)[1] + " | Mahanavi Spirituals", "public")])
+    up = YouTubeShortsUploader(settings)
+    with patch.object(up, "add_to_playlist", return_value=True) as add, patch("channels.engine.upload.find_or_create_playlist", return_value="PL1"):
+        assert poster.sync_series_playlist(up, yt, say=lambda _m: None) == 2
+    assert {c.args for c in add.call_args_list} == {("old", "PL1"), ("new", "PL1")}
+
+
+class _Run:
+    """Everything main() touches outside this module, faked: the YouTube client, the renderer, the thumbnail, the playlist, Telegram."""
+
+    def __init__(self, monkeypatch, settings: Settings, tmp_path: Path, titles=(), fail: str = "") -> None:
+        from mahanavi.core.models import PublishTarget, UploadResult
+        from mahanavi.video import rashi_business_anim as anim
+
+        self.uploads: list[dict] = []
+        self.rendered: list[int] = []
+        self.alerts: list[str] = []
+        self.playlist_syncs = 0
+        run = self
+
+        class FakeUploader:
+            def __init__(self, _settings) -> None:
+                pass
+
+            def _build_service(self):
+                return MagicMock()
+
+            def upload(self, out, seo_, privacy_status="public", *, publish_at="", language="", localizations=None):
+                run.uploads.append({"privacy": privacy_status, "publish_at": publish_at, "language": language, "title": seo_.title, "localizations": localizations})
+                if fail:
+                    return UploadResult(target=PublishTarget.YOUTUBE, success=False, error_message=fail)
+                return UploadResult(target=PublishTarget.YOUTUBE, success=True, post_url="https://www.youtube.com/watch?v=VID1", video_id="VID1")
+
+        def render(rashi, out, **_kw):
+            run.rendered.append(rashi)
+            Path(out).write_bytes(b"v")
+
+        def thumbnail(rashi, out, **_kw):
+            Path(out).write_bytes(b"t")
+
+        def no_windows(*_a, **_k):
+            raise AssertionError("publishing now must not read the good-time windows")
+
+        monkeypatch.setattr(poster, "get_settings", lambda: settings)
+        monkeypatch.setattr(poster, "YouTubeShortsUploader", FakeUploader)
+        monkeypatch.setattr(poster, "recent_titles", lambda _yt: list(titles))
+        monkeypatch.setattr(poster, "set_thumbnail", lambda *_a, **_k: True)
+        monkeypatch.setattr(poster, "post_to_blogger", lambda *_a, **_k: False)
+        monkeypatch.setattr(poster, "sync_series_playlist", lambda *_a, **_k: setattr(self, "playlist_syncs", self.playlist_syncs + 1) or 0)
+        monkeypatch.setattr(poster.gt, "sources", no_windows)
+        monkeypatch.setattr(anim, "render", render)
+        monkeypatch.setattr(anim, "thumbnail", thumbnail)
+        monkeypatch.setattr("mahanavi.notifications.telegram_alert.send_telegram_alert", lambda msg, _s: self.alerts.append(msg) or True)
+        settings.output_dir.mkdir(parents=True, exist_ok=True)
+
+
+def test_publish_now_uploads_public_at_once_without_reading_the_windows(monkeypatch, settings: Settings, tmp_path: Path, capsys) -> None:
+    run = _Run(monkeypatch, settings, tmp_path)
+    assert poster.main(["--publish-now", "--rashi", "1"]) == 0
+    assert run.rendered == [1] and len(run.uploads) == 1
+    up = run.uploads[0]
+    assert up["privacy"] == "public" and up["publish_at"] == "" and up["language"] == "te"                    # live now: no schedule, not unlisted
+    assert up["title"] == seo.labels(1)[1] and up["localizations"]["en"]["title"] == seo.english_title(1)
+    assert run.alerts and "is live now" in run.alerts[0] and "VID1" in run.alerts[0] and run.playlist_syncs == 1
+    out = capsys.readouterr().out
+    assert "Go-live: at once" in out and "VIDEO_ID=VID1" in out
+
+
+def test_publish_now_plan_prints_and_stops(monkeypatch, settings: Settings, tmp_path: Path, capsys) -> None:
+    run = _Run(monkeypatch, settings, tmp_path)
+    assert poster.main(["--publish-now", "--rashi", "2", "--plan"]) == 0
+    assert not run.uploads and not run.rendered and "Go-live: at once" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("posted", ["new", "old"])
+def test_publish_now_never_posts_a_rashi_that_is_already_on_the_channel(monkeypatch, settings: Settings, tmp_path: Path, posted: str, capsys) -> None:
+    title = seo.labels(3)[1] if posted == "new" else f"2027 లో {seo.question_needle(3)} ఏది? | Karkataka Rasi Business"
+    run = _Run(monkeypatch, settings, tmp_path, titles=[title + " | Mahanavi Spirituals"])
+    assert poster.main(["--publish-now", "--rashi", "3"]) == 0
+    assert not run.uploads and not run.rendered and "is already on the channel" in capsys.readouterr().out
+    assert run.playlist_syncs == 1                                                                              # but its playlist is still tidied
+
+
+def test_publish_now_does_not_repost_mesha(monkeypatch, settings: Settings, tmp_path: Path) -> None:
+    run = _Run(monkeypatch, settings, tmp_path, titles=[seo.labels(0)[1] + " | Mahanavi Spirituals"])
+    assert poster.main(["--publish-now", "--rashi", "0"]) == 0 and not run.uploads
+
+
+def test_publish_now_stops_the_batch_when_the_quota_is_used_up(monkeypatch, settings: Settings, tmp_path: Path, capsys) -> None:
+    for reason in poster.STOP_REASONS:
+        run = _Run(monkeypatch, settings, tmp_path, fail=f"YouTube Data API upload failed: <HttpError 403 reason='{reason}'>")
+        assert poster.main(["--publish-now", "--rashi", "4"]) == 2                                              # the workflow loop breaks on 2
+        assert len(run.uploads) == 1 and not run.alerts
+    run = _Run(monkeypatch, settings, tmp_path, fail="YouTube Data API upload failed: <HttpError 400 reason='invalidTitle'>")
+    assert poster.main(["--publish-now", "--rashi", "4"]) == 1                                                  # any other failure: the loop carries on
+    assert "Upload FAILED" in capsys.readouterr().err
+
+
+def test_a_scheduled_run_is_unchanged_by_publish_now(monkeypatch, settings: Settings, tmp_path: Path) -> None:
+    """without the flag, a forced rashi still skips the guard and the video still goes through the window logic (here: refused, no window)"""
+    run = _Run(monkeypatch, settings, tmp_path)
+    monkeypatch.setattr(poster.gt, "sources", lambda *_a, **_k: [])
+    assert poster.main(["--public", "--rashi", "1", "--now", "2026-12-18T23:59:00+05:30"]) == 1 and not run.uploads
+
+
+def test_the_workflow_loops_over_the_rashis_and_stops_on_a_quota_exit() -> None:
+    import yaml
+
+    wf = yaml.safe_load(Path(".github/workflows/post-rashi-business.yml").read_text(encoding="utf-8"))
+    ins = wf[True]["workflow_dispatch"]["inputs"]
+    assert ins["publish_now"]["type"] == "boolean" and ins["publish_now"]["default"] is False
+    step = next(s for s in wf["jobs"]["post-rashi-business"]["steps"] if s.get("name", "").startswith("Build and schedule"))
+    assert "PUBLISH_NOW" in step["env"] and "--publish-now --rashi" in step["run"] and '-eq 2' in step["run"]
+    assert "schedule" in wf[True] and "publish_now" not in str(wf[True]["schedule"])                                # the daily pings never publish at once
