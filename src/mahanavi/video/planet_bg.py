@@ -347,7 +347,7 @@ class Planet:
     def __init__(self, kind: str, scale: float, cx: float, cy: float, radius: float = 230.0, tilt_deg: float | None = None, sun=(-0.55, -0.45, 0.70),
                  seed: int | None = None, frame_wh: tuple[int, int] = (720, 1280), brightness: float = 1.0, opacity: float = 1.0,
                  spin_deg_per_s: float | None = None, roll_from: float | None = None, roll_to: float | None = None, duration: float = 13.75,
-                 globe_gain: float | None = None, moons: bool = True):
+                 globe_gain: float | None = None, moons: bool = True, tex_post=None):
         K = KINDS[kind]
         self.kind, self.K = kind, K
         self.S = scale
@@ -372,6 +372,8 @@ class Planet:
         self.Wl, self.Hl = int(2 * self.Wd) | 1, int(2 * self.Hd) | 1
         self.c0 = (self.Wl // 2, self.Hl // 2)                     # planet centre inside the working buffer
         self.tex = K["tex"](K["seed"] if seed is None else seed)
+        if tex_post is not None:                                   # a card can paint its own visible markings on the texture (the love card: storms on Venus)
+            self.tex = tex_post(self.tex)
         self._globe()
         self._rings()
         rb = math.hypot(self.Wd, self.Hd)                          # bounding radius, whatever the roll

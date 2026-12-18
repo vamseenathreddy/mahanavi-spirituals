@@ -57,6 +57,7 @@ def _flat_background(v: int):
 
 
 class PlanetScene(A.Scene):
+    LOOK_EXTRA: dict = {}             # extra planet settings of a card (spin speed, texture markings)
     KIND: str | None = None          # a card with its own planet (the love life card: Venus) sets this; the business cards use the rashi's lord
 
     def __init__(self, rashi: int, theme: str = one.THEME, reverse: bool = False):
@@ -64,6 +65,7 @@ class PlanetScene(A.Scene):
         super().__init__(rashi, theme, reverse)
         look = dict(LOOK)
         look.update(LOOK_BY_KIND.get(self.kind, {}))
+        look.update(self.LOOK_EXTRA)
         self.planet = pb.Planet(self.kind, scale=A.SC, frame_wh=(A.W, A.H), duration=self.seconds, **look)
         x0, y0, _x1, _y1 = self.planet.box
         a0 = self.planet.render(0.0)[..., 3]

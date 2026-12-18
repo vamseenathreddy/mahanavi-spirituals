@@ -467,6 +467,8 @@ class Scene:
         self._lines(D, t)
         self._fx(G, D, t)
         for st, (x, y, size, a, rot, mode) in S:
+            if mode == "hidden":                                 # (love card) the star has not appeared yet
+                continue
             X, Y, r = x * SC, y * SC, size * SC
             if mode == "sym":
                 _stamp(G, X, Y, r * 3.4, GOLD, 0.5 * a)
@@ -501,6 +503,8 @@ class Scene:
                     x, y = one.slot_xy(i, s)
                     _blit(arr, self.empty, x * SC, y * SC, 21, a)
         for st, (x, y, size, a, rot, mode) in S:
+            if mode == "hidden":
+                continue
             _blit(arr, self.fill, x * SC, y * SC, size, a, rot)
         return arr
 
