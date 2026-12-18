@@ -161,23 +161,28 @@ def _stars(n: int) -> str:
 
 def english_block(d: dict) -> str:
     rows = d["months"]
-    quick = [f"{TRANSLIT[r['rashi']]} ({r['name_en']}): Sade Sati {r['phrase_en']}." for r in rows]
+    quick = [f"{TRANSLIT[r['rashi']]} ({r['name_en']}): {r['phrase_en']}." for r in rows]
     return (
         "SADE SATI END DATE FOR YOUR RASHI, IN TELUGU\n\n"
         "Sade Sati (Elinati Shani) is the 7.5 year stay of Saturn (Shani) in the sign before your Moon sign, in your Moon sign and in the sign after it. "
         "How long does it last for your rashi, and when does it end? This Short lists the dates for all twelve rashis, with the Sade Sati that is on now, in Telugu.\n\n"
         "Quick answers\n" + "\n".join(f"• {q}" for q in quick) + "\n\n"
-        "Saturn enters Aries (Mesha) on 3 June 2027, which gives Aquarius (Kumbha) relief and begins Sade Sati for Taurus (Vrushabha). It turns retrograde, "
-        "returns to Pisces (Meena) on 20 October 2027 and enters Aries for good on 23 February 2028, so the Sade Sati of Kumbha ends fully on 23 February 2028 "
-        "and that of Vrushabha runs on from then.\n\n"
-        "How to read the video: the Saturn sign made of stars breaks up and the stars fly to the twelve rashis; more stars mean more relief (1 star: the middle phase is on now, "
-        "5 stars: it is far away). Once a star is placed it stays put, so you can pause and read.\n\n"
-        "Shani shanti: light a sesame oil lamp on Saturday, serve workers and elders, and chant the Shani beej mantra \"Om Pram Preem Proum Sah Shanaye "
-        "Namah\" 108 times, Saturday is best.\n\n"
+        "Saturn enters Aries (Mesha) on 3 June 2027: relief for Aquarius (Kumbha), the start for Taurus (Vrushabha). It returns to Pisces (Meena) on 20 October 2027 "
+        "and enters Aries for good on 23 February 2028, so the Sade Sati of Kumbha ends fully on 23 February 2028.\n\n"
+        "How to read the video: more stars mean more relief (1 star: the middle phase is on now, 5 stars: it is far away). Pause the Short to read the dates.\n\n"
+        "Shani shanti: a sesame oil lamp on Saturday, service to workers and elders, and the Shani beej mantra \"Om Pram Preem Proum Sah Shanaye Namah\" 108 times.\n\n"
         "Tell us your Moon sign in the comments. Subscribe to Mahanavi Spirituals and press the bell icon for all notifications.\n\n"
-        "General guidance only by Moon sign, not a personal horoscope. Dates come from the sidereal (Lahiri) sky and can differ by a few hours between panchangs; "
-        "a few panchangs use another ayanamsa and show other dates."
+        "General guidance only by Moon sign, not a personal horoscope. Dates use the sidereal (Lahiri) sky and can differ by a few hours between panchangs."
     )
+
+
+SERIES = "శని గోచారం 2027 | Shani Transit and Sade Sati by Rashi"
+SERIES_DESC = ("ఏలినాటి శని ఎప్పటివరకు, శని గోచారం 2027, మీ రాశికి శని ఫలితాలు: 12 రాశులకు తేదీలతో షార్ట్స్. Shani transit and Sade Sati dates for all 12 rashis in Telugu.")
+FAQ_TE = [
+    "ఏలినాటి శని అంటే ఏమిటి? శని గ్రహం మీ జన్మ రాశికి ముందు రాశిలో, మీ రాశిలో, తర్వాతి రాశిలో ఉండే సుమారు ఏడున్నర ఏళ్ల కాలం. ప్రతి రాశిలో సుమారు రెండున్నర ఏళ్లు ఉంటాడు, అందుకే మూడు దశలు: ఆరంభం, మధ్య దశ, ముగింపు.",
+    "మీ జన్మ రాశి ఎలా తెలుసుకోవాలి? పుట్టిన తేదీ, సమయం, ప్రదేశం ప్రకారం పుట్టిన రోజున చంద్రుడు ఉన్న రాశే మీ జన్మ రాశి (చంద్ర రాశి).",
+    "ఏలినాటి శని ఇప్పుడు ఎవరికి? కుంభం (ముగింపు దశ), మీనం (మధ్య దశ), మేషం (ఆరంభ దశ) రాశుల వారికి. వృషభ రాశికి జూన్ 3, 2027న మొదలవుతుంది.",
+]
 
 
 def build_seo() -> ShortSeoContent:
@@ -185,18 +190,20 @@ def build_seo() -> ShortSeoContent:
     rows = d["months"]
     lines = [f"{r['name']} {_stars(r['stars'])}: {r['phrase']}" for r in rows]
     te = [
-        "ఏలినాటి శని అంటే శని గ్రహం మీ జన్మ రాశికి ముందు రాశిలో, మీ రాశిలో, తర్వాతి రాశిలో ఉండే సుమారు ఏడున్నర ఏళ్ల కాలం. మీ రాశికి ఏలినాటి శని ఎప్పటివరకు, ఎప్పుడు ముగుస్తుంది అనేది 12 రాశులకు ఈ షార్ట్‌లో చూడండి.",
-        "రాశి వారీగా ఏలినాటి శని కాలం:\n" + "\n".join(lines),
-        "జూన్ 3, 2027న శని మేషంలోకి వెళ్తాడు, కుంభ రాశికి ఊరట, వృషభ రాశికి ఆరంభం. అక్టోబర్ 20న శని వక్రగతిలో మళ్ళీ మీనంలోకి వస్తాడు, ఫిబ్రవరి 23, 2028న మేషంలోకి శాశ్వతంగా వెళ్తాడు. "
+        "ఏలినాటి శని ఎప్పటివరకు? మీ రాశికి ఏలినాటి శని ఎప్పుడు మొదలవుతుంది, ఎప్పుడు ముగుస్తుంది? కుంభం, మీనం, మేషం, వృషభం సహా 12 రాశులకు తేదీలు 2055 వరకు ఈ షార్ట్‌లో చూడండి.",
+        "రాశి వారీగా ఏలినాటి శని కాలం (నక్షత్రాలు ఎక్కువ అంటే ఊరట ఎక్కువ):\n" + "\n".join(lines),
+        "జూన్ 3, 2027న శని మేషంలోకి వెళ్తాడు: కుంభ రాశికి ఊరట, వృషభ రాశికి ఆరంభం. అక్టోబర్ 20న శని వక్రగతిలో మళ్ళీ మీనంలోకి వస్తాడు, ఫిబ్రవరి 23, 2028న మేషంలోకి శాశ్వతంగా వెళ్తాడు. "
         "అందుకే కుంభ రాశికి ఏలినాటి శని పూర్తిగా ముగిసేది ఫిబ్రవరి 23, 2028న.",
+        "తరచూ అడిగే ప్రశ్నలు\n" + "\n".join(FAQ_TE),
         f"శని అనుగ్రహం కోసం: శనివారం నువ్వుల నూనె దీపం, శ్రమజీవులకు, పెద్దలకు సేవ.\nశని మంత్రం: {MANTRA} (108 సార్లు, శనివారం మంచిది)\n\n{ENGAGE}\n{SUBSCRIBE}",
         NOTE_TE,
     ]
-    words = ("ఏలినాటి శని ఎప్పటివరకు, ఏలినాటి శని 2027, ఏలినాటి శని తేదీలు, ఏలినాటి శని ఎప్పుడు ముగుస్తుంది, శని మేషంలోకి, కుంభ రాశి ఏలినాటి శని, మీన రాశి ఏలినాటి శని, "
-             "మేష రాశి ఏలినాటి శని, వృషభ రాశి ఏలినాటి శని, sade sati end date, sade sati 2027 telugu, elinati shani telugu, elinati shani 2027, sade sati rasi wise, "
-             "sade sati kumbha 2027, sade sati meena, sade sati mesha, sade sati vrushabha")
+    words = ("ఏలినాటి శని ఎప్పటివరకు, ఏలినాటి శని ఎప్పుడు ముగుస్తుంది, ఏలినాటి శని ఎప్పుడు మొదలవుతుంది, ఏలినాటి శని 2027, ఏలినాటి శని 2028, ఏలినాటి శని తేదీలు, ఏలినాటి శని రాశి వారీగా, "
+             "శని మేషంలోకి, కుంభ రాశి ఏలినాటి శని, మీన రాశి ఏలినాటి శని, మేష రాశి ఏలినాటి శని, వృషభ రాశి ఏలినాటి శని, ఏలినాటి శని కాలవ్యవధి, "
+             "sade sati end date, sade sati 2027 telugu, sade sati 2028, elinati shani telugu, elinati shani 2027, sade sati rasi wise, sade sati kumbha rashi end date, "
+             "sade sati meena rashi, sade sati mesha rashi, sade sati vrushabha rashi, shani sade sati duration")
     return ShortSeoContent(title=TITLE_YT, description="\n\n".join(te) + f"\n\n{english_block(d)}\n\nSearch: {words}",
-                           hashtags=["#Shorts", "#ఏలినాటిశని", "#SadeSati", "#ShaniTransit2027", "#MahanaviSpirituals"])
+                           hashtags=["#Shorts", "#ఏలినాటిశని", "#SadeSati", "#శని", "#ShaniTransit2027", "#TeluguAstrology", "#MahanaviSpirituals"])
 
 
 def localizations() -> dict[str, dict[str, str]]:

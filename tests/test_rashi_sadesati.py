@@ -56,3 +56,20 @@ def test_card_text_fits_the_frame():
     assert img.size == (C.CW, C.CH)
     box = img.getchannel("A").crop((1042, 460, 1080, 1100)).getbbox()          # nothing in the right margin of the rows
     assert box is None
+
+
+def test_seo_for_search_and_the_upload_limits():
+    seo = S.build_seo()
+    assert seo.description.startswith("ఏలినాటి శని ఎప్పటివరకు?")                        # the search question is the first thing a viewer sees
+    assert seo.hashtags[0] == "#Shorts" and seo.hashtags[1:3] == ["#ఏలినాటిశని", "#SadeSati"]      # YouTube shows the first three above the title
+    assert len(seo.hashtags) <= 15 and len(set(seo.hashtags)) == len(seo.hashtags)
+    assert len(seo.full_caption()) < 4500 and "తరచూ అడిగే ప్రశ్నలు" in seo.description
+    assert all(k in seo.description for k in ("ఏలినాటి శని ఎప్పుడు ముగుస్తుంది", "sade sati end date", "sade sati 2028"))
+    assert len(S.localizations()["en"]["description"]) < 4500
+
+
+def test_poster_matches_the_title_and_the_workflow_is_dispatch_only():
+    from mahanavi.scripts import post_sadesati_short as P
+    assert P.NEEDLE in S.TITLE_YT                                              # the duplicate guard recognises our own title
+    wf = open(".github/workflows/post-sadesati.yml", encoding="utf-8").read()
+    assert "schedule:" not in wf and "workflow_dispatch" in wf and "post_sadesati_short" in wf
