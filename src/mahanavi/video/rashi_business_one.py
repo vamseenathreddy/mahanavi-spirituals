@@ -33,6 +33,9 @@ THEMES = {
     # Sade Sati Short (owner 2026-12-19 00:02: "background should be rich blue"): royal and navy blue, a true blue (hue about 220), not the violet sky of the yearly cards
     "blue": dict(top=(3, 24, 84), mid=(6, 58, 156), bot=(2, 10, 46), glow=(36, 124, 238), glow2=(20, 84, 186), lines=(150, 206, 255),
                  neb=(30, 112, 226), tw=(226, 240, 255), outline=(86, 132, 196), note=(176, 208, 244)),
+    # bronze and deep brown (the "most powerful rashis" card, with the Sun)
+    "bronze": dict(top=(44, 26, 8), mid=(84, 52, 14), bot=(20, 11, 4), glow=(206, 142, 40), glow2=(146, 94, 26), lines=(246, 206, 130),
+                   neb=(196, 128, 44), tw=(255, 240, 214), outline=(150, 114, 70), note=(224, 196, 150)),
 }
 THEME = "emerald"
 

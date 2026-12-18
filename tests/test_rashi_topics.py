@@ -1,0 +1,65 @@
+"""Four text-only rashi card Shorts (careful months, Ashtama Shani, powerful rashis, Guru transit): SAMPLES for the owner's review. Keeps the sky honest and the text clean."""
+import datetime as dt
+
+import pytest
+
+from mahanavi.content import rashi_monthly as rm
+from mahanavi.content import rashi_topics as T
+from mahanavi.content.branding import BRAND_TITLE_SUFFIX
+from mahanavi.video import rashi_text_card as C
+
+BAD = ("వద్దు", "కూడదు", "మానండి")
+
+
+@pytest.fixture(scope="module", params=sorted(T.ALL))
+def topic(request):
+    return T.ALL[request.param]()
+
+
+def test_twelve_rows_clean_text_and_limits(topic):
+    assert len(topic.rows) == 12 and len(topic.facts) == 3 and len(topic.foot) == 2
+    seo = T.build_seo(topic)
+    text = "\n".join([T.review_sheet(topic), seo.title, seo.full_caption(), topic.title_en])
+    assert "http" not in text and "\u2014" not in text and "\u2013" not in text
+    assert not any(b in text for b in BAD) and "Claude" not in text
+    assert len(seo.title) + len(BRAND_TITLE_SUFFIX) <= 100 and len(topic.title_en) <= 100
+    assert len(seo.full_caption()) < 4400 and seo.hashtags[0] == "#Shorts" and len(seo.hashtags) <= 15
+    assert all(a and b for a, b in topic.rows)
+
+
+def test_cards_have_no_stars_and_text_stays_clear_of_the_right_margin(topic):
+    img = C.text_layer(topic, topic.theme)
+    assert img.size == (C.CW, C.CH)
+    assert img.getchannel("A").crop((1042, 460, 1080, 1100)).getbbox() is None
+    assert "★" not in T.review_sheet(topic)
+
+
+def test_guru_dates_match_the_research():
+    ing = {(t.date(), f, to) for t, f, to in T.guru_sky()}
+    assert (dt.date(2027, 1, 25), 4, 3) in ing and (dt.date(2027, 6, 26), 3, 4) in ing and (dt.date(2027, 11, 26), 4, 5) in ing
+
+
+def test_ashtama_moves_with_saturn():
+    rows = dict(T.ashtama().rows)
+    assert "ఇప్పుడు: అష్టమ శని" in rows["సింహం"] and "జూన్ 3 నుంచి: ఊరట" in rows["సింహం"]
+    assert "జూన్ 3 నుంచి: అష్టమ శని" in rows["కన్య"] and "జూన్ 3 నుంచి: అర్ధాష్టమ శని" in rows["మకరం"]
+    assert "ఇప్పుడు: అర్ధాష్టమ శని" in rows["ధనుస్సు"] and "ఇప్పుడు: ఏలినాటి ముగింపు" in rows["కుంభం"]
+
+
+def test_shakti_is_a_ranking_of_all_twelve():
+    labels = [a for a, _ in T.shakti().rows]
+    assert [int(x.split(".")[0]) for x in labels] == list(range(1, 13))
+    assert len({x.split(". ")[1] for x in labels}) == 12
+
+
+def test_careful_names_two_months_for_every_rashi():
+    for _a, b in T.careful().rows:
+        months = b.split(":")[0].split(", ")
+        assert len(months) == 2 and all(m in T.MONTH_TE for m in months)
+
+
+def test_guru_rows_follow_the_house_of_guru_in_karkataka():
+    rows = T.guru().rows
+    for r in range(12):
+        good = (3 - r) % 12 + 1 in rm.GOOD["jup"]
+        assert rows[r][1].startswith("శుభం:" if good else "మిశ్రమం:")
