@@ -133,7 +133,7 @@ def card(rashi: int, rows: bool = True, theme: str = THEME) -> Image.Image:
     for t in c["people"]:
         y += 44
         d.text((84, y), "•  " + t, font=base._fit(d, "•  " + t, 29, "Medium", CW - 140), fill=WHITE)
-    l1, l2 = lines_for("rashi_year")
+    l1, l2 = lines_for("rashi_business")
     size = 54
     while size > 30 and max(d.textlength(ln, font=tf(size, "Black")) for ln in (l1, l2)) > CW - 80:
         size -= 1

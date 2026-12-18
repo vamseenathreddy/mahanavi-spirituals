@@ -1,22 +1,30 @@
-"""Animated 2027 business Short for ONE rashi (owner 2026-12-18). Built for watch-through and for LOOPING: only the stars move,
-all text is static, and the last frame is identical to the first so the Short never feels finished.
+"""Animated 2027 business Short for ONE rashi (owner 2026-12-18). Built for watch-through: only the stars move, all text is static.
 
-Story (about 16.7 s, then it loops):
+Story (about 13.7 s):
   0.0-1.2  hook: the glowing symbol is already formed (Mesha = the ram's horns, written ♈); a ring pulses out
   1.2-7.2  countdown reveal: the symbol breaks up and its stars fly (comet trails, spin, sparks) to the months in RANK order,
            the weakest month first, so the viewer waits for the best one
   7.2-9.2  suspense beat (the last five stars throb), then the best month: spiral flight, shock rings, light rays, sparks
-  9.2-11.2 hold: every star twinkles, a shimmer wave runs down the ratings
-  11.2-16.2 slow reverse: the stars drift back, best month first, and re-form the symbol; the ratings fade away
-  16.2-16.7 the symbol shimmers, then the video restarts on the identical frame
+  9.2-11.9 finale: rings, rays and sparks, then a shimmer wave runs down the ratings once
+  11.9-13.7 calm: every star sits upright in its rating and STAYS THERE until the video ends
+
+A star that has been placed never moves again (no spin, no breathing, no glints); only the faint background dust still drifts.
+`thumbnail()` writes the matching cover image: the finished card with every star placed.
+
+reverse=True (--reverse) rebuilds the older loop version: after a hold the stars drift slowly back into the symbol (best month
+first) and the last frame equals the first. The owner dropped that on 2026-12-18 ("stars once placed as rating, let it be stable
+till the video end"), so it is off by default.
 
 Sound (owner 2026-12-18): ONLY the Mahanavi channel's own music (assets/music/alert_bgm.mp3, the bed every Mahanavi Short uses),
-looped without a seam. The synthesized cue track (dings, whooshes, riser) is still here but off unless --sfx is given.
+looped without a seam, so when the Short replays the music carries on. The synthesized cue track (dings, whooshes, riser) is
+still here but off unless --sfx is given.
 
-    python -m mahanavi.video.rashi_business_anim --rashi 0 --out out/b.mp4 [--frame 5.0 --still out/f.png] [--sfx]"""
+    python -m mahanavi.video.rashi_business_anim --rashi 0 --out out/b.mp4 [--frame 5.0 --still out/f.png] [--sfx] [--reverse]
+    python -m mahanavi.video.rashi_business_anim --rashi 0 --thumb out/thumb.jpg"""
 from __future__ import annotations
 
 import argparse
+import contextlib
 import math
 import random
 import subprocess
@@ -45,7 +53,10 @@ PAUSE = 0.5                      # beat of suspense before the best month
 FLY_F, STAG_F = 1.5, 0.12        # the best month flies slower, star by star
 RISER = 0.9
 TF = T0 + 10 * GAP + GAP + PAUSE             # launch of the best month (11 other rows come first)
-HOLD = 2.0                       # all ratings on screen before the reverse starts
+CALM = 2.7                       # every finale effect (rings, rays, sparks, glow, shimmer wave) is over this long after the best month lands
+END_HOLD = 4.5                   # the video ends this long after the best month lands; from CALM on the card does not change at all
+STEP = 2 * math.pi / 5           # a star looks the same every 72 degrees
+HOLD = 2.0                       # (reverse version only) all ratings on screen before the reverse starts
 RGAP, RFLY, RSTAG = 0.3, 1.6, 0.05           # slow reverse: one row every RGAP s, each flight lasts RFLY s
 RFLY_F, RSTAG_F = 1.9, 0.09
 SETTLE = 0.5                     # the re-formed symbol shimmers for this long before the loop restarts
@@ -211,8 +222,9 @@ GY = one.Y0 + 6 * one.ROWH - 0.265 * GSY          # symbol sits in the empty sta
 
 
 class Scene:
-    def __init__(self, rashi: int, theme: str = one.THEME):
+    def __init__(self, rashi: int, theme: str = one.THEME, reverse: bool = False):
         self.c = rb.one(rashi)
+        self.reverse = reverse
         months = self.c["months"]
         self.th = one.THEMES[theme]
         self.static = self._static(rashi, theme)
@@ -237,20 +249,32 @@ class Scene:
                 k += 1
             self.row_land[i] = t_row + (n_stars[i] - 1) * stag + fly
         self.t_final = self.row_land[self.best]
-        self.t_r0 = self.t_final + HOLD
-        # reverse schedule: slowly back into the symbol, best month first, weakest last (the mirror of the reveal)
+        self.t_calm = self.t_final + CALM                         # the finale is over: from here on nothing but the faint dust moves
         self.row_rs, self.row_ra = {}, {}
-        for j, i in enumerate(reversed(self.order)):
-            fin = i == self.best
-            rfly, rstag = (RFLY_F, RSTAG_F) if fin else (RFLY, RSTAG)
-            row = [st for st in self.stars if st["row"] == i]
-            for st in row:
-                st["trs"] = self.t_r0 + j * RGAP + st["slot"] * rstag
-                st["rfly"] = rfly
-                st["tra"] = st["trs"] + rfly
-            self.row_rs[i] = min(st["trs"] for st in row)
-            self.row_ra[i] = max(st["tra"] for st in row)
-        self.seconds = math.ceil((max(self.row_ra.values()) + SETTLE) * FPS) / FPS      # whole frames, so the loop is exact
+        if reverse:
+            # reverse schedule: slowly back into the symbol, best month first, weakest last (the mirror of the reveal)
+            self.t_r0 = self.t_final + HOLD
+            for j, i in enumerate(reversed(self.order)):
+                fin = i == self.best
+                rfly, rstag = (RFLY_F, RSTAG_F) if fin else (RFLY, RSTAG)
+                row = [st for st in self.stars if st["row"] == i]
+                for st in row:
+                    st["trs"] = self.t_r0 + j * RGAP + st["slot"] * rstag
+                    st["rfly"] = rfly
+                    st["tra"] = st["trs"] + rfly
+                self.row_rs[i] = min(st["trs"] for st in row)
+                self.row_ra[i] = max(st["tra"] for st in row)
+            self.seconds = math.ceil((max(self.row_ra.values()) + SETTLE) * FPS) / FPS      # whole frames, so the loop is exact
+        else:
+            # owner 2026-12-18: once placed, the stars stay in their ratings until the video ends
+            self.t_r0 = math.inf
+            for st in self.stars:
+                st["trs"] = st["tra"] = math.inf
+                st["rfly"] = RFLY
+            for i in range(12):
+                self.row_rs[i] = self.row_ra[i] = math.inf
+            self.seconds = math.ceil((self.t_final + END_HOLD) * FPS) / FPS
+        self.shoot = [x for x in SHOOT if x[0] + 0.65 < self.seconds - 0.3]      # no shooting star in the last moments
         # every time-driven wobble fits a whole number of cycles in one loop, so frame(seconds) == frame(0)
         self.ww1, self.ww2, self.wn, self.wg = (self._w(x) for x in (1.3, 1.1, 2.2, 2.3))
         self.wr = 2 * math.pi * max(1, round(0.3 * 5 * self.seconds / (2 * math.pi))) / (5 * self.seconds)   # a star repeats every 72 degrees
@@ -307,12 +331,12 @@ class Scene:
         self.rings += [(tf, bx, by, 30, 820, 1.25, 0.55, 3), (tf + 0.15, bx, by, 20, 560, 1.0, 0.4, 2)]
         self.bursts.append(self._burst(rnd, tf, bx, by, 64, 140, 420, 2.7, 330, 1.0, (-math.pi * 0.95, -math.pi * 0.05), 2.8))
         self.bursts.append(self._burst(rnd, tf + 0.05, bx, by, 26, 60, 220, 1.2, 60, 0.9, (0, 2 * math.pi), 2.2))
-        # reverse: a soft falling whoosh as each row sets off, and a descending line of notes as the rows arrive home
-        self.sfx.append((self.t_r0 - 0.05, "rewind"))
-        for rank, i in enumerate(self.order):
-            self.sfx.append((self.row_rs[i], "whoosh_down"))
-            self.sfx.append((self.row_ra[i], "rbell", SCALE[min(rank // 2 + 2, len(SCALE) - 1)], 0.2))
-        for ts, _p, _q in SHOOT:
+        if self.reverse:         # a soft falling whoosh as each row sets off, and a descending line of notes as the rows arrive home
+            self.sfx.append((self.t_r0 - 0.05, "rewind"))
+            for rank, i in enumerate(self.order):
+                self.sfx.append((self.row_rs[i], "whoosh_down"))
+                self.sfx.append((self.row_ra[i], "rbell", SCALE[min(rank // 2 + 2, len(SCALE) - 1)], 0.2))
+        for ts, _p, _q in self.shoot:
             self.sfx.append((ts, "zip"))
         self.sfx.sort(key=lambda e: e[0])
 
@@ -356,6 +380,7 @@ class Scene:
         """(x, y, size, alpha, rot, mode) on the 1080 canvas"""
         p0, p1, ph, t0, fly = st["p0"], st["p1"], st["ph"], st["t0"], st["fly"]
         spin0 = ph + self.wr * t0
+        rot_end = math.ceil((spin0 + 7.5) / STEP) * STEP         # a star spins in flight and lands exactly upright
         if t < t0:                                               # home: the formed symbol, which is also where every loop starts
             wx, wy = self._wob(st, t)
             x, y, size = p0[0] + wx, p0[1] + wy, 14.0
@@ -372,23 +397,23 @@ class Scene:
         p = (t - t0) / fly
         if p < 1.0:                                              # out to the month
             x, y = self._flight_xy(st, p)
-            return x, y, self._flight_size(st, p), 1.0, spin0 + 0.55 * (t - t0) + 7 * (1 - (1 - _ease(p)) ** 3), "fly"
-        if t < st["trs"]:                                        # landed: rating star
+            rot = spin0 + (rot_end - spin0) * (1 - (1 - _ease(p)) ** 3)
+            return x, y, self._flight_size(st, p), 1.0, rot, "fly"
+        if t < st["trs"]:                                        # landed: a steady rating star, it stays put until the video ends
             dt = t - (t0 + fly)
             pop = 1 + (0.6 if st["fin"] else 0.4) * math.exp(-dt / 0.1)
-            size = 21 * pop * (1 + 0.05 * math.sin(t * 3.0 + ph))
-            tw0 = self.t_final + 0.35                            # shimmer wave runs down the ratings once, during the hold
-            if tw0 < t < self.t_r0:
+            size = 21 * pop
+            tw0, tw1 = self.t_final + 0.35, self.t_final + 2.0    # shimmer wave runs down the ratings once, right after the finale
+            if tw0 < t < tw1:
                 yw = one.Y0 - 40 + (t - tw0) / 1.3 * (12 * one.ROWH + 80)
-                size *= 1 + 0.32 * math.exp(-((p1[1] - yw) / 75) ** 2) * min(1.0, (self.t_r0 - t) / 0.4)
-            return p1[0], p1[1], size, 1.0, spin0 + 0.55 * (t - t0) + 7, "land"
-        tau = (t - st["trs"]) / st["rfly"]
+                size *= 1 + 0.32 * math.exp(-((p1[1] - yw) / 75) ** 2) * min(1.0, (tw1 - t) / 0.4)
+            return p1[0], p1[1], size, 1.0, rot_end, "land"
+        tau = (t - st["trs"]) / st["rfly"]                       # (reverse version only)
         if tau < 1.0:                                            # slowly back to the symbol
             e = _ease(tau)
             x, y = self._rev_xy(st, t)
-            size = self._flight_size(st, 1.0 - tau) * (1 + 0.05 * math.sin(t * 3.0 + ph) * (1 - e))
-            rot0 = spin0 + 0.55 * (st["trs"] - t0) + 7
-            rot = rot0 + (ph + self.wr * st["tra"] - rot0) * e + 3 * math.sin(math.pi * e)
+            size = self._flight_size(st, 1.0 - tau)
+            rot = rot_end + (ph + self.wr * st["tra"] - rot_end) * e + 3 * math.sin(math.pi * e)
             return x, y, size, 1.0, rot, "rev"
         wx, wy = self._wob(st, t)                                # home again, ready for the loop
         return p0[0] + wx, p0[1] + wy, 14.0 * (1 + 0.25 * math.exp(-(t - st["tra"]) / 0.12)), 1.0, ph + self.wr * t, "sym"
@@ -429,10 +454,9 @@ class Scene:
                     tx, ty = self._rev_xy(st, tj)
                     _stamp(G, tx * SC, ty * SC, r * (1.7 - j * 0.1), WARM, 0.42 * (1 - j / 10) ** 1.3)
                 _stamp(G, X, Y, r * 3.2, GOLD, 0.55)
-            else:
-                lift = 0.09 * st["n"] + (0.25 if st["fin"] else 0) + 0.12 * math.sin(t * 2.4 + st["ph"])
-                _stamp(G, X, Y, r * 2.5, GOLD, max(0.0, 0.2 + lift))
-            gl = max(0.0, math.sin(t * self.wg + st["ph"] * 3.1)) ** 14      # glint: a cross flare now and then
+            else:                                                # placed: a steady glow, no breathing
+                _stamp(G, X, Y, r * 2.5, GOLD, 0.2 + 0.09 * st["n"] + (0.25 if st["fin"] else 0))
+            gl = max(0.0, math.sin(t * self.wg + st["ph"] * 3.1)) ** 14 if mode != "land" else 0.0     # glint: never on a placed star
             if gl > 0.06:
                 ln = r * (1.15 + 0.9 * gl)
                 _line(D, (X - ln, Y), (X + ln, Y), WHITE, gl)
@@ -461,8 +485,8 @@ class Scene:
             X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0 + 2 * h + 1, W), min(y0 + 2 * h + 1, H)
             roi = G[Y0:Y1, X0:X1]
             roi[...] = np.minimum(roi + self.neb[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0] * k, 255).astype(np.uint8)
-        if self.t_final < t:                                     # warm glow behind the best month, gone when its stars leave
-            k = (max(0.0, 1 - (t - self.t_final) / 2.6) * 0.35 + 0.1 * (1 + math.sin(t * 2.0)) * 0.5) * (1 - _ease((t - self.t_r0) / 0.8))
+        if self.t_final < t:                                     # warm glow behind the best month: bright at the finale, then a steady soft spotlight
+            k = (max(0.0, 1 - (t - self.t_final) / 2.6) * 0.35 + 0.08) * (1 - _ease((t - self.t_r0) / 0.8))
             bx, by = one.slot_xy(self.best, 2)
             _stamp(G, bx * SC, by * SC, 230 * SC, WARM, k)
         w = 2 * math.pi / self.seconds
@@ -472,7 +496,7 @@ class Scene:
             a = max(0.0, math.sin(n * w * t + ph)) ** 3
             if a > 0.05:
                 _stamp(G, x, y, 2.6, self.th["tw"], 0.85 * a)
-        for ts, p, q in SHOOT:
+        for ts, p, q in self.shoot:
             dt = t - ts
             if 0 <= dt < 0.55:
                 u = dt / 0.55
@@ -641,9 +665,35 @@ def _write_wav(path: Path, x: np.ndarray) -> None:
 
 # ---------------------------------------------------------------- render
 
+@contextlib.contextmanager
+def _at_width(width: int):
+    """draw at another output width (the thumbnail is 1080x1920): everything in this module reads W, H and SC when it draws"""
+    global W, H, SC
+    old = W, H, SC, one.W, one.H
+    W, H = width, round(width * 16 / 9)
+    SC = W / CW
+    one.W, one.H = W, H
+    try:
+        yield
+    finally:
+        W, H, SC = old[:3]
+        one.W, one.H = old[3:]
+
+
+def thumbnail(rashi: int, out: Path, theme: str = one.THEME, width: int = 1080) -> Path:
+    """cover image for the Short (owner 2026-12-18): the finished card with every star placed in its rating, 1080x1920.
+    JPEG, full colour resolution, far below YouTube's 2 MB limit for thumbnails."""
+    with _at_width(width):
+        sc = Scene(rashi, theme)
+        img = sc.frame(sc.seconds - 0.05).convert("RGB")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out, quality=93, subsampling=0, optimize=True)
+    return out
+
+
 def render(rashi: int, out: Path, music: Path | None = None, still_t: float | None = None, still: Path | None = None, sfx: bool = False,
-           theme: str = one.THEME) -> Path:
-    sc = Scene(rashi, theme)
+           theme: str = one.THEME, reverse: bool = False) -> Path:
+    sc = Scene(rashi, theme, reverse)
     if still is not None:
         sc.frame(still_t or 0.0).save(still)
         return still
@@ -673,8 +723,13 @@ def main(argv=None) -> None:
     ap.add_argument("--still", type=Path, default=None)
     ap.add_argument("--sfx", action="store_true", help="also mix the synthesized dings and whooshes (off by default: music only)")
     ap.add_argument("--theme", choices=sorted(one.THEMES), default=one.THEME, help="background colours")
+    ap.add_argument("--reverse", action="store_true", help="the older loop version: after the hold the stars drift back into the symbol")
+    ap.add_argument("--thumb", type=Path, default=None, help="write the 1080x1920 thumbnail (every star placed) instead of the video")
     a = ap.parse_args(argv)
-    print(render(a.rashi, a.out, still_t=a.frame, still=a.still, sfx=a.sfx, theme=a.theme))
+    if a.thumb:
+        print(thumbnail(a.rashi, a.thumb, a.theme))
+        return
+    print(render(a.rashi, a.out, still_t=a.frame, still=a.still, sfx=a.sfx, theme=a.theme, reverse=a.reverse))
 
 
 if __name__ == "__main__":

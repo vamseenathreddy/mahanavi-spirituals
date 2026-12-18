@@ -11,10 +11,12 @@ _TOPICS = {
     "purana_concept": "రేపటి పురాణ విశేషాల కోసం",
     "rashi": "మీ రాశి మంత్రం కోసం",
     "rashi_year": "రేపటి రాశి ఫలితాల కోసం",
+    "rashi_business": "రాశి ఫలితాల కోసం",          # 2026-12-18 (owner): the 2027 business Short has no "tomorrow" in it
     "default": "రేపటి వీడియో కోసం",
 }
 _BELL = "ఆల్ నోటిఫికేషన్స్ బెల్ ఐకాన్ నొక్కండి"
-_SECOND = {"muhurtam": "నోటిఫికేషన్ ఆల్ ఆన్ చేయండి", "rashi_year": "నోటిఫికేషన్ ఆల్ ఆన్ చేయండి"}
+_SECOND = {"muhurtam": "నోటిఫికేషన్ ఆల్ ఆన్ చేయండి", "rashi_year": "నోటిఫికేషన్ ఆల్ ఆన్ చేయండి",
+           "rashi_business": "నోటిఫికేషన్ ఆల్ ఆన్ చేయండి"}
 
 
 def lines_for(topic: str = "default") -> tuple[str, str]:

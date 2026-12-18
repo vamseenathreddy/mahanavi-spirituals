@@ -60,12 +60,12 @@ def test_animation_order_text_static_and_sound():
     assert len(y) == int(A.SR * sc.seconds) and np.isfinite(y).all() and np.abs(y).max() > 0.05
 
 
-def test_animation_loops_seamlessly():
-    """the last frame equals the first (the stars have flown slowly back into the symbol), so the Short never feels finished"""
+def test_reverse_version_loops_seamlessly():
+    """the opt-in reverse version (the owner dropped it on 2026-12-18): the stars drift back into the symbol and the last frame equals the first"""
     import numpy as np
     from mahanavi.video import rashi_business_anim as A
     from mahanavi.video.lakshmi_name_short import FPS
-    sc = A.Scene(0)
+    sc = A.Scene(0, reverse=True)
     assert abs(sc.seconds * FPS - round(sc.seconds * FPS)) < 1e-6                 # whole frames
     d = np.abs(sc.frame_arr(0.0).astype(int) - sc.frame_arr(sc.seconds).astype(int)).max(axis=2)
     assert d.mean() < 0.1 and d.max() < 60
@@ -116,4 +116,64 @@ def test_business_short_has_its_own_background():
         assert (np.abs(np.asarray(one.background(name), int) - np.asarray(one.background(name), int)) == 0).all()   # deterministic
     a, b = A.Scene(0, "emerald"), A.Scene(0, "maroon")
     assert a.frame(0.0).tobytes() != b.frame(0.0).tobytes() and a.seconds == b.seconds
+
+
+def test_stars_stay_put_once_placed():
+    """owner 2026-12-18: once a star is placed as a rating it stays stable (upright, no spin, no breathing) until the video ends"""
+    import numpy as np
+    from mahanavi.video import rashi_business_anim as A
+    sc = A.Scene(0)
+    assert not sc.reverse and abs(sc.seconds - (sc.t_final + A.END_HOLD)) <= 1 / 24 + 1e-9
+    assert sc.t_calm < sc.seconds - 1.0                                              # a good stretch of pure stillness at the end
+
+    def upright(rot):
+        r = rot % A.STEP
+        return min(r, A.STEP - r) < 1e-6
+
+    for st in sc.stars:
+        land = st["t0"] + st["fly"]
+        ref = sc._state(st, sc.t_calm)
+        for t in (land + 1e-3, land + 0.5, sc.t_calm, sc.t_calm + 0.7, sc.seconds - 0.05):
+            x, y, size, alpha, rot, mode = sc._state(st, t)
+            assert mode == "land" and (x, y) == st["p1"] and upright(rot)         # never leaves its slot, always upright
+        for t in (sc.t_calm + 0.7, sc.seconds - 0.05):
+            assert all(abs(u - v) < 1e-6 for u, v in zip(sc._state(st, t)[2:5], ref[2:5]))     # same size, alpha and angle: no breathing, no spin
+        assert abs(sc._state(st, land - 1e-6)[4] - sc._state(st, land + 1e-6)[4]) < 1e-3     # the flight ends exactly where it lands
+    # the picture agrees: nothing but faint dust and twinkles changes over the last stretch
+    d = np.abs(sc.frame_arr(sc.t_calm + 0.05).astype(int) - sc.frame_arr(sc.seconds - 0.05).astype(int)).max(axis=2)
+    assert d.mean() < 0.2
+    # no leftover reverse: every row stays rated, the glow does not fade back out
+    assert all(v == float("inf") for v in sc.row_rs.values()) and sc.t_r0 == float("inf")
+
+
+def test_thumbnail_has_every_star_placed(tmp_path):
+    """owner 2026-12-18: a thumbnail with all the stars placed (the opening frame has none: they are still the symbol)"""
+    import numpy as np
+    from PIL import Image
+    from mahanavi.video import rashi_business_anim as A
+    from mahanavi.video import rashi_business_one as one
+    out = A.thumbnail(0, tmp_path / "t.jpg")
+    im = Image.open(out)
+    assert im.size == (1080, 1920) and out.stat().st_size < 2_000_000                # YouTube's limit for thumbnails
+    assert (A.W, A.H, one.W, one.H) == (720, 1280, 720, 1280) and abs(A.SC - 720 / 1080) < 1e-9     # the video size is restored afterwards
+    sc = A.Scene(0)
+    end = np.asarray(sc.frame(sc.seconds - 0.05).convert("RGB"), int)
+    thumb = np.asarray(im.convert("RGB").resize((720, 1280), Image.LANCZOS), int)
+    assert np.abs(thumb - end).mean() < 3.0                                          # it is the finished card
+    assert np.abs(thumb - np.asarray(sc.frame(0.0).convert("RGB"), int)).mean() > 3.0     # not the opening frame
+    assert all(sc._state(st, sc.seconds - 0.05)[5] == "land" for st in sc.stars)     # every star of the year is in its rating
+
+
+def test_bottom_line_without_tomorrow(monkeypatch):
+    """owner 2026-12-18: the business Short's subscribe line must not say రేపటి (tomorrow's); the daily yearly cards keep theirs"""
+    from mahanavi.images.opinion_line import lines_for
+    from mahanavi.video import rashi_business_one as one
+    l1, l2 = lines_for("rashi_business")
+    assert "రేపటి" not in l1 + l2 and l1.startswith("రాశి ఫలితాల కోసం") and l2 == lines_for("rashi_year")[1]
+    assert "రేపటి" in lines_for("rashi_year")[0]
+    seen = []
+    real = one.lines_for
+    monkeypatch.setattr(one, "lines_for", lambda topic="default": (seen.append(topic), real(topic))[1])
+    one.card(0)
+    assert seen == ["rashi_business"]
 
