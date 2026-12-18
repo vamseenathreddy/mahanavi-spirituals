@@ -1,0 +1,262 @@
+{
+ "title": "Linux Challenge Day 1: Can You Solve These 5 DevOps Problems?",
+ "headline": [
+  "5 DevOps problems.",
+  "Can you solve all",
+  "of them? Day 1."
+ ],
+ "sub": "A daily challenge: pause, guess, then see the answer. No voice, just you and the terminal.",
+ "accent": [
+  80,
+  200,
+  120
+ ],
+ "category": "Challenge",
+ "ask": "What was your score out of 5, and which round got you? Comment it below.",
+ "tags": [
+  "linux challenge",
+  "devops quiz",
+  "kubernetes exit code 137",
+  "chmod 754",
+  "docker port mapping",
+  "git reset soft",
+  "no space left on device",
+  "df -i inodes",
+  "linux interview questions",
+  "devops challenge",
+  "reddy linux",
+  "can you solve it"
+ ],
+ "recap": [
+  "chmod 754 means rwx, r-x and r--",
+  "Exit code 137 is 128 plus signal 9",
+  "docker -p 8080:80 is host port then container port",
+  "git reset --soft keeps changes staged",
+  "No space but free blocks? Check df -i"
+ ],
+ "slides": [
+  {
+   "heading": "Day 1: can you beat 5 problems?",
+   "points": [
+    "Five real Linux and DevOps problems, and you get a few seconds to answer each one.",
+    "Pause the video when you see PAUSE NOW, then compare your answer with the reveal.",
+    "Easy rounds come first and the last round is the one most people miss."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Read",
+     "Pause and guess",
+     "Reveal",
+     "Score"
+    ]
+   },
+   "chapter": "Day 1 challenge"
+  },
+  {
+   "heading": "Round 1: what do these permissions mean?",
+   "points": [
+    "A file is changed with chmod 754 deploy.sh.",
+    "Who can read, write and run it: the owner, the group and everyone else?",
+    "PAUSE NOW and write your answer."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "$ chmod 754 deploy.sh",
+     "$ ls -l deploy.sh",
+     "",
+     "owner : ?",
+     "group : ?",
+     "others: ?",
+     "",
+     "# PAUSE NOW"
+    ]
+   },
+   "chapter": "Round 1"
+  },
+  {
+   "heading": "Answer: rwx, r-x, r--",
+   "points": [
+    "The three digits are owner, group and others, in that order.",
+    "7 means read, write and run; 5 means read and run; 4 means read only.",
+    "So 754 gives -rwxr-xr-- on the file."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://man7.org/linux/man-pages/man1/chmod.1.html",
+    "wait": 10
+   }
+  },
+  {
+   "heading": "Round 2: why did the pod die with 137?",
+   "points": [
+    "A container stops and its exit code is 137.",
+    "Kubernetes shows the reason OOMKilled next to it.",
+    "What does 137 mean? PAUSE NOW."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "$ kubectl get pod api-0",
+     "STATUS   : OOMKilled",
+     "",
+     "$ kubectl describe pod api-0",
+     "  Exit Code: 137",
+     "",
+     "# What does 137 tell you?"
+    ]
+   },
+   "chapter": "Round 2"
+  },
+  {
+   "heading": "Answer: 137 is 128 plus 9",
+   "points": [
+    "An exit code above 128 means the process was ended by a signal.",
+    "137 minus 128 is 9, and signal 9 is SIGKILL, which cannot be caught.",
+    "With OOMKilled it usually means the container went over its memory limit."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+    "wait": 10
+   }
+  },
+  {
+   "heading": "Round 3: which port opens on your PC?",
+   "points": [
+    "You start a web server with docker run -p 8080:80 nginx.",
+    "Which address do you open in your browser to see the nginx page?",
+    "PAUSE NOW."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "$ docker run -d -p 8080:80 nginx",
+     "",
+     "# Open in the browser:",
+     "#  A) localhost:80",
+     "#  B) localhost:8080",
+     "#  C) both of them"
+    ]
+   },
+   "chapter": "Round 3"
+  },
+  {
+   "heading": "Answer: B, localhost:8080",
+   "points": [
+    "The format is host port first, then container port.",
+    "So port 8080 on your machine forwards to port 80 inside the container.",
+    "The container still listens on 80, but only inside its own network."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/",
+    "wait": 10
+   }
+  },
+  {
+   "heading": "Round 4: which reset keeps your work?",
+   "points": [
+    "You committed too early and want to undo the last commit.",
+    "You want your changes to stay staged and ready to commit again.",
+    "Which command do you use? PAUSE NOW."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "A) git reset --hard HEAD~1",
+     "B) git reset --soft HEAD~1",
+     "C) git reset --mixed HEAD~1",
+     "",
+     "# Which one keeps the changes staged?"
+    ]
+   },
+   "chapter": "Round 4"
+  },
+  {
+   "heading": "Answer: B, git reset --soft",
+   "points": [
+    "Soft moves the branch back one commit and keeps your changes staged.",
+    "Mixed is the default and keeps the changes, but unstages them.",
+    "Hard throws the changes away, so use it with great care."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://git-scm.com/docs/git-reset",
+    "wait": 10
+   }
+  },
+  {
+   "heading": "Round 5: disk is not full, but it is full",
+   "points": [
+    "Writing a file fails with the error no space left on device.",
+    "Yet df -h shows plenty of free space on that disk.",
+    "What should you check next? PAUSE NOW."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "$ touch /data/new.txt",
+     "touch: cannot touch: No space left",
+     "            on device",
+     "",
+     "$ df -h /data",
+     "Size 100G  Used 40G  Avail 60G  Use% 40%",
+     "",
+     "# Why does it still fail?"
+    ]
+   },
+   "chapter": "Round 5"
+  },
+  {
+   "heading": "Answer: you ran out of inodes",
+   "points": [
+    "Every file uses one inode, and a disk has a fixed number of them.",
+    "Millions of tiny files can use them all while plenty of space is free.",
+    "Run df -i to see inode use, then find the folder that holds the tiny files."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://man7.org/linux/man-pages/man1/df.1.html",
+    "wait": 10
+   }
+  },
+  {
+   "heading": "Count your score",
+   "points": [
+    "5 out of 5: you think like a real DevOps engineer.",
+    "3 or 4 out of 5: very good, and one more round tomorrow will fix the gaps.",
+    "0 to 2 out of 5: you just learned five things that fix real incidents."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Round 1",
+     "Round 2",
+     "Round 3",
+     "Round 4",
+     "Round 5"
+    ]
+   },
+   "chapter": "Your score"
+  },
+  {
+   "heading": "Tomorrow, Day 2: a harder challenge",
+   "points": [
+    "Tomorrow is a Kubernetes round with a pod stuck and four possible causes.",
+    "Subscribe so you do not miss Day 2, and tell a friend to beat your score.",
+    "Comment your score now and the round you got wrong."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Day 1",
+     "Day 2",
+     "Day 3"
+    ]
+   },
+   "chapter": "Tomorrow"
+  }
+ ]
+}
