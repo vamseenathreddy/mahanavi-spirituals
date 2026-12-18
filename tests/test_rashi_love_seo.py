@@ -22,7 +22,7 @@ def test_the_two_best_love_rashis_get_the_wonderful_love_title():
         stat.append((-sum(m["stars"] for m in ms) / 12, -sum(m["stars"] == 5 for m in ms), r))
     assert tuple(sorted(r for *_x, r in sorted(stat)[:2])) == s.BEST
     for r in s.BEST:
-        assert "అద్భుతమైన ప్రేమ జీవితం" in s.title(r) and len(s.title(r)) <= 100
+        assert "అద్భుతమైన జీవితం" in s.title(r) and len(s.title(r)) <= 100
 
 
 def test_the_two_weakest_love_rashis_get_the_gentle_caution_title():
@@ -33,7 +33,7 @@ def test_the_two_weakest_love_rashis_get_the_gentle_caution_title():
         stat.append((sum(m["stars"] for m in ms) / 12, sum(m["score"] for m in ms), r))
     assert tuple(sorted(r for *_x, r in sorted(stat)[:2])) == s.CAUTION
     for r in s.CAUTION:
-        assert "ప్రేమ వ్యవహారాలలో జాగ్రత్త" in s.title(r) and len(s.title(r)) <= 100 and "2027" in s.title(r)
+        assert "ప్రేమలో జాగ్రత్త" in s.title(r) and len(s.title(r)) <= 100 and "2027" in s.title(r)
 
 
 def test_the_two_middle_love_rashis_get_the_step_carefully_title():
@@ -45,10 +45,10 @@ def test_the_two_middle_love_rashis_get_the_step_carefully_title():
     assert tuple(sorted(r for *_x, r in sorted(stat)[5:7])) == s.MIDDLE
     assert not set(s.MIDDLE) & (set(s.BEST) | set(s.CAUTION))
     for r in s.MIDDLE:
-        assert "ప్రేమ మధ్యస్థంగా ఉంది" in s.title(r) and len(s.title(r)) <= 100
+        assert "మధ్యస్థంగా ఉంది" in s.title(r) and len(s.title(r)) <= 100
 
 
-def test_every_title_has_the_words_prema_and_love():
+def test_every_title_has_premalo_and_in_love():
     for r in range(12):
         t = s.title(r)
-        assert "ప్రేమ" in t and "Love" in t, t
+        assert "ప్రేమలో" in t and "in Love" in t and "2027" in t, t
