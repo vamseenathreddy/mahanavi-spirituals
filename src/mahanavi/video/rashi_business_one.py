@@ -46,7 +46,7 @@ def heart_specs(seed: int = 5) -> list[tuple[float, float, float, float, float]]
 
 def couple_silhouette(scale: float = 0.78) -> Image.Image:
     """a happy couple facing each other and holding both hands, the girl lifting one leg up behind her; a dark silhouette (RGBA, built from simple
-    shapes, 700 x 420 units times scale) with a small light smile and closed happy eyes on each profile; the ground line is the bottom edge"""
+    shapes, 700 x 420 units times scale) with a closed happy eye on each profile (no mouth: a drawn smile looked like open teeth); the ground line is the bottom edge"""
     k = 4
     w, h = 700, 420
     im = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
@@ -89,7 +89,6 @@ def couple_silhouette(scale: float = 0.78) -> Image.Image:
     d.ellipse(E(351, 252, 10, 14), fill=col)                                                    # joined hands
     for cx, cy, sg in ((259, 90, 1), (441, 102, -1)):                                           # happy faces: closed smiling eye and a smile
         d.arc(E(cx + 9 * sg, cy - 2, 5, 4), 200, 340, fill=lite, width=int(1.8 * k))
-        d.arc(E(cx + 13 * sg, cy + 10, 7, 6), 15, 165, fill=lite, width=int(1.8 * k))
     return im.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
 
 
