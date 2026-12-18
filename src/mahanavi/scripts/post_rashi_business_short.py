@@ -51,14 +51,42 @@ def set_thumbnail(yt, video_id: str, thumb: Path) -> bool:
         return False
 
 
-def add_to_series_playlist(uploader: YouTubeShortsUploader, yt, video_id: str) -> None:
+def sync_series_playlist(uploader: YouTubeShortsUploader, yt, say=print, max_pages: int = 8) -> int:
+    """Put every PUBLIC business Short of this series that is not yet in the series playlist into it. YouTube refused to add the
+    first Short while it was still private and scheduled (409), so each Short is added by a later run, once it is live.
+    Never raises: a playlist problem must not fail a day's post. Returns how many were added."""
     try:
         from channels.engine import upload
 
         pid = upload.find_or_create_playlist(yt, seo_mod.SERIES, seo_mod.SERIES_DESC, "te")
-        uploader.add_to_playlist(video_id, pid)
+        have: set[str] = set()
+        token = None
+        while True:
+            r = yt.playlistItems().list(part="snippet", playlistId=pid, maxResults=50, pageToken=token).execute()
+            have |= {i["snippet"]["resourceId"]["videoId"] for i in r.get("items", [])}
+            token = r.get("nextPageToken")
+            if not token:
+                break
+        needles = [seo_mod.labels(r)[0] for r in range(12)]
+        uploads = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        added, token = 0, None
+        for _ in range(max_pages):
+            r = yt.playlistItems().list(part="snippet,status", playlistId=uploads, maxResults=50, pageToken=token).execute()
+            for it in r.get("items", []):
+                vid = it["snippet"]["resourceId"]["videoId"]
+                if vid in have or it.get("status", {}).get("privacyStatus") != "public" or not any(n in it["snippet"]["title"] for n in needles):
+                    continue
+                if uploader.add_to_playlist(vid, pid):
+                    have.add(vid)
+                    added += 1
+                    say(f"Added {vid} to the series playlist.")
+            token = r.get("nextPageToken")
+            if not token:
+                break
+        return added
     except Exception as exc:  # noqa: BLE001
-        print(f"Note: playlist skipped ({type(exc).__name__}: {str(exc)[:160]}).")
+        say(f"Note: playlist sync skipped ({type(exc).__name__}: {str(exc)[:160]}).")
+        return 0
 
 
 def check(settings, video_id: str) -> int:
@@ -78,6 +106,9 @@ def check(settings, video_id: str) -> int:
     print(f"language: {sn.get('defaultLanguage')} / audio {sn.get('defaultAudioLanguage')} | duration {v['contentDetails']['duration']}")
     print(f"description: {len(sn['description'])} chars | tags: {len(sn.get('tags', []))} | first line: {sn['description'].splitlines()[0][:90]}")
     print(f"localizations: {sorted(v.get('localizations', {}))} | thumbnails: {sorted(sn['thumbnails'])}")
+    uploads = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    first = [i["snippet"]["resourceId"]["videoId"] for i in yt.playlistItems().list(part="snippet", playlistId=uploads, maxResults=50).execute().get("items", [])]
+    print(f"uploads list (newest 50): this Short {'IS' if video_id in first else 'is NOT'} in it, at position {first.index(video_id) + 1 if video_id in first else '-'}")
     pid = None
     for pl in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
         if pl["snippet"]["title"].strip() == seo_mod.SERIES.strip():
@@ -111,6 +142,9 @@ def main(argv: list[str] | None = None) -> int:
     today = date.fromisoformat(a.date) if a.date else now.date()
     if a.rashi is None and not 0 <= (today - SERIES_START).days < SERIES_DAYS:
         print("SKIP: outside the 12-day series window.")
+        if not (a.plan or a.dry_run) and 0 <= (today - SERIES_START).days < SERIES_DAYS + 3:
+            up = YouTubeShortsUploader(settings)
+            sync_series_playlist(up, up._build_service())  # noqa: SLF001  the last Short goes live on the final day
         return 0
     rashi = a.rashi if a.rashi is not None else rashi_for(today)
     needle, title = seo_mod.labels(rashi)
@@ -130,9 +164,20 @@ def main(argv: list[str] | None = None) -> int:
     yt = None
     if not a.dry_run:
         yt = uploader._build_service()  # noqa: SLF001
-        if a.rashi is None and is_posted(recent_titles(yt), needle):
-            print(f"SKIP: {needle} is already on the channel.")
-            return 0
+        if a.rashi is None:
+            from mahanavi.content.branding import brand_title
+            from mahanavi.publishers import post_ledger
+
+            try:
+                post_ledger.check(settings.youtube_token_file, brand_title(seo.title), seo.description)
+                posted = is_posted(recent_titles(yt), needle)
+            except post_ledger.DuplicatePost as dup:
+                print(f"SKIP: {dup}")
+                posted = True
+            if posted:
+                print(f"SKIP: {needle} is already on the channel (published or scheduled).")
+                sync_series_playlist(uploader, yt)
+                return 0
 
     from mahanavi.video import rashi_business_anim as anim
 
@@ -156,18 +201,22 @@ def main(argv: list[str] | None = None) -> int:
 
     res = uploader.upload(out, seo, privacy_status="unlisted", publish_at=publish_at, language="te", localizations=seo_mod.localizations(rashi))
     if not res.success:
+        if "DUPLICATE BLOCKED" in (res.error_message or ""):     # the ledger already holds this exact Short: nothing to do, not a failure
+            print(f"SKIP: {res.error_message}")
+            sync_series_playlist(uploader, yt)
+            return 0
         print(f"Upload FAILED: {res.error_message}", file=sys.stderr)
         return 1
     print(f"Uploaded: {res.post_url}")
     if res.video_id:
         set_thumbnail(yt, res.video_id, thumb)
-        add_to_series_playlist(uploader, yt, res.video_id)
         post_to_blogger(settings, res.video_id, seo.title, seo.full_caption(), publish_at=publish_at)
         print(f"VIDEO_ID={res.video_id}")
         if publish_at and pick:
             from mahanavi.notifications.telegram_alert import send_telegram_alert
 
             send_telegram_alert(f"Business Short ready: {title}\nGoes live {pick[2]:%a %d %b %I:%M %p} IST, inside {pick[1].text()}.\n{res.post_url}", settings)
+    sync_series_playlist(uploader, yt)               # yesterday's Short is public by now: put it in the series playlist
     return 0
 
 

@@ -45,17 +45,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Is today inside the series (18 to 29 Dec 2026 IST)?
+      - name: Is today inside the series (18 to 29 Dec 2026 IST, plus two days to file the last Short in its playlist)?
         id: gate
         env:
           FORCE: ${{ inputs.rashi }}${{ inputs.check }}
         run: |
           D=$(TZ=Asia/Kolkata date +%F)
-          if [ -n "$FORCE" ] || { [[ "$D" > "2026-12-17" ]] && [[ "$D" < "2026-12-30" ]]; }; then
+          if [ -n "$FORCE" ] || { [[ "$D" > "2026-12-17" ]] && [[ "$D" < "2027-01-01" ]]; }; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "$D is outside the 12-day series, nothing to do."
+            echo "$D is outside the series, nothing to do."
           fi
 
       - uses: actions/setup-python@v5

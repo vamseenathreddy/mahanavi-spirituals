@@ -105,3 +105,42 @@ def test_unscheduled_upload_is_unchanged(settings: Settings, tmp_path: Path) -> 
     assert res.success and kw["part"] == "snippet,status"
     assert kw["body"]["status"]["privacyStatus"] == "unlisted" and "publishAt" not in kw["body"]["status"]
     assert "defaultLanguage" not in kw["body"]["snippet"] and "localizations" not in kw["body"]
+
+
+def _yt_for_sync(in_playlist: list[str], uploads: list[tuple[str, str, str]]):
+    """A fake YouTube client: the series playlist holds `in_playlist`, the uploads list holds (video id, title, privacy)."""
+    yt = MagicMock()
+
+    def items_list(**kw):
+        m = MagicMock()
+        if kw["playlistId"] == "UPLOADS":
+            m.execute.return_value = {"items": [{"snippet": {"title": t, "resourceId": {"videoId": v}}, "status": {"privacyStatus": p}} for v, t, p in uploads]}
+        else:
+            m.execute.return_value = {"items": [{"snippet": {"resourceId": {"videoId": v}}} for v in in_playlist]}
+        return m
+
+    yt.playlistItems.return_value.list.side_effect = items_list
+    yt.channels.return_value.list.return_value.execute.return_value = {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UPLOADS"}}}]}
+    return yt
+
+
+def test_sync_adds_public_business_shorts_missing_from_the_playlist(settings: Settings) -> None:
+    mesha_title = seo.labels(0)[1] + " | Mahanavi Spirituals"
+    vrush_title = seo.labels(1)[1] + " | Mahanavi Spirituals"
+    yt = _yt_for_sync(
+        in_playlist=["already"],
+        uploads=[("mesha", mesha_title, "public"), ("vrush", vrush_title, "private"),            # still scheduled: skip for now
+                 ("already", seo.labels(2)[1], "public"),                                          # already in the playlist
+                 ("other", "ఈరోజు రాహు కాలం | Mahanavi Spirituals", "public")])                    # not part of this series
+    up = YouTubeShortsUploader(settings)
+    with patch.object(up, "add_to_playlist", return_value=True) as add, patch("channels.engine.upload.find_or_create_playlist", return_value="PL1"):
+        assert poster.sync_series_playlist(up, yt, say=lambda _m: None) == 1
+    add.assert_called_once_with("mesha", "PL1")
+
+
+def test_sync_never_raises(settings: Settings) -> None:
+    yt = MagicMock()
+    yt.playlistItems.return_value.list.side_effect = RuntimeError("quota")
+    up = YouTubeShortsUploader(settings)
+    with patch("channels.engine.upload.find_or_create_playlist", return_value="PL1"):
+        assert poster.sync_series_playlist(up, yt, say=lambda _m: None) == 0
