@@ -38,7 +38,15 @@ CAUTION = (3, 4)
 CAUTION_TELUGU = "{name} రాశి వారు 2027లో ప్రేమ వ్యవహారాలలో జాగ్రత్త"
 
 
+# Owner 2026-12-18: two rashis in the middle of the ranking get a "it is average, step carefully" title: the 6th and 7th of 12 by the same order as
+# above (average stars, then the sum of the monthly scores): Kumbha 3.2 and Mithuna 2.8.
+MIDDLE = (2, 10)
+MIDDLE_TELUGU = "{name} రాశి ప్రేమ మధ్యస్థంగా ఉంది, ఆచితూచి అడుగు వేయండి 2027"
+
+
 def title(rashi: int) -> str:
+    if rashi in MIDDLE:
+        return f"{MIDDLE_TELUGU.format(name=NAMES_TE[rashi])} | {ENGLISH[rashi]} Love | {BRAND}"
     if rashi in CAUTION:
         return f"{CAUTION_TELUGU.format(name=NAMES_TE[rashi])} | {ENGLISH[rashi]} Rasi Love 2027 | {BRAND}"
     if rashi in BEST:

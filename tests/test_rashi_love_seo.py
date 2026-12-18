@@ -34,3 +34,15 @@ def test_the_two_weakest_love_rashis_get_the_gentle_caution_title():
     assert tuple(sorted(r for *_x, r in sorted(stat)[:2])) == s.CAUTION
     for r in s.CAUTION:
         assert "ప్రేమ వ్యవహారాలలో జాగ్రత్త" in s.title(r) and len(s.title(r)) <= 100 and "2027" in s.title(r)
+
+
+def test_the_two_middle_love_rashis_get_the_step_carefully_title():
+    from mahanavi.content import rashi_love as rl
+    stat = []
+    for r in range(12):
+        ms = rl.build(r)["months"]
+        stat.append((-sum(m["stars"] for m in ms) / 12, -sum(m["score"] for m in ms), r))
+    assert tuple(sorted(r for *_x, r in sorted(stat)[5:7])) == s.MIDDLE
+    assert not set(s.MIDDLE) & (set(s.BEST) | set(s.CAUTION))
+    for r in s.MIDDLE:
+        assert "ప్రేమ మధ్యస్థంగా ఉంది" in s.title(r) and len(s.title(r)) <= 100
