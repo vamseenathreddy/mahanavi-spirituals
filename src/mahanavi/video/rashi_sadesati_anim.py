@@ -10,6 +10,7 @@ slowly turning Saturn (planet_bg.py), added on the owner's request ("show that p
 from __future__ import annotations
 
 import argparse
+import math
 from pathlib import Path
 
 import cv2
@@ -24,7 +25,7 @@ from mahanavi.video import rashi_sadesati_card as card
 from mahanavi.video import zodiac_glyphs as zg
 from mahanavi.video.rashi_year_short import CH, CW
 
-THEME = "bronze"        # Saturn's colours; the Shani transit sample keeps the emerald
+THEME = "blue"          # owner 2026-12-19: rich blue; the Shani transit sample keeps the emerald
 SEED = 21        # the shared engine takes a rashi number; here it only seeds the random scatter of dust, sparks and star paths
 # the planet, in card units (1080 x 1920): where its centre is, the size of the globe, and how strongly it shows
 PLANET = dict(cx=880.0, cy=450.0, radius=225.0, brightness=0.55, opacity=0.92, spin_deg_per_s=10.0, moons=False)   # no moons: they would cross the star grid like specks
@@ -44,9 +45,28 @@ class SadeSatiScene(A.Scene):
             return not (0 <= yi < a0.shape[0] and 0 <= xi < a0.shape[1] and a0[yi, xi] > 0.10)
         self.twk = [s for s in self.twk if free(s[0], s[1])]
         self.dust = [s for s in self.dust if free(s[0], s[1])]
+        self._after_init()
 
     def _content(self, rashi: int) -> dict:
         return sh.build()
+
+    # owner 2026-12-19 00:02: "stars no need to assemble, make them static and rotating": every rating star is in its place from the first frame and only turns
+    # there (same as the love Short); no star sign, no flight, no landing rings, no finale
+    def _after_init(self) -> None:
+        self.turn = A.STEP * max(1, round(0.9 * self.seconds / A.STEP)) / self.seconds        # about 0.9 rad/s, a whole number of 72 degree steps per loop
+        self.rings, self.bursts = [], []
+        self.t_final = math.inf
+        self.row_land = {i: -10.0 for i in range(12)}            # the empty star slots are there from the start too
+
+    def _home(self, st, t: float) -> float:
+        return 0.0
+
+    def _lines(self, D, t: float) -> None:
+        return
+
+    def _state(self, st, t: float):
+        """upright at the start and at the end (a whole number of 72 degree steps), so the thumbnail is the first frame"""
+        return st["p1"][0], st["p1"][1], 21.0, 1.0, self.turn * t, "land"
 
     def _base_card(self, rashi: int, theme: str):
         return card.card(rows=False, theme=theme)

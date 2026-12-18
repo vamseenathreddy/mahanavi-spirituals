@@ -112,7 +112,10 @@ def test_business_short_has_its_own_background():
     assert set(one.THEMES) >= {"emerald", "maroon"} and one.THEME in one.THEMES
     for name in one.THEMES:
         m = mean(one.card(0, theme=name))
-        assert m[2] < max(m[0], m[1]), name                           # never blue-purple again
+        if name == "blue":                                            # the Sade Sati Short: the owner asked for rich blue on 2026-12-19; a true blue, not the violet sky
+            assert m[2] > m[0] * 2.5 and m[1] > m[0], name
+            continue
+        assert m[2] < max(m[0], m[1]), name                           # the business Shorts never go blue-purple again
         assert (np.abs(np.asarray(one.background(name), int) - np.asarray(one.background(name), int)) == 0).all()   # deterministic
     a, b = A.Scene(0, "emerald"), A.Scene(0, "maroon")
     assert a.frame(0.0).tobytes() != b.frame(0.0).tobytes() and a.seconds == b.seconds

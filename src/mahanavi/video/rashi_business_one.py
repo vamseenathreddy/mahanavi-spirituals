@@ -30,9 +30,9 @@ THEMES = {
     # love life Short (owner 2026-12-18: "some love background, not emerald"): rose and wine; the soft hearts are drawn by the love scene so they can beat
     "love": dict(top=(60, 6, 40), mid=(98, 12, 64), bot=(26, 3, 24), glow=(218, 62, 112), glow2=(150, 34, 94), lines=(255, 170, 200),
                  neb=(222, 72, 132), tw=(255, 232, 242), outline=(150, 92, 122), note=(226, 184, 206)),
-    # Sade Sati Short: Saturn's bronze and deep brown (never the purple sky the yearly 2027 cards already use)
-    "bronze": dict(top=(44, 26, 8), mid=(84, 52, 14), bot=(20, 11, 4), glow=(206, 142, 40), glow2=(146, 94, 26), lines=(246, 206, 130),
-                   neb=(196, 128, 44), tw=(255, 240, 214), outline=(150, 114, 70), note=(224, 196, 150)),
+    # Sade Sati Short (owner 2026-12-19 00:02: "background should be rich blue"): royal and navy blue, a true blue (hue about 220), not the violet sky of the yearly cards
+    "blue": dict(top=(3, 24, 84), mid=(6, 58, 156), bot=(2, 10, 46), glow=(36, 124, 238), glow2=(20, 84, 186), lines=(150, 206, 255),
+                 neb=(30, 112, 226), tw=(226, 240, 255), outline=(86, 132, 196), note=(176, 208, 244)),
 }
 THEME = "emerald"
 
