@@ -9,7 +9,7 @@ from __future__ import annotations
 BRAND = "Mahanavi Spirituals"
 ENGLISH = ["Mesha", "Vrushabha", "Mithuna", "Karkataka", "Simha", "Kanya", "Tula", "Vruschika", "Dhanussu", "Makara", "Kumbha", "Meena"]
 TELUGU = [
-    "మేష రాశి వారు ఏ నెలలో శుభవార్త వినబోతున్నారు?",
+    "మేష రాశి వారు ఏ నెలలో ప్రేమ శుభవార్త వినబోతున్నారు?",
     "వృషభ రాశి వారి ప్రేమ జీవితం 2027లో ఎలా ఉంటుంది?",
     "మిథున రాశి వారికి ప్రేమ, పెళ్లి ఎప్పుడు కుదురుతుంది?",
     "కర్కాటక రాశి వారి ప్రేమలో మంచి నెల ఏది?",
