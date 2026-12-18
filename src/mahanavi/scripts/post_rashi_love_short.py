@@ -196,6 +196,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from mahanavi.content.branding import brand_title
     from mahanavi.publishers import post_ledger
+    from mahanavi.video import rashi_business_anim as engine
     from mahanavi.video import rashi_love_anim as anim
 
     uploader = YouTubeShortsUploader(settings)
@@ -223,8 +224,8 @@ def main(argv: list[str] | None = None) -> int:
                     continue
             out = settings.output_dir / f"rashi_love_{r:02d}.mp4"
             thumb = settings.output_dir / f"rashi_love_{r:02d}.jpg"
-            anim.render(r, out, theme="love", cls=anim.LoveScene)
-            anim.thumbnail(r, thumb, theme="love", cls=anim.LoveScene)
+            engine.render(r, out, theme="love", cls=anim.LoveScene)
+            engine.thumbnail(r, thumb, theme="love", cls=anim.LoveScene)
             print(f"Rendered {out} and {thumb}")
             if a.dry_run:
                 print(seo.full_caption())

@@ -77,3 +77,11 @@ def test_the_workflow_is_dispatch_only_and_plans_do_not_upload():
     wf = open(".github/workflows/post-rashi-love.yml", encoding="utf-8").read()
     assert "schedule:" not in wf and "workflow_dispatch" in wf and "post_rashi_love_short" in wf
     assert re.search(r"plan:\n(?:.*\n)*?\s+default: false", wf)
+
+
+def test_the_render_calls_exist_on_the_modules_the_poster_uses():
+    from mahanavi.video import rashi_business_anim as engine
+    from mahanavi.video import rashi_love_anim as anim
+    assert callable(engine.render) and callable(engine.thumbnail) and issubclass(anim.LoveScene, object)
+    src = open("src/mahanavi/scripts/post_rashi_love_short.py", encoding="utf-8").read()
+    assert "engine.render(" in src and "engine.thumbnail(" in src and "anim.render(" not in src
