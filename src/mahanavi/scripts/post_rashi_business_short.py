@@ -1,0 +1,141 @@
+"""Posts ONE 2027 business Short (one rashi, animated stars) per day, going live inside that day's Abhijit Muhurtham or Amrit Kaal.
+
+Owner 2026-12-18: "post mesharasi today in subhasamayam or amrutha kaalam, do same daily one rasi for next 12 days".
+The rashi comes from the date (Mesha on SERIES_START, then one a day for SERIES_DAYS days). The video is rendered here and uploaded
+private with a go-live time inside the first clean window left today (good_time: Abhijit or Amrit from the channel's panchang, then the
+local ephemeris, then Shubh/Labh as the backup; never inside Rahu Kalam, Yamagandam, Gulika, Durmuhurtham or Varjyam). The channel's own
+recent titles and the post ledger stop a second post of the same rashi, so a re-run on the same day does nothing.
+
+    python -m mahanavi.scripts.post_rashi_business_short [--public] [--plan] [--dry-run] [--rashi N] [--date YYYY-MM-DD]
+
+Without --public the video is uploaded unlisted and not scheduled (a test run). --plan only prints the windows and the chosen time.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from mahanavi.config import get_settings
+from mahanavi.content import rashi_business_seo as seo_mod
+from mahanavi.panchang import good_time as gt
+from mahanavi.publishers.blogger_publisher import post_to_blogger
+from mahanavi.publishers.recent_titles import is_posted, recent_titles
+from mahanavi.publishers.youtube_shorts_uploader import YouTubeShortsUploader
+
+SERIES_START = date(2026, 12, 18)          # Mesha goes out on this day, then one rashi a day
+SERIES_DAYS = 12                            # one pass through the 12 rashis, then stop
+THEME = "emerald"
+
+
+def rashi_for(day: date) -> int:
+    return (day - SERIES_START).days % 12
+
+
+def utc_stamp(t: datetime) -> str:
+    """RFC 3339 UTC, the format YouTube's status.publishAt and Blogger's scheduled posts take."""
+    return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
+def set_thumbnail(yt, video_id: str, thumb: Path) -> bool:
+    try:
+        from googleapiclient.http import MediaFileUpload
+
+        yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
+        print("Custom thumbnail set.")
+        return True
+    except Exception as exc:  # noqa: BLE001  the Short is already uploaded; a thumbnail problem must not fail the run
+        print(f"Note: custom thumbnail skipped ({type(exc).__name__}: {str(exc)[:160]}).")
+        return False
+
+
+def add_to_series_playlist(uploader: YouTubeShortsUploader, yt, video_id: str) -> None:
+    try:
+        from channels.engine import upload
+
+        pid = upload.find_or_create_playlist(yt, seo_mod.SERIES, seo_mod.SERIES_DESC, "te")
+        uploader.add_to_playlist(video_id, pid)
+    except Exception as exc:  # noqa: BLE001
+        print(f"Note: playlist skipped ({type(exc).__name__}: {str(exc)[:160]}).")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--public", action="store_true", help="schedule the Short to go public inside today's window (otherwise unlisted, not scheduled)")
+    ap.add_argument("--plan", action="store_true", help="print today's windows and the chosen go-live time, then stop")
+    ap.add_argument("--dry-run", action="store_true", help="render the video and print the text, no upload")
+    ap.add_argument("--rashi", type=int, default=None, help="force one rashi (0 = Mesha), ignoring the series window and the duplicate check")
+    ap.add_argument("--date", default=None, help="act as if today were this date (YYYY-MM-DD)")
+    ap.add_argument("--now", default=None, help="act as if it were this ISO time (with offset); plan and tests only")
+    a = ap.parse_args(argv)
+
+    settings = get_settings()
+    tz = ZoneInfo(settings.timezone)
+    now = datetime.fromisoformat(a.now).astimezone(tz) if a.now else datetime.now(tz)
+    today = date.fromisoformat(a.date) if a.date else now.date()
+    if a.rashi is None and not 0 <= (today - SERIES_START).days < SERIES_DAYS:
+        print("SKIP: outside the 12-day series window.")
+        return 0
+    rashi = a.rashi if a.rashi is not None else rashi_for(today)
+    needle, title = seo_mod.labels(rashi)
+    seo = seo_mod.build_seo(rashi)
+    print(f"Rashi {rashi}: {title}")
+
+    srcs = gt.sources(today, settings)
+    pick = gt.choose_from(srcs, now)
+    print(f"Go-live: {pick[2]:%a %d %b %I:%M %p} IST, inside {pick[1].text()} ({pick[0]})" if pick else "Go-live: no clean window is left today.")
+    if a.plan:
+        return 0 if pick else 1
+    if a.public and not pick and not a.dry_run:
+        print(f"::error::No Abhijit, Amrit or Shubh/Labh window is left today for {title}. Nothing was uploaded.", file=sys.stderr)
+        return 1
+
+    uploader = YouTubeShortsUploader(settings)
+    yt = None
+    if not a.dry_run:
+        yt = uploader._build_service()  # noqa: SLF001
+        if a.rashi is None and is_posted(recent_titles(yt), needle):
+            print(f"SKIP: {needle} is already on the channel.")
+            return 0
+
+    from mahanavi.video import rashi_business_anim as anim
+
+    out = settings.output_dir / f"rashi_business_{rashi:02d}.mp4"
+    thumb = settings.output_dir / f"rashi_business_{rashi:02d}.jpg"
+    anim.render(rashi, out, theme=THEME)
+    anim.thumbnail(rashi, thumb, theme=THEME)
+    print(f"Rendered {out} and {thumb}")
+    if a.dry_run:
+        print(seo.full_caption())
+        return 0
+
+    publish_at = ""
+    if a.public:
+        pick = gt.choose_from(srcs, now if a.now else datetime.now(tz))     # rendering took a while: take the first slot that is still ahead
+        if not pick:
+            print(f"::error::The window closed while the video was rendering ({title}). Nothing was uploaded.", file=sys.stderr)
+            return 1
+        publish_at = utc_stamp(pick[2])
+        print(f"Scheduled go-live: {pick[2]:%a %d %b %I:%M %p} IST inside {pick[1].text()} ({pick[0]})")
+
+    res = uploader.upload(out, seo, privacy_status="unlisted", publish_at=publish_at, language="te", localizations=seo_mod.localizations(rashi))
+    if not res.success:
+        print(f"Upload FAILED: {res.error_message}", file=sys.stderr)
+        return 1
+    print(f"Uploaded: {res.post_url}")
+    if res.video_id:
+        set_thumbnail(yt, res.video_id, thumb)
+        add_to_series_playlist(uploader, yt, res.video_id)
+        post_to_blogger(settings, res.video_id, seo.title, seo.full_caption(), publish_at=publish_at)
+        print(f"VIDEO_ID={res.video_id}")
+        if publish_at and pick:
+            from mahanavi.notifications.telegram_alert import send_telegram_alert
+
+            send_telegram_alert(f"Business Short ready: {title}\nGoes live {pick[2]:%a %d %b %I:%M %p} IST, inside {pick[1].text()}.\n{res.post_url}", settings)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

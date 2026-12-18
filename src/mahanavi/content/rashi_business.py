@@ -71,8 +71,9 @@ def one(rashi: int) -> dict:
     low = sorted(range(12), key=lambda i: (ms[i]["score"], i))
     care = [i for i in low if ms[i]["stars"] <= 2][:2] or low[:1]
     tips = list(TIPS3.get(rashi, [TIPS[rashi]]))
-    tips.append(f"{', '.join(ms[i]['month_te'] for i in sorted(care))} నెలల్లో పెద్ద ఖర్చులను ఆలోచించి చేయండి")
-    return {"rashi": rashi, "disp": c["disp"], "name_en": c["name_en"],
+    # one month reads "జూన్ నెలలో", two or more read "ఏప్రిల్, డిసెంబర్ నెలల్లో" (Tula and Vrishchika have a single care month)
+    tips.append(f"{', '.join(ms[i]['month_te'] for i in sorted(care))} {'నెలలో' if len(care) == 1 else 'నెలల్లో'} పెద్ద ఖర్చులను ఆలోచించి చేయండి")
+    return {"rashi": rashi, "disp": c["disp"], "name_en": c["name_en"], "care_months": [ms[i]["month_te"] for i in sorted(care)],
             "business": BIZ_LIST.get(rashi) or [b.strip() for b in BUSINESS[rashi].split(",")],
             "months": [{"month_te": m["month_te"], "stars": m["stars"], "score": m["score"], "phrase": BIZ_PHRASE[m["stars"]][i % 2]} for i, m in enumerate(ms)],
             "tips": tips, "lord": LORD[rashi], "people": PEOPLE.get(rashi, PEOPLE_DEFAULT)}

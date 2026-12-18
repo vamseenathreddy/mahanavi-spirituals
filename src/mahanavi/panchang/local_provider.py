@@ -174,6 +174,16 @@ class LocalPanchangProvider(PanchangProvider):
     _CHOG = ["Udveg", "Chal", "Labh", "Amrit", "Kaal", "Shubh", "Rog"]
     _CHOG_START = {6: 0, 0: 3, 1: 6, 2: 2, 3: 5, 4: 1, 5: 4}
 
+    def chaughadiya_ranges(self, for_date: date, name: str) -> str:
+        """Every daytime chaughadiya called `name` ("Amrit", "Shubh", "Labh"...), comma separated. The first and the eighth
+        segment share a name, so one name can fall twice in a day (Amrit on Monday); amrit_chaughadiya() keeps the first only."""
+        sunrise = self._rise_set(for_date, swe.CALC_RISE)
+        sunset = self._rise_set(for_date, swe.CALC_SET)
+        seg = (sunset - sunrise) / 8
+        start = self._CHOG_START[for_date.weekday()]
+        return ", ".join(_rng(sunrise + seg * i, sunrise + seg * (i + 1))
+                         for i in range(8) if self._CHOG[(start + i) % 7] == name)
+
     def amrit_chaughadiya(self, for_date: date) -> str:
         """Daytime Amrit chaughadiya (one eighth of the daylight), a good time on days without Abhijit."""
         sunrise = self._rise_set(for_date, swe.CALC_RISE)

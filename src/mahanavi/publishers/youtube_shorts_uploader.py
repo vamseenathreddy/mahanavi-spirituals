@@ -70,7 +70,11 @@ class YouTubeShortsUploader:
         self._settings = settings
         self._category_id = category_id
 
-    def upload(self, video_path: Path, seo: UploadableSeoContent, privacy_status: str = "public") -> UploadResult:
+    def upload(self, video_path: Path, seo: UploadableSeoContent, privacy_status: str = "public", *,
+               publish_at: str = "", language: str = "", localizations: dict[str, dict[str, str]] | None = None) -> UploadResult:
+        """publish_at: RFC 3339 UTC time ("2026-12-18T04:10:00.000Z") for a scheduled release: the video is uploaded private and
+        YouTube makes it public at that moment (privacy_status is then ignored). language: default title/description/audio
+        language ("te"). localizations: {"en": {"title": ..., "description": ...}} translated metadata, links stripped."""
         if not video_path.exists():
             return UploadResult(
                 target=PublishTarget.YOUTUBE, success=False,
@@ -124,11 +128,20 @@ class YouTubeShortsUploader:
                     "selfDeclaredMadeForKids": False,
                 },
             }
+            part = "snippet,status"
+            if publish_at:  # scheduled release: private until YouTube flips it public at publish_at
+                body["status"] = {"privacyStatus": "private", "publishAt": publish_at, "selfDeclaredMadeForKids": False}
+            if language:
+                body["snippet"]["defaultLanguage"] = language
+                body["snippet"]["defaultAudioLanguage"] = language
+            if localizations:
+                body["localizations"] = {k: {**v, "description": strip_links(v.get("description", ""))} for k, v in localizations.items()}
+                part += ",localizations"
             media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True)
             from mahanavi.publishers import jitter
 
             jitter.pause("shorts uploader")
-            request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+            request = youtube.videos().insert(part=part, body=body, media_body=media)
             response = request.execute()
 
         except HttpError as exc:
