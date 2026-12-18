@@ -57,8 +57,10 @@ def _flat_background(v: int):
 
 
 class PlanetScene(A.Scene):
+    KIND: str | None = None          # a card with its own planet (the love life card: Venus) sets this; the business cards use the rashi's lord
+
     def __init__(self, rashi: int, theme: str = one.THEME, reverse: bool = False):
-        self.kind = kind_for(rashi)
+        self.kind = self.KIND or kind_for(rashi)
         super().__init__(rashi, theme, reverse)
         look = dict(LOOK)
         look.update(LOOK_BY_KIND.get(self.kind, {}))

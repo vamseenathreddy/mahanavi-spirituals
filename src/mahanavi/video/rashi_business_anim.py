@@ -242,8 +242,8 @@ class Scene:
         self.fill, self.empty = (_pyr(s) for s in _sprites(self.th["outline"]))
         rnd = random.Random(7 + rashi)
         n_stars = [m["stars"] for m in months]
-        self.order = sorted(range(12), key=lambda i: (months[i]["score"], i))     # weakest month first, best month last
-        self.best = self.order[-1]
+        self.best = sorted(range(12), key=lambda i: (months[i]["score"], i))[-1]
+        self.order = self._order(months, self.best)     # weakest month first, best month last (a card can change the order of the others)
         glyph = _glyph(sum(n_stars), rnd, GX, GY, GSX, GSY, rashi if self.SIGN is None else self.SIGN)
         # forward schedule: the symbol breaks up, rows launch in rank order
         self.stars, self.row_land, k = [], {}, 0
@@ -302,6 +302,10 @@ class Scene:
     def _content(self, rashi: int) -> dict:
         """{"months": [12 rows with "stars" and "score"]}: row i lands on grid row i of the card"""
         return rb.one(rashi)
+
+    def _order(self, months: list, best: int) -> list[int]:
+        """launch order of the twelve rows; the best month must stay last (it gets the finale). Default: weakest first."""
+        return sorted(range(12), key=lambda i: (months[i]["score"], i))
 
     def _base_card(self, rashi: int, theme: str) -> Image.Image:
         """the static card without the twelve rows"""

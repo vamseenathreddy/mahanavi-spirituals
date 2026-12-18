@@ -27,8 +27,21 @@ THEMES = {
                     neb=(26, 150, 118), tw=(215, 245, 232), outline=(78, 138, 122), note=(165, 200, 190)),
     "maroon": dict(top=(66, 8, 24), mid=(92, 14, 30), bot=(22, 3, 12), glow=(170, 44, 52), glow2=(120, 28, 40), lines=(236, 168, 100),
                    neb=(196, 62, 70), tw=(255, 232, 214), outline=(140, 88, 92), note=(212, 176, 176)),
+    # love life Short (owner 2026-12-18: "some love background, not emerald"): rose and wine; the soft hearts are drawn by the love scene so they can beat
+    "love": dict(top=(60, 6, 40), mid=(98, 12, 64), bot=(26, 3, 24), glow=(218, 62, 112), glow2=(150, 34, 94), lines=(255, 170, 200),
+                 neb=(222, 72, 132), tw=(255, 232, 242), outline=(150, 92, 122), note=(226, 184, 206)),
 }
 THEME = "emerald"
+
+
+def heart_specs(seed: int = 5) -> list[tuple[float, float, float, float, float]]:
+    """(centre x, centre y, size, opacity, beat delay in s) of the soft hearts of the love card, in card units (1080 x 1920)"""
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(26):
+        cx, cy, k = float(rng.uniform(0, CW)), float(rng.uniform(0, CH)), float(rng.uniform(1.6, 6.5))
+        out.append((cx, cy, k, rng.uniform(26, 70) / 255.0 * (1.3 if k > 4.5 else 1.0), float(rng.uniform(0, 0.12))))
+    return out
 
 
 def background(theme: str = THEME) -> Image.Image:
