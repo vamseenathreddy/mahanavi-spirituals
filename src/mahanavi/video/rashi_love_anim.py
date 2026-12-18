@@ -152,6 +152,11 @@ class LoveScene(bp.PlanetScene):
             x0, y0, x1, y1 = self.planet.box
             self._pm = np.ones((A.H, A.W), np.float32)
             self._pm[y0:y1, x0:x1] = 1.0 - np.clip(self.planet.render(0.0)[..., 3] * 4.0, 0, 1)
+            sil = one.couple_silhouette()                              # no hearts over the couple
+            sx, sy = one.silhouette_origin(sil)
+            full = Image.new("L", (CW, CH), 0)
+            full.paste(sil.getchannel("A"), (sx, sy))
+            self._pm *= 1.0 - np.asarray(full.resize((A.W, A.H), Image.LANCZOS), np.float32) / 255.0
         pink = np.array((255, 150, 190), np.float32)
         for cx, cy, k, a, dl in self._hs:
             b = self._beat(t - dl, self.BEAT)

@@ -44,6 +44,63 @@ def heart_specs(seed: int = 5) -> list[tuple[float, float, float, float, float]]
     return out
 
 
+def couple_silhouette(scale: float = 0.78) -> Image.Image:
+    """a couple holding hands, as a dark silhouette (RGBA, hand drawn from simple shapes, 700 x 420 units times scale); ground line at the bottom edge"""
+    k = 4
+    w, h = 700, 420
+    im = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    col = (22, 3, 26, 240)
+    P = lambda pts: [(x * k, y * k) for x, y in pts]
+    E = lambda cx, cy, rx, ry: [(cx - rx) * k, (cy - ry) * k, (cx + rx) * k, (cy + ry) * k]
+    arm = lambda pts, wd: (d.line(P(pts), fill=col, width=int(wd * k), joint="curve"), [d.ellipse(E(x, y, wd / 2, wd / 2), fill=col) for x, y in pts])
+    # man
+    d.ellipse(E(250, 92, 27, 30), fill=col)                                                     # head
+    d.polygon(P([(238, 116), (262, 116), (264, 140), (236, 140)]), fill=col)                    # neck
+    d.polygon(P([(196, 142), (304, 142), (292, 252), (208, 252)]), fill=col)                    # shoulders and torso
+    d.polygon(P([(210, 246), (250, 246), (246, 408), (216, 408)]), fill=col)                    # legs
+    d.polygon(P([(250, 246), (290, 246), (284, 408), (254, 408)]), fill=col)
+    d.ellipse(E(228, 408, 24, 7), fill=col)
+    d.ellipse(E(272, 408, 24, 7), fill=col)
+    d.ellipse(E(203, 152, 13, 13), fill=col)                                                    # rounded shoulders
+    d.ellipse(E(297, 152, 13, 13), fill=col)
+    arm([(203, 150), (193, 210), (190, 262)], 17)                                               # outer arm hangs
+    arm([(297, 150), (325, 212), (358, 266)], 17)                                               # inner arm reaches out
+    # woman
+    d.ellipse(E(452, 108, 24, 27), fill=col)                                                    # head
+    d.ellipse(E(452, 80, 15, 15), fill=col)                                                     # hair bun
+    d.polygon(P([(430, 100), (474, 100), (480, 190), (466, 205), (438, 205), (424, 190)]), fill=col)   # long hair
+    d.polygon(P([(443, 130), (461, 130), (462, 152), (442, 152)]), fill=col)                    # neck
+    d.polygon(P([(412, 152), (492, 152), (476, 228), (428, 228)]), fill=col)                    # shoulders and bodice
+    d.polygon(P([(426, 222), (478, 222), (520, 372), (384, 372)]), fill=col)                    # flowing dress
+    d.arc(E(452, 372, 68, 14), 0, 180, fill=col, width=5 * k)
+    d.polygon(P([(440, 366), (452, 366), (450, 408), (442, 408)]), fill=col)                    # legs
+    d.polygon(P([(454, 366), (466, 366), (464, 408), (456, 408)]), fill=col)
+    d.ellipse(E(444, 408, 15, 6), fill=col)
+    d.ellipse(E(464, 408, 15, 6), fill=col)
+    arm([(418, 158), (392, 214), (360, 266)], 15)                                               # inner arm reaches out
+    arm([(486, 158), (500, 212), (506, 262)], 15)                                               # outer arm hangs
+    d.ellipse(E(359, 268, 11, 10), fill=col)                                                    # the joined hands
+    out = im.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
+    return out
+
+
+def silhouette_origin(sil: Image.Image) -> tuple[int, int]:
+    return int(CW / 2 - sil.width / 2), CH - 6 - sil.height
+
+
+def _couple(g: np.ndarray) -> np.ndarray:
+    """warm rose glow low in the sky and the couple standing in it (love card only)"""
+    yy, xx = np.mgrid[0:CH, 0:CW].astype(np.float32)
+    d = np.sqrt(((xx - CW / 2) / 430) ** 2 + ((yy - 1790) / 330) ** 2)
+    g = g + (np.clip(1 - d, 0, 1) ** 1.6 * 0.75)[..., None] * np.asarray((255, 130, 150), np.float32)
+    sil = couple_silhouette()
+    x0, y0 = silhouette_origin(sil)
+    a = np.asarray(sil.getchannel("A"), np.float32)[..., None] / 255.0
+    g[y0:y0 + sil.height, x0:x0 + sil.width] = g[y0:y0 + sil.height, x0:x0 + sil.width] * (1 - a) + np.asarray(sil.convert("RGB"), np.float32) * a
+    return g
+
+
 def background(theme: str = THEME) -> Image.Image:
     """deep gradient, soft glows and light shafts, a faint flower-of-life lattice (stronger at the edges so the text stays clean),
     and soft golden bokeh. No pin-point dots, so nothing competes with the rating stars."""
@@ -82,6 +139,8 @@ def background(theme: str = THEME) -> Image.Image:
             d = np.sqrt((xx[y0:y1, x0:x1] - cx) ** 2 + (yy[y0:y1, x0:x1] - cy) ** 2) / rr
             ring = np.clip(1 - d, 0, 1) * 0.5 + np.clip(1 - np.abs(d - 0.9) * 8, 0, 1) * 0.5
             g[y0:y1, x0:x1] += ring[..., None] * np.asarray(GOLD, np.float32) * float(rng.uniform(0.05, 0.11))
+    if theme == "love":
+        g = _couple(g)
     g += rng.normal(0, 0.9, (CH, CW, 1)).astype(np.float32)                    # dither, so dark gradients do not band after encoding
     return Image.fromarray(np.clip(g, 0, 255).astype(np.uint8))
 
