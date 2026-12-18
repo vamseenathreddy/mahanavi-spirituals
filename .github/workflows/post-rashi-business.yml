@@ -25,6 +25,10 @@ on:
         description: "Force ONE rashi (0 = Mesha ... 11 = Meena). Leave empty for today's rashi."
         required: false
         default: ""
+      check:
+        description: "A video id: only show how that Short is set up on YouTube (read-only)."
+        required: false
+        default: ""
 
 concurrency:
   group: post-rashi-business
@@ -41,30 +45,49 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Is today inside the series (18 to 29 Dec 2026 IST)?
+        id: gate
+        env:
+          FORCE: ${{ inputs.rashi }}${{ inputs.check }}
+        run: |
+          D=$(TZ=Asia/Kolkata date +%F)
+          if [ -n "$FORCE" ] || { [[ "$D" > "2026-12-17" ]] && [[ "$D" < "2026-12-30" ]]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "$D is outside the 12-day series, nothing to do."
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.13"
           cache: "pip"
 
       - name: Install minimal deps for state sync
+        if: steps.gate.outputs.run == 'true'
         run: pip install google-auth google-api-python-client
 
       - name: Restore persistent state from Google Drive
+        if: steps.gate.outputs.run == 'true'
         env:
           GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: python scripts/ci/drive_state_sync.py pull
 
       - name: Install ffmpeg
+        if: steps.gate.outputs.run == 'true'
         run: bash scripts/ci/apt_install.sh ffmpeg
 
       - name: Install full Python dependencies
+        if: steps.gate.outputs.run == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install -e .
 
       - name: Build and schedule the 2027 Rashi Business Short
+        if: steps.gate.outputs.run == 'true'
         env:
           MAHANAVI_IMAGES_ROOT: ./Images
           MAHANAVI_ASSETS_DIR: ./assets
@@ -84,7 +107,9 @@ jobs:
           PUBLIC: ${{ github.event_name == 'schedule' && 'true' || inputs.public }}
           PLAN: ${{ github.event_name == 'workflow_dispatch' && inputs.plan || 'false' }}
           RASHI: ${{ inputs.rashi }}
+          CHECK: ${{ inputs.check }}
         run: |
+          if [ -n "$CHECK" ]; then python3 -m mahanavi.scripts.post_rashi_business_short --check "$CHECK"; exit $?; fi
           ARGS=""
           if [ "$PUBLIC" = "true" ]; then ARGS="$ARGS --public"; fi
           if [ "$PLAN" = "true" ]; then ARGS="$ARGS --plan"; fi
@@ -92,7 +117,7 @@ jobs:
           python3 -m mahanavi.scripts.post_rashi_business_short $ARGS
 
       - name: Push state to Drive
-        if: always()
+        if: always() && steps.gate.outputs.run == 'true'
         env:
           GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}

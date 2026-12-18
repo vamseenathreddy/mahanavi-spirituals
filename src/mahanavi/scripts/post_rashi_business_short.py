@@ -61,6 +61,37 @@ def add_to_series_playlist(uploader: YouTubeShortsUploader, yt, video_id: str) -
         print(f"Note: playlist skipped ({type(exc).__name__}: {str(exc)[:160]}).")
 
 
+def check(settings, video_id: str) -> int:
+    """Read-only look at an uploaded Short: privacy and scheduled go-live, title, language, localizations, thumbnail, playlist."""
+    tz = ZoneInfo(settings.timezone)
+    yt = YouTubeShortsUploader(settings)._build_service()  # noqa: SLF001
+    items = yt.videos().list(part="snippet,status,contentDetails,localizations", id=video_id).execute().get("items", [])
+    if not items:
+        print(f"::error::{video_id} was not found on the channel.", file=sys.stderr)
+        return 1
+    v = items[0]
+    sn, st = v["snippet"], v["status"]
+    at = st.get("publishAt")
+    when = f" | goes public {datetime.fromisoformat(at.replace('Z', '+00:00')).astimezone(tz):%a %d %b %I:%M %p} IST" if at else ""
+    print(f"title: {sn['title']}")
+    print(f"privacy: {st['privacyStatus']}{when}")
+    print(f"language: {sn.get('defaultLanguage')} / audio {sn.get('defaultAudioLanguage')} | duration {v['contentDetails']['duration']}")
+    print(f"description: {len(sn['description'])} chars | tags: {len(sn.get('tags', []))} | first line: {sn['description'].splitlines()[0][:90]}")
+    print(f"localizations: {sorted(v.get('localizations', {}))} | thumbnails: {sorted(sn['thumbnails'])}")
+    pid = None
+    for pl in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
+        if pl["snippet"]["title"].strip() == seo_mod.SERIES.strip():
+            pid = pl["id"]
+    if pid:
+        got = yt.playlistItems().list(part="snippet", playlistId=pid, maxResults=50).execute().get("items", [])
+        ids = [i["snippet"]["resourceId"]["videoId"] for i in got]
+        print(f"series playlist {pid}: {len(ids)} video(s), this Short {'IS' if video_id in ids else 'is NOT'} in it, "
+              f"{ids.count(video_id)} time(s)")
+    else:
+        print("series playlist: not found on page 1 of the channel's playlists")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--public", action="store_true", help="schedule the Short to go public inside today's window (otherwise unlisted, not scheduled)")
@@ -69,9 +100,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rashi", type=int, default=None, help="force one rashi (0 = Mesha), ignoring the series window and the duplicate check")
     ap.add_argument("--date", default=None, help="act as if today were this date (YYYY-MM-DD)")
     ap.add_argument("--now", default=None, help="act as if it were this ISO time (with offset); plan and tests only")
+    ap.add_argument("--check", metavar="VIDEO_ID", default=None, help="read-only: show how an uploaded Short is set up on YouTube, then stop")
     a = ap.parse_args(argv)
 
     settings = get_settings()
+    if a.check:
+        return check(settings, a.check)
     tz = ZoneInfo(settings.timezone)
     now = datetime.fromisoformat(a.now).astimezone(tz) if a.now else datetime.now(tz)
     today = date.fromisoformat(a.date) if a.date else now.date()

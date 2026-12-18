@@ -120,6 +120,9 @@ TARGETS = [
     ("sync-extra-playlists.yml", "Extra playlists daily top-up (after quota reset)", *_every_10(15, 30, 1)),
     ("post-lakshmi-name-hindi.yml", "Trance Beats - Lakshmi 108 Names Short (4:30-6:30 PM)", *_every_10(16, 30, 13)),
     ("post-lakshmi-recap-hindi.yml", "Trance Beats - Lakshmi 108 Friday Recap (10 AM-12)", *_every_10(10, 0, 13)),
+    # 2027 Rashi Business Shorts (12 days from Fri 18 Dec 2026): the first ping of the day builds and schedules the Short inside that day's
+    # Abhijit/Amrit window, the later pings are backups and do nothing once it is on the channel. The workflow stops itself after 29 Dec.
+    ("post-rashi-business.yml", "Mahanavi - 2027 Rashi Business Short (hourly 6:10-10:10 AM, 18-29 Dec)", [6, 7, 8, 9, 10], [10]),
 ]
 
 # ONLY_TARGETS="frag1,frag2" limits a run to matching workflows (cron-job.org caps API calls per day).
