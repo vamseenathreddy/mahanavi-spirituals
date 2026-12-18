@@ -294,3 +294,81 @@ def test_the_workflow_loops_over_the_rashis_and_stops_on_a_quota_exit() -> None:
     step = next(s for s in wf["jobs"]["post-rashi-business"]["steps"] if s.get("name", "").startswith("Build and schedule"))
     assert "PUBLISH_NOW" in step["env"] and "--publish-now --rashi" in step["run"] and '-eq 2' in step["run"]
     assert "schedule" in wf[True] and "publish_now" not in str(wf[True]["schedule"])                                # the daily pings never publish at once
+
+
+# ---------------------------------------------------------------- the read-only check takes several ids (the 11 Shorts of 18 Dec 2026)
+
+
+def _yt_for_check(videos: dict[str, str], in_playlist: list[str]):
+    """A fake YouTube client for --check. `videos` maps video id -> privacy (the uploads list is newest first in that order);
+    the series playlist holds `in_playlist`."""
+    yt = MagicMock()
+
+    def videos_list(**kw):
+        m = MagicMock()
+        m.execute.return_value = {"items": [
+            {"id": i, "snippet": {"title": f"title {i}", "description": "line one\nline two", "tags": ["a"], "thumbnails": {"high": {}, "maxres": {}},
+                                  "defaultLanguage": "te", "defaultAudioLanguage": "te"},
+             "status": {"privacyStatus": videos[i]}, "contentDetails": {"duration": "PT14S"}, "localizations": {"en": {}, "te": {}}}
+            for i in kw["id"].split(",") if i in videos]}
+        return m
+
+    def items_list(**kw):
+        m = MagicMock()
+        ids = list(videos) if kw["playlistId"] == "UPLOADS" else in_playlist
+        m.execute.return_value = {"items": [{"snippet": {"resourceId": {"videoId": v}}} for v in ids]}
+        return m
+
+    yt.videos.return_value.list.side_effect = videos_list
+    yt.playlistItems.return_value.list.side_effect = items_list
+    yt.channels.return_value.list.return_value.execute.return_value = {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UPLOADS"}}}]}
+    yt.playlists.return_value.list.return_value.execute.return_value = {"items": [{"id": "PLSERIES", "snippet": {"title": seo.SERIES}}]}
+    return yt
+
+
+def _run_check(settings: Settings, yt, ids: str) -> int:
+    with patch.object(poster, "YouTubeShortsUploader") as up:
+        up.return_value._build_service.return_value = yt
+        return poster.check(settings, ids)
+
+
+def test_check_reads_several_ids_in_one_go(settings: Settings, capsys) -> None:
+    yt = _yt_for_check({"aaa": "public", "bbb": "public", "ccc": "private"}, in_playlist=["aaa", "bbb"])
+    assert _run_check(settings, yt, "aaa, bbb,ccc  aaa") == 0                  # commas, spaces and a repeated id are all fine
+    out = capsys.readouterr().out
+    for vid in ("aaa", "bbb", "ccc"):
+        assert f"== {vid} ==" in out and f"title: title {vid}" in out
+    assert out.count("privacy: public") == 2 and out.count("privacy: private") == 1
+    assert out.count("series playlist PLSERIES: 2 video(s), this Short IS in it, 1 time(s)") == 2
+    assert out.count("this Short is NOT in it, 0 time(s)") == 1
+    assert "uploads list (newest 50): this Short IS in it, at position 3" in out
+    assert "summary: 3 of 3 found, 2 public, 2 in the series playlist, 0 not found" in out
+    assert yt.videos.return_value.list.call_count == 1 and yt.videos.return_value.list.call_args.kwargs["id"] == "aaa,bbb,ccc"
+    assert yt.channels.return_value.list.call_count == 1 and yt.playlistItems.return_value.list.call_count == 2     # the lists are read once, not per video
+
+
+def test_check_fails_when_an_id_is_not_on_the_channel(settings: Settings, capsys) -> None:
+    yt = _yt_for_check({"aaa": "public"}, in_playlist=["aaa"])
+    assert _run_check(settings, yt, "aaa,zzz") == 1
+    cap = capsys.readouterr()
+    assert "zzz was not found on the channel" in cap.err
+    assert "summary: 1 of 2 found, 1 public, 1 in the series playlist, 1 not found" in cap.out
+
+
+def test_check_of_one_id_prints_the_lines_it_always_did(settings: Settings, capsys) -> None:
+    yt = _yt_for_check({"aaa": "public"}, in_playlist=["aaa"])
+    assert _run_check(settings, yt, "aaa") == 0
+    out = capsys.readouterr().out
+    assert "==" not in out and "summary:" not in out                            # no header and no summary for a single id
+    assert out.splitlines()[0] == "title: title aaa"
+    assert "language: te / audio te | duration PT14S" in out
+    assert "localizations: ['en', 'te'] | thumbnails: ['high', 'maxres']" in out
+    assert "uploads list (newest 50): this Short IS in it, at position 1" in out
+    assert "series playlist PLSERIES: 1 video(s), this Short IS in it, 1 time(s)" in out
+
+
+def test_check_without_an_id_does_nothing(settings: Settings, capsys) -> None:
+    yt = _yt_for_check({"aaa": "public"}, in_playlist=[])
+    assert _run_check(settings, yt, " , ") == 1
+    assert "needs a video id" in capsys.readouterr().err
+    yt.videos.return_value.list.assert_not_called()

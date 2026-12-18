@@ -33,7 +33,7 @@ on:
         type: boolean
         default: false
       check:
-        description: "A video id: only show how that Short is set up on YouTube (read-only)."
+        description: "A video id, or several separated by commas: only show how those Shorts are set up on YouTube (read-only)."
         required: false
         default: ""
 

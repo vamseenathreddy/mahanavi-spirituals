@@ -15,6 +15,7 @@ good-time windows, and still runs the duplicate guard, so running it twice for t
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -92,38 +93,63 @@ def sync_series_playlist(uploader: YouTubeShortsUploader, yt, say=print, max_pag
         return 0
 
 
-def check(settings, video_id: str) -> int:
-    """Read-only look at an uploaded Short: privacy and scheduled go-live, title, language, localizations, thumbnail, playlist."""
+def check(settings, video_ids: str) -> int:
+    """Read-only look at uploaded Shorts, one id or several separated by commas or spaces: privacy and scheduled go-live, title, language,
+    localizations, thumbnail, uploads list, series playlist. The channel's lists are read once however many ids are given. Returns 1 if an
+    id is not on the channel."""
+    ids = list(dict.fromkeys(i for i in re.split(r"[,\s]+", video_ids or "") if i))
+    if not ids:
+        print("::error::--check needs a video id (several may be separated by commas).", file=sys.stderr)
+        return 1
     tz = ZoneInfo(settings.timezone)
     yt = YouTubeShortsUploader(settings)._build_service()  # noqa: SLF001
-    items = yt.videos().list(part="snippet,status,contentDetails,localizations", id=video_id).execute().get("items", [])
-    if not items:
-        print(f"::error::{video_id} was not found on the channel.", file=sys.stderr)
-        return 1
-    v = items[0]
-    sn, st = v["snippet"], v["status"]
-    at = st.get("publishAt")
-    when = f" | goes public {datetime.fromisoformat(at.replace('Z', '+00:00')).astimezone(tz):%a %d %b %I:%M %p} IST" if at else ""
-    print(f"title: {sn['title']}")
-    print(f"privacy: {st['privacyStatus']}{when}")
-    print(f"language: {sn.get('defaultLanguage')} / audio {sn.get('defaultAudioLanguage')} | duration {v['contentDetails']['duration']}")
-    print(f"description: {len(sn['description'])} chars | tags: {len(sn.get('tags', []))} | first line: {sn['description'].splitlines()[0][:90]}")
-    print(f"localizations: {sorted(v.get('localizations', {}))} | thumbnails: {sorted(sn['thumbnails'])}")
+    found: dict[str, dict] = {}
+    for k in range(0, len(ids), 50):                    # videos.list takes at most 50 ids a call
+        for v in yt.videos().list(part="snippet,status,contentDetails,localizations", id=",".join(ids[k:k + 50])).execute().get("items", []):
+            found[v["id"]] = v
     uploads = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     first = [i["snippet"]["resourceId"]["videoId"] for i in yt.playlistItems().list(part="snippet", playlistId=uploads, maxResults=50).execute().get("items", [])]
-    print(f"uploads list (newest 50): this Short {'IS' if video_id in first else 'is NOT'} in it, at position {first.index(video_id) + 1 if video_id in first else '-'}")
     pid = None
     for pl in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
         if pl["snippet"]["title"].strip() == seo_mod.SERIES.strip():
             pid = pl["id"]
+    in_playlist: list[str] = []
     if pid:
-        got = yt.playlistItems().list(part="snippet", playlistId=pid, maxResults=50).execute().get("items", [])
-        ids = [i["snippet"]["resourceId"]["videoId"] for i in got]
-        print(f"series playlist {pid}: {len(ids)} video(s), this Short {'IS' if video_id in ids else 'is NOT'} in it, "
-              f"{ids.count(video_id)} time(s)")
-    else:
-        print("series playlist: not found on page 1 of the channel's playlists")
-    return 0
+        token = None
+        for _ in range(4):                              # up to 200 videos; the series holds 12
+            got = yt.playlistItems().list(part="snippet", playlistId=pid, maxResults=50, pageToken=token).execute()
+            in_playlist += [i["snippet"]["resourceId"]["videoId"] for i in got.get("items", [])]
+            token = got.get("nextPageToken")
+            if not token:
+                break
+    missing = 0
+    for video_id in ids:
+        v = found.get(video_id)
+        if not v:
+            print(f"::error::{video_id} was not found on the channel.", file=sys.stderr)
+            missing += 1
+            continue
+        if len(ids) > 1:
+            print(f"== {video_id} ==")
+        sn, st = v["snippet"], v["status"]
+        at = st.get("publishAt")
+        when = f" | goes public {datetime.fromisoformat(at.replace('Z', '+00:00')).astimezone(tz):%a %d %b %I:%M %p} IST" if at else ""
+        print(f"title: {sn['title']}")
+        print(f"privacy: {st['privacyStatus']}{when}")
+        print(f"language: {sn.get('defaultLanguage')} / audio {sn.get('defaultAudioLanguage')} | duration {v['contentDetails']['duration']}")
+        print(f"description: {len(sn['description'])} chars | tags: {len(sn.get('tags', []))} | first line: {sn['description'].splitlines()[0][:90]}")
+        print(f"localizations: {sorted(v.get('localizations', {}))} | thumbnails: {sorted(sn['thumbnails'])}")
+        print(f"uploads list (newest 50): this Short {'IS' if video_id in first else 'is NOT'} in it, at position {first.index(video_id) + 1 if video_id in first else '-'}")
+        if pid:
+            print(f"series playlist {pid}: {len(in_playlist)} video(s), this Short {'IS' if video_id in in_playlist else 'is NOT'} in it, "
+                  f"{in_playlist.count(video_id)} time(s)")
+        else:
+            print("series playlist: not found on page 1 of the channel's playlists")
+    if len(ids) > 1:
+        public = sum(1 for v in found.values() if v["status"]["privacyStatus"] == "public")
+        filed = sum(1 for i in ids if i in found and i in in_playlist)
+        print(f"summary: {len(found)} of {len(ids)} found, {public} public, {filed} in the series playlist, {missing} not found")
+    return 1 if missing else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -135,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rashi", type=int, default=None, help="force one rashi (0 = Mesha), ignoring the series window and the duplicate check")
     ap.add_argument("--date", default=None, help="act as if today were this date (YYYY-MM-DD)")
     ap.add_argument("--now", default=None, help="act as if it were this ISO time (with offset); plan and tests only")
-    ap.add_argument("--check", metavar="VIDEO_ID", default=None, help="read-only: show how an uploaded Short is set up on YouTube, then stop")
+    ap.add_argument("--check", metavar="VIDEO_ID", default=None, help="read-only: show how an uploaded Short (or several, separated by commas) is set up on YouTube, then stop")
     a = ap.parse_args(argv)
 
     settings = get_settings()
