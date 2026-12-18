@@ -6,18 +6,71 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 from mahanavi.content import rashi_business as rb
 from mahanavi.images.opinion_line import lines_for
 from mahanavi.video import rashi_business_short as base
 from mahanavi.video.lakshmi_name_short import GOLD, H, W, WHITE
-from mahanavi.video.rashi_month_short import STAR_GOLD, ZOD, emoji, sky, tf
+from mahanavi.video.rashi_month_short import STAR_GOLD, ZOD, emoji, tf
 from mahanavi.video.rashi_year_short import CH, CW, _star
 
 SECONDS = 14.0
 GREEN, AMBER = (150, 235, 170), (255, 205, 130)
 DISCLAIMER = "సాధారణ అంచనాలు మాత్రమే, వ్యక్తిగత సలహా కాదు"
+
+
+# Backgrounds (owner 2026-12-18: the purple starry sky was already used for the 2027 yearly rashi cards, so this Short gets its own).
+THEMES = {
+    "emerald": dict(top=(3, 36, 31), mid=(5, 62, 52), bot=(1, 15, 16), glow=(14, 122, 92), glow2=(10, 84, 70), lines=(110, 215, 170),
+                    neb=(26, 150, 118), tw=(215, 245, 232), outline=(78, 138, 122), note=(165, 200, 190)),
+    "maroon": dict(top=(66, 8, 24), mid=(92, 14, 30), bot=(22, 3, 12), glow=(170, 44, 52), glow2=(120, 28, 40), lines=(236, 168, 100),
+                   neb=(196, 62, 70), tw=(255, 232, 214), outline=(140, 88, 92), note=(212, 176, 176)),
+}
+THEME = "emerald"
+
+
+def background(theme: str = THEME) -> Image.Image:
+    """deep gradient, soft glows and light shafts, a faint flower-of-life lattice (stronger at the edges so the text stays clean),
+    and soft golden bokeh. No pin-point dots, so nothing competes with the rating stars."""
+    t = THEMES[theme]
+    y = np.linspace(0, 1, CH, dtype=np.float32)[:, None, None]
+    top, mid, bot = (np.array(t[k], np.float32) for k in ("top", "mid", "bot"))
+    g = np.broadcast_to(np.where(y < 0.45, top + (mid - top) * (y / 0.45), mid + (bot - mid) * ((y - 0.45) / 0.55)), (CH, CW, 3)).copy()
+    yy, xx = np.mgrid[0:CH, 0:CW].astype(np.float32)
+
+    def blob(cx, cy, rx, ry, color, k):
+        d = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)
+        return (np.clip(1 - d, 0, 1) ** 2 * k)[..., None] * np.asarray(color, np.float32)
+
+    g += blob(CW * 0.5, 170, 980, 460, t["glow"], 0.5)                       # warm light behind the heading
+    g += blob(CW * 0.95, 1050, 760, 760, t["glow2"], 0.35)
+    g += blob(CW * 0.05, 1500, 620, 620, t["glow2"], 0.28)
+    for off, w in ((-300.0, 150.0), (380.0, 110.0)):                           # two soft diagonal light shafts
+        d = (xx * 0.5 + yy * 0.866 - (off + CH * 0.36)) / w
+        g += (np.exp(-d * d) * 0.07)[..., None] * np.asarray(t["glow"], np.float32)
+    lay = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lay)
+    r = 120
+    for row in range(-1, int(CH / (r * 0.866)) + 3):
+        for col in range(-1, CW // r + 3):
+            cx, cy = col * r + (r / 2 if row % 2 else 0), row * r * 0.866
+            ld.ellipse([cx - r, cy - r, cx + r, cy + r], outline=t["lines"] + (255,), width=2)
+    la = np.asarray(lay.getchannel("A"), np.float32) / 255.0
+    edge = np.clip(((xx - CW / 2) / (CW / 2)) ** 2 + ((yy - CH / 2) / (CH / 2)) ** 2, 0, 1) ** 0.8
+    a = (la * (0.22 + 0.78 * edge) * 0.13)[..., None]                          # faint, mostly at the edges
+    g = g * (1 - a) + np.asarray(t["lines"], np.float32) * a
+    rng = np.random.default_rng(23)
+    for _ in range(30):                                                         # soft golden bokeh
+        cx, cy, rr = float(rng.uniform(0, CW)), float(rng.uniform(0, CH)), float(rng.uniform(14, 52))
+        x0, x1, y0, y1 = int(max(cx - rr, 0)), int(min(cx + rr, CW)), int(max(cy - rr, 0)), int(min(cy + rr, CH))
+        if x1 > x0 and y1 > y0:
+            d = np.sqrt((xx[y0:y1, x0:x1] - cx) ** 2 + (yy[y0:y1, x0:x1] - cy) ** 2) / rr
+            ring = np.clip(1 - d, 0, 1) * 0.5 + np.clip(1 - np.abs(d - 0.9) * 8, 0, 1) * 0.5
+            g[y0:y1, x0:x1] += ring[..., None] * np.asarray(GOLD, np.float32) * float(rng.uniform(0.05, 0.11))
+    g += rng.normal(0, 0.9, (CH, CW, 1)).astype(np.float32)                    # dither, so dark gradients do not band after encoding
+    return Image.fromarray(np.clip(g, 0, 255).astype(np.uint8))
 
 
 Y0, ROWH = 472, 52      # owner 2026-12-18: content sits higher so nothing touches the Shorts buttons
@@ -40,9 +93,9 @@ def draw_row(d, c: dict, i: int, stars: bool = True) -> None:
     d.text((540, yy + 10), m["phrase"], font=tf(27, "Medium"), fill=(255, 235, 170) if m["stars"] >= 4 else WHITE)
 
 
-def card(rashi: int, rows: bool = True) -> Image.Image:
+def card(rashi: int, rows: bool = True, theme: str = THEME) -> Image.Image:
     c = rb.one(rashi)
-    img = sky().resize((CW, CH), Image.LANCZOS)
+    img = background(theme)
     d = ImageDraw.Draw(img, "RGBA")
     z = emoji(ZOD[rashi], 80)
     t1 = f"{c['disp']} రాశి వారి వ్యాపారం"
@@ -88,13 +141,16 @@ def card(rashi: int, rows: bool = True) -> Image.Image:
     for k, ln in enumerate((l1, l2)):
         d.text(((CW - d.textlength(ln, font=fr)) / 2, 1400 + k * int(size * 1.5)), ln, font=fr, fill=WHITE)
     fd = tf(24, "Medium")
-    d.text(((CW - d.textlength(DISCLAIMER, font=fd)) / 2, 1572), DISCLAIMER, font=fd, fill=(160, 160, 200))
+    d.text(((CW - d.textlength(DISCLAIMER, font=fd)) / 2, 1572), DISCLAIMER, font=fd, fill=THEMES[theme]["note"])
     return img.resize((W, H), Image.LANCZOS)
 
 
 def render(rashi: int, out: Path, still: Path | None = None, music: Path | None = None) -> Path:
-    base.card = lambda: card(rashi)          # reuse the video encoder of the all-rashi card
-    return base.render(out, still, music)
+    orig, base.card = base.card, lambda: card(rashi)          # reuse the video encoder of the all-rashi card ...
+    try:
+        return base.render(out, still, music)
+    finally:
+        base.card = orig                                       # ... and give the all-rashi card back afterwards
 
 
 def main(argv=None) -> None:

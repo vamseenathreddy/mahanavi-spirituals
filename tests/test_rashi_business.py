@@ -73,3 +73,47 @@ def test_animation_loops_seamlessly():
     assert sc.row_rs[sc.best] == min(sc.row_rs.values()) and sc.row_ra[sc.order[0]] == max(sc.row_ra.values())
     assert all(st["tra"] < sc.seconds - A.SETTLE + 1e-6 for st in sc.stars)
     assert sc.t_r0 > sc.t_final
+
+
+def test_sound_is_the_mahanavi_music_only():
+    """owner 2026-12-18: only the Mahanavi music, no sound effects; it loops without a click"""
+    import shutil
+
+    import numpy as np
+    import pytest
+
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg missing")
+    from mahanavi.config import get_settings
+    from mahanavi.video import rashi_business_anim as A
+    sc = A.Scene(0)
+    music = get_settings().alert_short_music_path
+    mix = A._mix(sc.sfx, music, sc.seconds)
+    bed = A._music(music, sc.seconds)
+    assert mix.shape == bed.shape and np.allclose(mix, bed * 0.9, atol=1e-6)            # nothing but the music
+    step = np.abs(np.diff(bed[:, 0]))
+    assert abs(bed[0, 0] - bed[-1, 0]) < 3 * np.percentile(step, 99)                     # the loop seam is as smooth as the music itself
+    assert not np.allclose(A._mix(sc.sfx, music, sc.seconds, sfx=True), mix)             # the cue track is still available on request
+
+
+def test_business_short_has_its_own_background():
+    """owner 2026-12-18: the purple starry sky was already used for the 2027 yearly rashi cards, so this Short must not reuse it"""
+    import numpy as np
+    from mahanavi.video import rashi_business_anim as A
+    from mahanavi.video import rashi_business_one as one
+    from mahanavi.video import rashi_business_short as all12
+    from mahanavi.video import rashi_year_short as yearly
+
+    def mean(img):
+        return np.asarray(img.convert("RGB")).reshape(-1, 3).mean(0)
+
+    sky_like = [mean(all12.card()), mean(yearly.card(0))]              # unchanged: still the purple sky (blue is the strongest channel)
+    assert all(m[2] > m[1] and m[2] > m[0] for m in sky_like)
+    assert set(one.THEMES) >= {"emerald", "maroon"} and one.THEME in one.THEMES
+    for name in one.THEMES:
+        m = mean(one.card(0, theme=name))
+        assert m[2] < max(m[0], m[1]), name                           # never blue-purple again
+        assert (np.abs(np.asarray(one.background(name), int) - np.asarray(one.background(name), int)) == 0).all()   # deterministic
+    a, b = A.Scene(0, "emerald"), A.Scene(0, "maroon")
+    assert a.frame(0.0).tobytes() != b.frame(0.0).tobytes() and a.seconds == b.seconds
+

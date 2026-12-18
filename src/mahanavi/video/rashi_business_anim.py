@@ -2,15 +2,18 @@
 all text is static, and the last frame is identical to the first so the Short never feels finished.
 
 Story (about 16.7 s, then it loops):
-  0.0-1.2  hook: the glowing symbol is already formed (Mesha = the ram's horns, written ♈); a ring pulses out with a chime
-  1.2-7.2  countdown reveal: the symbol breaks up and its stars fly (comet trails, spin, sparks, a ding per star, rising notes)
-           to the months in RANK order, the weakest month first, so the viewer waits for the best one
-  7.2-9.2  suspense beat (riser, the last five stars throb), then the best month: spiral flight, shock rings, light rays, sparks
+  0.0-1.2  hook: the glowing symbol is already formed (Mesha = the ram's horns, written ♈); a ring pulses out
+  1.2-7.2  countdown reveal: the symbol breaks up and its stars fly (comet trails, spin, sparks) to the months in RANK order,
+           the weakest month first, so the viewer waits for the best one
+  7.2-9.2  suspense beat (the last five stars throb), then the best month: spiral flight, shock rings, light rays, sparks
   9.2-11.2 hold: every star twinkles, a shimmer wave runs down the ratings
-  11.2-16.2 slow reverse: the stars drift back, best month first, and re-form the symbol (descending notes); the ratings fade away
+  11.2-16.2 slow reverse: the stars drift back, best month first, and re-form the symbol; the ratings fade away
   16.2-16.7 the symbol shimmers, then the video restarts on the identical frame
 
-    python -m mahanavi.video.rashi_business_anim --rashi 0 --out out/b.mp4 [--frame 5.0 --still out/f.png]"""
+Sound (owner 2026-12-18): ONLY the Mahanavi channel's own music (assets/music/alert_bgm.mp3, the bed every Mahanavi Short uses),
+looped without a seam. The synthesized cue track (dings, whooshes, riser) is still here but off unless --sfx is given.
+
+    python -m mahanavi.video.rashi_business_anim --rashi 0 --out out/b.mp4 [--frame 5.0 --still out/f.png] [--sfx]"""
 from __future__ import annotations
 
 import argparse
@@ -48,7 +51,7 @@ RFLY_F, RSTAG_F = 1.9, 0.09
 SETTLE = 0.5                     # the re-formed symbol shimmers for this long before the loop restarts
 SHOOT = [(2.6, (1040, 230), (640, 560)), (5.2, (1060, 760), (780, 1040)), (13.2, (70, 1340), (520, 1660))]   # canvas coords
 
-GOLD, WARM, WHITE, NEB = (255, 214, 120), (255, 170, 60), (255, 246, 215), (80, 55, 170)
+GOLD, WARM, WHITE = (255, 214, 120), (255, 170, 60), (255, 246, 215)
 SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98, 1760.0, 2093.0, 2349.32]   # C major pentatonic
 
 
@@ -63,7 +66,7 @@ def _poly(cx, cy, r):
     return pts
 
 
-def _sprites():
+def _sprites(outline=(92, 88, 130)):
     def make(kind):
         big = Image.new("RGBA", (SPR * 4, SPR * 4), (0, 0, 0, 0))
         d = ImageDraw.Draw(big)
@@ -72,7 +75,7 @@ def _sprites():
             d.polygon(pts, fill=STAR_GOLD + (255,))
             d.polygon(_poly(SPR * 2, SPR * 2, SPR * 0.8), fill=(255, 238, 170, 255))     # paler core, a little depth
         else:
-            d.polygon(pts, outline=(92, 88, 130, 255), fill=(255, 255, 255, 30), width=10)
+            d.polygon(pts, outline=tuple(outline) + (255,), fill=(255, 255, 255, 30), width=10)
         return big.resize((SPR, SPR), Image.LANCZOS)
     return make("fill"), make("empty")
 
@@ -208,11 +211,12 @@ GY = one.Y0 + 6 * one.ROWH - 0.265 * GSY          # symbol sits in the empty sta
 
 
 class Scene:
-    def __init__(self, rashi: int):
+    def __init__(self, rashi: int, theme: str = one.THEME):
         self.c = rb.one(rashi)
         months = self.c["months"]
-        self.static = self._static(rashi)
-        self.fill, self.empty = (_pyr(s) for s in _sprites())
+        self.th = one.THEMES[theme]
+        self.static = self._static(rashi, theme)
+        self.fill, self.empty = (_pyr(s) for s in _sprites(self.th["outline"]))
         rnd = random.Random(7 + rashi)
         n_stars = [m["stars"] for m in months]
         self.order = sorted(range(12), key=lambda i: (months[i]["score"], i))     # weakest month first, best month last
@@ -256,7 +260,7 @@ class Scene:
         self.dust = [(rnd.uniform(0, W), rnd.uniform(70, H - 70), rnd.uniform(8, 26), rnd.uniform(30, 70), rnd.uniform(0, 6.28), rnd.uniform(1.6, 3.0)) for _ in range(34)]
         self.twk = [(rnd.uniform(0, W), rnd.uniform(0, H), rnd.randint(4, 12), rnd.uniform(0, 6.28)) for _ in range(60)]
         self.sym_c = (GX * SC, (GY + 0.265 * GSY) * SC)
-        self.neb = self._nebula(330 * SC)
+        self.neb = self._nebula(330 * SC, self.th["neb"])
         self._events(rnd)
 
     def _w(self, rad_per_s: float) -> float:
@@ -264,9 +268,9 @@ class Scene:
         return 2 * math.pi * max(1, round(rad_per_s * self.seconds / (2 * math.pi))) / self.seconds
 
     # ---------------------------------------------------------------- static card and schedule
-    def _static(self, rashi: int) -> np.ndarray:
+    def _static(self, rashi: int, theme: str = one.THEME) -> np.ndarray:
         """card with every month row, text and band, fully visible from the first frame (no stars on it)"""
-        base = one.card(rashi, rows=False).convert("RGBA")
+        base = one.card(rashi, rows=False, theme=theme).convert("RGBA")
         for i in range(12):
             sheet = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
             one.draw_row(ImageDraw.Draw(sheet, "RGBA"), self.c, i, stars=False)
@@ -276,10 +280,10 @@ class Scene:
         return np.asarray(base.convert("RGB"), dtype=np.uint8).copy()
 
     @staticmethod
-    def _nebula(r: float) -> np.ndarray:
+    def _nebula(r: float, color) -> np.ndarray:
         d = int(r * 2) | 1
         g = cv2.resize(_GLOW, (d, d), interpolation=cv2.INTER_LINEAR) ** 0.8
-        return g[..., None] * np.asarray(NEB, np.float32)
+        return g[..., None] * np.asarray(color, np.float32)
 
     def _events(self, rnd: random.Random) -> None:
         """rings, spark bursts (visual) and sound cues, all from the same schedule"""
@@ -450,7 +454,7 @@ class Scene:
     # ---------------------------------------------------------------- layers
     def _sky(self, G, t: float) -> None:
         k = sum(self._home(st, t) for st in self.stars) / len(self.stars) * (0.55 + 0.2 * math.sin(t * self.wn))
-        if k > 0.01:                                             # soft purple glow behind the symbol, strongest while it is formed
+        if k > 0.01:                                             # soft glow in the theme colour behind the symbol, strongest while it is formed
             h = self.neb.shape[0] // 2
             cx, cy = int(self.sym_c[0]), int(self.sym_c[1])
             x0, y0 = cx - h, cy - h
@@ -467,7 +471,7 @@ class Scene:
         for x, y, n, ph in self.twk:                             # blinking background stars
             a = max(0.0, math.sin(n * w * t + ph)) ** 3
             if a > 0.05:
-                _stamp(G, x, y, 2.6, (200, 220, 255), 0.85 * a)
+                _stamp(G, x, y, 2.6, self.th["tw"], 0.85 * a)
         for ts, p, q in SHOOT:
             dt = t - ts
             if 0 <= dt < 0.55:
@@ -617,9 +621,14 @@ def _music(path: Path, seconds: float) -> np.ndarray:
     return out
 
 
-def _mix(events, music: Path, seconds: float) -> np.ndarray:
-    mix = (_music(music, seconds) * 0.5 + _sfx(events, seconds)[:, None]) * 1.5
-    return (0.68 * np.tanh(mix / 0.68)).astype(np.float32)           # loud like other Shorts, soft ceiling at about -3 dB so the AAC encode cannot clip
+def _mix(events, music: Path, seconds: float, sfx: bool = False) -> np.ndarray:
+    """Mahanavi music bed only (at the level the other Mahanavi Shorts use, a hair lower for AAC headroom);
+    with sfx=True the synthesized cue track is mixed in as well"""
+    bed = _music(music, seconds)
+    if not sfx:
+        return (bed * 0.9).astype(np.float32)
+    mix = (bed * 0.5 + _sfx(events, seconds)[:, None]) * 1.5
+    return (0.68 * np.tanh(mix / 0.68)).astype(np.float32)           # soft ceiling at about -3 dB so the AAC encode cannot clip
 
 
 def _write_wav(path: Path, x: np.ndarray) -> None:
@@ -632,15 +641,16 @@ def _write_wav(path: Path, x: np.ndarray) -> None:
 
 # ---------------------------------------------------------------- render
 
-def render(rashi: int, out: Path, music: Path | None = None, still_t: float | None = None, still: Path | None = None) -> Path:
-    sc = Scene(rashi)
+def render(rashi: int, out: Path, music: Path | None = None, still_t: float | None = None, still: Path | None = None, sfx: bool = False,
+           theme: str = one.THEME) -> Path:
+    sc = Scene(rashi, theme)
     if still is not None:
         sc.frame(still_t or 0.0).save(still)
         return still
     music = music or get_settings().alert_short_music_path
     out.parent.mkdir(parents=True, exist_ok=True)
     wav = out.with_suffix(".mix.wav")
-    _write_wav(wav, _mix(sc.sfx, music, sc.seconds))
+    _write_wav(wav, _mix(sc.sfx, music, sc.seconds, sfx))
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", str(wav), "-map", "0:v", "-map", "1:a", "-t", f"{sc.seconds:.4f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
@@ -661,8 +671,10 @@ def main(argv=None) -> None:
     ap.add_argument("--out", type=Path, default=Path("out/rashi_business_anim.mp4"))
     ap.add_argument("--frame", type=float, default=None, help="render one still at this time (s) instead of the video")
     ap.add_argument("--still", type=Path, default=None)
+    ap.add_argument("--sfx", action="store_true", help="also mix the synthesized dings and whooshes (off by default: music only)")
+    ap.add_argument("--theme", choices=sorted(one.THEMES), default=one.THEME, help="background colours")
     a = ap.parse_args(argv)
-    print(render(a.rashi, a.out, still_t=a.frame, still=a.still))
+    print(render(a.rashi, a.out, still_t=a.frame, still=a.still, sfx=a.sfx, theme=a.theme))
 
 
 if __name__ == "__main__":
