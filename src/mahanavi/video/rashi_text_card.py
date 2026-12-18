@@ -31,56 +31,69 @@ SECONDS = 13.75
 # the planet, in card units (1080 x 1920): top right, behind the heading and the first rows, the whole globe inside the frame
 LOOK = dict(cx=860.0, cy=440.0, radius=208.0, brightness=0.55, opacity=0.92, moons=False)
 LOOK_BY_KIND = {"saturn": dict(spin_deg_per_s=10.0), "sun": dict(brightness=0.72), "jupiter": dict(spin_deg_per_s=12.0)}
-NAME_W = 270                                                # width of the rashi column of a row (the Telugu line starts at the topic's text_x)
+NAME_W = 235                                                # width of the rashi column of a row (the Telugu line starts at the topic's text_x)
+
+
+RH = 58                    # row pitch (the business card uses 52): the rows are bigger, and the advice block moves down to make room
+NAME_FONT, TEXT_FONT = 42, 34
 
 
 def draw_row(d, t: RT.Topic, i: int) -> None:
     label, text = t.rows[i]
-    yy = one.Y0 + i * one.ROWH
+    yy = one.Y0 + i * RH
     if i % 2 == 0:
-        d.rounded_rectangle([40, yy - 3, CW - 40, yy + one.ROWH - 8], radius=14, fill=(255, 255, 255, 14))
-    d.text((62, yy + 1), label, font=base._fit(d, label, 38, "Black", NAME_W), fill=WHITE)         # noqa: SLF001
-    d.text((t.text_x, yy + 6), text, font=base._fit(d, text, 31, "Bold", CW - 40 - t.text_x), fill=SOFT if i == 0 and t.key == "shakti" else WHITE)   # noqa: SLF001
+        d.rounded_rectangle([40, yy - 3, CW - 40, yy + RH - 8], radius=14, fill=(255, 255, 255, 14))
+    d.text((62, yy), label, font=base._fit(d, label, NAME_FONT, "Black", NAME_W), fill=WHITE)         # noqa: SLF001
+    if t.cols:
+        parts = [x.strip() for x in text.split("|")]
+        for k, (x, part) in enumerate(zip(t.cols, parts)):
+            right = (t.cols[k + 1] - 18) if k + 1 < len(t.cols) else CW - 40
+            hot = t.col_heads and part != "సాధారణం"                  # a special Saturn status is gold, the ordinary one white
+            d.text((x, yy + 4), part, font=base._fit(d, part, TEXT_FONT, "Bold", right - x), fill=SOFT if hot else WHITE)   # noqa: SLF001
+        return
+    d.text((t.text_x, yy + 4), text, font=base._fit(d, text, TEXT_FONT, "Bold", CW - 40 - t.text_x), fill=WHITE)   # noqa: SLF001
 
 
 def text_layer(t: RT.Topic, theme: str) -> Image.Image:
     img = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
-    f1 = tf(60, "Black")
     for k, (line, col) in enumerate(zip(t.head, (GOLD, WHITE))):
-        size = 60
+        size = 62
         while size > 40 and d.textlength(line, font=tf(size, "Black")) > CW - 70:
             size -= 1
-        d.text(((CW - d.textlength(line, font=tf(size, "Black"))) / 2, 60 + k * 88), line, font=tf(size, "Black"), fill=col)
-    d.text((60, 226), t.facts_head, font=tf(36, "Black"), fill=GOLD)
-    fl = tf(34, "Bold")
+        d.text(((CW - d.textlength(line, font=tf(size, "Black"))) / 2, 58 + k * 88), line, font=tf(size, "Black"), fill=col)
+    d.text((60, 226), t.facts_head, font=tf(38, "Black"), fill=GOLD)
+    fl = tf(35, "Bold")
     d.text((CW - 60 - d.textlength(t.facts_note, font=fl), 228), t.facts_note, font=fl, fill=SOFT)
     for k, line in enumerate(t.facts):
-        d.text((84, 276 + k * 42), "•  " + line, font=base._fit(d, "•  " + line, 32, "Bold", CW - 140), fill=WHITE)      # noqa: SLF001
-    d.text((60, one.Y0 - 50), t.rows_head, font=tf(36, "Black"), fill=GOLD)
-    fn = tf(28, "Medium")
-    d.text((CW - 60 - d.textlength(t.rows_note, font=fn), one.Y0 - 44), t.rows_note, font=fn, fill=SOFT)
+        d.text((84, 276 + k * 44), "•  " + line, font=base._fit(d, "•  " + line, 34, "Bold", CW - 130), fill=WHITE)      # noqa: SLF001
+    d.text((60, one.Y0 - 52), t.rows_head, font=tf(38, "Black"), fill=GOLD)
+    if t.col_heads:
+        for x, h in zip(t.cols, t.col_heads):
+            d.text((x, one.Y0 - 48), h, font=base._fit(d, h, 34, "Black", 380), fill=GOLD)                   # noqa: SLF001
+    elif t.rows_note:
+        fn = tf(30, "Medium")
+        d.text((CW - 60 - d.textlength(t.rows_note, font=fn), one.Y0 - 46), t.rows_note, font=fn, fill=SOFT)
     for i in range(12):
         draw_row(d, t, i)
-    y = one.Y0 + 12 * one.ROWH + 14
-    d.text((60, y), t.foot_head, font=tf(36, "Black"), fill=one.AMBER)
+    y = one.Y0 + 12 * RH + 12
+    d.text((60, y), t.foot_head, font=tf(40, "Black"), fill=one.AMBER)
     for line in t.foot:
-        y += 44
-        d.text((84, y), "•  " + line, font=base._fit(d, "•  " + line, 29, "Medium", CW - 140), fill=WHITE)         # noqa: SLF001
+        y += 46
+        d.text((84, y), "•  " + line, font=base._fit(d, "•  " + line, 33, "Bold", CW - 130), fill=WHITE)         # noqa: SLF001
     if t.mantra:
-        y += 50
-        d.text((60, y), "మంత్రం", font=tf(36, "Black"), fill=one.AMBER)
-        d.text((84, y + 44), t.mantra[0], font=base._fit(d, t.mantra[0], 34, "Bold", CW - 140), fill=GOLD)       # noqa: SLF001
-        d.text((84, y + 88), t.mantra[1], font=tf(29, "Medium"), fill=WHITE)
+        y += 46
+        m = f"మంత్రం: {t.mantra[0]}"
+        d.text((84, y), m, font=base._fit(d, m, 33, "Bold", CW - 130), fill=GOLD)                               # noqa: SLF001
     l1, l2 = lines_for("rashi_business")
     size = 54
     while size > 30 and max(d.textlength(ln, font=tf(size, "Black")) for ln in (l1, l2)) > CW - 80:
         size -= 1
     fr = tf(size, "Black")
     for k, ln in enumerate((l1, l2)):
-        d.text(((CW - d.textlength(ln, font=fr)) / 2, 1400 + k * int(size * 1.5)), ln, font=fr, fill=WHITE)
-    fd = tf(24, "Medium")
-    d.text(((CW - d.textlength(RT.DISCLAIMER, font=fd)) / 2, 1572), RT.DISCLAIMER, font=fd, fill=one.THEMES[theme]["note"])
+        d.text(((CW - d.textlength(ln, font=fr)) / 2, 1420 + k * int(size * 1.5)), ln, font=fr, fill=WHITE)
+    fd = tf(26, "Medium")
+    d.text(((CW - d.textlength(RT.DISCLAIMER, font=fd)) / 2, 1596), RT.DISCLAIMER, font=fd, fill=one.THEMES[theme]["note"])
     return img
 
 

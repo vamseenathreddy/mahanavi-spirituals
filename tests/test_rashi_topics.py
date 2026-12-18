@@ -40,10 +40,10 @@ def test_guru_dates_match_the_research():
 
 
 def test_ashtama_moves_with_saturn():
-    rows = dict(T.ashtama().rows)
-    assert "ఇప్పుడు: అష్టమ శని" in rows["సింహం"] and "జూన్ 3 నుంచి: ఊరట" in rows["సింహం"]
-    assert "జూన్ 3 నుంచి: అష్టమ శని" in rows["కన్య"] and "జూన్ 3 నుంచి: అర్ధాష్టమ శని" in rows["మకరం"]
-    assert "ఇప్పుడు: అర్ధాష్టమ శని" in rows["ధనుస్సు"] and "ఇప్పుడు: ఏలినాటి ముగింపు" in rows["కుంభం"]
+    rows = {k: tuple(x.strip() for x in v.split("|")) for k, v in T.ashtama().rows}      # (now, from 3 June)
+    assert rows["సింహం"] == ("అష్టమ శని", "ఊరట")
+    assert rows["కన్య"][1] == "అష్టమ శని" and rows["మకరం"][1] == "అర్ధాష్టమ శని"
+    assert rows["ధనుస్సు"][0] == "అర్ధాష్టమ శని" and rows["కుంభం"][0] == "ఏలినాటి ముగింపు"
 
 
 def test_shakti_is_a_ranking_of_all_twelve():
@@ -54,7 +54,7 @@ def test_shakti_is_a_ranking_of_all_twelve():
 
 def test_careful_names_two_months_for_every_rashi():
     for _a, b in T.careful().rows:
-        months = b.split(":")[0].split(", ")
+        months = b.split("|")[0].split(", ")
         assert len(months) == 2 and all(m in T.MONTH_TE for m in months)
 
 

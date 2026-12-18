@@ -1,0 +1,127 @@
+name: Channel A | Rashi card Shorts (careful months, Ashtama Shani, powerful rashis, Guru transit)
+
+# 2026-12-19 01:19 IST (owner): "push all of them tomorrow morning 8 am". Dispatch only. One run renders the four text-only rashi card Shorts, uploads them private with a
+# go-live time each (3 minutes apart from `at`), sets thumbnails and schedules the blog posts. `sync` files the public ones in their playlists afterwards.
+# Texts: content/rashi_topics.py. The duplicate guard makes a re-run safe.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "The day the Shorts go live (YYYY-MM-DD, IST). Empty = today."
+        required: false
+        default: ""
+      at:
+        description: "First go-live time, HH:MM IST (the next ones follow 3 minutes apart)."
+        required: false
+        default: "08:00"
+      plan:
+        description: "Only print the go-live times. Nothing is rendered or uploaded."
+        required: false
+        type: boolean
+        default: false
+      public:
+        description: "Schedule the Shorts to go public. Untick for unlisted test uploads."
+        required: false
+        type: boolean
+        default: false
+      topics:
+        description: "careful, ashtama, shakti, guru (several separated by commas). Empty = all four."
+        required: false
+        default: ""
+      sync:
+        description: "Only file the public Shorts in their playlists."
+        required: false
+        type: boolean
+        default: false
+      check:
+        description: "A video id, or several separated by commas: only show how those Shorts are set up on YouTube (read-only)."
+        required: false
+        default: ""
+
+concurrency:
+  group: post-rashi-topics
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  post-rashi-topics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install minimal deps for state sync
+        run: pip install google-auth google-api-python-client
+
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+
+      - name: Install ffmpeg
+        run: bash scripts/ci/apt_install.sh ffmpeg
+
+      - name: Install full Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Render and schedule the rashi card Shorts
+        env:
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_PANCHANG_PROVIDER: prokerala
+          MAHANAVI_PROKERALA_CLIENT_ID: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_ID }}
+          MAHANAVI_PROKERALA_CLIENT_SECRET: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_SECRET }}
+          MAHANAVI_PROKERALA_CLIENT_ID_2: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_ID_2 }}
+          MAHANAVI_PROKERALA_CLIENT_SECRET_2: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_SECRET_2 }}
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token.json
+          MAHANAVI_BLOGGER_BLOG_ID: ${{ secrets.MAHANAVI_BLOGGER_BLOG_ID }}
+          MAHANAVI_TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MAHANAVI_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DAY: ${{ inputs.date }}
+          PLAN: ${{ inputs.plan }}
+          PUBLIC: ${{ inputs.public }}
+          TOPICS: ${{ inputs.topics }}
+          AT: ${{ inputs.at }}
+          SYNC: ${{ inputs.sync }}
+          CHECK: ${{ inputs.check }}
+        run: |
+          if [ -n "$CHECK" ]; then python3 -m mahanavi.scripts.post_rashi_topics_short --check "$CHECK"; exit $?; fi
+          if [ "$SYNC" = "true" ]; then python3 -m mahanavi.scripts.post_rashi_topics_short --sync; exit $?; fi
+          ARGS=""
+          if [ "$PUBLIC" = "true" ]; then ARGS="$ARGS --public"; fi
+          if [ "$PLAN" = "true" ]; then ARGS="$ARGS --plan"; fi
+          if [ -n "$TOPICS" ]; then ARGS="$ARGS --topics $TOPICS"; fi
+          if [ -n "$AT" ]; then ARGS="$ARGS --at $AT"; fi
+          if [ -n "$DAY" ]; then ARGS="$ARGS --date $DAY"; fi
+          python3 -m mahanavi.scripts.post_rashi_topics_short $ARGS
+
+      - name: Push state to Drive
+        if: always()
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/ci/notify_failure.py "Channel A | Rashi card Shorts"
