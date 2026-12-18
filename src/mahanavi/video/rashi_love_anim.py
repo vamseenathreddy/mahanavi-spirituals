@@ -136,14 +136,23 @@ class LoveScene(bp.PlanetScene):
         """owner 2026-12-18: the stars go to the months in a line from January; the best month still comes last, with the finale"""
         return [i for i in range(12) if i != best] + [best]
 
-    HOP_MIN, HOP_MAX = 0.32, 0.6           # seconds the shooting star takes from one heart to the next
+    HOP_MIN, HOP_MAX = 0.32, 0.6           # seconds a shooting star takes from one heart to the next
+    SLOW = 1.9                             # seconds per heartbeat once a heart has been touched: a slow-motion lub-dub
+    FINAL_HEART = (815.0, 1745.0, 7.0)     # the big heart beside the couple where the two stars meet
+    HOLD_END = 3.0                         # the finished picture (dark pink heart) stays this long at the end
+    DARK = np.array((178, 14, 88), np.float32)
 
-    @staticmethod
-    def _beat(dt: float) -> float:
-        """lub-dub, dt seconds after the shooting star touched the heart: a strong swell at once, a short pause, a softer second swell (0 to 1)"""
-        if dt < 0:
+    @classmethod
+    def _slow(cls, ph: float) -> float:
+        """one slow-motion lub-dub, ph seconds into the beat (0 to 1)"""
+        return math.exp(-((ph - 0.08) / 0.17) ** 2) + 0.6 * math.exp(-((ph - 0.58) / 0.17) ** 2)
+
+    def _beat_of(self, i: int, t: float) -> float:
+        """how much heart i is swelling at time t: from the moment it is first touched it beats slowly, for the rest of the video"""
+        t0 = self.first.get(i)
+        if t0 is None or t < t0:
             return 0.0
-        return math.exp(-((dt - 0.04) / 0.09) ** 2) + 0.6 * math.exp(-((dt - 0.30) / 0.09) ** 2)
+        return self._slow((t - t0) % self.SLOW)
 
     def _hpos(self, i: int, t: float) -> tuple[float, float]:
         """centre of heart i at time t in card units: it sways very slowly, as if floating"""
@@ -151,35 +160,49 @@ class LoveScene(bp.PlanetScene):
         return cx + 12 * math.sin(0.55 * t + i * 1.9), cy + 9 * math.sin(0.40 * t + i * 2.7)
 
     def _plan(self) -> None:
-        """owner 2026-12-18: one shooting star with a tail travels to a heart and touches it, that heart beats, and the star flies on at once to the next.
-        The next heart is the nearest one not yet touched; when all have been touched the round starts again."""
-        self._hs = one.heart_specs()
+        """owner 2026-12-18: two shooting stars with tails fly from heart to heart; a heart beats in slow motion from the moment a star touches it, and
+        goes on beating. At the end both stars hit the same big heart together; it turns dark pink and the picture ends there."""
+        fx, fy, fk = self.FINAL_HEART
+        self._hs = [h for h in one.heart_specs() if math.dist((h[0], h[1]), (fx, fy)) > 210] + [(fx, fy, fk, 0.34, 0.0)]
         tt = np.linspace(0, 2 * np.pi, 60)
         self._hx, self._hy = 16 * np.sin(tt) ** 3, -(13 * np.cos(tt) - 5 * np.cos(2 * tt) - 2 * np.cos(3 * tt) - np.cos(4 * tt))
         n = len(self._hs)
-        left, cur, t0 = list(range(n)), None, 0.0
-        start = (CW + 80.0, -60.0)                                              # the star comes in from the top right corner
-        self.legs, self.visits = [], {i: [] for i in range(n)}
-        p0 = start
-        while t0 < self.seconds and left:
-            if cur is None:
-                nxt = min(left, key=lambda i: math.dist(self._hs[i][:2], start))
-            else:
-                nxt = min(left, key=lambda i: math.dist(self._hs[i][:2], self._hs[cur][:2]))
-            dist = math.dist(self._hs[nxt][:2], self._hs[cur][:2] if cur is not None else start)
-            dur = min(self.HOP_MAX, max(self.HOP_MIN, dist / 1300.0)) if cur is not None else 0.7
-            t1 = t0 + dur
-            p1 = self._hpos(nxt, t1)
-            self.legs.append((t0, t1, p0, p1, 1 if len(self.legs) % 2 else -1))
-            self.visits[nxt].append(t1)
-            left.remove(nxt)
+        self.F = n - 1
+        self.t_end = self.seconds - self.HOLD_END                              # both stars arrive at the big heart at this moment
+        starts = [(CW + 80.0, -60.0), (-80.0, 260.0)]                         # one star from the top right, one from the left
+        pos = [starts[0], starts[1]]
+        clock = [0.0, 0.25]
+        cur = [None, None]
+        left = list(range(n - 1))
+        self.legs, self.first, self.touches = [[], []], {}, {i: [] for i in range(n)}
+        done = [False, False]
+        while not all(done):
+            sidx = min((k for k in (0, 1) if not done[k]), key=lambda k: clock[k])
             if not left:
-                left = [i for i in range(n) if i != nxt]
-            p0, cur, t0 = p1, nxt, t1
+                left = list(range(n - 1))                                      # every heart touched: a second round
+            here = self._hs[cur[sidx]][:2] if cur[sidx] is not None else pos[sidx]
+            nxt = min(left, key=lambda i: math.dist(self._hs[i][:2], here))
+            dist = math.dist(self._hs[nxt][:2], here)
+            dur = min(self.HOP_MAX, max(self.HOP_MIN, dist / 1300.0)) if cur[sidx] is not None else 0.7
+            back = math.dist(self._hs[nxt][:2], (fx, fy))
+            if clock[sidx] + dur + max(0.55, min(1.1, back / 1100.0)) > self.t_end:
+                t1 = self.t_end                                                # the last leg: to the big heart, both stars arrive together
+                self.legs[sidx].append((clock[sidx], t1, pos[sidx], self._hpos(self.F, t1), 1 if sidx else -1))
+                done[sidx] = True
+                continue
+            t1 = clock[sidx] + dur
+            p1 = self._hpos(nxt, t1)
+            self.legs[sidx].append((clock[sidx], t1, pos[sidx], p1, 1 if len(self.legs[sidx]) % 2 else -1))
+            self.touches[nxt].append(t1)
+            self.first[nxt] = min(self.first.get(nxt, 1e9), t1)
+            left.remove(nxt)
+            pos[sidx], cur[sidx], clock[sidx] = p1, nxt, t1
+        self.first[self.F] = self.t_end
+        self.touches[self.F].append(self.t_end)
 
-    def _star_at(self, t: float):
-        """position of the shooting star at time t, or None"""
-        for ts, te, p0, p1, sg in self.legs:
+    def _star_at(self, t: float, sidx: int = 0):
+        """position of shooting star sidx at time t, or None"""
+        for ts, te, p0, p1, sg in self.legs[sidx]:
             if ts <= t < te:
                 u = A._ease((t - ts) / (te - ts))
                 dx, dy = p1[0] - p0[0], p1[1] - p0[1]
@@ -189,17 +212,17 @@ class LoveScene(bp.PlanetScene):
                 return ((1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * mx + u * u * p1[0], (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * my + u * u * p1[1])
         return None
 
-    DUST_STEP, DUST_LIFE = 0.025, 1.0
+    DUST_STEP, DUST_LIFE = 0.03, 1.0
 
-    def _dust(self, G, t: float, r: float) -> None:
-        """owner 2026-12-18: the tail star sheds pink dust: tiny glittering specks are left along its path, drift slowly and fade away"""
+    def _dust(self, G, t: float, r: float, sidx: int) -> None:
+        """each star sheds pink dust: tiny glittering specks are left along its path, drift slowly and fade away"""
         first = int(max(0.0, t - self.DUST_LIFE) / self.DUST_STEP) + 1
         for n in range(first, int(t / self.DUST_STEP) + 1):
             tb = n * self.DUST_STEP
-            q = self._star_at(tb)
+            q = self._star_at(tb, sidx)
             if q is None:
                 continue
-            rnd = random.Random(n * 7919 + 13)
+            rnd = random.Random(n * 7919 + 13 + sidx * 104729)
             age = t - tb
             u = age / self.DUST_LIFE
             ang, spd = rnd.uniform(0, 2 * math.pi), rnd.uniform(6, 26)
@@ -211,20 +234,35 @@ class LoveScene(bp.PlanetScene):
 
     def _sky(self, G, t: float) -> None:
         super()._sky(G, t)
-        head = self._star_at(t) if hasattr(self, "legs") else None
-        if head is None:
+        if not hasattr(self, "legs"):
             return
         r = A.SC / 0.667
-        for j in range(14, 0, -1):                                              # the tail: soft pink and white, fading behind the star
-            q = self._star_at(t - j * 0.02)
-            if q is not None:
-                A._stamp(G, q[0] * A.SC, q[1] * A.SC, (9.5 - j * 0.5) * r, (255, 215, 232) if j > 6 else (255, 245, 250), 0.75 * (1 - j / 15) ** 1.4)
-        self._dust(G, t, r)
-        A._stamp(G, head[0] * A.SC, head[1] * A.SC, 34 * r, (255, 150, 190), 0.55)         # glow
-        A._stamp(G, head[0] * A.SC, head[1] * A.SC, 11 * r, (255, 255, 255), 1.0)          # bright head
+        for sidx in (0, 1):
+            head = self._star_at(t, sidx)
+            self._dust(G, t, r, sidx)
+            if head is None:
+                continue
+            for j in range(14, 0, -1):                                          # the tail: soft pink and white, fading behind the star
+                q = self._star_at(t - j * 0.02, sidx)
+                if q is not None:
+                    A._stamp(G, q[0] * A.SC, q[1] * A.SC, (9.5 - j * 0.5) * r, (255, 215, 232) if j > 6 else (255, 245, 250), 0.75 * (1 - j / 15) ** 1.4)
+            A._stamp(G, head[0] * A.SC, head[1] * A.SC, 34 * r, (255, 150, 190), 0.55)         # glow
+            A._stamp(G, head[0] * A.SC, head[1] * A.SC, 11 * r, (255, 255, 255), 1.0)          # bright head
+        dt = t - self.t_end                                                     # the two stars meet: a burst of pink sparks over the big heart
+        if 0 <= dt < 1.2:
+            hx, hy = self._hpos(self.F, t)
+            u = dt / 1.2
+            A._stamp(G, hx * A.SC, hy * A.SC, 120 * r, (255, 120, 170), 0.9 * (1 - u) ** 1.5)
+            rnd = random.Random(99)
+            for _ in range(36):
+                ang, v = rnd.uniform(0, 2 * math.pi), rnd.uniform(90, 300)
+                d = v * (1 - math.exp(-3.2 * dt)) / 3.2
+                A._stamp(G, (hx + math.cos(ang) * d) * A.SC, (hy + math.sin(ang) * d) * A.SC, rnd.uniform(3, 6) * r,
+                         (255, 200, 225) if rnd.random() < 0.6 else (255, 255, 255), 0.9 * (1 - u) ** 1.2)
 
     def _hearts(self, arr: np.ndarray, t: float) -> None:
-        """the soft hearts between the background and the text; a heart swells and glows when the shooting star touches it; none over the planet or the couple"""
+        """the soft hearts between the background and the text; a heart beats slowly from the moment a shooting star touches it; the big heart turns
+        dark pink when both stars hit it; none over the planet or the couple"""
         if not hasattr(self, "_pm"):
             self._plan()
             x0, y0, x1, y1 = self.planet.box
@@ -237,8 +275,11 @@ class LoveScene(bp.PlanetScene):
             self._pm *= 1.0 - np.asarray(full.resize((A.W, A.H), Image.LANCZOS), np.float32) / 255.0
         tints = (np.array((255, 150, 190), np.float32), np.array((255, 190, 210), np.float32), np.array((255, 120, 170), np.float32))
         for i, (cx, cy, k, a, _dl) in enumerate(self._hs):
-            b = sum(self._beat(t - tv) for tv in self.visits[i] if 0 <= t - tv < 1.2)
-            sc = k * (1.0 + 0.30 * b) * A.SC                       # the heart swells with its beat
+            b = self._beat_of(i, t)
+            touched = i in self.first and t >= self.first[i]
+            flash = sum(math.exp(-((t - tv) / 0.12) ** 2) for tv in self.touches[i] if abs(t - tv) < 0.5)      # a bright flash at every touch
+            c = A._ease((t - self.t_end) / 0.7) if i == self.F else 0.0                                          # 1 = dark pink
+            sc = k * (1.0 + 0.26 * b) * A.SC                       # the heart swells with its beat
             r = 17 * sc
             hx, hy = self._hpos(i, t)
             x, y = hx * A.SC, hy * A.SC
@@ -251,9 +292,13 @@ class LoveScene(bp.PlanetScene):
             mf = m.astype(np.float32) / 255.0
             core = cv2.GaussianBlur(mf, (0, 0), 2.2 * A.SC / 0.667)
             halo = cv2.GaussianBlur(mf, (0, 0), 12 * A.SC / 0.667)       # a soft glow around the heart that flares with each beat
-            al = ((core * min(a * (1.0 + 1.2 * b), 0.75) + halo * 0.38 * b) * self._pm[ya:yb, xa:xb] * (1.0 - self.ta[ya:yb, xa:xb]))[..., None]
+            base = a * (1.45 if touched else 1.0)                        # a touched heart stays a little brighter
+            op = min(base * (1.0 + 1.0 * b + 1.5 * flash), 0.75) * (1 - c) + 0.9 * c
+            gl = (0.32 * b + 0.5 * flash) * (1 - c) + 0.45 * c * (0.6 + 0.4 * b)
+            al = ((core * op + halo * gl) * self._pm[ya:yb, xa:xb] * (1.0 - self.ta[ya:yb, xa:xb]))[..., None]
+            col = tints[i % 3] * (1 - c) + self.DARK * c
             roi = arr[ya:yb, xa:xb].astype(np.float32)
-            arr[ya:yb, xa:xb] = np.clip(roi * (1 - al) + tints[i % 3] * al, 0, 255).astype(np.uint8)
+            arr[ya:yb, xa:xb] = np.clip(roi * (1 - al) + col * al, 0, 255).astype(np.uint8)
 
     def _backdrop(self, arr: np.ndarray, t: float) -> None:
         self._hearts(arr, t)
