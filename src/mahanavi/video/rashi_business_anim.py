@@ -28,6 +28,7 @@ import contextlib
 import math
 import random
 import subprocess
+import sys
 import wave
 from pathlib import Path
 
@@ -707,11 +708,33 @@ def _at_width(width: int):
         one.W, one.H = old[3:]
 
 
+def _make_scene(rashi: int, theme: str, reverse: bool = False, cls: type | None = None) -> "Scene":
+    """cls if given; otherwise the rashi's ruling-planet scene (rashi_business_planet) when it is switched on for this rashi, else the plain Scene.
+    The planet is decoration: if it cannot be imported or built the Short is rendered without it instead of failing."""
+    if cls is not None:
+        return cls(rashi, theme, reverse)
+    pick: type = Scene
+    try:
+        from mahanavi.video import rashi_business_planet as bp
+        pick = bp.scene_class(rashi)
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: the planet background is unavailable ({type(exc).__name__}: {str(exc)[:160]}); rendering without it", file=sys.stderr)
+    if pick is Scene:
+        return Scene(rashi, theme, reverse)
+    try:
+        sc = pick(rashi, theme, reverse)
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: the planet background failed ({type(exc).__name__}: {str(exc)[:160]}); rendering without it", file=sys.stderr)
+        return Scene(rashi, theme, reverse)
+    print(f"Planet background: {sc.kind} (rashi {rashi}, ruling planet {rb.LORD[rashi]})")
+    return sc
+
+
 def thumbnail(rashi: int, out: Path, theme: str = one.THEME, width: int = 1080, cls: type | None = None) -> Path:
     """cover image for the Short (owner 2026-12-18): the finished card with every star placed in its rating, 1080x1920.
     JPEG, full colour resolution, far below YouTube's 2 MB limit for thumbnails."""
     with _at_width(width):
-        sc = (cls or Scene)(rashi, theme)
+        sc = _make_scene(rashi, theme, False, cls)
         img = sc.frame(sc.seconds - 0.05).convert("RGB")
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, quality=93, subsampling=0, optimize=True)
@@ -720,7 +743,7 @@ def thumbnail(rashi: int, out: Path, theme: str = one.THEME, width: int = 1080, 
 
 def render(rashi: int, out: Path, music: Path | None = None, still_t: float | None = None, still: Path | None = None, sfx: bool = False,
            theme: str = one.THEME, reverse: bool = False, cls: type | None = None) -> Path:
-    sc = (cls or Scene)(rashi, theme, reverse)
+    sc = _make_scene(rashi, theme, reverse, cls)
     if still is not None:
         sc.frame(still_t or 0.0).save(still)
         return still
@@ -752,12 +775,22 @@ def main(argv=None) -> None:
     ap.add_argument("--theme", choices=sorted(one.THEMES), default=one.THEME, help="background colours")
     ap.add_argument("--reverse", action="store_true", help="the older loop version: after the hold the stars drift back into the symbol")
     ap.add_argument("--thumb", type=Path, default=None, help="write the 1080x1920 thumbnail (every star placed) instead of the video")
+    ap.add_argument("--planet", action="store_true", help="force the ruling-planet background (the default for rashis 1 to 11)")
+    ap.add_argument("--no-planet", action="store_true", help="force the plain card without a planet")
     a = ap.parse_args(argv)
+    cls = None
+    if a.planet or a.no_planet:
+        from mahanavi.video import rashi_business_planet as bp
+        cls = bp.PlanetScene if a.planet else Scene
     if a.thumb:
-        print(thumbnail(a.rashi, a.thumb, a.theme))
+        print(thumbnail(a.rashi, a.thumb, a.theme, cls=cls))
         return
-    print(render(a.rashi, a.out, still_t=a.frame, still=a.still, sfx=a.sfx, theme=a.theme, reverse=a.reverse))
+    print(render(a.rashi, a.out, still_t=a.frame, still=a.still, sfx=a.sfx, theme=a.theme, reverse=a.reverse, cls=cls))
 
 
 if __name__ == "__main__":
-    main()
+    # `python -m` would load this file a second time, as __main__, and the planet scene (which imports this module by its package name) would then
+    # subclass and patch another copy of Scene, W, H and SC: the 1080-wide thumbnail came out with the rows and the planet at video size.
+    # Running through the importable module keeps a single copy.
+    from mahanavi.video import rashi_business_anim as _canonical
+    _canonical.main()
