@@ -67,10 +67,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--public", action="store_true", help="upload public now (otherwise unlisted, a test)")
     ap.add_argument("--dry-run", action="store_true", help="render and print the text, no upload")
     ap.add_argument("--check", metavar="VIDEO_ID", default=None, help="read-only: show how the uploaded Short is set up on YouTube")
+    ap.add_argument("--file", metavar="VIDEO_ID", default=None, help="only file this Short in the Shani playlist, then stop")
     a = ap.parse_args(argv)
     settings = get_settings()
     if a.check:
         return check(settings, a.check)
+    if a.file:
+        from channels.engine import upload
+
+        up = YouTubeShortsUploader(settings)
+        yt = up._build_service()  # noqa: SLF001
+        pid = upload.find_or_create_playlist(yt, sd.SERIES, sd.SERIES_DESC, "te")
+        have = {i["snippet"]["resourceId"]["videoId"] for i in yt.playlistItems().list(part="snippet", playlistId=pid, maxResults=50).execute().get("items", [])}
+        print(f"Playlist {pid} holds {len(have)} video(s); {a.file} is {'already in it' if a.file in have else 'not in it'}.")
+        if a.file not in have:
+            print("Added to the Shani playlist." if up.add_to_playlist(a.file, pid) else "Playlist add failed.")
+        return 0
 
     from mahanavi.content.branding import brand_title
     from mahanavi.publishers import post_ledger

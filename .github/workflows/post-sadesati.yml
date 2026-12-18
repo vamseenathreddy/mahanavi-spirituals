@@ -14,6 +14,10 @@ on:
         description: "A video id: only show how that Short is set up on YouTube (read-only)."
         required: false
         default: ""
+      file:
+        description: "A video id: only file that Short in the Shani playlist."
+        required: false
+        default: ""
 
 concurrency:
   group: post-sadesati
@@ -72,8 +76,10 @@ jobs:
           MAHANAVI_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PUBLIC: ${{ inputs.public }}
           CHECK: ${{ inputs.check }}
+          FILE: ${{ inputs.file }}
         run: |
           if [ -n "$CHECK" ]; then python3 -m mahanavi.scripts.post_sadesati_short --check "$CHECK"; exit $?; fi
+          if [ -n "$FILE" ]; then python3 -m mahanavi.scripts.post_sadesati_short --file "$FILE"; exit $?; fi
           ARGS=""
           if [ "$PUBLIC" = "true" ]; then ARGS="--public"; fi
           python3 -m mahanavi.scripts.post_sadesati_short $ARGS
