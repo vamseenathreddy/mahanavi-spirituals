@@ -45,44 +45,52 @@ def heart_specs(seed: int = 5) -> list[tuple[float, float, float, float, float]]
 
 
 def couple_silhouette(scale: float = 0.78) -> Image.Image:
-    """a couple holding hands, as a dark silhouette (RGBA, hand drawn from simple shapes, 700 x 420 units times scale); ground line at the bottom edge"""
+    """a happy couple facing each other and holding both hands, the girl lifting one leg up behind her; a dark silhouette (RGBA, built from simple
+    shapes, 700 x 420 units times scale) with a small light smile and closed happy eyes on each profile; the ground line is the bottom edge"""
     k = 4
     w, h = 700, 420
     im = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    col = (22, 3, 26, 240)
+    col, lite = (22, 3, 26, 240), (255, 205, 222, 235)
     P = lambda pts: [(x * k, y * k) for x, y in pts]
     E = lambda cx, cy, rx, ry: [(cx - rx) * k, (cy - ry) * k, (cx + rx) * k, (cy + ry) * k]
-    arm = lambda pts, wd: (d.line(P(pts), fill=col, width=int(wd * k), joint="curve"), [d.ellipse(E(x, y, wd / 2, wd / 2), fill=col) for x, y in pts])
-    # man
-    d.ellipse(E(250, 92, 27, 30), fill=col)                                                     # head
-    d.polygon(P([(238, 116), (262, 116), (264, 140), (236, 140)]), fill=col)                    # neck
-    d.polygon(P([(196, 142), (304, 142), (292, 252), (208, 252)]), fill=col)                    # shoulders and torso
-    d.polygon(P([(210, 246), (250, 246), (246, 408), (216, 408)]), fill=col)                    # legs
-    d.polygon(P([(250, 246), (290, 246), (284, 408), (254, 408)]), fill=col)
-    d.ellipse(E(228, 408, 24, 7), fill=col)
+
+    def limb(pts, wd):
+        d.line(P(pts), fill=col, width=int(wd * k), joint="curve")
+        for x, y in pts:
+            d.ellipse(E(x, y, wd / 2, wd / 2), fill=col)
+    # man, facing right
+    d.ellipse(E(255, 92, 26, 29), fill=col)                                                     # head
+    d.polygon(P([(277, 92), (288, 98), (277, 103)]), fill=col)                                  # nose and chin of the profile
+    d.polygon(P([(243, 116), (267, 116), (269, 140), (241, 140)]), fill=col)                    # neck
+    d.polygon(P([(224, 142), (288, 142), (280, 252), (230, 252)]), fill=col)                    # shoulders and torso
+    d.ellipse(E(256, 146, 34, 14), fill=col)
+    d.polygon(P([(231, 246), (258, 246), (254, 408), (232, 408)]), fill=col)                    # legs
+    d.polygon(P([(256, 246), (281, 246), (278, 408), (258, 408)]), fill=col)
+    d.ellipse(E(243, 408, 24, 7), fill=col)
     d.ellipse(E(272, 408, 24, 7), fill=col)
-    d.ellipse(E(203, 152, 13, 13), fill=col)                                                    # rounded shoulders
-    d.ellipse(E(297, 152, 13, 13), fill=col)
-    arm([(203, 150), (193, 210), (190, 262)], 17)                                               # outer arm hangs
-    arm([(297, 150), (325, 212), (358, 266)], 17)                                               # inner arm reaches out
-    # woman
-    d.ellipse(E(452, 108, 24, 27), fill=col)                                                    # head
-    d.ellipse(E(452, 80, 15, 15), fill=col)                                                     # hair bun
-    d.polygon(P([(430, 100), (474, 100), (480, 190), (466, 205), (438, 205), (424, 190)]), fill=col)   # long hair
-    d.polygon(P([(443, 130), (461, 130), (462, 152), (442, 152)]), fill=col)                    # neck
-    d.polygon(P([(412, 152), (492, 152), (476, 228), (428, 228)]), fill=col)                    # shoulders and bodice
-    d.polygon(P([(426, 222), (478, 222), (520, 372), (384, 372)]), fill=col)                    # flowing dress
-    d.arc(E(452, 372, 68, 14), 0, 180, fill=col, width=5 * k)
-    d.polygon(P([(440, 366), (452, 366), (450, 408), (442, 408)]), fill=col)                    # legs
-    d.polygon(P([(454, 366), (466, 366), (464, 408), (456, 408)]), fill=col)
-    d.ellipse(E(444, 408, 15, 6), fill=col)
-    d.ellipse(E(464, 408, 15, 6), fill=col)
-    arm([(418, 158), (392, 214), (360, 266)], 15)                                               # inner arm reaches out
-    arm([(486, 158), (500, 212), (506, 262)], 15)                                               # outer arm hangs
-    d.ellipse(E(359, 268, 11, 10), fill=col)                                                    # the joined hands
-    out = im.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
-    return out
+    limb([(278, 152), (318, 204), (352, 246)], 16)                                              # both arms reach out to hold her hands
+    limb([(272, 160), (314, 216), (349, 258)], 16)
+    # woman, facing left, leaning in
+    d.ellipse(E(446, 104, 24, 27), fill=col)                                                    # head
+    d.polygon(P([(425, 102), (420, 110), (430, 116)]), fill=col)                                # nose and chin
+    d.ellipse(E(462, 78, 15, 15), fill=col)                                                     # hair bun
+    d.polygon(P([(452, 92), (488, 96), (505, 150), (490, 176), (468, 130)]), fill=col)          # hair flowing behind her
+    d.polygon(P([(438, 128), (456, 128), (458, 152), (438, 152)]), fill=col)                    # neck
+    d.polygon(P([(414, 150), (478, 150), (470, 228), (426, 228)]), fill=col)                    # shoulders and bodice
+    d.polygon(P([(424, 222), (472, 222), (532, 352), (392, 360)]), fill=col)                    # flowing dress
+    d.arc(E(462, 356, 70, 12), 0, 180, fill=col, width=5 * k)
+    limb([(440, 350), (438, 408)], 11)                                                          # standing leg
+    d.ellipse(E(432, 408, 14, 6), fill=col)
+    limb([(472, 346), (496, 380), (538, 330)], 11)                                              # the other leg folds up behind her
+    d.ellipse(E(543, 325, 11, 6), fill=col)
+    limb([(424, 160), (388, 208), (352, 248)], 14)                                              # both arms hold his hands
+    limb([(430, 168), (390, 222), (349, 258)], 14)
+    d.ellipse(E(351, 252, 10, 14), fill=col)                                                    # joined hands
+    for cx, cy, sg in ((259, 90, 1), (441, 102, -1)):                                           # happy faces: closed smiling eye and a smile
+        d.arc(E(cx + 9 * sg, cy - 2, 5, 4), 200, 340, fill=lite, width=int(1.8 * k))
+        d.arc(E(cx + 13 * sg, cy + 10, 7, 6), 15, 165, fill=lite, width=int(1.8 * k))
+    return im.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
 
 
 def silhouette_origin(sil: Image.Image) -> tuple[int, int]:
