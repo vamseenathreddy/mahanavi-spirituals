@@ -97,9 +97,35 @@ def labels(rashi: int) -> tuple[str, str]:
     return f"{d['disp']} రాశికి {HOOK_LUCK[:-1]}", f"{YEAR}లో {d['disp']} రాశికి {HOOK_LUCK} {HOOK_LAKSHMI}"
 
 
+# 2026-12-18 15:46 IST (owner): "You kept all title adrustam gattiga only ?". The 11 luck titles were one sentence with only the rashi name changed,
+# and Studio and the Shorts feed cut a title after its first words, so every Short showed the same opening. Each rashi from Vrushabha now has its OWN
+# title in the same style (the owner's two lines in a different order or form), shown to the owner before it goes on the live videos
+# (scripts/retitle_rashi_business.py). Karkataka, Simha, Kanya and Dhanussu, whose best month on the card is only 3 or 4 stars, get a "which month"
+# question instead of a promise that luck hits hard.
+TITLE_STYLES = {
+    "luck_lakshmi": f"{YEAR}లో {{R}} రాశికి {HOOK_LUCK} {HOOK_LAKSHMI}",                  # the first luck title, as posted
+    "lakshmi_first": f"{{R}} రాశి వారికి {HOOK_LAKSHMI}! {YEAR} వ్యాపారంలో అదృష్టం",
+    "your_rashi": f"మీ {{R}} రాశికి {YEAR}లో {HOOK_LUCK} వ్యాపారంలో లాభాల నెల ఇదే",
+    "lakshmi_lead": f"{HOOK_LAKSHMI}! {YEAR}లో {{R}} రాశి వారికి వ్యాపారంలో అదృష్టం",
+    "luck_which_month": f"{{R}} రాశి వారికి {YEAR}లో {HOOK_LUCK} ఏ నెలలో లాభాలు?",
+    "lakshmi_month": f"{YEAR}లో {{R}} రాశికి లక్ష్మీదేవి తలుపు తట్టే నెల ఏది?",
+    "luck_month": f"{YEAR}లో {{R}} రాశి వారికి అదృష్టం కలిసొచ్చే నెల ఏది?",
+}
+VARIANT_STYLE = {1: "luck_lakshmi", 2: "lakshmi_first", 3: "lakshmi_month", 4: "luck_month", 5: "lakshmi_month", 6: "your_rashi",
+                 7: "lakshmi_lead", 8: "luck_month", 9: "your_rashi", 10: "lakshmi_first", 11: "luck_which_month"}
+
+
+def variant_title(rashi: int) -> str | None:
+    """The Telugu part of this rashi's OWN title (the channel name is added after it); None for Mesha, which keeps the question title."""
+    style = VARIANT_STYLE.get(rashi)
+    return TITLE_STYLES[style].replace("{R}", rb.one(rashi)["disp"]) if style else None
+
+
 def needles(rashi: int) -> list[str]:
-    """Every needle that means "this rashi's business Short is already on the channel": the current title style and the first one."""
-    return list(dict.fromkeys([labels(rashi)[0], question_needle(rashi)]))
+    """Every needle that means "this rashi's business Short is already on the channel": the first luck title, the question title (Mesha) and
+    the rashi's own title. The Short may carry any of them, depending on whether the own title has been put on the live video yet."""
+    own = variant_title(rashi)
+    return list(dict.fromkeys([labels(rashi)[0], question_needle(rashi), *([own] if own else [])]))
 
 
 def _months_by_stars(d: dict) -> dict[int, list[str]]:
