@@ -157,22 +157,26 @@ class LoveScene(bp.PlanetScene):
             full = Image.new("L", (CW, CH), 0)
             full.paste(sil.getchannel("A"), (sx, sy))
             self._pm *= 1.0 - np.asarray(full.resize((A.W, A.H), Image.LANCZOS), np.float32) / 255.0
-        pink = np.array((255, 150, 190), np.float32)
-        for cx, cy, k, a, dl in self._hs:
-            b = self._beat(t - dl, self.BEAT)
-            sc = k * (1.0 + 0.18 * b) * A.SC                       # the heart swells with the beat
+        tints = (np.array((255, 150, 190), np.float32), np.array((255, 190, 210), np.float32), np.array((255, 120, 170), np.float32))
+        for i, (cx, cy, k, a, dl) in enumerate(self._hs):
+            period = 0.85 + 0.12 * (i % 7)                         # every heart has its own heartbeat rhythm and its own start, so they never beat together
+            b = self._beat(t - dl, period)
+            sc = k * (1.0 + 0.20 * b) * A.SC                       # the heart swells with its beat
             r = 17 * sc
-            x, y = cx * A.SC, cy * A.SC
-            xa, xb, ya, yb = int(max(x - r - 8, 0)), int(min(x + r + 8, A.W)), int(max(y - r - 8, 0)), int(min(y + r + 8, A.H))
+            x = (cx + 12 * math.sin(0.55 * t + i * 1.9)) * A.SC     # and sways very slowly, like floating in the air
+            y = (cy + 9 * math.sin(0.40 * t + i * 2.7)) * A.SC
+            xa, xb, ya, yb = int(max(x - r - 40, 0)), int(min(x + r + 40, A.W)), int(max(y - r - 40, 0)), int(min(y + r + 40, A.H))
             if xb <= xa or yb <= ya:
                 continue
             m = np.zeros((yb - ya, xb - xa), np.uint8)
             pts = np.stack([x - xa + self._hx * sc, y - ya + self._hy * sc], 1)
             cv2.fillPoly(m, [np.round(pts * 8).astype(np.int32)], 255, lineType=cv2.LINE_AA, shift=3)
-            m = cv2.GaussianBlur(m, (0, 0), 2.2 * A.SC / 0.667).astype(np.float32) / 255.0
-            al = (m * min(a * (1.0 + 0.7 * b), 0.6) * self._pm[ya:yb, xa:xb] * (1.0 - self.ta[ya:yb, xa:xb]))[..., None]
+            mf = m.astype(np.float32) / 255.0
+            core = cv2.GaussianBlur(mf, (0, 0), 2.2 * A.SC / 0.667)
+            halo = cv2.GaussianBlur(mf, (0, 0), 12 * A.SC / 0.667)       # a soft glow around the heart that flares with each beat
+            al = ((core * min(a * (1.0 + 0.7 * b), 0.6) + halo * 0.30 * b) * self._pm[ya:yb, xa:xb] * (1.0 - self.ta[ya:yb, xa:xb]))[..., None]
             roi = arr[ya:yb, xa:xb].astype(np.float32)
-            arr[ya:yb, xa:xb] = np.clip(roi * (1 - al) + pink * al, 0, 255).astype(np.uint8)
+            arr[ya:yb, xa:xb] = np.clip(roi * (1 - al) + tints[i % 3] * al, 0, 255).astype(np.uint8)
 
     def _backdrop(self, arr: np.ndarray, t: float) -> None:
         self._hearts(arr, t)

@@ -40,7 +40,7 @@ def heart_specs(seed: int = 5) -> list[tuple[float, float, float, float, float]]
     out = []
     for _ in range(26):
         cx, cy, k = float(rng.uniform(0, CW)), float(rng.uniform(0, CH)), float(rng.uniform(1.6, 6.5))
-        out.append((cx, cy, k, rng.uniform(26, 70) / 255.0 * (1.3 if k > 4.5 else 1.0), float(rng.uniform(0, 0.12))))
+        out.append((cx, cy, k, rng.uniform(26, 70) / 255.0 * (1.3 if k > 4.5 else 1.0), float(rng.uniform(0, 2.0))))
     return out
 
 
