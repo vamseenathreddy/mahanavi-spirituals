@@ -210,7 +210,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Uploaded: {res.post_url}")
     if res.video_id:
         set_thumbnail(yt, res.video_id, thumb)
-        post_to_blogger(settings, res.video_id, seo.title, seo.full_caption(), publish_at=publish_at)
+        blogged = post_to_blogger(settings, res.video_id, seo.title, seo.full_caption(), publish_at=publish_at)
+        print("Blog post " + ("scheduled with the video." if blogged else "skipped (Blogger not configured or it failed; see the warning above)."))
         print(f"VIDEO_ID={res.video_id}")
         if publish_at and pick:
             from mahanavi.notifications.telegram_alert import send_telegram_alert
