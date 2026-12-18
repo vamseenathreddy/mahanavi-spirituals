@@ -115,13 +115,18 @@ def local_windows(day: date, settings: Any) -> tuple[list[Window], list[Window]]
     return main, backup
 
 
-def provider_windows(day: date, settings: Any) -> list[Window]:
+def provider_windows(day: date, settings: Any, say: Callable[[str], None] = print) -> list[Window]:
     """Windows from the channel's configured panchang provider (Prokerala with its key fallback). [] when it is the dummy one."""
     if str(getattr(settings, "panchang_provider", "dummy")).lower() == "dummy":
         return []
     from mahanavi.panchang.factory import get_panchang_provider
 
-    return good_windows(day, get_panchang_provider(settings).fetch(day), tz=ZoneInfo(settings.timezone))
+    data = get_panchang_provider(settings).fetch(day)
+    say("channel panchang as received: " + " | ".join(
+        f"{label} {getattr(data, f, '') or '-'}" for label, f in (
+            ("Abhijit", "abhijit_muhurtham"), ("Amrit Kaal", "amrit_kaal"), ("Rahu", "rahu_kalam"), ("Yama", "yamagandam"),
+            ("Gulika", "gulika_kalam"), ("Durmuhurtham", "durmuhurtham"), ("Varjyam", "varjyam"))))
+    return good_windows(day, data, tz=ZoneInfo(settings.timezone))
 
 
 def sources(day: date, settings: Any, say: Callable[[str], None] = print) -> list[tuple[str, list[Window]]]:
@@ -134,7 +139,7 @@ def sources(day: date, settings: Any, say: Callable[[str], None] = print) -> lis
         out.append((name, wins))
 
     try:
-        add("channel panchang", provider_windows(day, settings))
+        add("channel panchang", provider_windows(day, settings, say))
     except Exception as exc:  # noqa: BLE001  one source being down must not stop the series
         say(f"Note: channel panchang unavailable ({type(exc).__name__}: {str(exc)[:120]}).")
     try:
