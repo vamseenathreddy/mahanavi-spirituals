@@ -177,3 +177,57 @@ def test_bottom_line_without_tomorrow(monkeypatch):
     one.card(0)
     assert seen == ["rashi_business"]
 
+
+def test_business_title_and_description_do_not_match_the_yearly_rashi_shorts():
+    """owner 2026-12-18: keep 2027, but a completely different, business-minded title and description from the posted yearly rashi Shorts"""
+    import re
+
+    from mahanavi.content import rashi_business_seo as S
+    from mahanavi.content.branding import BRAND_TITLE_SUFFIX, brand_title
+    from mahanavi.content.links import strip_links
+    from mahanavi.publishers import post_ledger
+    from mahanavi.publishers.recent_titles import is_posted
+    from mahanavi.scripts import post_rashi_year_short as Y
+
+    def grams(text, n):
+        w = [x.casefold() for x in re.split(r"[\s,.:;!?|()•\-/\"]+", text) if x]
+        return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+    yearly = [Y.build_seo(r) for r in range(12)]
+    business = [S.build_seo(r) for r in range(12)]
+    for r in range(12):
+        y, b = yearly[r], business[r]
+        needle_y, needle_b = Y.labels(r)[0], S.labels(r)[0]
+        # the duplicate guards can neither confuse the two series nor two rashis
+        assert not is_posted([t.title for t in business], needle_y) and not is_posted([t.title for t in yearly], needle_b)
+        assert [t.title for t in business if needle_b in t.title] == [b.title]
+        # title: a business question, 2027 kept, none of the yearly words, and it fits with the channel name added
+        assert "2027" in b.title and "రేపటి" not in b.title
+        for word in ("ఫలితాలు", "ఫలాలు", "Horoscope", "Phalalu", "Yearly", "#Shorts"):
+            assert word not in b.title, (r, word)
+        assert len(b.title) <= 100 - len(BRAND_TITLE_SUFFIX) and brand_title(b.title) == b.title + BRAND_TITLE_SUFFIX
+        assert not grams(b.title, 3) & grams(y.title, 3)
+        # description: no run of four words in common, no links, nothing about tomorrow, no yearly hashtags
+        assert not grams(b.description, 4) & grams(y.description, 4), r
+        assert strip_links(b.description) == b.description and "రేపటి" not in b.description and len(b.full_caption()) < 4500
+        assert not {"#రాశిఫలాలు", "#2027రాశిఫలాలు"} & set(b.hashtags) and b.hashtags[0] == "#Shorts"
+        # the channel's pre-upload ledger sees two different Shorts
+        assert post_ledger.fingerprint(brand_title(b.title), b.full_caption()) != post_ledger.fingerprint(brand_title(y.title), y.full_caption())
+    assert len({t.title for t in business}) == 12
+
+
+def test_business_description_matches_the_card_and_the_video():
+    """the description repeats what the card shows: the businesses, the ruling planet, the tips, and the same best month the video saves for last"""
+    from mahanavi.content import rashi_business_seo as S
+    from mahanavi.video import rashi_business_anim as A
+    for r in (0, 3, 7, 9):                              # one top month, a flat year, four and five top months
+        d = rb.one(r)
+        text = S.build_seo(r).description
+        assert all(b in text for b in d["business"]) and f"రాశి అధిపతి: {d['lord']}" in text
+        assert all(t in text for t in d["tips"] + d["people"])
+        for m in d["months"]:                           # every month sits in the tier line of its own rating
+            line = next(ln for ln in text.splitlines() if ln.startswith(S.STAR_WORD[m["stars"]]))
+            assert m["month_te"] in line.split(": ", 1)[1].split(", ")
+        best = d["months"][A.Scene(r).best]["month_te"]
+        assert f"వ్యాపారానికి బెస్ట్ నెల: {best}" in text
+
