@@ -24,7 +24,7 @@ from mahanavi.video import rashi_sadesati_card as card
 from mahanavi.video import zodiac_glyphs as zg
 from mahanavi.video.rashi_year_short import CH, CW
 
-THEME = "indigo"        # Saturn's colours; the Shani transit sample keeps the emerald
+THEME = "bronze"        # Saturn's colours; the Shani transit sample keeps the emerald
 SEED = 21        # the shared engine takes a rashi number; here it only seeds the random scatter of dust, sparks and star paths
 # the planet, in card units (1080 x 1920): where its centre is, the size of the globe, and how strongly it shows
 PLANET = dict(cx=880.0, cy=450.0, radius=225.0, brightness=0.55, opacity=0.92, spin_deg_per_s=10.0, moons=False)   # no moons: they would cross the star grid like specks

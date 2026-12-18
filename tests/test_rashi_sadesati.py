@@ -52,7 +52,7 @@ def test_title_and_description_limits():
 
 
 def test_card_text_fits_the_frame():
-    img = C.text_layer(rows=True, theme="indigo", stars=False)
+    img = C.text_layer(rows=True, theme="bronze", stars=False)
     assert img.size == (C.CW, C.CH)
     box = img.getchannel("A").crop((1042, 460, 1080, 1100)).getbbox()          # nothing in the right margin of the rows
     assert box is None
