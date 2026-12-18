@@ -181,24 +181,12 @@ def main(argv: list[str] | None = None) -> int:
     seo = seo_mod.build_seo(rashi)
     print(f"Rashi {rashi}: {title}")
 
-    srcs, pick = None, None
-    if a.publish_now:
-        print("Go-live: at once, public now (the owner asked for it; the good-time windows are not used).")
-        if a.plan:
-            return 0
-    else:
-        srcs = gt.sources(today, settings)
-        pick = gt.choose_from(srcs, now)
-        print(f"Go-live: {pick[2]:%a %d %b %I:%M %p} IST, inside {pick[1].text()} ({pick[0]})" if pick else "Go-live: no clean window is left today.")
-        if a.plan:
-            return 0 if pick else 1
-        if a.public and not pick and not a.dry_run:
-            print(f"::error::No Abhijit, Amrit or Shubh/Labh window is left today for {title}. Nothing was uploaded.", file=sys.stderr)
-            return 1
-
-    uploader = YouTubeShortsUploader(settings)
+    # The duplicate guard comes BEFORE the good-time windows. A rashi that is already on the channel is a clean SKIP whatever the time: a late
+    # backup run (GitHub's schedule ran one at 16:18 IST on 18 Dec 2026, after the day's windows had closed) used to fail with "no window is
+    # left" for a Short that was long posted, and every skipping run spent Prokerala credits on windows it did not need.
+    uploader = None if a.plan else YouTubeShortsUploader(settings)
     yt = None
-    if not a.dry_run:
+    if uploader is not None and not a.dry_run:
         yt = uploader._build_service()  # noqa: SLF001
         if a.rashi is None or a.publish_now:                # a forced rashi skips the guard, except when posting now: then a re-run must not double-post
             from mahanavi.content.branding import brand_title
@@ -214,6 +202,21 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"SKIP: {needle} is already on the channel (published or scheduled).")
                 sync_series_playlist(uploader, yt)
                 return 0
+
+    srcs, pick = None, None
+    if a.publish_now:
+        print("Go-live: at once, public now (the owner asked for it; the good-time windows are not used).")
+        if a.plan:
+            return 0
+    else:
+        srcs = gt.sources(today, settings)
+        pick = gt.choose_from(srcs, now)
+        print(f"Go-live: {pick[2]:%a %d %b %I:%M %p} IST, inside {pick[1].text()} ({pick[0]})" if pick else "Go-live: no clean window is left today.")
+        if a.plan:
+            return 0 if pick else 1
+        if a.public and not pick and not a.dry_run:
+            print(f"::error::No Abhijit, Amrit or Shubh/Labh window is left today for {title}. Nothing was uploaded.", file=sys.stderr)
+            return 1
 
     from mahanavi.video import rashi_business_anim as anim
 

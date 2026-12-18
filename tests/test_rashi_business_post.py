@@ -198,6 +198,7 @@ class _Run:
         self.rendered: list[int] = []
         self.alerts: list[str] = []
         self.playlist_syncs = 0
+        self.builds = 0                                  # how often a YouTube client was built: a --plan must never need one
         run = self
 
         class FakeUploader:
@@ -205,6 +206,7 @@ class _Run:
                 pass
 
             def _build_service(self):
+                run.builds += 1
                 return MagicMock()
 
             def upload(self, out, seo_, privacy_status="public", *, publish_at="", language="", localizations=None):
@@ -252,6 +254,7 @@ def test_publish_now_plan_prints_and_stops(monkeypatch, settings: Settings, tmp_
     run = _Run(monkeypatch, settings, tmp_path)
     assert poster.main(["--publish-now", "--rashi", "2", "--plan"]) == 0
     assert not run.uploads and not run.rendered and "Go-live: at once" in capsys.readouterr().out
+    assert run.builds == 0                                                                                      # a plan never touches YouTube
 
 
 @pytest.mark.parametrize("posted", ["new", "old"])
@@ -283,6 +286,32 @@ def test_a_scheduled_run_is_unchanged_by_publish_now(monkeypatch, settings: Sett
     run = _Run(monkeypatch, settings, tmp_path)
     monkeypatch.setattr(poster.gt, "sources", lambda *_a, **_k: [])
     assert poster.main(["--public", "--rashi", "1", "--now", "2026-12-18T23:59:00+05:30"]) == 1 and not run.uploads
+
+
+def test_an_already_posted_rashi_skips_cleanly_even_when_no_window_is_left(monkeypatch, settings: Settings, tmp_path: Path, capsys) -> None:
+    """GitHub's backup schedule ran at 16:18 IST on 18 Dec 2026, after the day's windows had closed, and the run FAILED with "no window is left"
+    for Mesha, who was long posted. An already posted rashi is a clean SKIP at any time, and the windows are not even read (_Run makes any read
+    of them raise)."""
+    run = _Run(monkeypatch, settings, tmp_path, titles=[seo.labels(0)[1] + " | Mahanavi Spirituals"])
+    assert poster.main(["--public", "--date", "2026-12-18", "--now", "2026-12-18T16:18:00+05:30"]) == 0
+    out = capsys.readouterr().out
+    assert "Rashi 0:" in out and "is already on the channel" in out and "no clean window" not in out
+    assert not run.uploads and not run.rendered and run.playlist_syncs == 1                                    # nothing posted, the playlist still tidied
+
+
+def test_a_rashi_that_is_not_on_the_channel_still_fails_when_no_window_is_left(monkeypatch, settings: Settings, tmp_path: Path, capsys) -> None:
+    run = _Run(monkeypatch, settings, tmp_path, titles=[])
+    monkeypatch.setattr(poster.gt, "sources", lambda *_a, **_k: [])
+    assert poster.main(["--public", "--date", "2026-12-19", "--now", "2026-12-19T23:59:00+05:30"]) == 1
+    assert "No Abhijit, Amrit or Shubh/Labh window is left today" in capsys.readouterr().err
+    assert not run.uploads and not run.rendered
+
+
+def test_a_scheduled_plan_never_touches_youtube(monkeypatch, settings: Settings, tmp_path: Path) -> None:
+    run = _Run(monkeypatch, settings, tmp_path)
+    monkeypatch.setattr(poster.gt, "sources", lambda *_a, **_k: [])
+    assert poster.main(["--plan", "--date", "2026-12-19", "--now", "2026-12-19T23:59:00+05:30"]) == 1       # no window left: the plan says so
+    assert run.builds == 0 and not run.uploads
 
 
 def test_the_workflow_loops_over_the_rashis_and_stops_on_a_quota_exit() -> None:
