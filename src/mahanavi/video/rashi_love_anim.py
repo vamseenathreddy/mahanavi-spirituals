@@ -50,7 +50,10 @@ def card(rashi: int, rows: bool = True, theme: str = "love") -> Image.Image:
     d = ImageDraw.Draw(img, "RGBA")
     z = emoji(ZOD[rashi], 80)
     t1 = f"{c['disp']} రాశి వారి ప్రేమ జీవితం"
-    f1 = tf(62, "Black")
+    size1 = 62
+    while size1 > 40 and d.textlength(t1, font=tf(size1, "Black")) + (z.width + 18 if z else 0) > CW - 50:
+        size1 -= 1                                                              # the longest rashi names (కర్కాటక, వృశ్చిక) need a slightly smaller heading
+    f1 = tf(size1, "Black")
     w1 = d.textlength(t1, font=f1) + (z.width + 18 if z else 0)
     x = int((CW - w1) / 2)
     if z:
