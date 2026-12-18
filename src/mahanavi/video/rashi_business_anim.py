@@ -1,7 +1,7 @@
 """Animated 2027 business Short for ONE rashi (owner 2026-12-18). Built for watch-through: only the stars move, all text is static.
 
 Story (about 13.7 s):
-  0.0-1.2  hook: the glowing symbol is already formed (Mesha = the ram's horns, written ♈); a ring pulses out
+  0.0-1.2  hook: the glowing symbol of the rashi is already formed (Mesha = the ram's horns ♈, Vrushabha = ♉ and so on); a ring pulses out
   1.2-7.2  countdown reveal: the symbol breaks up and its stars fly (comet trails, spin, sparks) to the months in RANK order,
            the weakest month first, so the viewer waits for the best one
   7.2-9.2  suspense beat (the last five stars throb), then the best month: spiral flight, shock rings, light rays, sparks
@@ -38,6 +38,7 @@ from PIL import Image, ImageDraw
 from mahanavi.config import get_settings
 from mahanavi.content import rashi_business as rb
 from mahanavi.video import rashi_business_one as one
+from mahanavi.video import zodiac_glyphs as zg
 from mahanavi.video.lakshmi_name_short import FPS, H, W
 from mahanavi.video.rashi_month_short import STAR_GOLD
 from mahanavi.video.rashi_year_short import CH, CW
@@ -190,13 +191,19 @@ def _rays(G, cx, cy, since, a) -> None:
     cv2.add(G, cv2.resize(R, (W, H), interpolation=cv2.INTER_LINEAR), dst=G)
 
 
-def _glyph(n: int, rnd: random.Random, cx: float, cy: float, sx: float, sy: float) -> list[tuple[float, float, int]]:
-    """n points in PATH ORDER along the Aries glyph (two curled horns, then the stem), canvas coords, plus the stroke id"""
-    strokes = []
-    for sgn in (-1, 1):
-        r = 0.42
-        strokes.append([(sgn * r * (1 - math.cos(math.radians(t))), -r * math.sin(math.radians(t))) for t in range(0, 205, 5)])
-    strokes.append([(0.0, 0.95 * k / 20) for k in range(21)])
+def _glyph(n: int, rnd: random.Random, cx: float, cy: float, sx: float, sy: float, rashi: int = 0) -> list[tuple[float, float, int]]:
+    """n points in PATH ORDER along the rashi's own sign, canvas coords, plus the stroke id.
+    Mesha keeps the approved original (two curled horns, then the stem); every other rashi uses its sign from zodiac_glyphs
+    (owner 2026-12-18 review: the ram's horns were showing on all twelve cards)."""
+    if rashi == 0 or rashi not in zg.RASHI_SIGNS:
+        strokes = []
+        for sgn in (-1, 1):
+            r = 0.42
+            strokes.append([(sgn * r * (1 - math.cos(math.radians(t))), -r * math.sin(math.radians(t))) for t in range(0, 205, 5)])
+        strokes.append([(0.0, 0.95 * k / 20) for k in range(21)])
+    else:
+        strokes = [list(st) for st in zg.strokes(rashi)]       # px offsets from the centre of the symbol box
+        cx, cy, sx, sy = GX, GBOX_Y, 1.0, 1.0
     segs, lens = [], []
     for sid, st in enumerate(strokes):
         for a, b in zip(st, st[1:]):
@@ -219,6 +226,7 @@ def _glyph(n: int, rnd: random.Random, cx: float, cy: float, sx: float, sy: floa
 
 GX, GSX, GSY = 362.0, 196.0, 333.0
 GY = one.Y0 + 6 * one.ROWH - 0.265 * GSY          # symbol sits in the empty star column, between month names and lines
+GBOX_Y = GY + 0.265 * GSY                          # centre of the symbol box (the other rashis' signs are fitted around it)
 
 
 class Scene:
@@ -233,7 +241,7 @@ class Scene:
         n_stars = [m["stars"] for m in months]
         self.order = sorted(range(12), key=lambda i: (months[i]["score"], i))     # weakest month first, best month last
         self.best = self.order[-1]
-        glyph = _glyph(sum(n_stars), rnd, GX, GY, GSX, GSY)
+        glyph = _glyph(sum(n_stars), rnd, GX, GY, GSX, GSY, rashi)
         # forward schedule: the symbol breaks up, rows launch in rank order
         self.stars, self.row_land, k = [], {}, 0
         for rank, i in enumerate(self.order):
