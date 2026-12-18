@@ -64,10 +64,10 @@ def stars_for(score: float, year: int = YEAR) -> int:
 
 
 # per-rashi lines for the two bottom blocks (Mesha written first; the others use the default until the owner has approved the format)
-CARE = {0: ["తొందరపడి మాట అనేసి బాధ పడకండి, ఒక్క క్షణం ఆగి మాట్లాడండి"]}
-CARE_DEFAULT = ["మనసులో మాటను ప్రేమగా, స్పష్టంగా చెప్పండి"]
-REMEDY = {0: ["శుక్రవారం లక్ష్మీదేవిని పూజిస్తే ప్రేమ బంధం బలపడుతుంది", "మంగళవారం హనుమాన్ చాలీసా చదవండి"]}
-REMEDY_DEFAULT = ["శుక్రవారం లక్ష్మీదేవిని పూజిస్తే ప్రేమ బంధం బలపడుతుంది"]
+CARE = {0: ["తొందరపడి మాట అనకండి, ఒక్క క్షణం ఆగండి"]}
+CARE_DEFAULT = ["మనసులో మాటను ప్రేమగా చెప్పండి"]
+REMEDY = {0: ["శుక్రవారం లక్ష్మీదేవిని పూజించండి", "మంగళవారం హనుమాన్ చాలీసా చదవండి"]}
+REMEDY_DEFAULT = ["శుక్రవారం లక్ష్మీదేవిని పూజించండి"]
 
 
 def build(rashi: int, year: int = YEAR) -> dict:
@@ -85,10 +85,10 @@ def build(rashi: int, year: int = YEAR) -> dict:
     care = [i for i in low if ms[i]["stars"] <= 2][:2] or low[:1]
     names = lambda ix: ", ".join(ms[i]["month_te"] for i in sorted(ix))
     nm = RASHIS[rashi][0]
-    facts = [f"ప్రేమ చెప్పడానికి, కొత్త పరిచయాలకు మంచి నెలలు: {names(order[:2])}",
-             f"పెళ్లి మాటలకు, నిశ్చితార్థానికి అనుకూలం: {names(order[2:4])}",
+    facts = [f"ప్రేమ చెప్పడానికి మంచి నెలలు: {names(order[:2])}",
+             f"పెళ్లి మాటలకు అనుకూలం: {names(order[2:4])}",
              f"అన్నిటికన్నా మధురమైన నెల: {ms[order[0]]['month_te']}"]
     tips = list(CARE.get(rashi, CARE_DEFAULT))
-    tips.append(f"{names(care)} {'నెలలో' if len(care) == 1 else 'నెలల్లో'} చిన్న విషయాలకు అలగకండి, మనసు విప్పి మాట్లాడండి")
+    tips.append(f"{names(care)} {'నెలలో' if len(care) == 1 else 'నెలల్లో'} చిన్న విషయాలకు అలగకండి")
     return {"rashi": rashi, "disp": nm[:-1] if nm.endswith("ం") else nm, "name_en": RASHIS[rashi][2], "year": year, "months": ms,
             "facts": facts, "tips": tips, "remedy": list(REMEDY.get(rashi, REMEDY_DEFAULT)), "love_lord": LORD_OF_LOVE}

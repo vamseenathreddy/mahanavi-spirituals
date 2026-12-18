@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import math
-import random
 from pathlib import Path
 
 import cv2
@@ -25,10 +24,23 @@ from mahanavi.video import planet_bg as pb
 from mahanavi.video import rashi_business_short as base
 from mahanavi.video.lakshmi_name_short import GOLD, WHITE
 from mahanavi.video.rashi_month_short import ZOD, emoji, tf
-from mahanavi.video.rashi_year_short import CH, CW
+from mahanavi.video.rashi_year_short import CH, CW, _star
 
 SOFT = (255, 235, 170)
 DISCLAIMER = "సాధారణ అంచనాలు మాత్రమే, వ్యక్తిగత సలహా కాదు"
+
+
+def draw_row(d, c: dict, i: int, stars: bool = True) -> None:
+    """a month row with bigger text than the business card (owner 2026-12-18: "current looking is so small"); the row grid is the same"""
+    m = c["months"][i]
+    yy = one.Y0 + i * one.ROWH
+    if i % 2 == 0:
+        d.rounded_rectangle([40, yy - 3, CW - 40, yy + one.ROWH - 8], radius=14, fill=(255, 255, 255, 14))
+    d.text((56, yy - 1), m["month_te"], font=tf(40, "Black"), fill=WHITE)
+    if stars:
+        for s in range(5):
+            _star(d, 300 + s * 46, yy + 25, 18, s < m["stars"])
+    d.text((540, yy + 4), m["phrase"], font=base._fit(d, m["phrase"], 33, "Bold", 500), fill=(255, 235, 170) if m["stars"] >= 4 else WHITE)
 
 
 def card(rashi: int, rows: bool = True, theme: str = "love") -> Image.Image:
@@ -46,33 +58,33 @@ def card(rashi: int, rows: bool = True, theme: str = "love") -> Image.Image:
     d.text((x, 60), t1, font=f1, fill=GOLD)
     t2 = "2027 లో ఎలా ఉంటుంది?"
     d.text(((CW - d.textlength(t2, font=f1)) / 2, 148), t2, font=f1, fill=WHITE)
-    d.text((60, 226), "ఈ ఏడాది ముఖ్యాంశాలు", font=tf(36, "Black"), fill=GOLD)
-    fl = tf(34, "Bold")
+    d.text((60, 222), "ఈ ఏడాది ముఖ్యాంశాలు", font=tf(42, "Black"), fill=GOLD)
+    fl = tf(36, "Bold")
     tl = f"ప్రేమ కారకుడు: {c['love_lord']}"
-    d.text((CW - 60 - d.textlength(tl, font=fl), 228), tl, font=fl, fill=SOFT)
+    d.text((CW - 60 - d.textlength(tl, font=fl), 226), tl, font=fl, fill=SOFT)
     for k, t in enumerate(c["facts"]):
-        d.text((84, 276 + k * 42), "•  " + t, font=base._fit(d, "•  " + t, 31, "Bold", CW - 140), fill=WHITE)
-    d.text((60, one.Y0 - 50), "నెలవారీ ప్రేమ ఫలితం", font=tf(36, "Black"), fill=GOLD)
+        d.text((84, 276 + k * 46), "•  " + t, font=base._fit(d, "•  " + t, 36, "Black", CW - 130), fill=WHITE)
+    d.text((60, one.Y0 - 56), "నెలవారీ ప్రేమ ఫలితం", font=tf(42, "Black"), fill=GOLD)
     for i in range(12 if rows else 0):
-        one.draw_row(d, c, i)
+        draw_row(d, c, i)
     y = one.Y0 + 12 * one.ROWH + 14
-    d.text((60, y), "ప్రేమలో జాగ్రత్తలు", font=tf(36, "Black"), fill=one.AMBER)
+    d.text((60, y), "ప్రేమలో జాగ్రత్తలు", font=tf(42, "Black"), fill=one.AMBER)
     for t in c["tips"]:
-        y += 44
-        d.text((84, y), "•  " + t, font=base._fit(d, "•  " + t, 29, "Medium", CW - 140), fill=WHITE)
-    y += 50
-    d.text((60, y), "బంధం బలపడటానికి", font=tf(36, "Black"), fill=one.AMBER)
+        y += 48
+        d.text((84, y), "•  " + t, font=base._fit(d, "•  " + t, 34, "Bold", CW - 130), fill=WHITE)
+    y += 54
+    d.text((60, y), "బంధం బలపడటానికి", font=tf(42, "Black"), fill=one.AMBER)
     for t in c["remedy"]:
-        y += 44
-        d.text((84, y), "•  " + t, font=base._fit(d, "•  " + t, 29, "Medium", CW - 140), fill=WHITE)
+        y += 48
+        d.text((84, y), "•  " + t, font=base._fit(d, "•  " + t, 34, "Bold", CW - 130), fill=WHITE)
     l1, l2 = lines_for("rashi_business")
     size = 54
     while size > 30 and max(d.textlength(ln, font=tf(size, "Black")) for ln in (l1, l2)) > CW - 80:
         size -= 1
     fr = tf(size, "Black")
     for k, ln in enumerate((l1, l2)):
-        d.text(((CW - d.textlength(ln, font=fr)) / 2, 1400 + k * int(size * 1.5)), ln, font=fr, fill=WHITE)
-    fd = tf(24, "Medium")
+        d.text(((CW - d.textlength(ln, font=fr)) / 2, 1428 + k * int(size * 1.5)), ln, font=fr, fill=WHITE)
+    fd = tf(26, "Medium")
     d.text(((CW - d.textlength(DISCLAIMER, font=fd)) / 2, 1572), DISCLAIMER, font=fd, fill=one.THEMES[theme]["note"])
     return img.resize((one.W, one.H), Image.LANCZOS)
 
@@ -93,16 +105,15 @@ def venus_marks(tex: np.ndarray) -> np.ndarray:
 class LoveScene(bp.PlanetScene):
     KIND = "venus"
     LOOK_EXTRA = dict(spin_deg_per_s=22.0, tex_post=venus_marks)        # owner 2026-12-18: "rotate planet is not noticeable"
-    SIGN_K = 2.0                    # the rashi's sign drawn faintly in the sky, times its size on the business cards
-
-    def __init__(self, rashi: int, theme: str = "love", reverse: bool = False):
-        super().__init__(rashi, theme, reverse)
 
     BEAT = 0.9               # seconds per heartbeat
 
     def __init__(self, rashi: int, theme: str = "love", reverse: bool = False):
-        self.rashi_no = rashi
         super().__init__(rashi, theme, reverse)
+        self.turn = A.STEP * max(1, round(0.9 * self.seconds / A.STEP)) / self.seconds        # about 0.9 rad/s, a whole number of steps per video
+        self.rings, self.bursts = [], []            # no landing rings or sparks and no finale: the stars are already placed
+        self.t_final = math.inf
+        self.row_land = {i: -10.0 for i in range(12)}      # the empty star slots are there from the start too
 
     def _events(self, rnd) -> None:
         super()._events(rnd)
@@ -115,37 +126,9 @@ class LoveScene(bp.PlanetScene):
         return                              # no lines between symbol stars
 
     def _state(self, st, t: float):
-        """owner 2026-12-18: the stars do not fly in from a symbol; each appears in its own place in its month's row, spins there and settles"""
-        t0, fly, p1, ph = st["t0"], st["fly"], st["p1"], st["ph"]
-        if t < t0:
-            return p1[0], p1[1], 0.0, 0.0, 0.0, "hidden"
-        p = (t - t0) / fly
-        if p >= 1.0:
-            return super()._state(st, t)
-        spin0 = ph + self.wr * t0
-        rot_end = math.ceil((spin0 + 7.5) / A.STEP) * A.STEP
-        e = A._ease(p)
-        size = 21 * min(1.0, p * 2.2) * (1 + 0.45 * math.sin(math.pi * p))
-        return p1[0], p1[1], size, 1.0, spin0 + (rot_end - spin0) * (1 - (1 - e) ** 3), "spin"
-
-    def _sign(self, arr: np.ndarray, t: float) -> None:
-        """the rashi's own sign, a faint twinkling constellation in the sky behind the text"""
-        if not hasattr(self, "_sg"):
-            pts = A._glyph(46, random.Random(3), A.GX, A.GBOX_Y, A.GSX, A.GSY, self.rashi_no)
-            k = self.SIGN_K
-            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-            mx, my = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-            self._sg = [(540 + (x - mx) * k, 800 + (y - my) * k, sid) for x, y, sid in pts]
-        w = 2 * math.pi / self.seconds
-        G, D = np.zeros_like(arr), np.zeros_like(arr)
-        pink = (255, 205, 225)
-        for (x, y, sid), (x2, y2, sid2) in zip(self._sg, self._sg[1:]):
-            if sid == sid2:
-                A._line(D, (x * A.SC, y * A.SC), (x2 * A.SC, y2 * A.SC), pink, 0.42, 2)
-        for i, (x, y, _sid) in enumerate(self._sg):
-            A._stamp(G, x * A.SC, y * A.SC, 9.0 * A.SC / 0.667, pink, 0.70 + 0.28 * math.sin(2 * w * t + i * 1.7))
-        lay = cv2.add(G, D).astype(np.float32) * (1.0 - self.ta[..., None]) * self._pm[..., None]       # not over the text, not over the planet
-        arr[...] = np.clip(arr + lay, 0, 255).astype(np.uint8)
+        """owner 2026-12-18: every rating star is in its place from the first frame and only turns there (no flying, no appearing one by one).
+        All stars turn together by a whole number of 72 degree steps per loop, so they are upright at the start and at the end (the thumbnail)."""
+        return st["p1"][0], st["p1"][1], 21.0, 1.0, self.turn * t, "land"
 
     def _content(self, rashi: int) -> dict:
         return rl.build(rashi)
@@ -188,14 +171,13 @@ class LoveScene(bp.PlanetScene):
 
     def _backdrop(self, arr: np.ndarray, t: float) -> None:
         self._hearts(arr, t)
-        self._sign(arr, t)
         super()._backdrop(arr, t)
 
     def _base_card(self, rashi: int, theme: str):
         return card(rashi, rows=False, theme=theme)
 
     def _draw_row(self, d, i: int) -> None:
-        one.draw_row(d, self.c, i, stars=False)
+        draw_row(d, self.c, i, stars=False)
 
 
 def main(argv=None) -> None:
