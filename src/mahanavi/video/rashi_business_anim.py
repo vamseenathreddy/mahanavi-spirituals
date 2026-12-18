@@ -195,7 +195,7 @@ def _glyph(n: int, rnd: random.Random, cx: float, cy: float, sx: float, sy: floa
     """n points in PATH ORDER along the rashi's own sign, canvas coords, plus the stroke id.
     Mesha keeps the approved original (two curled horns, then the stem); every other rashi uses its sign from zodiac_glyphs
     (owner 2026-12-18 review: the ram's horns were showing on all twelve cards)."""
-    if rashi == 0 or rashi not in zg.RASHI_SIGNS:
+    if rashi not in zg.DRAWN:
         strokes = []
         for sgn in (-1, 1):
             r = 0.42
@@ -230,8 +230,10 @@ GBOX_Y = GY + 0.265 * GSY                          # centre of the symbol box (t
 
 
 class Scene:
+    SIGN: int | None = None      # which symbol the stars form at the start: None = the rashi's own sign (the Shani card sets zodiac_glyphs.SATURN)
+
     def __init__(self, rashi: int, theme: str = one.THEME, reverse: bool = False):
-        self.c = rb.one(rashi)
+        self.c = self._content(rashi)
         self.reverse = reverse
         months = self.c["months"]
         self.th = one.THEMES[theme]
@@ -241,7 +243,7 @@ class Scene:
         n_stars = [m["stars"] for m in months]
         self.order = sorted(range(12), key=lambda i: (months[i]["score"], i))     # weakest month first, best month last
         self.best = self.order[-1]
-        glyph = _glyph(sum(n_stars), rnd, GX, GY, GSX, GSY, rashi)
+        glyph = _glyph(sum(n_stars), rnd, GX, GY, GSX, GSY, rashi if self.SIGN is None else self.SIGN)
         # forward schedule: the symbol breaks up, rows launch in rank order
         self.stars, self.row_land, k = [], {}, 0
         for rank, i in enumerate(self.order):
@@ -295,6 +297,22 @@ class Scene:
         self.neb = self._nebula(330 * SC, self.th["neb"])
         self._events(rnd)
 
+    # ---- hooks: another card (the Shani transit card) can reuse the whole animation by changing only these three
+    def _content(self, rashi: int) -> dict:
+        """{"months": [12 rows with "stars" and "score"]}: row i lands on grid row i of the card"""
+        return rb.one(rashi)
+
+    def _base_card(self, rashi: int, theme: str) -> Image.Image:
+        """the static card without the twelve rows"""
+        return one.card(rashi, rows=False, theme=theme)
+
+    def _draw_row(self, d, i: int) -> None:
+        """text of grid row i, no stars"""
+        one.draw_row(d, self.c, i, stars=False)
+
+    def _backdrop(self, arr: np.ndarray, t: float) -> None:
+        """draw something BEHIND the text of the card, into the frame at time t (the Shani card puts a slowly turning Saturn here); nothing by default"""
+
     def _w(self, rad_per_s: float) -> float:
         """nearest angular frequency to rad_per_s that fits a whole number of cycles in one loop"""
         return 2 * math.pi * max(1, round(rad_per_s * self.seconds / (2 * math.pi))) / self.seconds
@@ -302,10 +320,10 @@ class Scene:
     # ---------------------------------------------------------------- static card and schedule
     def _static(self, rashi: int, theme: str = one.THEME) -> np.ndarray:
         """card with every month row, text and band, fully visible from the first frame (no stars on it)"""
-        base = one.card(rashi, rows=False, theme=theme).convert("RGBA")
+        base = self._base_card(rashi, theme).convert("RGBA")
         for i in range(12):
             sheet = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
-            one.draw_row(ImageDraw.Draw(sheet, "RGBA"), self.c, i, stars=False)
+            self._draw_row(ImageDraw.Draw(sheet, "RGBA"), i)
             y0 = one.Y0 + i * one.ROWH - 6
             crop = sheet.crop((0, y0, CW, y0 + one.ROWH)).resize((W, round(one.ROWH * SC)), Image.LANCZOS)
             base.alpha_composite(crop, (0, round(y0 * SC)))
@@ -437,6 +455,7 @@ class Scene:
     # ---------------------------------------------------------------- frame
     def frame_arr(self, t: float) -> np.ndarray:
         arr = self.static.copy()
+        self._backdrop(arr, t)
         G, D = np.zeros_like(arr), np.zeros_like(arr)
         self._sky(G, t)
         S = [(st, self._state(st, t)) for st in self.stars]
@@ -688,11 +707,11 @@ def _at_width(width: int):
         one.W, one.H = old[3:]
 
 
-def thumbnail(rashi: int, out: Path, theme: str = one.THEME, width: int = 1080) -> Path:
+def thumbnail(rashi: int, out: Path, theme: str = one.THEME, width: int = 1080, cls: type | None = None) -> Path:
     """cover image for the Short (owner 2026-12-18): the finished card with every star placed in its rating, 1080x1920.
     JPEG, full colour resolution, far below YouTube's 2 MB limit for thumbnails."""
     with _at_width(width):
-        sc = Scene(rashi, theme)
+        sc = (cls or Scene)(rashi, theme)
         img = sc.frame(sc.seconds - 0.05).convert("RGB")
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, quality=93, subsampling=0, optimize=True)
@@ -700,8 +719,8 @@ def thumbnail(rashi: int, out: Path, theme: str = one.THEME, width: int = 1080) 
 
 
 def render(rashi: int, out: Path, music: Path | None = None, still_t: float | None = None, still: Path | None = None, sfx: bool = False,
-           theme: str = one.THEME, reverse: bool = False) -> Path:
-    sc = Scene(rashi, theme, reverse)
+           theme: str = one.THEME, reverse: bool = False, cls: type | None = None) -> Path:
+    sc = (cls or Scene)(rashi, theme, reverse)
     if still is not None:
         sc.frame(still_t or 0.0).save(still)
         return still

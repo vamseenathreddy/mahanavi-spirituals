@@ -143,6 +143,7 @@ _BUILD = {1: _taurus, 2: _gemini, 3: _cancer, 4: _leo, 5: _virgo, 6: _libra, 7: 
 
 
 RASHI_SIGNS = frozenset(range(1, 12))     # rashis drawn here (Mesha, index 0, keeps its original horns in rashi_business_anim)
+DRAWN = RASHI_SIGNS | {SATURN}            # every sign this module can draw
 
 
 @functools.lru_cache(maxsize=None)
