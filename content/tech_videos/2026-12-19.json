@@ -1,0 +1,244 @@
+{
+ "title": "Sodium-Ion Batteries Are Now in Cars: How They Work and Why",
+ "headline": [
+  "Batteries without",
+  "lithium are in cars",
+  "now. How?"
+ ],
+ "sub": "CATL and Changan are launching a sodium-ion car battery. See how it works and what is claimed.",
+ "accent": [
+  255,
+  170,
+  60
+ ],
+ "category": "Batteries",
+ "ask": "Would you buy a car with a sodium battery if it is cheaper? Tell us why in the comments.",
+ "tags": [
+  "sodium ion battery",
+  "catl naxtra",
+  "changan nevo a06",
+  "lithium vs sodium",
+  "ev battery",
+  "lfp battery",
+  "battery technology",
+  "future technology",
+  "cold weather ev",
+  "new technology 2026",
+  "reddy linux",
+  "how batteries work"
+ ],
+ "recap": [
+  "Sodium ions replace lithium ions as the moving charge",
+  "CATL Naxtra is rated up to 175 Wh/kg",
+  "CATL claims strong power at minus 30 C",
+  "Cost and life figures are still maker claims",
+  "Changan Nevo A06 is the first car planned"
+ ],
+ "slides": [
+  {
+   "heading": "Sodium batteries are in cars now",
+   "points": [
+    "A sodium-ion car battery from CATL is rolling out to passenger cars in China in 2026.",
+    "It uses sodium, a cheap and common material, where most batteries rely on lithium.",
+    "Here is how it works and what the numbers really say."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Sodium-ion_battery",
+    "wait": 10
+   },
+   "chapter": "Sodium in cars"
+  },
+  {
+   "heading": "The idea: swap the moving ion",
+   "points": [
+    "A rechargeable battery moves charged ions between two electrodes through a liquid.",
+    "Lithium-ion cells move lithium ions, and sodium-ion cells move sodium ions instead.",
+    "Sodium sits right below lithium in the periodic table, so the two behave alike."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+    "wait": 10
+   },
+   "chapter": "How it works"
+  },
+  {
+   "heading": "Why sodium is hard to use",
+   "points": [
+    "A sodium ion is bigger and heavier than lithium, which usually means less energy per kg.",
+    "heise notes this kept sodium mostly in storage and commercial vehicles.",
+    "Making the electrodes work well took years of research."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Sodium",
+    "wait": 10
+   },
+   "chapter": "Why it was hard"
+  },
+  {
+   "heading": "CATL Naxtra: the first big launch",
+   "points": [
+    "CATL launched its Naxtra sodium-ion battery in April 2025, according to CnEVPost.",
+    "It is rated up to 175 Wh/kg, which CnEVPost calls comparable to mainstream LFP.",
+    "CATL says it spent about RMB 10 billion on research since 2016."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://cnevpost.com/2026/02/05/catl-sodium-batteries-begin-deployment-in-production-passenger-vehicles/",
+    "wait": 10
+   },
+   "chapter": "CATL Naxtra"
+  },
+  {
+   "heading": "The first car: Changan Nevo A06",
+   "points": [
+    "CATL and Changan showed a sodium-ion car in February 2026, with sales from mid-year.",
+    "heise names it the Changan Nevo A06, with a 45 kWh sodium-ion pack.",
+    "Range is over 400 km on the CLTC test and about 328 km on the WLTP test."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://electrek.co/2026/04/22/catl-launching-sodium-ion-batteries-evs-2026/",
+    "wait": 10
+   },
+   "chapter": "The first car"
+  },
+  {
+   "heading": "The surprise: it loves the cold",
+   "points": [
+    "Lithium batteries lose power in freezing weather, and that is where sodium shines.",
+    "CATL says power at minus 30 C is nearly triple that of an equal LFP battery.",
+    "It keeps over 90 percent of its capacity at minus 40 C, and these are CATL's own figures."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "Cold test (CATL figures)",
+     "",
+     "-30 C : power nearly 3x LFP",
+     "-40 C : over 90% capacity",
+     "-50 C : power stays stable",
+     "",
+     "Source: CnEVPost, Feb 2026"
+    ]
+   },
+   "chapter": "Cold weather"
+  },
+  {
+   "heading": "What is LFP, the battery to beat?",
+   "points": [
+    "LFP means lithium iron phosphate, a popular and safe type of lithium battery.",
+    "It is cheap and lasts long, but Electrek quotes CATL saying it is nearing its limit.",
+    "Sodium is judged against LFP, not against the most powerful lithium cells."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery",
+    "wait": 10
+   },
+   "chapter": "The rival: LFP"
+  },
+  {
+   "heading": "Cost and lifespan claims",
+   "points": [
+    "heise reports production costs around 30 percent lower than LFP cells.",
+    "The same report cites a life of over 10,000 charge cycles.",
+    "These are claims from the makers, and real world prices will take time to show."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Cheap sodium",
+     "Lower cost",
+     "More cycles",
+     "Wider use"
+    ]
+   },
+   "chapter": "Cost"
+  },
+  {
+   "heading": "Fast charging and safety",
+   "points": [
+    "heise says charging from 10 to 80 percent takes about 15 to 20 minutes at up to 5C.",
+    "In crush, drill and saw tests, CnEVPost says the cells showed no smoke or fire.",
+    "Test results from a maker are a good sign but need independent checks."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Battery_charger",
+    "wait": 10
+   },
+   "chapter": "Charging and safety"
+  },
+  {
+   "heading": "Four problems CATL says it solved",
+   "points": [
+    "At its April 2026 Tech Day, CATL listed four barriers it overcame, says Electrek.",
+    "They include water control and gas made in the hard carbon anode.",
+    "They also include foil adhesion and a self-forming anode system."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://electrek.co/2026/04/22/catl-launching-sodium-ion-batteries-evs-2026/",
+    "wait": 10
+   },
+   "chapter": "Hard problems"
+  },
+  {
+   "heading": "The limits you should know",
+   "points": [
+    "At 175 Wh/kg it matches LFP, but it is below the best lithium cells for range.",
+    "Electrek says CATL aims to match LFP within the next three years.",
+    "Early sodium cars start with a smaller 45 kWh pack."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "Range check (Nevo A06 sodium)",
+     "",
+     "Pack   : 45 kWh",
+     "CLTC   : over 400 km",
+     "WLTP   : about 328 km",
+     "",
+     "Real range depends on",
+     "weather and driving."
+    ]
+   },
+   "chapter": "Limits"
+  },
+  {
+   "heading": "Why this matters beyond cars",
+   "points": [
+    "Sodium is abundant and easy to extract, so supply is less tied to lithium mines.",
+    "Notebookcheck says lithium price swings and China mine licence freezes helped sodium.",
+    "CATL also plans sodium for storage, commercial vehicles and battery swap stations."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Energy_storage",
+    "wait": 10
+   },
+   "chapter": "Bigger picture"
+  },
+  {
+   "heading": "Big picture: what to remember",
+   "points": [
+    "A sodium-ion battery works like a lithium-ion one, with sodium as the moving ion.",
+    "It is in the first passenger car plans, with strong cold results claimed.",
+    "Cost and lifespan numbers are still maker claims, so watch real world tests."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Sodium ions",
+     "Cold proof",
+     "Cheaper claim",
+     "Real tests"
+    ]
+   },
+   "chapter": "Summary"
+  }
+ ]
+}
