@@ -122,8 +122,8 @@ def _all_patches(L: dict):
             yield k, it
 
 
-def test_card_is_blue_without_stars_and_clear_of_the_buttons():
-    assert card.THEME == "blue" and card.BAR_X1 <= 940 and card.RIGHT_ZONE_X == 940
+def test_card_is_space_and_clear_of_the_buttons():
+    assert card.BACKGROUND == "space" and card.BAR_X1 <= 940 and card.RIGHT_ZONE_X == 940
     for r in range(12):
         for name, (x, y, img) in _all_patches(card.layers(rp.build(r))):
             a = np.asarray(img)[..., 3]
@@ -236,6 +236,7 @@ def test_frames_are_reproducible():
 
 def test_the_level_word_appears_only_after_the_bar_has_landed():
     s = card.PercentScene(7)
+    s.comets, s.twinkle = [], []
     for i in range(3):
         x, y, p = s.level[i]
         h, w = p.shape[:2]
@@ -246,6 +247,7 @@ def test_the_level_word_appears_only_after_the_bar_has_landed():
 
 def test_blocks_slide_in_on_the_beat_and_the_first_frame_already_has_the_heading():
     s = card.PercentScene(0)
+    s.comets, s.twinkle = [], []
     f0 = s.frame_arr(0.0)
     assert np.abs(f0.astype(int) - s.static.astype(int))[round(300 * s.sc):round(1250 * s.sc)].max() < 90          # no block yet, only drifting lights
     x, y, p = s.label[0]
@@ -258,6 +260,7 @@ def test_no_planet_at_the_bottom():
     for r in (0, 9):
         s = card.PercentScene(r)
         assert not hasattr(s, "planet") and "ruler" not in s.d
+        s.comets, s.twinkle = [], []
         a = round(1640 * s.sc)
         assert np.abs(s.frame_arr(5.0).astype(int)[a:] - s.static.astype(int)[a:]).mean() < 3.0          # below the notes: only the soft drifting lights
 
@@ -281,3 +284,14 @@ def test_the_strongest_area_gets_the_biggest_landing():
         pcts = [x["pct"] for x in s.d["rows"]]
         assert pcts[s.best] == max(pcts) and s.best == pcts.index(max(pcts))
         s.frame_arr(card.DONE[s.best] + 0.05)                                          # renders without trouble at the biggest moment
+
+
+def test_space_background_is_dark_with_galaxies_and_comets_that_move_slowly():
+    s = card.PercentScene(0)
+    assert s.static[:, :, :].mean() < 60                                              # black space, text stays readable
+    assert len(card.COMETS) >= 3 and all(c[2] <= 80 for c in card.COMETS)            # slow motion: at most 80 card units a second
+    f1, f2 = s.frame_arr(5.0), s.frame_arr(5.2)
+    assert not np.array_equal(f1, f2)
+    a, b = s.comets[0], s.comets[0]
+    assert abs(a[2] * 0.2) < 15 and a[4].max() > 0.9                                   # a bright head and a long tail: moves under 15 px in 0.2 s
+    assert s.comets[0][4].shape[1] > 250 * s.sc                                       # the tail is long

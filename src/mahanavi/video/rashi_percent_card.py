@@ -1,5 +1,6 @@
 """One Short per rashi: 2027 love, money and health as a percentage out of 100 (a viewer's request, 19 Dec 2026). SAMPLE for the owner's review; nothing here posts.
 
+Background (owner 2026-12-19 22:56): black space with a faint nebula, two galaxies, a star field, twinkling stars and four comets with tails drifting slowly.
 Look: three glass tubes that fill with glossy liquid. Owner 2026-12-19 22:35 "make it more satisfying", 22:37 "don't add other sounds": so the sound stays the Mahanavi music
 bed alone, and the satisfaction is in the motion, timed to that music:
   * the three bars land on three consecutive beats of the bed (DONE); the glows breathe with its beats afterwards (BEATS, measured on the 11 s mix; a test checks them)
@@ -7,8 +8,8 @@ bed alone, and the satisfaction is in the motion, timed to that music:
   * a landing "pops": the number slams to 128 % and settles, a star flare, a ripple and a spray of sparkles at the head, the glass rim and the liquid flash,
     and the word for the level (అద్భుతం, బాగుంది ...) appears only then, so the result is not given away before the bar has moved
   * while filling: a glowing leading edge and a trail of sparkles; bubbles rise in the finished liquid; a shine wave runs over the three bars (twice)
-  * the blocks slide in on the beat, the months and the foot line rise in on later beats, a few soft lights drift in the background
-30 frames a second. Rich blue theme, no stars, no planet, nothing readable near the Shorts buttons.
+  * the blocks slide in on the beat, the months and the foot line rise in on later beats, twinkling stars and slow comets drift in the background
+30 frames a second. Black space (galaxies, comets), no planet, nothing readable near the Shorts buttons.
 
     python -m mahanavi.video.rashi_percent_card --rashi 0 --out out/pct_mesha.mp4 --thumb out/pct_mesha.jpg
     python -m mahanavi.video.rashi_percent_card --rashi 0 --thumb out/f.jpg --at 2.1       (a still of any moment)
@@ -36,7 +37,7 @@ from mahanavi.video.rashi_month_short import tf
 from mahanavi.video.rashi_wheel_card import _premul_resize
 from mahanavi.video.rashi_year_short import CH, CW
 
-THEME = "blue"
+THEME = "blue"                      # only its note colour is used now (the background is space)
 FPS = 30
 SECONDS = 11.0
 GOLD, WHITE = (255, 214, 92), (255, 255, 255)
@@ -118,6 +119,104 @@ def beats_in(audio: np.ndarray, sr: int) -> list[float]:
             if not out or t - out[-1] > 0.2:
                 out.append(round(t, 3))
     return out
+
+
+# ------------------------------------------------------------------ black space with galaxies and slow comets (owner 2026-12-19 22:56)
+BACKGROUND = "space"
+
+
+def _fbm(rng, h: int, w: int, octaves=(6, 12, 24, 48), weights=(0.5, 0.3, 0.15, 0.08)) -> np.ndarray:
+    """smooth cloud noise 0..1 of shape (h, w)"""
+    out = np.zeros((h, w), np.float32)
+    for k, wt in zip(octaves, weights):
+        n = rng.random((max(2, h // k), max(2, w // k))).astype(np.float32)
+        out += wt * cv2.resize(n, (w, h), interpolation=cv2.INTER_CUBIC)
+    out -= out.min()
+    return out / max(out.max(), 1e-6)
+
+
+def _galaxy(rng, S: int, tilt: float, squash: float, arms: float = 2.0, twist: float = 6.5) -> np.ndarray:
+    """an S x S spiral galaxy (float RGB 0..1): warm bulge, blue-violet arms, clumps and a sprinkle of stars"""
+    ys, xs = np.mgrid[0:S, 0:S].astype(np.float32)
+    x, y = (xs - S / 2) / (S / 2), (ys - S / 2) / (S / 2)
+    c, sn = math.cos(tilt), math.sin(tilt)
+    xr, yr = x * c + y * sn, (-x * sn + y * c) / squash
+    r = np.sqrt(xr * xr + yr * yr) + 1e-4
+    th = np.arctan2(yr, xr)
+    arm = 0.5 + 0.5 * np.cos(arms * (th - twist * np.log(r + 0.08)))
+    disc = np.exp(-r / 0.30) * (0.25 + 1.1 * arm ** 2)
+    bulge = 1.6 * np.exp(-((r / 0.10) ** 2)) + 0.5 * np.exp(-((r / 0.22) ** 2))
+    clump = 0.55 + 0.9 * _fbm(rng, S, S, (4, 8, 16), (0.5, 0.3, 0.2))
+    dens = (disc * clump + bulge) * np.clip(1.15 - r, 0, 1)
+    warm = np.clip(bulge / (bulge + disc + 1e-4), 0, 1)[..., None]
+    cool = np.array([0.42, 0.52, 1.0], np.float32)
+    hot = np.array([1.0, 0.86, 0.62], np.float32)
+    col = cool * (1 - warm) + hot * warm
+    img = col * dens[..., None]
+    pts = rng.random((S, S)) < (dens * 0.012)                                   # stars inside the galaxy
+    img += cv2.GaussianBlur(pts.astype(np.float32), (0, 0), 0.8)[..., None] * 9.0
+    return np.clip(img, 0, 1.6)
+
+
+def space_background(W: int, H: int) -> Image.Image:
+    """black space: a faint nebula, two galaxies (the big one low on the left, a small one top right), a field of stars; deterministic"""
+    rng = np.random.default_rng(2027)
+    img = np.zeros((H, W, 3), np.float32)
+    n1, n2 = _fbm(rng, H, W), _fbm(rng, H, W)
+    neb = np.clip(n1 - 0.52, 0, 1) ** 1.6
+    img += neb[..., None] * np.array([0.30, 0.10, 0.50], np.float32) * 0.9
+    img += (np.clip(n2 - 0.58, 0, 1) ** 1.8)[..., None] * np.array([0.05, 0.22, 0.42], np.float32) * 0.9
+
+    def put(g: np.ndarray, cx: float, cy: float, gain: float) -> None:
+        S = g.shape[0]
+        x0, y0 = int(cx - S / 2), int(cy - S / 2)
+        a0, b0, a1, b1 = max(0, x0), max(0, y0), min(W, x0 + S), min(H, y0 + S)
+        if a1 > a0 and b1 > b0:
+            img[b0:b1, a0:a1] += g[b0 - y0:b1 - y0, a0 - x0:a1 - x0] * gain
+
+    put(_galaxy(rng, int(1.05 * W), -0.45, 0.42), 0.30 * W, 0.865 * H, 0.50)
+    put(_galaxy(rng, int(0.46 * W), 0.6, 0.55, arms=2.0, twist=5.5), 0.86 * W, 0.115 * H, 0.46)
+    n = int(W * H / 1500)                                                          # the star field: many faint, a few bright
+    xs, ys = rng.integers(0, W, n), rng.integers(0, H, n)
+    br = rng.random(n) ** 5.0
+    st = np.zeros((H, W, 3), np.float32)
+    tint = rng.random(n)
+    for k in range(3):
+        st[ys, xs, k] = br * (0.45 + 0.55 * np.where(tint < 0.2, [1.0, 0.8, 0.6][k], np.where(tint > 0.8, [0.7, 0.85, 1.0][k], 1.0)))
+    img += cv2.GaussianBlur(st, (0, 0), 0.9) * 3.2
+    big = br > 0.8
+    bs = np.zeros((H, W, 3), np.float32)
+    bs[ys[big], xs[big]] = 1.0
+    img += cv2.GaussianBlur(bs, (0, 0), 1.6) * 5.0
+    return Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGB").convert("RGBA")
+
+
+def comet_sprite(L: float, r: float, dirx: float, diry: float) -> tuple[np.ndarray, int, int]:
+    """a comet whose head is at the sprite's anchor and whose tail trails opposite to (dirx, diry): float RGB 0..1, plus the anchor (ax, ay) inside the sprite"""
+    pad = int(8.0 * r) + 4
+    ex, ey = -dirx * L, -diry * L
+    x0, x1 = int(min(0, ex) - pad), int(max(0, ex) + pad)
+    y0, y1 = int(min(0, ey) - pad), int(max(0, ey) + pad)
+    xs = np.arange(x0, x1, dtype=np.float32)[None, :]
+    ys = np.arange(y0, y1, dtype=np.float32)[:, None]
+    s = -(xs * dirx + ys * diry)                                                  # distance back along the tail
+    d = xs * (-diry) + ys * dirx                                                  # distance across it
+    u = np.clip(s / L, 0, 1)
+    wid = r * 1.5 * (1.0 - 0.80 * u) + 1.2
+    dust = np.exp(-(s / (L * 0.38))) * np.exp(-((d / wid) ** 2)) * (s > 0)
+    curve = 0.10 * L * u * u                                                      # the bluish ion tail bends a little
+    ion = np.exp(-(s / (L * 0.55))) * np.exp(-(((d - curve) / (wid * 0.55)) ** 2)) * (s > 0) * 0.8
+    dist = np.sqrt(xs * xs + ys * ys)
+    head = np.exp(-((dist / r) ** 2)) + 0.35 * np.exp(-((dist / (3.2 * r)) ** 2))
+    warm, blue = np.array([1.0, 0.93, 0.78], np.float32), np.array([0.45, 0.68, 1.0], np.float32)
+    col = (dust[..., None] * (warm * (1 - u[..., None]) + blue * u[..., None]) * 0.95 + ion[..., None] * blue
+           + head[..., None] * np.array([1.0, 0.98, 0.95], np.float32) * 1.1)
+    return np.clip(col, 0, 1.4).astype(np.float32), -x0, -y0
+
+
+# (start x, start y) in card units, direction, speed in card units per second, tail length, head radius: slow motion across the whole clip
+COMETS = (((960, 330), (-0.86, 0.51), 62, 470, 7.5), ((60, 1130), (0.95, -0.31), 54, 400, 6.0),
+          ((900, 1560), (-0.72, -0.69), 48, 340, 5.0), ((250, 120), (0.42, 0.91), 70, 420, 6.5))
 
 
 def capsule(h: int, w: int, inset: float = 0.0) -> np.ndarray:
@@ -340,7 +439,7 @@ class PercentScene:
         self.W, self.H = A.W, A.H
         size = (self.W, self.H)
         self.L = layers(self.d)
-        bg = one.background(THEME).resize(size, Image.LANCZOS).convert("RGBA")
+        bg = space_background(self.W, self.H)
         bg.alpha_composite(_premul_resize(self.L["base"][2], size))
         self.static = np.asarray(bg.convert("RGB")).copy()
 
@@ -378,7 +477,12 @@ class PercentScene:
             self.bub.append([(0.05 + 0.9 * rng.random(), rng.random(), rng.uniform(0.2, 0.46), rng.uniform(1.7, 3.5), rng.uniform(0.6, 2.2), rng.uniform(0.7, 2.0),
                               rng.random() * 6.3) for _ in range(11)])
         rng = random.Random(4242)
-        self.dust = [(rng.random(), rng.random(), rng.uniform(7, 20), rng.uniform(2.6, 7.0), rng.uniform(0.08, 0.18), rng.random() * 6.3) for _ in range(22)]
+        self.twinkle = [(rng.random(), rng.random(), rng.uniform(1.0, 2.2), rng.uniform(0.35, 0.8), rng.random() * 6.3, rng.uniform(0.8, 2.2)) for _ in range(34)]
+        self.comets = []
+        for (x, y), (dx, dy), spd, L, rr in COMETS:
+            n = math.hypot(dx, dy)
+            spr, ax, ay = comet_sprite(L * sc, rr * sc, dx / n, dy / n)
+            self.comets.append((x * sc, y * sc, dx / n * spd * sc, dy / n * spd * sc, spr, ax, ay))
 
     # ----- timing helpers (public so the tests can see them)
     def start(self, i: int) -> float:
@@ -418,10 +522,15 @@ class PercentScene:
         sc = self.sc
         arr = self.static.copy()
         pulse = 0.0 if still else self.beat_pulse(t) * _s((t - BEATS[5]) / 0.6)             # the lights breathe with the music once everything has landed
-        # drifting lights, behind everything
-        for fx, fy, sp, rr, al, ph in self.dust:
-            y = (fy * (self.H + 80) - sp * sc * t) % (self.H + 80) - 40
-            add_dot(arr, fx * self.W, y, rr * sc, (170, 200, 255), al * (0.75 + 0.25 * math.sin(1.3 * t + ph)) * (1 + 0.8 * pulse))
+        # slow comets and twinkling stars, behind everything
+        for cx, cy, vx, vy, spr, ax, ay in self.comets:
+            px, py = int(cx + vx * t) - ax, int(cy + vy * t) - ay
+            x0, y0, x1, y1 = max(0, px), max(0, py), min(self.W, px + spr.shape[1]), min(self.H, py + spr.shape[0])
+            if x1 > x0 and y1 > y0:
+                roi = arr[y0:y1, x0:x1].astype(np.float32) + spr[y0 - py:y1 - py, x0 - px:x1 - px] * 255.0 * (1.0 + 0.25 * pulse)
+                arr[y0:y1, x0:x1] = np.clip(roi, 0, 255).astype(np.uint8)
+        for fx, fy, rr, al, ph, sp in self.twinkle:
+            add_dot(arr, fx * self.W, fy * self.H, rr * sc, (210, 225, 255), al * (0.15 + 0.85 * (0.5 + 0.5 * math.sin(sp * t + ph))) * (1 + 0.6 * pulse))
         # heading line that pops in, then the three blocks that slide in on the beat
         ay = _s(t / 0.12)
         self._blit(arr, self.ask, 0, 22 * sc * (1 - spring(t / 0.5, 0.8)), ay)
