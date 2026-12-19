@@ -89,3 +89,10 @@ def test_video_scene_uses_the_topic_theme_and_gold_is_readable():
     m = card.metrics(t)
     assert m["y0"] + 12 * m["rh"] + 20 <= m["cta"]                                # the rows end above the subscribe lines
     assert m["text"] > card.SMALL["text"] and m["name"] > card.SMALL["name"]
+
+
+def test_people_third_line_is_the_owners_wording():
+    """owner 2026-12-19 20:25 IST dictated this line; the wheel card draws the same text"""
+    assert T.people().facts[2] == "జాగ్రత్త అంటే దూరం చేసుకోవడం కాదు, అర్థం చేసుకుని తెలివిగా మసులుకోవడం"
+    assert T.people().facts[1] == "పెళ్లి పొంతనలో దీన్ని షడష్టకం అంటారు"
+    assert "తెలివిగా మసులుకోవడం" in T.build_seo(T.people()).description

@@ -16,6 +16,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
+from mahanavi.content import rashi_topics as RT
 from mahanavi.content.rashi_weekly import RASHIS
 from mahanavi.images.opinion_line import lines_for
 from mahanavi.video import planet_bg as pb
@@ -85,14 +86,14 @@ def static_layer() -> Image.Image:
     d.text((60, 234), "రాశుల పొంతన", font=f, fill=INK)                  # owner 2026-12-19 20:16 IST: these lines belong above the wheel, the planet key goes
     fn = tf(34, "Bold")
     d.text((CW - 60 - d.textlength("జన్మ రాశి ప్రకారం", font=fn), 238), "జన్మ రాశి ప్రకారం", font=fn, fill=(84, 42, 0))
-    fb = tf(36, "Bold")
-    d.text((84, 288), "•  ", font=fb, fill=INK)
+    fb = tf(32, "Bold")                                                   # the third line is long (owner's own wording), so all three share size 32
+    d.text((84, 290), "•  ", font=fb, fill=INK)
     x = 84 + d.textlength("•  ", font=fb)
     for txt, col in (("6వ రాశి వారితో వాదనలు", RED), (",  ", INK), ("8వ రాశి వారితో అపార్థాలు", BLUE)):
-        d.text((x, 288), txt, font=fb, fill=col)
+        d.text((x, 290), txt, font=fb, fill=col)
         x += d.textlength(txt, font=fb)
-    for k, line in enumerate(("పెళ్లి పొంతనలో దీన్ని షడష్టకం అంటారు", "జాగ్రత్త అంటే దూరం కాదు, అర్థం చేసుకుని మెలగడం")):
-        d.text((84, 288 + (k + 1) * 46), "•  " + line, font=base._fit(d, "•  " + line, 36, "Bold", CW - 130), fill=INK)      # noqa: SLF001
+    for k, line in enumerate(RT.people().facts[1:]):                      # the same two lines as the table card
+        d.text((84, 290 + (k + 1) * 46), "•  " + line, font=base._fit(d, "•  " + line, 32, "Bold", CW - 120), fill=INK)      # noqa: SLF001
     for i in range(12):
         fl = tf(42, "Black")
         w = d.textlength(name(i), font=fl)
