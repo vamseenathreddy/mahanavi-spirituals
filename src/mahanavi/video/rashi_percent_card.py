@@ -61,6 +61,7 @@ T_MONTHS, T_FOOT = BEATS[4], BEATS[5]
 WAVES = (BEATS[4], BEATS[12])        # a shine wave runs over the bars (3.878 and 8.203 s)
 WAVE_LAG, WAVE_LEN = 0.14, 0.95
 THUMB_T = 6.0
+STATIC = True        # owner 2026-12-19 23:29: one still card (bars full, exact values), the video is that card held for the whole clip
 
 ZETA = 0.70                          # the bar: a spring with this damping (overshoot about 4.6 %); the first crossing of 1 is always at x = 1
 X_END = 2.8
@@ -483,6 +484,8 @@ class PercentScene:
             n = math.hypot(dx, dy)
             spr, ax, ay = comet_sprite(L * sc, rr * sc, dx / n, dy / n)
             self.comets.append((x * sc, y * sc, dx / n * spd * sc, dy / n * spd * sc, spr, ax, ay))
+        if STATIC:
+            self.comets, self.twinkle = [], []
 
     # ----- timing helpers (public so the tests can see them)
     def start(self, i: int) -> float:
@@ -635,8 +638,9 @@ def render(rashi: int, out: Path, music: Path | None = None) -> Path:
            "-i", str(wav), "-map", "0:v", "-map", "1:a", "-t", f"{sc.seconds:.4f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    still = sc.frame_arr(THUMB_T, still=True).tobytes() if STATIC else None
     for n in range(int(round(sc.seconds * FPS))):
-        p.stdin.write(sc.frame_arr(n / FPS).tobytes())
+        p.stdin.write(still if STATIC else sc.frame_arr(n / FPS).tobytes())
     p.stdin.close()
     ok = p.wait() == 0
     wav.unlink(missing_ok=True)

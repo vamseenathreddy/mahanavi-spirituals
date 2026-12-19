@@ -287,7 +287,11 @@ def test_the_strongest_area_gets_the_biggest_landing():
 
 
 def test_space_background_is_dark_with_galaxies_and_comets_that_move_slowly():
-    s = card.PercentScene(0)
+    card.STATIC = False
+    try:
+        s = card.PercentScene(0)
+    finally:
+        card.STATIC = True
     assert s.static[:, :, :].mean() < 60                                              # black space, text stays readable
     assert len(card.COMETS) >= 3 and all(c[2] <= 80 for c in card.COMETS)            # slow motion: at most 80 card units a second
     f1, f2 = s.frame_arr(5.0), s.frame_arr(5.2)
@@ -295,3 +299,12 @@ def test_space_background_is_dark_with_galaxies_and_comets_that_move_slowly():
     a, b = s.comets[0], s.comets[0]
     assert abs(a[2] * 0.2) < 15 and a[4].max() > 0.9                                   # a bright head and a long tail: moves under 15 px in 0.2 s
     assert s.comets[0][4].shape[1] > 250 * s.sc                                       # the tail is long
+
+
+def test_static_card_has_no_comets_and_the_thumbnail_equals_the_video_frame():
+    assert card.STATIC is True
+    s = card.PercentScene(7)
+    assert s.comets == [] and s.twinkle == []
+    a = s.frame_arr(card.THUMB_T, still=True)
+    assert np.array_equal(a, s.frame_arr(card.THUMB_T, still=True))
+    assert "96%" in "".join(r["pct"] and f"{r['pct']}%" for r in s.d["rows"])
