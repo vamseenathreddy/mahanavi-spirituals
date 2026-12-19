@@ -45,7 +45,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/Sodium-ion_battery",
-    "wait": 10
+    "wait": 10,
+    "scroll": 420
    },
    "chapter": "Sodium in cars"
   },
@@ -59,7 +60,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
-    "wait": 10
+    "wait": 10,
+    "scroll": 420
    },
    "chapter": "How it works"
   },
@@ -73,7 +75,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/Sodium",
-    "wait": 10
+    "wait": 10,
+    "scroll": 420
    },
    "chapter": "Why it was hard"
   },
@@ -136,7 +139,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery",
-    "wait": 10
+    "wait": 10,
+    "scroll": 420
    },
    "chapter": "The rival: LFP"
   },
@@ -168,7 +172,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/Battery_charger",
-    "wait": 10
+    "wait": 10,
+    "scroll": 420
    },
    "chapter": "Charging and safety"
   },
@@ -218,7 +223,8 @@
    "visual": {
     "type": "shot",
     "url": "https://en.wikipedia.org/wiki/Energy_storage",
-    "wait": 10
+    "wait": 10,
+    "scroll": 420
    },
    "chapter": "Bigger picture"
   },
