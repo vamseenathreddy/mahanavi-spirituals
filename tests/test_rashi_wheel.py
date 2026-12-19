@@ -26,7 +26,7 @@ def test_names_stay_inside_the_safe_area():
         assert left >= 30 and right <= 1000, (W.name(i), left, right)
         if y > 1000:
             assert right <= 940, (W.name(i), right)                     # the Shorts buttons start on the right below this height (earlier accepted cards ran to x 1035 above it)
-        assert 380 <= y - 38 and y + 38 <= 1125                         # between the colour key and the caption block
+        assert 432 <= y - 38 and y + 38 <= 1150                         # between the three fact lines and the caption block
 
 
 def test_captions_are_clean_and_gentle():

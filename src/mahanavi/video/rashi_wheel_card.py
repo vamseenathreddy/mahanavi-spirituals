@@ -2,7 +2,7 @@
 
 The twelve rashis stand round the zodiac belt, the Sun turns in the middle and the eight other grahas of the Navagraha circle on eight orbits, the rashi belt being the ninth ring. One rashi after another is lit: a red line runs
 to the rashi 6th from it (arguments) and a blue line to the rashi 8th from it (misunderstandings), and a big caption says it in words. SAMPLE for the owner's
-review; nothing here posts. Mahanavi music only, gold theme, no stars, nothing near the Shorts buttons.
+review; nothing here posts. Mahanavi music only, gold theme, no stars, nothing near the Shorts buttons. The three fact lines of the table card stand above the wheel; the grahas are told apart by colour and Saturn's ring only (no names on the card).
 
     python -m mahanavi.video.rashi_wheel_card --out out/wheel.mp4 --thumb out/wheel.jpg
 """
@@ -27,7 +27,7 @@ from mahanavi.video.rashi_year_short import CH, CW
 
 THEME = "gold"
 DISCLAIMER = "సాధారణ అంచనాలు మాత్రమే, వ్యక్తిగత సలహా కాదు"
-CX, CY = 540.0, 752.0                    # centre of the wheel (card units, 1080 x 1920)
+CX, CY = 540.0, 792.0                    # centre of the wheel (card units, 1080 x 1920)
 R_IN, R_NODE = 292.0, 264.0              # the inner edge of every rashi name stands on R_IN, the lines end on R_NODE (between the orbits and the names)
 # Owner 2026-12-19 20:04 IST: "add 9 planets, 9 rings will convey best". The Sun stands in the middle, the eight other grahas of the Navagraha circle on eight orbits round it,
 # and the rashi belt is the ninth ring (nine rings, nine grahas). Rahu and Ketu always walk backwards and always face each other.
@@ -82,30 +82,22 @@ def static_layer() -> Image.Image:
             size -= 1
         d.text(((CW - d.textlength(line, font=tf(size, "Black"))) / 2, 58 + k * 88), line, font=tf(size, "Black"), fill=INK)
     f = tf(38, "Black")
-    items = (("6వ రాశి: వాదనలు", RED), ("8వ రాశి: అపార్థాలు", BLUE))
-    widths = [d.textlength(t, font=f) + 46 for t, _ in items]
-    x = (CW - sum(widths) - 40) / 2                      # the colour dots are drawn, the Telugu font has no dot glyph
-    for (t, col), w in zip(items, widths):
-        d.ellipse([x, 262, x + 28, 290], fill=col)
-        d.text((x + 44, 250), t, font=f, fill=INK)
-        x += w + 40
+    d.text((60, 234), "రాశుల పొంతన", font=f, fill=INK)                  # owner 2026-12-19 20:16 IST: these lines belong above the wheel, the planet key goes
+    fn = tf(34, "Bold")
+    d.text((CW - 60 - d.textlength("జన్మ రాశి ప్రకారం", font=fn), 238), "జన్మ రాశి ప్రకారం", font=fn, fill=(84, 42, 0))
+    fb = tf(36, "Bold")
+    d.text((84, 288), "•  ", font=fb, fill=INK)
+    x = 84 + d.textlength("•  ", font=fb)
+    for txt, col in (("6వ రాశి వారితో వాదనలు", RED), (",  ", INK), ("8వ రాశి వారితో అపార్థాలు", BLUE)):
+        d.text((x, 288), txt, font=fb, fill=col)
+        x += d.textlength(txt, font=fb)
+    for k, line in enumerate(("పెళ్లి పొంతనలో దీన్ని షడష్టకం అంటారు", "జాగ్రత్త అంటే దూరం కాదు, అర్థం చేసుకుని మెలగడం")):
+        d.text((84, 288 + (k + 1) * 46), "•  " + line, font=base._fit(d, "•  " + line, 36, "Bold", CW - 130), fill=INK)      # noqa: SLF001
     for i in range(12):
         fl = tf(42, "Black")
         w = d.textlength(name(i), font=fl)
         x, y = label_box(i, w, 44)
         d.text((x - w / 2, y - 29), name(i), font=fl, fill=INK)
-    key_rows = (((("సూర్యుడు", (255, 150, 40)), ("చంద్రుడు", GRAHAS[0][2]), ("బుధుడు", GRAHAS[1][2]), ("శుక్రుడు", GRAHAS[2][2]), ("కుజుడు", GRAHAS[3][2]))),
-                ((("గురుడు", GRAHAS[4][2]), ("శని", GRAHAS[5][2]), ("రాహువు", GRAHAS[6][2]), ("కేతువు", GRAHAS[7][2]))))
-    fk = tf(30, "Black")
-    for r, row in enumerate(key_rows):                                    # which dot is which graha, inner orbit first (the dots are drawn: the Telugu font has no dot glyph)
-        widths = [d.textlength(t, font=fk) + 44 for t, _ in row]
-        x = (CW - sum(widths) - 22 * (len(row) - 1)) / 2
-        for (t, col), w in zip(row, widths):
-            y = 306 + r * 42
-            d.ellipse([x - 2, y + 5, x + 26, y + 33], fill=INK + (255,))
-            d.ellipse([x + 1, y + 8, x + 23, y + 30], fill=col + (255,))
-            d.text((x + 36, y), t, font=fk, fill=INK)
-            x += w + 22
     l1, l2 = lines_for("rashi_business")
     size = 52
     while size > 30 and max(d.textlength(ln, font=tf(size, "Black")) for ln in (l1, l2)) > CW - 80:
@@ -182,7 +174,7 @@ class WheelScene:
         for i in range(12):
             c = caption(i)
             self.caps.append(np.asarray(_premul_resize(c, (round(c.width * sc), round(c.height * sc)))))
-        self.cap_y = round(1142 * sc)
+        self.cap_y = round(1166 * sc)
 
     @staticmethod
     def _blit(arr: np.ndarray, patch: np.ndarray, x: int, y: int, k: float = 1.0) -> None:
