@@ -26,7 +26,7 @@ def test_names_stay_inside_the_safe_area():
         assert left >= 30 and right <= 1000, (W.name(i), left, right)
         if y > 1000:
             assert right <= 940, (W.name(i), right)                     # the Shorts buttons start on the right below this height (earlier accepted cards ran to x 1035 above it)
-        assert 330 <= y - 38 and y + 38 <= 1100                         # above the caption block
+        assert 380 <= y - 38 and y + 38 <= 1125                         # between the colour key and the caption block
 
 
 def test_captions_are_clean_and_gentle():
@@ -44,3 +44,13 @@ def test_the_wheel_renders_and_moves():
     assert np.abs(a.astype(int) - b.astype(int)).sum() > 0
     assert W.T0 + 12 * W.STEP <= W.SECONDS and W.SECONDS <= 60           # every rashi gets its turn inside one Short
     assert sc.step_at(0.1)[0] == -1 and sc.step_at(W.SECONDS)[0] == 11
+
+
+def test_nine_grahas_on_nine_rings():
+    """the Sun in the middle, eight grahas on eight orbits, the rashi belt the ninth ring"""
+    assert len(W.GRAHAS) == 8 and len(W.RINGS) == 8 and max(W.RINGS) + 12 < W.R_NODE
+    names = [g[0] for g in W.GRAHAS]
+    assert len(set(names)) == 8 and "రాహువు" in names and "కేతువు" in names
+    rahu, ketu = W.GRAHAS[6], W.GRAHAS[7]
+    assert rahu[1] < 0 and ketu[1] == rahu[1] and abs((ketu[4] - rahu[4]) - 3.14159) < 1e-3       # always backwards, always opposite each other
+    assert all(g[1] == int(g[1]) for g in W.GRAHAS)                                              # whole turns, so the video loops cleanly

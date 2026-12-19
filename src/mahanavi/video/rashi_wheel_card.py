@@ -1,6 +1,6 @@
 """Shadashtaka Short seen as a solar system (owner 2026-12-19 19:57 IST: "on this golden theme can we show shadashtaka from the point of view of the solar system").
 
-The twelve rashis stand round the zodiac belt, the Sun turns in the middle and four small planets circle it. One rashi after another is lit: a red line runs
+The twelve rashis stand round the zodiac belt, the Sun turns in the middle and the eight other grahas of the Navagraha circle on eight orbits, the rashi belt being the ninth ring. One rashi after another is lit: a red line runs
 to the rashi 6th from it (arguments) and a blue line to the rashi 8th from it (misunderstandings), and a big caption says it in words. SAMPLE for the owner's
 review; nothing here posts. Mahanavi music only, gold theme, no stars, nothing near the Shorts buttons.
 
@@ -27,10 +27,15 @@ from mahanavi.video.rashi_year_short import CH, CW
 
 THEME = "gold"
 DISCLAIMER = "సాధారణ అంచనాలు మాత్రమే, వ్యక్తిగత సలహా కాదు"
-CX, CY = 540.0, 720.0                    # centre of the wheel (card units, 1080 x 1920)
-R_IN, R_NODE = 292.0, 262.0              # the inner edge of every rashi name stands on R_IN, the lines end on R_NODE (between the orbits and the names)
-RINGS = (100.0, 148.0, 196.0, 244.0)     # orbits of the four small planets (inner to outer)
-PLANETS = ((7, (150, 140, 132), 8), (4, (255, 244, 214), 11), (3, (46, 118, 206), 12), (2, (198, 78, 46), 10))     # (turns per video, colour, radius)
+CX, CY = 540.0, 752.0                    # centre of the wheel (card units, 1080 x 1920)
+R_IN, R_NODE = 292.0, 264.0              # the inner edge of every rashi name stands on R_IN, the lines end on R_NODE (between the orbits and the names)
+# Owner 2026-12-19 20:04 IST: "add 9 planets, 9 rings will convey best". The Sun stands in the middle, the eight other grahas of the Navagraha circle on eight orbits round it,
+# and the rashi belt is the ninth ring (nine rings, nine grahas). Rahu and Ketu always walk backwards and always face each other.
+GRAHAS = (                                # (Telugu name, turns per video (negative = backwards), colour, dot radius, phase)
+    ("చంద్రుడు", 8, (250, 250, 238), 7, 0.4), ("బుధుడు", 6, (58, 150, 72), 7, 2.1), ("శుక్రుడు", 5, (255, 226, 236), 9, 4.0), ("కుజుడు", 4, (206, 58, 38), 9, 1.0),
+    ("గురుడు", 3, (248, 214, 90), 11, 3.2), ("శని", 2, (74, 84, 140), 10, 5.4), ("రాహువు", -1, (84, 72, 84), 9, 0.9), ("కేతువు", -1, (132, 96, 70), 9, 0.9 + math.pi),
+)
+RINGS = tuple(94.0 + 22.0 * k for k in range(len(GRAHAS)))        # the eight orbits, inner to outer (the ninth ring is the rashi belt at R_NODE)
 T0, STEP, SECONDS = 0.5, 1.4, 18.0       # first rashi lit at T0, each rashi stays STEP seconds, the last one stays to the end
 INK = (40, 18, 0)
 RED, BLUE, CREAM = (172, 26, 26), (24, 74, 164), (255, 240, 196)
@@ -89,6 +94,18 @@ def static_layer() -> Image.Image:
         w = d.textlength(name(i), font=fl)
         x, y = label_box(i, w, 44)
         d.text((x - w / 2, y - 29), name(i), font=fl, fill=INK)
+    key_rows = (((("సూర్యుడు", (255, 150, 40)), ("చంద్రుడు", GRAHAS[0][2]), ("బుధుడు", GRAHAS[1][2]), ("శుక్రుడు", GRAHAS[2][2]), ("కుజుడు", GRAHAS[3][2]))),
+                ((("గురుడు", GRAHAS[4][2]), ("శని", GRAHAS[5][2]), ("రాహువు", GRAHAS[6][2]), ("కేతువు", GRAHAS[7][2]))))
+    fk = tf(30, "Black")
+    for r, row in enumerate(key_rows):                                    # which dot is which graha, inner orbit first (the dots are drawn: the Telugu font has no dot glyph)
+        widths = [d.textlength(t, font=fk) + 44 for t, _ in row]
+        x = (CW - sum(widths) - 22 * (len(row) - 1)) / 2
+        for (t, col), w in zip(row, widths):
+            y = 306 + r * 42
+            d.ellipse([x - 2, y + 5, x + 26, y + 33], fill=INK + (255,))
+            d.ellipse([x + 1, y + 8, x + 23, y + 30], fill=col + (255,))
+            d.text((x + 36, y), t, font=fk, fill=INK)
+            x += w + 22
     l1, l2 = lines_for("rashi_business")
     size = 52
     while size > 30 and max(d.textlength(ln, font=tf(size, "Black")) for ln in (l1, l2)) > CW - 80:
@@ -147,10 +164,14 @@ class WheelScene:
         out = bg.copy()
         out.alpha_composite(txt)
         base_arr = np.asarray(out.convert("RGB")).copy()
-        for r in RINGS:                                                 # the four orbits, drawn once
-            cv2.circle(base_arr, (round(CX * sc), round(CY * sc)), round(r * sc), (60, 36, 6), max(1, round(2.2 * sc)), cv2.LINE_AA)
+        for r in RINGS:                                                 # the eight orbits, drawn once
+            cv2.circle(base_arr, (round(CX * sc), round(CY * sc)), round(r * sc), (60, 36, 6), max(1, round(1.8 * sc)), cv2.LINE_AA)
+        cv2.circle(base_arr, (round(CX * sc), round(CY * sc)), round(R_NODE * sc), (40, 18, 0), max(2, round(3.4 * sc)), cv2.LINE_AA)     # the ninth ring: the rashi belt
+        for i in range(12):
+            nx, ny = node(i, R_NODE)
+            cv2.circle(base_arr, (round(nx * sc), round(ny * sc)), max(3, round(7 * sc)), (40, 18, 0), -1, cv2.LINE_AA)
         self.static = base_arr
-        self.sun = pb.Planet("sun", scale=sc, frame_wh=size, duration=self.seconds, cx=CX, cy=CY, radius=66.0, brightness=0.95, opacity=1.0, moons=False)
+        self.sun = pb.Planet("sun", scale=sc, frame_wh=size, duration=self.seconds, cx=CX, cy=CY, radius=58.0, brightness=0.95, opacity=1.0, moons=False)
         self.pills = {}
         for kind, fill, ink in (("src", INK, CREAM), ("six", RED, (255, 255, 255)), ("eight", BLUE, (255, 255, 255))):
             for i in range(12):
@@ -161,7 +182,7 @@ class WheelScene:
         for i in range(12):
             c = caption(i)
             self.caps.append(np.asarray(_premul_resize(c, (round(c.width * sc), round(c.height * sc)))))
-        self.cap_y = round(1128 * sc)
+        self.cap_y = round(1142 * sc)
 
     @staticmethod
     def _blit(arr: np.ndarray, patch: np.ndarray, x: int, y: int, k: float = 1.0) -> None:
@@ -202,11 +223,14 @@ class WheelScene:
         roi = arr[y0:y1, x0:x1].astype(np.float32)
         arr[y0:y1, x0:x1] = np.clip(roi * (1.0 - layer[..., 3:4]) + layer[..., :3] * 255.0, 0, 255).astype(np.uint8)
         w = 2 * math.pi / self.seconds
-        for n, ((turns, col, rad), ring) in enumerate(zip(PLANETS, RINGS)):       # four planets, a whole number of turns in the video
-            ang = turns * w * t + n * 1.9
-            c = P(CX + ring * math.cos(ang), CY + ring * math.sin(ang))
-            cv2.circle(arr, c, max(2, round((rad + 2.5) * sc)), (40, 18, 0), -1, cv2.LINE_AA)
+        for (_gn, turns, col, rad, ph), ring in zip(GRAHAS, RINGS):       # the eight grahas, a whole number of turns in the video
+            ang = turns * w * t + ph
+            px, py = CX + ring * math.cos(ang), CY + ring * math.sin(ang)
+            c = P(px, py)
+            cv2.circle(arr, c, max(2, round((rad + 2.4) * sc)), (40, 18, 0), -1, cv2.LINE_AA)
             cv2.circle(arr, c, max(2, round(rad * sc)), col, -1, cv2.LINE_AA)
+            if _gn == "శని":                                            # Saturn wears its ring
+                cv2.ellipse(arr, c, (round(15 * sc), round(5 * sc)), -18, 0, 360, (40, 18, 0), max(1, round(2.4 * sc)), cv2.LINE_AA)
         if i >= 0:
             self._blit(arr, self.caps[i], 0, self.cap_y, _ease(u / 0.18))
         return arr
