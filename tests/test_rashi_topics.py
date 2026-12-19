@@ -70,3 +70,22 @@ def test_people_are_the_6th_and_8th_rashi():
     assert rows["మేషం"] == ("కన్య", "వృశ్చికం") and rows["మీనం"] == ("సింహం", "తుల") and rows["సింహం"] == ("మకరం", "మీనం")
     assert all(a != b and a != k and b != k for k, (a, b) in rows.items())
     assert len(T.people().title) + len(" | Mahanavi Spirituals") <= 100
+
+
+def test_video_scene_uses_the_topic_theme_and_gold_is_readable():
+    """the video used to get the engine default (emerald) instead of the topic's colours; the render now passes the topic theme"""
+    import inspect
+
+    from mahanavi.video import rashi_business_one as one
+    from mahanavi.video import rashi_text_card as card
+
+    assert "RT.ALL[topic]().theme" in inspect.getsource(card.render)
+    g = one.THEMES["gold"]
+    assert g["mid"][0] > 200 and g["mid"][1] > 150 and g["mid"][2] < 80          # a real gold, not brown or yellow
+    lum = lambda c: 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]                # noqa: E731
+    assert lum(g["bot"]) > 5 * lum(g["body"]) and lum(g["mid"]) > 5 * lum(g["body"])      # dark brown text stays readable on the whole sky
+    t = T.people()
+    assert t.theme == "gold" and t.big and not t.foot_on_card
+    m = card.metrics(t)
+    assert m["y0"] + 12 * m["rh"] + 20 <= m["cta"]                                # the rows end above the subscribe lines
+    assert m["text"] > card.SMALL["text"] and m["name"] > card.SMALL["name"]

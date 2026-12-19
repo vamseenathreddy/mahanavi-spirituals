@@ -36,62 +36,80 @@ NAME_W = 235                                                # width of the rashi
 
 RH = 58                    # row pitch (the business card uses 52): the rows are bigger, and the advice block moves down to make room
 NAME_FONT, TEXT_FONT = 42, 34
+BIG = dict(rh=74, name=54, text=46, y0=504, facts=36, pitch=46, head=40, name_w=290, cta=1436)     # owner 2026-12-19: "increase text size as possible without touching buttons"
+SMALL = dict(rh=RH, name=NAME_FONT, text=TEXT_FONT, y0=one.Y0, facts=34, pitch=44, head=38, name_w=NAME_W, cta=1420)
 
 
-def draw_row(d, t: RT.Topic, i: int) -> None:
+def metrics(t: RT.Topic) -> dict:
+    return BIG if t.big else SMALL
+
+
+def colours(theme: str) -> tuple:
+    """(heading, sub heading, accent, body) colours: gold and white on the dark themes, deep brown on the gold one"""
+    th = one.THEMES[theme]
+    return th.get("head", GOLD), th.get("sub", SOFT), th.get("head", one.AMBER), th.get("body", WHITE)
+
+
+def draw_row(d, t: RT.Topic, i: int, theme: str = "") -> None:
+    m = metrics(t)
     label, text = t.rows[i]
-    yy = one.Y0 + i * RH
+    yy = m["y0"] + i * m["rh"]
+    dark_on_gold = "head" in one.THEMES.get(theme or t.theme, {})
+    bc = colours(theme or t.theme)[3]
     if i % 2 == 0:
-        d.rounded_rectangle([40, yy - 3, CW - 40, yy + RH - 8], radius=14, fill=(255, 255, 255, 14))
-    d.text((62, yy), label, font=base._fit(d, label, NAME_FONT, "Black", NAME_W), fill=WHITE)         # noqa: SLF001
+        d.rounded_rectangle([40, yy - 3, CW - 40, yy + m["rh"] - 8], radius=14, fill=(255, 250, 225, 70) if dark_on_gold else (255, 255, 255, 14))
+    d.text((62, yy), label, font=base._fit(d, label, m["name"], "Black", m["name_w"]), fill=bc)         # noqa: SLF001
     if t.cols:
         parts = [x.strip() for x in text.split("|")]
         for k, (x, part) in enumerate(zip(t.cols, parts)):
-            right = (t.cols[k + 1] - 18) if k + 1 < len(t.cols) else CW - 40
+            right = (t.cols[k + 1] - 18) if k + 1 < len(t.cols) else CW - 140            # the last column stops before the Shorts buttons
             hot = t.col_heads and part != "సాధారణం"                  # a special Saturn status is gold, the ordinary one white
-            d.text((x, yy + 4), part, font=base._fit(d, part, TEXT_FONT, "Bold", right - x), fill=SOFT if hot else WHITE)   # noqa: SLF001
+            d.text((x, yy + 4), part, font=base._fit(d, part, m["text"], "Bold", right - x), fill=SOFT if hot and not dark_on_gold else bc)   # noqa: SLF001
         return
-    d.text((t.text_x, yy + 4), text, font=base._fit(d, text, TEXT_FONT, "Bold", CW - 40 - t.text_x), fill=WHITE)   # noqa: SLF001
+    d.text((t.text_x, yy + 4), text, font=base._fit(d, text, m["text"], "Bold", CW - 40 - t.text_x), fill=bc)   # noqa: SLF001
 
 
 def text_layer(t: RT.Topic, theme: str) -> Image.Image:
+    m = metrics(t)
+    hc, sc, ac, bc = colours(theme)
     img = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
-    for k, (line, col) in enumerate(zip(t.head, (GOLD, WHITE))):
-        size = 62
+    for k, (line, col) in enumerate(zip(t.head, (hc, bc))):
+        size = 68 if t.big else 62
         while size > 40 and d.textlength(line, font=tf(size, "Black")) > CW - 70:
             size -= 1
         d.text(((CW - d.textlength(line, font=tf(size, "Black"))) / 2, 58 + k * 88), line, font=tf(size, "Black"), fill=col)
-    d.text((60, 226), t.facts_head, font=tf(38, "Black"), fill=GOLD)
+    d.text((60, 226), t.facts_head, font=tf(m["head"], "Black"), fill=hc)
     fl = tf(35, "Bold")
-    d.text((CW - 60 - d.textlength(t.facts_note, font=fl), 228), t.facts_note, font=fl, fill=SOFT)
+    d.text((CW - 60 - d.textlength(t.facts_note, font=fl), 228), t.facts_note, font=fl, fill=sc)
     for k, line in enumerate(t.facts):
-        d.text((84, 276 + k * 44), "•  " + line, font=base._fit(d, "•  " + line, 34, "Bold", CW - 130), fill=WHITE)      # noqa: SLF001
-    d.text((60, one.Y0 - 52), t.rows_head, font=tf(38, "Black"), fill=GOLD)
+        d.text((84, 280 + k * m["pitch"]), "•  " + line, font=base._fit(d, "•  " + line, m["facts"], "Bold", CW - 130), fill=bc)      # noqa: SLF001
+    d.text((60, m["y0"] - 56), t.rows_head, font=tf(m["head"], "Black"), fill=hc)
     if t.col_heads:
         for x, h in zip(t.cols, t.col_heads):
-            d.text((x, one.Y0 - 48), h, font=base._fit(d, h, 34, "Black", 380), fill=GOLD)                   # noqa: SLF001
+            d.text((x, m["y0"] - 50), h, font=base._fit(d, h, 36 if t.big else 34, "Black", 1000 - x if x > 600 else 360), fill=hc)             # noqa: SLF001
     elif t.rows_note:
         fn = tf(30, "Medium")
-        d.text((CW - 60 - d.textlength(t.rows_note, font=fn), one.Y0 - 46), t.rows_note, font=fn, fill=SOFT)
+        d.text((CW - 60 - d.textlength(t.rows_note, font=fn), m["y0"] - 46), t.rows_note, font=fn, fill=sc)
     for i in range(12):
-        draw_row(d, t, i)
-    y = one.Y0 + 12 * RH + 12
-    d.text((60, y), t.foot_head, font=tf(40, "Black"), fill=one.AMBER)
-    for line in t.foot:
-        y += 46
-        d.text((84, y), "•  " + line, font=base._fit(d, "•  " + line, 33, "Bold", CW - 130), fill=WHITE)         # noqa: SLF001
-    if t.mantra:
-        y += 46
-        m = f"మంత్రం: {t.mantra[0]}"
-        d.text((84, y), m, font=base._fit(d, m, 33, "Bold", CW - 130), fill=GOLD)                               # noqa: SLF001
+        draw_row(d, t, i, theme)
+    y = m["y0"] + 12 * m["rh"] + 12
+    if t.foot_on_card:
+        d.text((60, y), t.foot_head, font=tf(40, "Black"), fill=ac)
+        for line in t.foot:
+            y += 46
+            d.text((84, y), "•  " + line, font=base._fit(d, "•  " + line, 33, "Bold", CW - 130), fill=bc)         # noqa: SLF001
+        if t.mantra:
+            y += 46
+            mt = f"మంత్రం: {t.mantra[0]}"
+            d.text((84, y), mt, font=base._fit(d, mt, 33, "Bold", CW - 130), fill=hc)                               # noqa: SLF001
     l1, l2 = lines_for("rashi_business")
-    size = 54
+    size = 52 if t.big else 54
     while size > 30 and max(d.textlength(ln, font=tf(size, "Black")) for ln in (l1, l2)) > CW - 80:
         size -= 1
     fr = tf(size, "Black")
     for k, ln in enumerate((l1, l2)):
-        d.text(((CW - d.textlength(ln, font=fr)) / 2, 1420 + k * int(size * 1.5)), ln, font=fr, fill=WHITE)
+        d.text(((CW - d.textlength(ln, font=fr)) / 2, m["cta"] + k * int(size * 1.5)), ln, font=fr, fill=bc)
     fd = tf(26, "Medium")
     d.text(((CW - d.textlength(RT.DISCLAIMER, font=fd)) / 2, 1596), RT.DISCLAIMER, font=fd, fill=one.THEMES[theme]["note"])
     return img
@@ -118,6 +136,7 @@ class TextScene:
         self.static = np.asarray(out.convert("RGB")).copy()
         look = dict(LOOK)
         look.update(LOOK_BY_KIND.get(self.t.planet, {}))
+        look.update(self.t.look)
         self.planet = pb.Planet(self.t.planet, scale=A.SC, frame_wh=size, duration=self.seconds, **look)
         x0, y0, _x1, _y1 = self.planet.box
         a0 = self.planet.render(0.0)[..., 3]
@@ -168,6 +187,7 @@ def scene_class(topic: str) -> type:
 
 
 def render(topic: str, out: Path, **kw) -> Path:
+    kw.setdefault("theme", RT.ALL[topic]().theme)          # the scene gets the topic's own colours (the engine default is emerald)
     return A.render(0, out, cls=scene_class(topic), **kw)
 
 

@@ -51,6 +51,9 @@ class Topic:
     text_x: int = 300               # where the Telugu line of a row starts (the ranking card has a wider rashi column)
     cols: list[int] = field(default_factory=list)          # when set, a row's text is split at "|" and each part starts at the matching x
     col_heads: list[str] = field(default_factory=list)     # headings above those columns (replace the right-hand note of the rows heading)
+    big: bool = False               # bigger rows and facts, for a card with little to say per row; the advice block then stays in the description only
+    foot_on_card: bool = True
+    look: dict = field(default_factory=dict)               # overrides of the planet's place and size on the card (card units)
     row_notes: list[str] = field(default_factory=list)     # when set, the description names each column part with these words, e.g. "కన్య (వాదనలు)"
     faq: list[str] = field(default_factory=list)           # question and answer lines for the description
     en_points: str = ""             # extra English sentences for the description
@@ -236,10 +239,10 @@ def people() -> Topic:
     """for each rashi the 6th and the 8th rashi from it (shadashtaka): the pairs the old matching rules call the hardest for friendship, family and work"""
     rows = [(RASHIS[r][0], f"{RASHIS[(r + 5) % 12][0]}|{RASHIS[(r + 7) % 12][0]}") for r in range(12)]
     return Topic(
-        key="people", theme="emerald", planet="moon", head=("ఏ రాశి వారు ఏ రాశి వారితో", "జాగ్రత్తగా ఉండాలి?"),
+        key="people", theme="gold", planet="moon", head=("ఏ రాశి వారు ఏ రాశి వారితో", "జాగ్రత్తగా ఉండాలి?"),
         facts_head="రాశుల పొంతన", facts_note="జన్మ రాశి ప్రకారం",
-        facts=["మీ రాశి నుంచి 6వ, 8వ రాశి వారితో అపార్థాలు సులువుగా వస్తాయి", "పెళ్లి పొంతనలో దీన్ని షడష్టకం అంటారు", "జాగ్రత్త అంటే దూరం కాదు, అర్థం చేసుకుని మెలగడం"],
-        rows_head="మీ రాశి", rows_note="", rows=rows, cols=[300, 690], col_heads=["వాదనలు (6వ రాశి)", "అపార్థాలు (8వ రాశి)"], row_notes=["వాదనలు", "అపార్థాలు"],
+        facts=["6వ, 8వ రాశి వారితో అపార్థాలు సులువుగా వస్తాయి", "పెళ్లి పొంతనలో దీన్ని షడష్టకం అంటారు", "జాగ్రత్త అంటే దూరం కాదు, అర్థం చేసుకుని మెలగడం"],
+        rows_head="మీ రాశి", rows_note="", rows=rows, cols=[340, 700], big=True, foot_on_card=False, look=dict(cx=900.0, cy=1765.0, radius=160.0), col_heads=["వాదనలు (6వ రాశి)", "అపార్థాలు (8వ రాశి)"], row_notes=["వాదనలు", "అపార్థాలు"],
         foot_head="బంధం బాగుండాలంటే", foot=["కోపంలో ఉన్నప్పుడు మాట్లాడే ముందు ఒక్క నిమిషం ఆగండి", "చిరునవ్వుతో, మంచి మాటతో మొదలుపెట్టండి"],
         title="ఏ రాశి వారు ఏ రాశి వారితో జాగ్రత్తగా ఉండాలి? | Rashi Compatibility",
         title_en="Which Rashi Should Be Careful With Which Rashi? Compatibility for All 12 Moon Signs",

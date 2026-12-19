@@ -36,6 +36,9 @@ THEMES = {
     # bronze and deep brown (the "most powerful rashis" card, with the Sun)
     "bronze": dict(top=(44, 26, 8), mid=(84, 52, 14), bot=(20, 11, 4), glow=(206, 142, 40), glow2=(146, 94, 26), lines=(246, 206, 130),
                    neb=(196, 128, 44), tw=(255, 240, 214), outline=(150, 114, 70), note=(224, 196, 150)),
+    # owner 2026-12-19 19:41 IST: "change background theme to gold". A rich, bright gold sky; the headings turn deep brown ("head") so they read on gold
+    "gold": dict(top=(150, 100, 16), mid=(228, 172, 46), bot=(174, 118, 24), glow=(255, 224, 120), glow2=(240, 184, 60), lines=(255, 240, 180),
+                 neb=(255, 206, 90), tw=(255, 252, 236), outline=(176, 124, 40), note=(60, 30, 2), head=(40, 18, 0), sub=(84, 42, 0), body=(40, 18, 0)),
 }
 THEME = "emerald"
 
