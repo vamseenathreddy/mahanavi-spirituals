@@ -63,3 +63,10 @@ def test_guru_rows_follow_the_house_of_guru_in_karkataka():
     for r in range(12):
         good = (3 - r) % 12 + 1 in rm.GOOD["jup"]
         assert rows[r][1].startswith("శుభం:" if good else "మిశ్రమం:")
+
+
+def test_people_are_the_6th_and_8th_rashi():
+    rows = {k: tuple(x.strip() for x in v.split("|")) for k, v in T.people().rows}
+    assert rows["మేషం"] == ("కన్య", "వృశ్చికం") and rows["మీనం"] == ("సింహం", "తుల") and rows["సింహం"] == ("మకరం", "మీనం")
+    assert all(a != b and a != k and b != k for k, (a, b) in rows.items())
+    assert len(T.people().title) + len(" | Mahanavi Spirituals") <= 100

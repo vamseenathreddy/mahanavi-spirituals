@@ -51,6 +51,7 @@ class Topic:
     text_x: int = 300               # where the Telugu line of a row starts (the ranking card has a wider rashi column)
     cols: list[int] = field(default_factory=list)          # when set, a row's text is split at "|" and each part starts at the matching x
     col_heads: list[str] = field(default_factory=list)     # headings above those columns (replace the right-hand note of the rows heading)
+    row_notes: list[str] = field(default_factory=list)     # when set, the description names each column part with these words, e.g. "కన్య (వాదనలు)"
     faq: list[str] = field(default_factory=list)           # question and answer lines for the description
     en_points: str = ""             # extra English sentences for the description
     title: str = ""                 # YouTube title without the brand (the uploader adds " | Mahanavi Spirituals")
@@ -230,12 +231,37 @@ def guru() -> Topic:
         hashtags=["#Shorts", "#గురుగోచారం", "#GuruTransit2027", "#Jupiter", "#గురువు", "#TeluguAstrology", "#MahanaviSpirituals"])
 
 
-ALL = {"careful": careful, "ashtama": ashtama, "shakti": shakti, "guru": guru}
+# ---------------------------------------------------------------- 5. Who to be careful with
+def people() -> Topic:
+    """for each rashi the 6th and the 8th rashi from it (shadashtaka): the pairs the old matching rules call the hardest for friendship, family and work"""
+    rows = [(RASHIS[r][0], f"{RASHIS[(r + 5) % 12][0]}|{RASHIS[(r + 7) % 12][0]}") for r in range(12)]
+    return Topic(
+        key="people", theme="emerald", planet="moon", head=("ఏ రాశి వారు ఏ రాశి వారితో", "జాగ్రత్తగా ఉండాలి?"),
+        facts_head="రాశుల పొంతన", facts_note="జన్మ రాశి ప్రకారం",
+        facts=["మీ రాశి నుంచి 6వ, 8వ రాశి వారితో అపార్థాలు సులువుగా వస్తాయి", "పెళ్లి పొంతనలో దీన్ని షడష్టకం అంటారు", "జాగ్రత్త అంటే దూరం కాదు, అర్థం చేసుకుని మెలగడం"],
+        rows_head="మీ రాశి", rows_note="", rows=rows, cols=[300, 690], col_heads=["వాదనలు (6వ రాశి)", "అపార్థాలు (8వ రాశి)"], row_notes=["వాదనలు", "అపార్థాలు"],
+        foot_head="బంధం బాగుండాలంటే", foot=["కోపంలో ఉన్నప్పుడు మాట్లాడే ముందు ఒక్క నిమిషం ఆగండి", "చిరునవ్వుతో, మంచి మాటతో మొదలుపెట్టండి"],
+        title="ఏ రాశి వారు ఏ రాశి వారితో జాగ్రత్తగా ఉండాలి? | Rashi Compatibility",
+        title_en="Which Rashi Should Be Careful With Which Rashi? Compatibility for All 12 Moon Signs",
+        opening="ఏ రాశి వారు ఏ రాశి వారితో జాగ్రత్తగా ఉండాలో తెలుసా? మీ రాశికి వాదనలు, అపార్థాలు వచ్చే రెండు రాశులు ఈ షార్ట్‌లో చూడండి.",
+        summary_en="WHICH RASHI SHOULD BE CAREFUL WITH WHICH. For each of the twelve Moon signs, the two rashis that are 6th and 8th from it (shadashtaka in marriage matching), where arguments and misunderstandings come more easily, with simple advice for a good relationship.",
+        words="ఏ రాశి వారు ఎవరితో జాగ్రత్తగా ఉండాలి, ఏ రాశి వారితో జాగ్రత్త, రాశుల పొంతన, రాశి పొంతన, షడష్టకం, షడష్టక దోషం, రాశి స్నేహం, మేష రాశి, వృషభ రాశి, మిథున రాశి, కర్కాటక రాశి, సింహ రాశి, కన్య రాశి, తుల రాశి, వృశ్చిక రాశి, ధనుస్సు రాశి, మకర రాశి, కుంభ రాశి, మీన రాశి, rashi compatibility telugu, zodiac compatibility telugu, rasi porutham telugu, shadashtaka, which zodiac to be careful with",
+        faq=["షడష్టకం అంటే ఏమిటి? ఒక రాశి నుంచి మరో రాశి 6వ రాశిగా, ఆ రాశి నుంచి మొదటిది 8వ రాశిగా ఉండే జంట. పెళ్లి పొంతనలో ఇది కొంచెం కష్టమైనదిగా చెబుతారు.",
+             "6వ రాశి, 8వ రాశి వారితో ఏం జరుగుతుంది? 6వ రాశి వారితో వాదనలు, 8వ రాశి వారితో అపార్థాలు సులువుగా వచ్చే అవకాశం ఉంటుంది. అంతే, వారిని దూరం పెట్టాల్సిన అవసరం లేదు.",
+             "ఈ రాశి వారితో స్నేహం కుదరదా? తప్పకుండా కుదురుతుంది. ఓపికగా, స్పష్టంగా మాట్లాడితే ఏ రాశి వారితోనైనా మంచి బంధం ఉంటుంది. ఇది చంద్ర రాశి ప్రకారం సాధారణ సూచన మాత్రమే.",
+             "మీ జన్మ రాశి ఎలా తెలుసుకోవాలి? పుట్టిన తేదీ, సమయం, ప్రదేశం ప్రకారం పుట్టిన రోజున చంద్రుడు ఉన్న రాశే మీ జన్మ రాశి."],
+        en_points="Find your Moon sign (janma rasi) and read your row: the rashi that is 6th from yours (arguments come easily) and the one that is 8th (misunderstandings come easily). This is the shadashtaka relation of marriage matching. It is a general hint, not a rule against friendship: patience and clear words work for every pair.",
+        hashtags=["#Shorts", "#రాశులపొంతన", "#ఏరాశివారు", "#RashiCompatibility", "#Zodiac", "#TeluguAstrology", "#MahanaviSpirituals"])
+
+
+ALL = {"careful": careful, "ashtama": ashtama, "shakti": shakti, "guru": guru, "people": people}
 
 
 def row_line(t: Topic, i: int) -> str:
     """one row as a sentence for the description (the column separator becomes words)"""
     label, text = t.rows[i]
+    if t.row_notes:
+        return f"{label}: " + ", ".join(f"{c.strip()} ({n})" for c, n in zip(text.split("|"), t.row_notes))
     if t.cols and t.col_heads:
         return f"{label}: " + ", ".join(f"{h} {c.strip()}" for h, c in zip(t.col_heads, text.split("|")))
     parts = [x.strip() for x in text.split("|")]
