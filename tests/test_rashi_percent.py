@@ -130,9 +130,51 @@ def test_bars_fill_in_order_and_numbers_reach_the_percentages():
     assert f0.shape == f1.shape and f0.dtype == np.uint8 and not np.array_equal(f0, f1)
 
 
-def test_saturn_cards_keep_the_ring_off_the_notes():
-    for r in (9, 10):
+def test_no_planet_at_the_bottom():
+    """owner 2026-12-19 22:26: remove the planets at the bottom"""
+    for r in (0, 9):
         s = card.PercentScene(r)
-        fr = s.frame_arr(4.0)
-        a, b = round(1596 * s.sc), round(1650 * s.sc)                                # the disclaimer line (y 1612 + its text)
-        assert np.array_equal(fr[a:b], s.static[a:b])                                # the planet and its ring never touch it
+        assert not hasattr(s, "planet") and "ruler" not in s.d
+        fr = s.frame_arr(5.0)
+        a = round(1640 * s.sc)
+        assert np.array_equal(fr[a:], s.static[a:])                                  # below the notes the card is only the background
+
+
+def test_bars_are_glass_and_stay_inside_the_tube():
+    s = card.PercentScene(0)
+    tube = round((card.BAR_X1 - card.BAR_X0 - 2 * card.FILL_IN) * s.sc)
+    assert s.max_w == tube
+    for i in range(3):
+        for k in range(0, 111):
+            w = s.bar_w(i, k / 10)
+            assert 0 <= w <= s.max_w
+        full = round(s.max_w * s.d["rows"][i]["pct"] / 100)
+        assert s.bar_w(i, 20.0) == full and s.bar_w(i, 0.0) == 0                        # ends exactly on the percentage
+    fr = s.frame_arr(6.0)
+    x = s.x0 + round(s.bar_w(0, 6.0) * 0.5)
+    y0, h = s.y0[0], s.h
+    top = fr[y0 + round(0.18 * h): y0 + round(0.34 * h), x - 20: x + 20].astype(int).mean()
+    low = fr[y0 + round(0.62 * h): y0 + round(0.78 * h), x - 20: x + 20].astype(int).mean()
+    assert top > low + 12                                                          # a gloss strip on top, deeper colour below
+
+
+def test_bar_springs_a_little_and_settles():
+    assert card.bounce(0) == 0 and abs(card.bounce(1) - 1) < 1e-9
+    peak = max(card.bounce(k / 200) for k in range(201))
+    assert 1.01 < peak < 1.06                                                      # a small overshoot, never a big one
+    assert card.settle(1) == 1 and card.settle(0) == 0 and all(card.settle(k / 50) <= 1 for k in range(51))
+
+
+def test_card_wording_has_no_shatalu_and_asks_100_percent():
+    """owner 2026-12-19 22:24: no 'శాతాలు' on the card, '100%కి ఎంత?' under the heading, the foot line big"""
+    assert rp.CARD_HEAD == "ప్రేమ, డబ్బు, ఆరోగ్యం" and rp.CARD_ASK == "100%కి ఎంత?"
+    for r in range(12):
+        d = rp.build(r)
+        text = rp.CARD_HEAD + rp.CARD_ASK + d["foot"] + "".join(x["level"] + x["te"] for x in d["rows"])
+        assert "శాతాలు" not in text and "శాతం" not in text
+    assert rp.FOOT == "ప్రయత్నమే అసలు బలం"
+    img = card.static_layer(rp.build(0))[1]                                      # the late layer holds the best months and the foot line
+    a = np.asarray(img)[..., 3]
+    rows = np.where(a[1340:1460].max(axis=1) > 0)[0]
+    assert rows.size and rows.max() - rows.min() >= 70                           # the foot line is tall (large type), not the old small line
+    assert a[1000:, 941:].max() == 0

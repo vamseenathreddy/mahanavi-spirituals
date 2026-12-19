@@ -23,8 +23,6 @@ LO, HI = 58, 96                     # the percentage range the twelve rashis are
 AREAS = ("love", "money", "health")
 AREA_TE = {"love": "ప్రేమ", "money": "డబ్బు", "health": "ఆరోగ్యం"}
 TRANSLIT = ["Mesha", "Vrushabha", "Mithuna", "Karkataka", "Simha", "Kanya", "Tula", "Vruschika", "Dhanussu", "Makara", "Kumbha", "Meena"]
-RULER = ["mars", "venus", "mercury", "moon", "sun", "mercury", "venus", "mars", "jupiter", "saturn", "saturn", "jupiter"]      # planet shown on each card
-RULER_TE = ["కుజుడు", "శుక్రుడు", "బుధుడు", "చంద్రుడు", "సూర్యుడు", "బుధుడు", "శుక్రుడు", "కుజుడు", "గురుడు", "శని", "శని", "గురుడు"]
 
 GOOD = {
     "love": {"ven": {1, 2, 3, 4, 5, 8, 9, 11, 12}, "jup": {2, 5, 7, 9, 11}, "sat": {3, 6, 11}, "mars": {3, 6, 11}, "rahu": {3, 6, 10, 11}, "merc": {2, 4, 6, 8, 10, 11}},
@@ -100,7 +98,7 @@ LEVEL = [(90, "అద్భుతం"), (80, "చాలా బాగుంది
 TIP = {"love": ["మనసు విప్పి మాట్లాడితే బంధం బలపడుతుంది", "ఓపికతో ప్రేమ నిలుస్తుంది"],
        "money": ["పొదుపు చేస్తే ఏడాది అంతా నిశ్చింత", "ఖర్చులను ప్లాన్ ప్రకారం ఉంచండి"],
        "health": ["రోజూ కొంచెం నడక, సమయానికి భోజనం", "నిద్ర, విశ్రాంతి మీ బలం"]}
-FOOT = ["మీ కృషి, ఓపికే మీ అసలు బలం", "శాతం చిన్న సూచన, ప్రయత్నమే అసలు బలం"]
+FOOT = "ప్రయత్నమే అసలు బలం"
 
 
 def level(p: int) -> str:
@@ -114,7 +112,7 @@ def build(r: int, year: int = YEAR) -> dict:
     rows = [{"area": a, "te": AREA_TE[a], "pct": p[a][r], "level": level(p[a][r]), "tip": TIP[a][(r + AREAS.index(a)) % 2]} for a in AREAS]
     bm = best_months(r, year)
     return {"rashi": r, "name": nm, "disp": disp, "en": TRANSLIT[r], "name_en": RASHIS[r][2], "year": year, "rows": rows, "months": bm,
-            "months_te": ", ".join(TE_MONTHS[m] for m in bm), "ruler": RULER[r], "ruler_te": RULER_TE[r], "foot": FOOT[r % 2]}
+            "months_te": ", ".join(TE_MONTHS[m] for m in bm), "foot": FOOT}
 
 
 # ------------------------------------------------------------------ titles and SEO
@@ -122,7 +120,8 @@ ENGAGE = "మీ రాశికి ఎంత శాతం వచ్చింద
 SUBSCRIBE = "మీ రాశి ఫలితాల కోసం ఛానల్ సబ్\u200cస్క్రైబ్ చేసి, ఆల్ నోటిఫికేషన్స్ బెల్ ఐకాన్ నొక్కండి."
 NOTE_TE = "ఈ శాతాలు గ్రహాల గోచారం ఆధారంగా చంద్ర రాశి వారికి చెప్పే సాధారణ సూచనలు మాత్రమే, వ్యక్తిగత జాతకం కాదు. పన్నెండు రాశుల మధ్య పోలికగా శాతాలు ఇచ్చాము."
 DISCLAIMER_CARD = "సాధారణ అంచనాలు మాత్రమే, వ్యక్తిగత సలహా కాదు"
-CARD_HEAD = "ప్రేమ, డబ్బు, ఆరోగ్యం శాతాలు"
+CARD_HEAD = "ప్రేమ, డబ్బు, ఆరోగ్యం"
+CARD_ASK = "100%కి ఎంత?"
 
 
 def seo_title(r: int) -> str:
