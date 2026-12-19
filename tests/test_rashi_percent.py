@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
 from datetime import date
 from zoneinfo import ZoneInfo
 
 import numpy as np
+import pytest
 import yaml
 
 from mahanavi.content import rashi_percent as rp
@@ -113,44 +116,110 @@ def test_workflow_is_dispatch_only_with_the_right_inputs():
     assert d["jobs"]["post-rashi-percent"]["timeout-minutes"] >= 90
 
 
+def _all_patches(L: dict):
+    for k, v in L.items():
+        for it in (v if isinstance(v, list) else [v]):
+            yield k, it
+
+
 def test_card_is_blue_without_stars_and_clear_of_the_buttons():
-    assert card.THEME == "blue" and card.BAR_X1 <= 940
+    assert card.THEME == "blue" and card.BAR_X1 <= 940 and card.RIGHT_ZONE_X == 940
     for r in range(12):
-        main, late = card.static_layer(rp.build(r))
-        for img in (main, late):
+        for name, (x, y, img) in _all_patches(card.layers(rp.build(r))):
             a = np.asarray(img)[..., 3]
-            assert a[1000:, 941:].max() == 0                                        # nothing in the right buttons zone below y 1000
+            ys, xs = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+            zone = (xs + x > card.RIGHT_ZONE_X) & (ys + y >= card.RIGHT_ZONE_Y)
+            assert a[zone].max(initial=0) == 0, name                                  # nothing readable in the right buttons zone below y 1000
 
 
-def test_bars_fill_in_order_and_numbers_reach_the_percentages():
-    s = card.PercentScene(7)
-    pr = [s.progress(i, 3.0) for i in range(3)]
-    assert pr[0] >= pr[1] >= pr[2] and s.progress(0, 0.0) == 0.0 and s.progress(2, 6.0) == 1.0
-    f0, f1 = s.frame_arr(0.2), s.frame_arr(5.0)
-    assert f0.shape == f1.shape and f0.dtype == np.uint8 and not np.array_equal(f0, f1)
+def test_music_only_no_sound_effects(monkeypatch):
+    """owner 2026-12-19 22:37: 'Don't add other sounds'"""
+    assert card.PercentScene.sfx == []
+    seen = {}
+
+    def fake_mix(events, music, seconds, sfx=False):
+        seen.update(events=list(events), sfx=sfx, seconds=seconds)
+        raise RuntimeError("stop here")
+
+    monkeypatch.setattr(card.A, "_mix", fake_mix)
+    with pytest.raises(RuntimeError):
+        card.render(0, __import__("pathlib").Path("/tmp/never.mp4"))
+    assert seen["events"] == [] and seen["sfx"] is False and seen["seconds"] == card.SECONDS
 
 
-def test_no_planet_at_the_bottom():
-    """owner 2026-12-19 22:26: remove the planets at the bottom"""
-    for r in (0, 9):
-        s = card.PercentScene(r)
-        assert not hasattr(s, "planet") and "ruler" not in s.d
-        fr = s.frame_arr(5.0)
-        a = round(1640 * s.sc)
-        assert np.array_equal(fr[a:], s.static[a:])                                  # below the notes the card is only the background
+def test_bars_land_on_consecutive_beats_of_the_music():
+    assert list(card.BEATS) == sorted(card.BEATS) and len(set(card.BEATS)) == len(card.BEATS)
+    assert all(d in card.BEATS for d in card.DONE) and list(card.DONE) == sorted(card.DONE)
+    i = card.BEATS.index(card.DONE[0])
+    assert list(card.DONE) == list(card.BEATS[i:i + 3])                                 # three beats in a row
+    for k in range(3):
+        assert card.START[k] == pytest.approx(card.DONE[k] - card.T_CROSS)
+        assert card.START[k] > card.LAND[k]                                              # the block is in place before its bar starts
+    assert card.LAND == tuple(sorted(card.LAND)) and card.T_MONTHS in card.BEATS and card.T_FOOT in card.BEATS
+    assert all(w in card.BEATS for w in card.WAVES) and card.WAVES == (3.878, 8.203)
+    assert card.T_MONTHS > card.DONE[-1] and card.T_FOOT > card.T_MONTHS and card.T_FOOT < card.SECONDS - 3
 
 
-def test_bars_are_glass_and_stay_inside_the_tube():
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is needed to decode the music")
+def test_beats_match_the_attacks_of_the_real_mix():
+    """BEATS were measured on the 11 s mix of the Mahanavi bed; this fails if the music file or its looping changes"""
+    from mahanavi.config import get_settings
+
+    bed = card.A._music(get_settings().alert_short_music_path, card.SECONDS).mean(axis=1)           # noqa: SLF001
+    found = card.beats_in(bed, card.A.SR)
+    near = [min(abs(f - b) for f in found) for b in card.BEATS]
+    assert all(n <= 0.045 for n in near), list(zip(card.BEATS, near))
+    for b in card.DONE:                                                                  # the three landings are exact
+        assert min(abs(f - b) for f in found) <= 0.03
+
+
+def test_spring_starts_gently_overshoots_a_little_and_settles():
+    assert card.spring(0) == 0 and card.spring(1.0) == pytest.approx(1.0, abs=1e-9)
+    assert card.spring(0.02) < 0.01                                                      # no jump at the start
+    peak = max(card.spring(k / 200) for k in range(0, 601))
+    assert 1.03 < peak < 1.07
+    assert card.spring(card.X_END) == 1.0 and card.spring(9) == 1.0 and all(abs(card.spring(2.7 + k / 100) - 1) < 0.01 for k in range(0, 10))
+    assert max(card.spring(k / 100, 0.8) for k in range(0, 300)) < 1.03 and card.spring(1.0, 0.8) == pytest.approx(1.0, abs=1e-9)
+    assert card.spring(3.5, 0.8) == 1.0 and card.spring(3.5, 0.75) == 1.0
+
+
+def test_number_pop_slams_on_the_beat_and_settles():
+    assert card.pop(-1) == 1.0 and card.pop(-0.05) == 1.0
+    assert 1.25 < card.pop(0.0) < 1.32 and card.pop(0.0) == max(card.pop(k / 1000) for k in range(-50, 600))
+    assert card.pop(0.16) < 1.0                                                          # a small undershoot
+    assert abs(card.pop(1.5) - 1.0) < 0.005
+
+
+def test_beat_pulse_peaks_on_a_beat_and_fades():
     s = card.PercentScene(0)
-    tube = round((card.BAR_X1 - card.BAR_X0 - 2 * card.FILL_IN) * s.sc)
-    assert s.max_w == tube
+    assert s.beat_pulse(card.BEATS[3]) == pytest.approx(1.0) and s.beat_pulse(card.BEATS[3] + 0.6) < 0.06
+    assert s.beat_pulse(0.2) == 0.0
+
+
+def test_numbers_follow_the_bar_exactly():
+    s = card.PercentScene(7)
+    for i in range(3):
+        pct = s.d["rows"][i]["pct"]
+        for t in np.arange(0.0, 4.0, 0.05):
+            val = round(pct * s.progress(i, t))
+            assert 0 <= val <= pct
+            assert abs(val / pct - min(1.0, s.bar_w(i, t) / (s.max_w * pct / 100))) < 0.02 or s.bar_w(i, t) == s.max_w      # the bar is the number
+        assert round(pct * s.progress(i, card.DONE[i])) == pct and round(pct * s.progress(i, card.DONE[i] - 0.1)) < pct
+        assert s.progress(i, 0.0) == 0.0 and s.progress(i, 9.0) == 1.0
+
+
+def test_bars_stay_inside_the_glass_and_end_on_the_percentage():
+    s = card.PercentScene(0)
+    assert s.max_w == round((card.BAR_X1 - card.BAR_X0 - 2 * card.FILL_IN) * s.sc)
     for i in range(3):
         for k in range(0, 111):
-            w = s.bar_w(i, k / 10)
-            assert 0 <= w <= s.max_w
-        full = round(s.max_w * s.d["rows"][i]["pct"] / 100)
-        assert s.bar_w(i, 20.0) == full and s.bar_w(i, 0.0) == 0                        # ends exactly on the percentage
-    fr = s.frame_arr(6.0)
+            assert 0 <= s.bar_w(i, k / 10) <= s.max_w
+        assert s.bar_w(i, 20.0) == round(s.max_w * s.d["rows"][i]["pct"] / 100) and s.bar_w(i, 0.0) == 0
+
+
+def test_bars_are_glossy_glass():
+    s = card.PercentScene(0)
+    fr = s.frame_arr(6.0, still=True)
     x = s.x0 + round(s.bar_w(0, 6.0) * 0.5)
     y0, h = s.y0[0], s.h
     top = fr[y0 + round(0.18 * h): y0 + round(0.34 * h), x - 20: x + 20].astype(int).mean()
@@ -158,11 +227,39 @@ def test_bars_are_glass_and_stay_inside_the_tube():
     assert top > low + 12                                                          # a gloss strip on top, deeper colour below
 
 
-def test_bar_springs_a_little_and_settles():
-    assert card.bounce(0) == 0 and abs(card.bounce(1) - 1) < 1e-9
-    peak = max(card.bounce(k / 200) for k in range(201))
-    assert 1.01 < peak < 1.06                                                      # a small overshoot, never a big one
-    assert card.settle(1) == 1 and card.settle(0) == 0 and all(card.settle(k / 50) <= 1 for k in range(51))
+def test_frames_are_reproducible():
+    s = card.PercentScene(3)
+    for t in (0.3, 1.6, 2.05, 3.4, 8.4):
+        assert np.array_equal(s.frame_arr(t), s.frame_arr(t))
+    assert not np.array_equal(s.frame_arr(2.0), s.frame_arr(2.1))
+
+
+def test_the_level_word_appears_only_after_the_bar_has_landed():
+    s = card.PercentScene(7)
+    for i in range(3):
+        x, y, p = s.level[i]
+        h, w = p.shape[:2]
+        before = np.abs(s.frame_arr(card.DONE[i] - 0.2).astype(int) - s.static.astype(int))[y:y + h, x:x + w].max()
+        after = np.abs(s.frame_arr(card.DONE[i] + 0.6).astype(int) - s.static.astype(int))[y:y + h, x:x + w].max()
+        assert before < 110 < 150 < after, (i, before, after)
+
+
+def test_blocks_slide_in_on_the_beat_and_the_first_frame_already_has_the_heading():
+    s = card.PercentScene(0)
+    f0 = s.frame_arr(0.0)
+    assert np.abs(f0.astype(int) - s.static.astype(int))[round(300 * s.sc):round(1250 * s.sc)].max() < 90          # no block yet, only drifting lights
+    x, y, p = s.label[0]
+    late = np.abs(s.frame_arr(card.LAND[0] + 0.3).astype(int) - s.static.astype(int))[y:y + p.shape[0], x:x + p.shape[1]].max()
+    assert late > 150                                                                # the label is there once it has landed
+
+
+def test_no_planet_at_the_bottom():
+    """owner 2026-12-19 22:26: remove the planets at the bottom"""
+    for r in (0, 9):
+        s = card.PercentScene(r)
+        assert not hasattr(s, "planet") and "ruler" not in s.d
+        a = round(1640 * s.sc)
+        assert np.abs(s.frame_arr(5.0).astype(int)[a:] - s.static.astype(int)[a:]).mean() < 3.0          # below the notes: only the soft drifting lights
 
 
 def test_card_wording_has_no_shatalu_and_asks_100_percent():
@@ -173,8 +270,14 @@ def test_card_wording_has_no_shatalu_and_asks_100_percent():
         text = rp.CARD_HEAD + rp.CARD_ASK + d["foot"] + "".join(x["level"] + x["te"] for x in d["rows"])
         assert "శాతాలు" not in text and "శాతం" not in text
     assert rp.FOOT == "ప్రయత్నమే అసలు బలం"
-    img = card.static_layer(rp.build(0))[1]                                      # the late layer holds the best months and the foot line
-    a = np.asarray(img)[..., 3]
-    rows = np.where(a[1340:1460].max(axis=1) > 0)[0]
-    assert rows.size and rows.max() - rows.min() >= 70                           # the foot line is tall (large type), not the old small line
-    assert a[1000:, 941:].max() == 0
+    a = np.asarray(card.layers(rp.build(0))["foot"][2])[..., 3]
+    rows = np.where(a.max(axis=1) > 0)[0]
+    assert rows.size and rows.max() - rows.min() >= 70                               # the foot line is tall (large type), not the old small line
+
+
+def test_the_strongest_area_gets_the_biggest_landing():
+    for r in range(12):
+        s = card.PercentScene(r)
+        pcts = [x["pct"] for x in s.d["rows"]]
+        assert pcts[s.best] == max(pcts) and s.best == pcts.index(max(pcts))
+        s.frame_arr(card.DONE[s.best] + 0.05)                                          # renders without trouble at the biggest moment
