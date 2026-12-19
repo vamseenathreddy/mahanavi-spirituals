@@ -96,3 +96,13 @@ def test_people_third_line_is_the_owners_wording():
     assert T.people().facts[2] == "జాగ్రత్త అంటే దూరం చేసుకోవడం కాదు, అర్థం చేసుకుని తెలివిగా మసులుకోవడం"
     assert T.people().facts[1] == "పెళ్లి పొంతనలో దీన్ని షడష్టకం అంటారు"
     assert "తెలివిగా మసులుకోవడం" in T.build_seo(T.people()).description
+
+
+def test_people_title_is_the_owners_wording_and_in_the_description():
+    """owner 2026-12-19 20:34 IST: 'Jeevitham lo meeru ఏ రాశి వారితో జాగ్రత్తగా ఉండాలి?' as the title, and the words in the description"""
+    t = T.people()
+    assert t.title == "జీవితంలో మీరు ఏ రాశి వారితో జాగ్రత్తగా ఉండాలి? | Rashi Compatibility"
+    assert " ".join(t.head).replace("  ", " ").startswith("జీవితంలో మీరు ఏ రాశి వారితో")
+    cap = T.build_seo(t).full_caption()
+    assert cap.count("జీవితంలో మీరు ఏ రాశి వారితో జాగ్రత్తగా ఉండాలి?") >= 2        # the opening line and the first question
+    assert len(t.title) + len(" | Mahanavi Spirituals") <= 100

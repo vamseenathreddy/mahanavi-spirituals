@@ -77,7 +77,7 @@ def static_layer() -> Image.Image:
     """title, legend, the twelve rashi names, the subscribe lines and the note, in card units"""
     img = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
-    for k, line in enumerate(("ఏ రాశి వారు ఏ రాశి వారితో", "జాగ్రత్తగా ఉండాలి?")):
+    for k, line in enumerate(RT.people().head):                       # the same heading as the table card and the title
         size = 68
         while size > 40 and d.textlength(line, font=tf(size, "Black")) > CW - 70:
             size -= 1
