@@ -8,6 +8,7 @@ Shashthi / Chaturthi, evening for Pradosham / Sankashti / Masa Shivaratri). Buil
 """
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 import re
 from dataclasses import dataclass
@@ -390,8 +391,9 @@ def _list_post(year: int, month: int, kinds: tuple[str, ...], category: str, hea
     tags = [en.lower(), f"{en.lower()} {year}", f"{mname} {year}", f"{dt.date(year, month, 1).strftime('%B').lower()} {year} festivals",
             "telugu calendar 2026", "ekadashi dates", "pradosham dates", "sankashti dates", "karthika masam"]
     hashtags = ["#Shorts", "#TeluguCalendar", f"#{en.split()[0]}", "#Panchangam", "#Telugu"]
-    return _common(f"cal_{category}_{year}-{month:02d}", cover, slides, title, title_en, desc_te, desc_en, tags, hashtags,
+    spec = _common(f"cal_{category}_{year}-{month:02d}", cover, slides, title, title_en, desc_te, desc_en, tags, hashtags,
                    f"{mname} {year}", category, dt.date(year, month, 1))
+    return dataclasses.replace(spec, bigger_list=len(lines) <= 10)
 
 
 # The whole month on one card: festivals and the main vratas (owner request 2026-10-23). Curated per month because

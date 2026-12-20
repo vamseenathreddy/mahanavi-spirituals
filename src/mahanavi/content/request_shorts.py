@@ -59,6 +59,7 @@ class RequestShort:
     footer_en: str = _CHANNEL_FOOTER_EN
     bg_image: str = ""                    # file under assets/images/ used as the (dimmed) background; "" = plain gradient
     uniform_text: bool = False            # "points" card: every line the same big size (first line gold), no small header
+    bigger_list: bool = False             # calendar date list with few lines: use the free height for bigger text (owner 2026-12-20)
     mantra_kind: str = "beej"             # daily mantra Shorts: beej | moola | gayatri | shloka (picks the playlist)
 
     @property
