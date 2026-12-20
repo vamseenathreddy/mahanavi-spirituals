@@ -142,7 +142,7 @@ SUBSCRIBE = UI["te"]["subscribe"]
 TAGLINE = UI["te"]["tagline"]
 # Phone safe area, same as the other Shorts (RequestCardRenderer: SAFE_L/R 150..930 and SAFE_TOP/BOTTOM 230..1385 on 1080x1920):
 # on 720x1280 that is x 100..620 and y 153..923. The Shorts buttons sit on the right edge and the title bar at the bottom.
-TOP_Y, BOTTOM_LIMIT, TEXT_W = 110, 1010, 610
+TOP_Y, BOTTOM_LIMIT, TEXT_W = 100, 1040, 540      # 530 wide, centred: x 95..625, clear of the Shorts buttons on the right (owner 2026-12-20: text near them was cut)
 MAIN_BOOST = 1.5        # main lines (name, meaning, story) end up about 30% bigger than before; small print is kept small
 
 
@@ -162,13 +162,13 @@ def _layout(n: int, k: float) -> tuple[list[tuple[float, np.ndarray]], int]:
     ui = UI[_LANG]
     B = k * MAIN_BOOST
     f_head = _tfont(int(32 * k))
-    f_tag = _tfont(int(25 * k))
-    f_name = _tfont(int(58 * B))
+    f_tag = _tfont(int(29 * k))
+    f_name = _tfont(int(50 * B))
     f_te = _tfont(int(34 * B))
     f_en = ImageFont.truetype(str(HIND_R), int(30 * B), layout_engine=ImageFont.Layout.RAQM)
     f_cnt = ImageFont.truetype(str(HIND), int(30 * k), layout_engine=ImageFont.Layout.RAQM)
     f_tr = ImageFont.truetype(str(HIND), int(38 * B), layout_engine=ImageFont.Layout.RAQM)
-    f_small = _tfont(int(21 * k))
+    f_small = _tfont(int(max(27 * k, 25)))
     probe = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     maxw = TEXT_W
 
@@ -180,7 +180,7 @@ def _layout(n: int, k: float) -> tuple[list[tuple[float, np.ndarray]], int]:
                 x = (W - probe.textlength(ln, font=font)) / 2
                 d.text((x, y), ln, font=font, fill=col, stroke_width=5, stroke_fill=INK)
                 bb = font.getbbox(ln)
-                y += int((bb[3] - bb[1]) * 1.42) + 4
+                y += int((bb[3] - bb[1]) * 1.22) + 3
             y += gap
         return np.asarray(img), y
 
@@ -289,6 +289,10 @@ def render(n: int, out: Path, music: Path | None = None, layers: list | None = N
             tm = np.maximum(tm, lay[..., 3].astype(np.float32) / 255.0)
         tm = cv2.GaussianBlur(cv2.dilate(tm, np.ones((9, 9), np.uint8)), (0, 0), 14)
         avoid = np.clip(tm * 2.2, 0, 0.88)[..., None]
+    tmask = np.zeros((H, W), np.float32)
+    for _, lay in layers:
+        tmask = np.maximum(tmask, lay[..., 3].astype(np.float32) / 255.0)
+    shade = (1 - 0.5 * np.clip(cv2.GaussianBlur(cv2.dilate(tmask, np.ones((15, 15), np.uint8)), (0, 0), 16) * 1.6, 0, 1))[..., None]      # a soft dark pad behind every line, so small print reads on the busy picture
     music = music or get_settings().alert_short_music_path
     total = int(seconds * FPS)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -311,7 +315,7 @@ def render(n: int, out: Path, music: Path | None = None, layers: list | None = N
             base = cv2.addWeighted(a, 1 - w, b, w, 0)
         else:
             base = a
-        frame = (base.astype(np.float32) * 0.52 * vig)
+        frame = (base.astype(np.float32) * 0.52 * vig * shade)
         # chakra, turning at a constant size in the middle behind the text
         # the wheel turns steadily at one size (owner: it must rotate, but never pulse in and out like breathing)
         R = cv2.getRotationMatrix2D((cs / 2, cs / 2), -t * 12.0, 1.0)
@@ -319,7 +323,7 @@ def render(n: int, out: Path, music: Path | None = None, layers: list | None = N
         ox, oy = (W - cs) // 2, int(H * 0.47) - cs // 2
         x0, y0, x1, y1 = max(ox, 0), max(oy, 0), min(ox + cs, W), min(oy + cs, H)
         sub = rot[y0 - oy:y1 - oy, x0 - ox:x1 - ox].astype(np.float32)
-        al = sub[..., 3:4] / 255.0 * (0.50 * min(1.0, t / 1.5))
+        al = sub[..., 3:4] / 255.0 * (0.22 * min(1.0, t / 1.5))
         frame[y0:y1, x0:x1] = frame[y0:y1, x0:x1] * (1 - al) + sub[..., :3] * al
         if dec is not None:
             frame = dec.apply(frame, t, avoid)      # coins and baby elephants sit behind the text
