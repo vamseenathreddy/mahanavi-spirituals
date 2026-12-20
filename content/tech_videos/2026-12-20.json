@@ -1,0 +1,265 @@
+{
+ "title": "Microsoft Stores Data in Glass: How Laser Voxels Could Last 10,000 Years",
+ "headline": [
+  "Data stored in glass",
+  "for 10,000 years?",
+  "How it works"
+ ],
+ "sub": "Microsoft writes data inside glass with lasers. See how it works and what is still unproven.",
+ "accent": [
+  90,
+  200,
+  255
+ ],
+ "category": "Storage",
+ "ask": "Would you trust glass to keep your family photos for centuries? Tell us in the comments.",
+ "tags": [
+  "project silica",
+  "glass storage",
+  "microsoft research",
+  "femtosecond laser",
+  "data storage",
+  "voxel",
+  "borosilicate glass",
+  "long term archive",
+  "new technology 2026",
+  "future technology",
+  "reddy linux",
+  "how it works"
+ ],
+ "recap": [
+  "Data is written as voxels in glass with femtosecond lasers",
+  "Borosilicate glass works, the same kind as oven doors",
+  "About 2.02 TB fits on a 2 mm borosilicate plate",
+  "10,000 years is a lab aging estimate",
+  "Microsoft says research is done and no product is announced"
+ ],
+ "slides": [
+  {
+   "heading": "Data written inside glass",
+   "points": [
+    "Microsoft Research says it can store data inside a piece of glass using lasers.",
+    "Its tests suggest the data could stay readable for at least 10,000 years.",
+    "Here is how it works, and what is still unproven."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.microsoft.com/en-us/research/blog/project-silicas-advances-in-glass-storage-technology/",
+    "wait": 10
+   },
+   "chapter": "Data in glass"
+  },
+  {
+   "heading": "Why storage wears out",
+   "points": [
+    "Most storage we use today is made of magnets, electric charge or plastic films.",
+    "These media age, so important data must be copied to new devices again and again.",
+    "Glass is a very different idea: change the material itself and leave it alone."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Data_storage",
+    "wait": 10,
+    "scroll": 300
+   },
+   "chapter": "The problem"
+  },
+  {
+   "heading": "The tool: a femtosecond laser",
+   "points": [
+    "Microsoft says the data is written with femtosecond lasers.",
+    "A femtosecond is one millionth of a billionth of a second.",
+    "These ultra short pulses can mark glass without melting the area around the mark."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Femtosecond",
+    "wait": 10,
+    "scroll": 200
+   },
+   "chapter": "How it is written"
+  },
+  {
+   "heading": "What a voxel is",
+   "points": [
+    "TechRadar says the data forms tiny 3D structures called voxels inside the glass.",
+    "A voxel is a 3D pixel, a small spot placed at a chosen depth in the plate.",
+    "Stacking many layers of voxels is how one thin plate holds so much."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Voxel",
+    "wait": 10,
+    "scroll": 200
+   }
+  },
+  {
+   "heading": "Two kinds of voxels",
+   "points": [
+    "Microsoft describes birefringent voxels, which change how polarized light passes through.",
+    "It also describes phase voxels, which change the phase of light instead.",
+    "For phase voxels, Microsoft says a single laser pulse is enough."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Birefringence",
+    "wait": 10,
+    "scroll": 250
+   },
+   "chapter": "Two voxel types"
+  },
+  {
+   "heading": "From bits to light",
+   "points": [
+    "Reading means shining light through the glass and seeing how each voxel changes it.",
+    "The pattern of changes is then turned back into the original bits.",
+    "Microsoft says its new reader needs one camera, not three or four."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Data bits",
+     "Laser pulses",
+     "Voxels in glass",
+     "Camera reads"
+    ]
+   },
+   "chapter": "How it is read"
+  },
+  {
+   "heading": "The twist: kitchen glass works too",
+   "points": [
+    "Earlier work needed pure fused silica, which Microsoft says is hard to make and rare.",
+    "The new work also works in borosilicate glass.",
+    "Microsoft says this is the same material found in kitchen cookware and oven doors."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Borosilicate_glass",
+    "wait": 10,
+    "scroll": 250
+   },
+   "chapter": "Borosilicate twist"
+  },
+  {
+   "heading": "How much fits on one plate",
+   "points": [
+    "TechRadar reports 258 layers and about 2.02 TB on a 2 mm thick borosilicate plate.",
+    "Fused silica reached about 4.84 TB on a plate of the same thickness, per TechRadar.",
+    "So cheaper glass gives less than half the space, which is the trade off."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "Capacity per 2 mm plate",
+     "",
+     "Borosilicate  : about 2.02 TB",
+     "  (258 layers)",
+     "Fused silica  : about 4.84 TB",
+     "",
+     "Source: TechRadar, Feb 2026"
+    ]
+   }
+  },
+  {
+   "heading": "Writing is the slow part",
+   "points": [
+    "TechRadar reports 18.4 to 65.9 Mbps, depending on how many laser beams run at once.",
+    "The earlier fused silica result was 25.6 Mbps.",
+    "At the top speed, simple arithmetic puts a 2 TB plate at about three days of writing."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "Write speed (TechRadar)",
+     "",
+     "Fused silica earlier : 25.6 Mbps",
+     "Borosilicate range   : 18.4 to 65.9 Mbps",
+     "",
+     "More beams = faster writing"
+    ]
+   },
+   "chapter": "Speed"
+  },
+  {
+   "heading": "Where does 10,000 years come from",
+   "points": [
+    "Microsoft ran accelerated aging tests on written glass.",
+    "It says the results suggest the data should last at least 10,000 years.",
+    "The pages we read do not give the test conditions, so treat it as a lab estimate."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.microsoft.com/en-us/research/blog/project-silicas-advances-in-glass-storage-technology/",
+    "wait": 10,
+    "scroll": 900
+   },
+   "chapter": "The 10,000 year claim"
+  },
+  {
+   "heading": "Peer reviewed, but not a product",
+   "points": [
+    "Microsoft links the work to a paper published in Nature.",
+    "It also says the research phase is now complete.",
+    "TechRadar says there is no roadmap for selling it, so this is not something you can buy."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.nature.com/articles/s41586-025-10042-w",
+    "wait": 12
+   },
+   "chapter": "Status"
+  },
+  {
+   "heading": "Who would use it",
+   "points": [
+    "Microsoft lists demos such as the Superman film stored on quartz glass.",
+    "It also mentions music preserved under ice with the Global Music Vault.",
+    "The target is archives that must last, not your phone or laptop."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Data_center",
+    "wait": 10,
+    "scroll": 250
+   },
+   "chapter": "Use cases"
+  },
+  {
+   "heading": "The honest limits",
+   "points": [
+    "Writing is slow and the readers and lasers are lab machines.",
+    "Glass cannot be rewritten, since a voxel is a permanent change.",
+    "The long life number comes from simulated aging, not from waiting 10,000 years."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Slow writes",
+     "Write once",
+     "Lab only",
+     "Aging is estimated"
+    ]
+   },
+   "chapter": "Limits"
+  },
+  {
+   "heading": "Big picture: what to remember",
+   "points": [
+    "Data is stored as tiny laser made voxels inside glass.",
+    "Borosilicate makes the glass cheaper and easier to get.",
+    "The 10,000 year life is a strong lab estimate, and a product is not announced."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Laser voxels",
+     "Cheaper glass",
+     "Aging tests",
+     "No product yet"
+    ]
+   },
+   "chapter": "Recap"
+  }
+ ]
+}
