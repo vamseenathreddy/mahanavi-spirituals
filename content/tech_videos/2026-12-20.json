@@ -206,7 +206,8 @@
    "visual": {
     "type": "shot",
     "url": "https://www.nature.com/articles/s41586-025-10042-w",
-    "wait": 12
+    "wait": 12,
+    "click": "button[data-cc-action=\"accept\"]"
    },
    "chapter": "Status"
   },
