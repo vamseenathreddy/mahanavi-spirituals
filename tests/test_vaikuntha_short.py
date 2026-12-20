@@ -85,3 +85,16 @@ def test_uploader_keeps_an_unbranded_title_when_asked(monkeypatch):
     assert "brand: bool = True" in src and "_title = brand_title(seo.title) if brand else seo.title" in src
     assert '"title": _title,' in src
     pytest.importorskip("googleapiclient")
+
+
+def test_poster_entry_points_exist_and_the_thumbnail_and_video_render(tmp_path):
+    import shutil
+
+    from mahanavi.scripts import post_vaikuntha_short as poster
+
+    assert callable(poster.main) and callable(card.thumbnail) and callable(card.render)
+    jpg = card.thumbnail(tmp_path / "t.jpg")
+    assert jpg.exists() and jpg.stat().st_size < 2_000_000                              # YouTube's 2 MB cover limit
+    if shutil.which("ffmpeg"):
+        out = card.render(tmp_path / "v.mp4")
+        assert out.exists() and out.stat().st_size > 100_000

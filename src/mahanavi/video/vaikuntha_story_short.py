@@ -172,6 +172,13 @@ def render(out: Path, music: Path | None = None) -> Path:
     return out
 
 
+def thumbnail(out: Path, at: float = 0.0) -> Path:
+    """the cover: the first frame, which already carries all the text"""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    Scene().frame(at).save(out, quality=93, subsampling=0)
+    return out
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=None)
