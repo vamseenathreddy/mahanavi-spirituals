@@ -37,15 +37,15 @@ START_HOUR = 9
 PLAYLIST = (rp.SERIES, rp.SERIES_DESC)
 
 
-def schedule(day: date, tz: ZoneInfo, seed: str | None = None) -> dict[int, datetime]:
+def schedule(day: date, tz: ZoneInfo, seed: str | None = None, hour: int = START_HOUR) -> dict[int, datetime]:
     """{rashi index: go-live time}: 12 distinct minutes in 09:01..09:59, at least GAP minutes apart, shuffled over the rashis. Same day and seed, same plan."""
-    rng = random.Random(seed or f"percent-shorts-{day.isoformat()}")
+    rng = random.Random(seed or f"percent-shorts-{day.isoformat()}" + ("" if hour == START_HOUR else f"-{hour}"))
     slots = LAST_MIN - FIRST_MIN - GAP * 11 + 1                     # 38 start slots; adding GAP*i to the i-th sorted pick keeps the gap
     picks = sorted(rng.sample(range(slots), 12))
     minutes = [FIRST_MIN + p + GAP * i for i, p in enumerate(picks)]
     order = list(range(12))
     rng.shuffle(order)
-    return {r: datetime.combine(day, time(START_HOUR), tzinfo=tz) + timedelta(minutes=m) for r, m in zip(order, minutes)}
+    return {r: datetime.combine(day, time(hour), tzinfo=tz) + timedelta(minutes=m) for r, m in zip(order, minutes)}
 
 
 def parse_only(text: str) -> list[int]:
@@ -129,6 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--plan", action="store_true", help="print the go-live times, then stop")
     ap.add_argument("--only", default="", help="rashi numbers, 1 = Mesha .. 12 = Meena, e.g. 1,5,12 (default: all twelve)")
     ap.add_argument("--date", default=None, help="the day the Shorts go live, YYYY-MM-DD (default: today, IST)")
+    ap.add_argument("--hour", type=int, default=START_HOUR, help="the window opens at this hour, IST (default 9: 09:01 to 09:59)")
     ap.add_argument("--seed", default=None, help="another seed for the random minutes (default: from the date)")
     ap.add_argument("--now", default=None, help="act as if it were this ISO time (with offset); plan and tests only")
     ap.add_argument("--sync", action="store_true", help="only file the public Shorts in the series playlist")
@@ -146,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     now = datetime.fromisoformat(a.now).astimezone(tz) if a.now else datetime.now(tz)
     day = date.fromisoformat(a.date) if a.date else now.date()
     rashis = parse_only(a.only)
-    times = schedule(day, tz, a.seed)
+    times = schedule(day, tz, a.seed, a.hour)
     print_plan(times)
     if a.plan:
         return 0
@@ -208,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
     if done and a.public:
         from mahanavi.notifications.telegram_alert import send_telegram_alert
 
-        send_telegram_alert(f"Percentage Shorts scheduled: {len(done)} of 12 go live {day:%a %d %b} between 9:00 and 10:00 AM IST.", settings)
+        send_telegram_alert(f"Percentage Shorts scheduled: {len(done)} of 12 go live {day:%a %d %b} between {a.hour}:00 and {a.hour + 1}:00 IST.", settings)
     if stopped:
         return 2
     return 1 if failed else 0

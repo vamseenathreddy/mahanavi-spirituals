@@ -110,7 +110,7 @@ def test_parse_only():
 
 def test_workflow_is_dispatch_only_with_the_right_inputs():
     d = yaml.safe_load(open(".github/workflows/post-rashi-percent.yml", encoding="utf-8"))
-    assert set(d[True]["workflow_dispatch"]["inputs"]) == {"date", "plan", "public", "only", "sync", "check"} and "schedule" not in d[True]
+    assert set(d[True]["workflow_dispatch"]["inputs"]) == {"date", "hour", "plan", "public", "only", "sync", "check"} and "schedule" not in d[True]
     run = [s for s in d["jobs"]["post-rashi-percent"]["steps"] if s.get("name", "").startswith("Render")][0]["run"]
     assert "post_rashi_percent_short" in run and "--only" in run and d["concurrency"]["group"] == "post-rashi-percent"
     assert d["jobs"]["post-rashi-percent"]["timeout-minutes"] >= 90

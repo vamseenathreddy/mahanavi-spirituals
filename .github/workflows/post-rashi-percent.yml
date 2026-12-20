@@ -11,6 +11,10 @@ on:
         description: "The day the Shorts go live (YYYY-MM-DD, IST). Empty = today. The random minutes between 9:00 and 10:00 AM come from this date."
         required: false
         default: ""
+      hour:
+        description: "The hour (IST, 0 to 23) the one-hour go-live window opens. Empty = 9, so 9:01 to 9:59 AM."
+        required: false
+        default: ""
       plan:
         description: "Only print the go-live times. Nothing is rendered or uploaded."
         required: false
@@ -91,6 +95,7 @@ jobs:
           MAHANAVI_TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           MAHANAVI_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DAY: ${{ inputs.date }}
+          HOUR: ${{ inputs.hour }}
           PLAN: ${{ inputs.plan }}
           PUBLIC: ${{ inputs.public }}
           ONLY: ${{ inputs.only }}
@@ -104,6 +109,7 @@ jobs:
           if [ "$PLAN" = "true" ]; then ARGS="$ARGS --plan"; fi
           if [ -n "$ONLY" ]; then ARGS="$ARGS --only $ONLY"; fi
           if [ -n "$DAY" ]; then ARGS="$ARGS --date $DAY"; fi
+          if [ -n "$HOUR" ]; then ARGS="$ARGS --hour $HOUR"; fi
           python3 -m mahanavi.scripts.post_rashi_percent_short $ARGS
 
       - name: Push state to Drive
