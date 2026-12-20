@@ -123,6 +123,41 @@ def print_plan(times: dict[int, datetime]) -> None:
         print(f"  {t:%a %d %b %I:%M %p} IST  {d['name']:10s} {rp.seo_title(r)}")
 
 
+def publish_now(settings, video_ids: str, min_gap: float = 2.0, max_gap: float = 4.0, now=None) -> int:
+    """owner's call (2026-12-20 13:57 IST "Publish now only", 14:00 "In 2+ mins random intervals"): the first id goes public right now, each next one 2 to 4 minutes
+    (random) after the one before, in the order given. Their old go-live times are replaced. Only touches the ids given."""
+    from datetime import datetime, timedelta, timezone
+
+    ids = list(dict.fromkeys(i for i in re.split(r"[,\s]+", video_ids or "") if i))
+    if not ids:
+        print("::error::--publish-now needs video ids.", file=sys.stderr)
+        return 1
+    yt = YouTubeShortsUploader(settings)._build_service()  # noqa: SLF001
+    got = {v["id"]: v for v in yt.videos().list(part="status", id=",".join(ids)).execute().get("items", [])}
+    rng = random.Random(f"publish-now-{ids[0]}")
+    at = now or datetime.now(timezone.utc)
+    tz = ZoneInfo(settings.timezone)
+    bad = 0
+    for n, vid in enumerate(ids):
+        v = got.get(vid)
+        if not v:
+            print(f"::error::{vid} was not found on the channel.", file=sys.stderr)
+            bad += 1
+            continue
+        st = dict(v["status"])
+        if n == 0:
+            st.pop("publishAt", None)
+            st["privacyStatus"] = "public"
+            print(f"{vid}: public now")
+        else:
+            at = at + timedelta(minutes=rng.uniform(min_gap, max_gap))
+            st["privacyStatus"] = "private"
+            st["publishAt"] = at.replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
+            print(f"{vid}: goes public {at.astimezone(tz):%a %d %b %I:%M:%S %p} IST")
+        yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
+    return 1 if bad else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--public", action="store_true", help="schedule the Shorts to go public at their times (otherwise unlisted, not scheduled)")
@@ -132,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hour", type=int, default=START_HOUR, help="the window opens at this hour, IST (default 9: 09:01 to 09:59)")
     ap.add_argument("--seed", default=None, help="another seed for the random minutes (default: from the date)")
     ap.add_argument("--now", default=None, help="act as if it were this ISO time (with offset); plan and tests only")
+    ap.add_argument("--publish-now", metavar="VIDEO_ID", default=None, help="make these uploaded Shorts public right now (drops their go-live time)")
     ap.add_argument("--sync", action="store_true", help="only file the public Shorts in the series playlist")
     ap.add_argument("--check", metavar="VIDEO_ID", default=None, help="read-only: show how uploaded Shorts are set up on YouTube")
     a = ap.parse_args(argv)
@@ -139,6 +175,8 @@ def main(argv: list[str] | None = None) -> int:
     settings = get_settings()
     if a.check:
         return check(settings, a.check)
+    if a.publish_now:
+        return publish_now(settings, a.publish_now)
     if a.sync:
         up = YouTubeShortsUploader(settings)
         sync(up, up._build_service())  # noqa: SLF001

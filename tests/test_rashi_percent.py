@@ -110,7 +110,7 @@ def test_parse_only():
 
 def test_workflow_is_dispatch_only_with_the_right_inputs():
     d = yaml.safe_load(open(".github/workflows/post-rashi-percent.yml", encoding="utf-8"))
-    assert set(d[True]["workflow_dispatch"]["inputs"]) == {"date", "hour", "plan", "public", "only", "sync", "check"} and "schedule" not in d[True]
+    assert set(d[True]["workflow_dispatch"]["inputs"]) == {"date", "hour", "publish_now", "plan", "public", "only", "sync", "check"} and "schedule" not in d[True]
     run = [s for s in d["jobs"]["post-rashi-percent"]["steps"] if s.get("name", "").startswith("Render")][0]["run"]
     assert "post_rashi_percent_short" in run and "--only" in run and d["concurrency"]["group"] == "post-rashi-percent"
     assert d["jobs"]["post-rashi-percent"]["timeout-minutes"] >= 90
@@ -308,3 +308,32 @@ def test_static_card_has_no_comets_and_the_thumbnail_equals_the_video_frame():
     a = s.frame_arr(card.THUMB_T, still=True)
     assert np.array_equal(a, s.frame_arr(card.THUMB_T, still=True))
     assert "96%" in "".join(r["pct"] and f"{r['pct']}%" for r in s.d["rows"])
+
+
+def test_publish_now_spaces_the_rest_two_to_four_minutes_apart():
+    from datetime import datetime, timezone
+
+    calls, listed = [], {}
+
+    class Vids:
+        def list(self, part, id):
+            return type("R", (), {"execute": lambda s: {"items": [{"id": i, "status": {"privacyStatus": "private", "publishAt": "2026-12-20T11:00:00Z", "selfDeclaredMadeForKids": False}} for i in id.split(",")]}})()
+
+        def update(self, part, body):
+            calls.append(body)
+            return type("R", (), {"execute": lambda s: {}})()
+
+    yt = type("Y", (), {"videos": lambda s: Vids()})()
+    up = type("U", (), {"_build_service": lambda s: yt})
+    settings = type("S", (), {"timezone": "Asia/Kolkata"})()
+    orig = p.YouTubeShortsUploader
+    p.YouTubeShortsUploader = lambda st: up()
+    try:
+        assert p.publish_now(settings, "a,b,c,d", now=datetime(2026, 12, 20, 8, 30, tzinfo=timezone.utc)) == 0
+    finally:
+        p.YouTubeShortsUploader = orig
+    assert calls[0]["status"]["privacyStatus"] == "public" and "publishAt" not in calls[0]["status"]
+    ts = [datetime.strptime(c["status"]["publishAt"], "%Y-%m-%dT%H:%M:%SZ") for c in calls[1:]]
+    assert all(c["status"]["privacyStatus"] == "private" for c in calls[1:])
+    gaps = [(b - a).total_seconds() / 60 for a, b in zip([datetime(2026, 12, 20, 8, 30)] + ts, ts)]
+    assert all(2 <= g <= 4.01 for g in gaps)

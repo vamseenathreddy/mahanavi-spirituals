@@ -15,6 +15,10 @@ on:
         description: "The hour (IST, 0 to 23) the one-hour go-live window opens. Empty = 9, so 9:01 to 9:59 AM."
         required: false
         default: ""
+      publish_now:
+        description: "Video ids to make public right now (drops their go-live time). Nothing else runs."
+        required: false
+        default: ""
       plan:
         description: "Only print the go-live times. Nothing is rendered or uploaded."
         required: false
@@ -101,7 +105,9 @@ jobs:
           ONLY: ${{ inputs.only }}
           SYNC: ${{ inputs.sync }}
           CHECK: ${{ inputs.check }}
+          PUBLISH_NOW: ${{ inputs.publish_now }}
         run: |
+          if [ -n "$PUBLISH_NOW" ]; then python3 -m mahanavi.scripts.post_rashi_percent_short --publish-now "$PUBLISH_NOW"; exit $?; fi
           if [ -n "$CHECK" ]; then python3 -m mahanavi.scripts.post_rashi_percent_short --check "$CHECK"; exit $?; fi
           if [ "$SYNC" = "true" ]; then python3 -m mahanavi.scripts.post_rashi_percent_short --sync; exit $?; fi
           ARGS=""
