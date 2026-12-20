@@ -116,7 +116,7 @@ class YouTubeShortsUploader:
                 "snippet": {
                     "title": _title,
                     "description": _desc,
-                    "tags": brand_tags([tag.lstrip("#") for tag in seo.hashtags]),
+                    "tags": brand_tags([tag.lstrip("#") for tag in seo.hashtags] + list(getattr(seo, "extra_tags", []) or [])),
                     "categoryId": self._category_id,
                 },
                 "status": {
