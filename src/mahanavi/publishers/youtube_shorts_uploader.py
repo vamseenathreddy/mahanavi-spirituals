@@ -71,10 +71,11 @@ class YouTubeShortsUploader:
         self._category_id = category_id
 
     def upload(self, video_path: Path, seo: UploadableSeoContent, privacy_status: str = "public", *,
-               publish_at: str = "", language: str = "", localizations: dict[str, dict[str, str]] | None = None) -> UploadResult:
+               publish_at: str = "", language: str = "", localizations: dict[str, dict[str, str]] | None = None, brand: bool = True) -> UploadResult:
         """publish_at: RFC 3339 UTC time ("2026-12-18T04:10:00.000Z") for a scheduled release: the video is uploaded private and
         YouTube makes it public at that moment (privacy_status is then ignored). language: default title/description/audio
-        language ("te"). localizations: {"en": {"title": ..., "description": ...}} translated metadata, links stripped."""
+        language ("te"). localizations: {"en": {"title": ..., "description": ...}} translated metadata, links stripped.
+        brand=False: keep the title exactly as given (the channel name is not added to it)."""
         if not video_path.exists():
             return UploadResult(
                 target=PublishTarget.YOUTUBE, success=False,
@@ -98,7 +99,7 @@ class YouTubeShortsUploader:
         from mahanavi.publishers import post_ledger
         from mahanavi.content import card_text
         self._hashtags = list(seo.hashtags)
-        _title = brand_title(seo.title)
+        _title = brand_title(seo.title) if brand else seo.title
         _base = getattr(seo, "description", None)
         _desc = (f"{card_text.description(_base)}\n\n{' '.join(seo.hashtags)}" if _base else seo.full_caption())
         from mahanavi.content.links import strip_links
@@ -113,7 +114,7 @@ class YouTubeShortsUploader:
         try:
             body = {
                 "snippet": {
-                    "title": brand_title(seo.title),
+                    "title": _title,
                     "description": _desc,
                     "tags": brand_tags([tag.lstrip("#") for tag in seo.hashtags]),
                     "categoryId": self._category_id,
