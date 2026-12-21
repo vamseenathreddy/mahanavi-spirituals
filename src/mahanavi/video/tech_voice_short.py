@@ -15,8 +15,12 @@ import asyncio
 import json
 import math
 import subprocess
+import functools
+import http.server
 import os
+import socketserver
 import tempfile
+import threading
 import time
 import wave
 from pathlib import Path
@@ -280,6 +284,72 @@ def scene_list(cv: Cv, u: float, sc: dict, acc) -> None:
 SCENES = {"list": scene_list, "title": scene_title, "stack": scene_stack, "bars": scene_bars, "grid": scene_grid}
 
 
+# ---------------------------------------------------------------- 3D layer (Three.js in headless Chrome, software GL: no GPU needed)
+TOOLS = ROOT / "tools/tech3d"
+
+
+class Three:
+    """renders the 3D layer of one scene at one moment as an RGBA image of the scene region (RW x RH)"""
+
+    def __init__(self, spec: dict) -> None:
+        from playwright.sync_api import sync_playwright
+
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(TOOLS))
+        handler.log_message = lambda *a, **k: None  # type: ignore[method-assign]
+        self.srv = socketserver.TCPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.pw = sync_playwright().start()
+        kw = {"executable_path": os.environ["CHROME_BIN"]} if os.environ.get("CHROME_BIN") else {}
+        self.browser = self.pw.chromium.launch(headless=True, args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"], **kw)
+        self.page = self.browser.new_page(viewport={"width": RW, "height": RH})
+        self.page.goto(f"http://127.0.0.1:{self.srv.server_address[1]}/scene.html")
+        self.page.wait_for_function("window.initScenes!==undefined", timeout=30000)
+        self.page.evaluate("s=>window.initScenes(s)", spec)
+        self.page.wait_for_function("window.ready===true", timeout=30000)
+
+    def frame(self, i: int, u: float) -> Image.Image:
+        import io
+
+        self.page.evaluate("a=>window.setState(a[0],a[1])", [i, u])
+        return Image.open(io.BytesIO(self.page.screenshot(type="png", omit_background=True))).convert("RGBA")
+
+    def close(self) -> None:
+        self.browser.close()
+        self.pw.stop()
+        self.srv.shutdown()
+
+
+def overlay(im: Image.Image, sc: dict, u: float, acc) -> None:
+    """2D text on top of the 3D layer: scene tag, headings, legends, callouts"""
+    d = ImageDraw.Draw(im)
+
+    def mid(y, s, size, fill, a=255):
+        d.text((440, y), s, font=F(BOLD, size), fill=tuple(fill) + (a,), anchor="mm", stroke_width=3, stroke_fill=INK + (a,))
+
+    k = sc["kind"]
+    if k == "stack":
+        mid(56, sc.get("caption_tag", ""), 54, sc["color"])
+        if sc.get("highlight") is not None and u > 2.2:
+            a = int(255 * ease((u - 2.2) / 0.6))
+            d.rounded_rectangle([60, 120, RW - 60, 230], radius=28, fill=(60, 16, 30, a), outline=(235, 70, 90, a), width=4)
+            mid(175, "VM = stronger isolation", 44, WHITE, a)
+    elif k == "bars":
+        mid(56, "VM" if sc["show"] == ["vm"] else "VM vs Container", 54, WHITE)
+        if "ct" in sc["show"]:
+            d.rounded_rectangle([60, RH - 84, 96, RH - 62], radius=6, fill=(255, 140, 90, 255))
+            d.text((110, RH - 73), "Virtual machine", font=F(MED, 28), fill=SOFT + (255,), anchor="lm")
+            d.rounded_rectangle([400, RH - 84, 436, RH - 62], radius=6, fill=(70, 220, 150, 255))
+            d.text((450, RH - 73), "Container", font=F(MED, 28), fill=SOFT + (255,), anchor="lm")
+        d.text((440, RH - 30), sc.get("note", ""), font=F(MED, 26), fill=SOFT + (255,), anchor="mm")
+    elif k == "grid":
+        if u > 2.6:
+            a = int(255 * ease((u - 2.6) / 0.6))
+            d.rounded_rectangle([120, RH - 150, RW - 120, RH - 40], radius=30, fill=(14, 40, 70, a), outline=tuple(acc) + (a,), width=4)
+            mid(RH - 95, "10x more per server", 48, WHITE, a)
+    elif k == "list":
+        mid(56, sc.get("heading", ""), 54, WHITE)
+
+
 # ---------------------------------------------------------------- frame pieces
 def background() -> np.ndarray:
     y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
@@ -374,7 +444,7 @@ def audio(scenes: list[dict], total: float, out: Path, td: Path, cta_start: floa
     return out
 
 
-def build(spec_path: Path, out: Path, fake: bool = False, still: tuple[float, Path] | None = None) -> Path:
+def build(spec_path: Path, out: Path, fake: bool = False, still: tuple[float, Path] | None = None, flat: bool = False) -> Path:
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     acc = tuple(spec["accent"])
     with tempfile.TemporaryDirectory() as tds:
@@ -382,6 +452,7 @@ def build(spec_path: Path, out: Path, fake: bool = False, still: tuple[float, Pa
         scenes = plan(spec, td, fake)
         total = scenes[-1]["start"] + scenes[-1]["len"] + 0.6
         bg, head = background(), head_layer(spec, acc)
+        three = Three(spec) if flat is False else None
         caps: dict = {}
 
         def frame(t: float) -> np.ndarray:
@@ -395,12 +466,18 @@ def build(spec_path: Path, out: Path, fake: bool = False, still: tuple[float, Pa
                 return np.asarray(im.convert("RGB"))
             u = t - s["start"]
             if s["kind"] == "cta":
+                if three is not None:
+                    im.alpha_composite(three.frame(scenes.index(s), u), (RX, RY))
                 tmp = Image.new("RGBA", (CTA.BW + 40, CTA.BH + 70), (0, 0, 0, 0))
                 CTA.draw(tmp, 0, 0, u, hold=True)
                 tmp = tmp.resize((int(tmp.width * 1.8), int(tmp.height * 1.8)), Image.LANCZOS)
                 im.alpha_composite(tmp, (500 - tmp.width // 2 + 30, 700 + int(10 * math.sin(u * 2.0))))
                 d = ImageDraw.Draw(im)
                 d.text((500, 600), "One tech idea every day", font=F(BOLD, 60), fill=WHITE + (255,), anchor="mm")
+            elif three is not None:
+                lay = three.frame(scenes.index(s), u)
+                overlay(lay, s, u, acc)
+                im.alpha_composite(lay, (RX, RY))
             else:
                 cv = Cv()
                 SCENES[s["kind"]](cv, u, s, acc)
@@ -416,6 +493,8 @@ def build(spec_path: Path, out: Path, fake: bool = False, still: tuple[float, Pa
 
         if still:
             Image.fromarray(frame(still[0])).save(still[1], quality=92)
+            if three:
+                three.close()
             return still[1]
         wav = audio(scenes, total, td / "mix.wav", td, scenes[-1]["start"])
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -425,6 +504,8 @@ def build(spec_path: Path, out: Path, fake: bool = False, still: tuple[float, Pa
         for f in range(int(total * FPS)):
             p.stdin.write(frame(f / FPS).tobytes())
         p.stdin.close()
+        if three:
+            three.close()
         if p.wait() != 0:
             raise SystemExit("ffmpeg failed")
         print(f"{out}: {total:.1f} s, {len(scenes)} scenes")
@@ -436,9 +517,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("spec", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--fake", action="store_true")
+    ap.add_argument("--flat", action="store_true", help="2D drawing instead of the 3D scenes")
     ap.add_argument("--still", nargs=2, metavar=("SECONDS", "FILE"), default=None)
     a = ap.parse_args(argv)
-    build(a.spec, a.out, a.fake, (float(a.still[0]), Path(a.still[1])) if a.still else None)
+    build(a.spec, a.out, a.fake, (float(a.still[0]), Path(a.still[1])) if a.still else None, a.flat)
     return 0
 
 

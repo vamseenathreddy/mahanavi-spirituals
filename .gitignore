@@ -41,3 +41,4 @@ source_material/
 channels/trance_beats/assets/music/candidates/*.mp3
 channels/trance_beats/assets/music/candidates/index.txt
 build/
+tools/tech3d/node_modules/

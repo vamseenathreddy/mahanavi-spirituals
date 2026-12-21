@@ -23,8 +23,21 @@ def test_spec_has_no_dashes_and_known_scene_kinds() -> None:
 
 def test_fake_voice_render_of_stills(tmp_path: Path) -> None:
     for t in (3.0, 20.0, 50.0):
-        out = V.build(SPEC, tmp_path / "x.mp4", fake=True, still=(t, tmp_path / f"s{int(t)}.jpg"))
+        out = V.build(SPEC, tmp_path / "x.mp4", fake=True, still=(t, tmp_path / f"s{int(t)}.jpg"), flat=True)
         im = np.asarray(Image.open(out).convert("L"))
         assert im.shape == (1920, 1080)
         assert im[1700:, :].max() < 40                 # nothing drawn under the app area (y 1700 and below)
         assert im[1000:1700, 945:].max() < 90          # nothing readable at the right edge where the Shorts buttons sit
+
+
+def test_3d_layer_renders_when_the_browser_is_available(tmp_path: Path) -> None:
+    import os
+
+    import pytest
+
+    if not (V.TOOLS / "node_modules").exists() or not os.environ.get("CHROME_BIN"):
+        pytest.skip("three.js or a Chrome binary is not installed here")
+    out = V.build(SPEC, tmp_path / "x.mp4", fake=True, still=(20.0, tmp_path / "s.jpg"))
+    im = np.asarray(Image.open(out).convert("L"))
+    assert im[380:1400, :].std() > 15                  # the 3D scene is drawn, not an empty background
+    assert im[1700:, :].max() < 40

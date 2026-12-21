@@ -1,0 +1,6 @@
+{
+  "name": "tech3d",
+  "private": true,
+  "description": "Three.js scenes for the narrated Reddy Linux Shorts (rendered headless by src/mahanavi/video/tech_voice_short.py)",
+  "dependencies": { "three": "0.160.0" }
+}
