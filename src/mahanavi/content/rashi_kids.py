@@ -80,9 +80,9 @@ from mahanavi.content.rashi_luck import EN_MONTHS, LuckSeo  # noqa: E402
 
 TRANSLIT = rp.TRANSLIT
 YEAR = rp.YEAR
-SERIES = "20 ఏళ్ల లోపు పిల్లలకు 2027 | Kids Rashi 2027 by Rashi"
-SERIES_DESC = ("20 ఏళ్ల లోపు పిల్లలకు 2027 ఎలా ఉంటుంది? 12 రాశుల పిల్లల స్వభావం, చదువులో ఏకాగ్రత, కోపం తగ్గించే చిట్కాలు, పెద్దలను గౌరవించడం నేర్పే మార్గాలు. "
-               "Rashi-wise guide for parents of children under 20 for 2027, in Telugu.")
+SERIES = "విద్యార్థుల రాశి ఫలాలు 2027 | Students Horoscope 2027 by Rashi"
+SERIES_DESC = ("విద్యార్థుల రాశి ఫలాలు 2027: 20 ఏళ్ల లోపు పిల్లలకు 12 రాశుల వారీగా స్వభావం, చదువులో ఏకాగ్రత, కోపం తగ్గించే చిట్కాలు, పెద్దలను గౌరవించడం నేర్పే మార్గాలు. "
+               "Students and kids horoscope 2027 by rashi for parents of children under 20, in Telugu.")
 HEADLINES = tuple(f"{RASHIS[r][0]} రాశి పిల్లలకు 2027: కోపం, చదువు, గౌరవం చిట్కాలు" for r in range(12))
 RULER = (("కుజుడు", "Mars"), ("శుక్రుడు", "Venus"), ("బుధుడు", "Mercury"), ("చంద్రుడు", "Moon"), ("సూర్యుడు", "Sun"), ("బుధుడు", "Mercury"),
          ("శుక్రుడు", "Venus"), ("కుజుడు", "Mars"), ("గురుడు", "Jupiter"), ("శని", "Saturn"), ("శని", "Saturn"), ("గురుడు", "Jupiter"))
