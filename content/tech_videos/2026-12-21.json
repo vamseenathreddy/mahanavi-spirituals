@@ -44,7 +44,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://phoronix.com/news/linux-7.0-rust",
+    "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
     "wait": 10
    },
    "chapter": "Rust in Linux"
@@ -147,9 +147,8 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://phoronix.com/news/linux-7.0-rust",
-    "wait": 10,
-    "scroll": 500
+    "url": "https://thenewstack.io/rust-goes-mainstream-in-the-linux-kernel/",
+    "wait": 12
    },
    "chapter": "Linux 7.0"
   },
