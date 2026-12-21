@@ -1,0 +1,39 @@
+name: Reddy Linux | Voice Short sample (render only, nothing is uploaded)
+
+# 2026-12-21 (owner): narrated one-minute explainer Short in English for Reddy Linux, sample for approval. The voice needs the network, so it is made here.
+# Output: the mp4 as a workflow artifact. Spec files: content/tech_shorts/*.json. Module: mahanavi.video.tech_voice_short.
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Spec file"
+        required: false
+        default: "content/tech_shorts/container-vs-vm.json"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install ffmpeg and Python dependencies
+        run: |
+          bash scripts/ci/apt_install.sh ffmpeg
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Render with the real voice
+        env:
+          SPEC: ${{ inputs.spec }}
+        run: python -m mahanavi.video.tech_voice_short "$SPEC" data/generated/voice_short.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-short
+          path: data/generated/voice_short.mp4
+          retention-days: 7

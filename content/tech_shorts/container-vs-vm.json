@@ -1,0 +1,50 @@
+{
+  "title": "Containers vs Virtual Machines",
+  "kicker": "TECH IN 60 SECONDS",
+  "accent": [60, 190, 255],
+  "voice": "en-US-AndrewNeural",
+  "scenes": [
+    {"kind": "title", "say": "Containers or virtual machines? Here is the difference, in sixty seconds.",
+     "left": "Virtual machine", "right": "Container"},
+    {"kind": "stack", "say": "A virtual machine carries a full operating system for every single app.",
+     "caption_tag": "VIRTUAL MACHINE", "color": [255, 140, 90],
+     "layers": [
+       {"label": "Server hardware", "h": 84, "color": [90, 100, 130]},
+       {"label": "Hypervisor", "h": 84, "color": [120, 110, 190]},
+       {"cells": 3, "label": "Full guest OS", "sub": "App", "h": 190, "sub_h": 80, "color": [255, 140, 90]}
+     ]},
+    {"kind": "bars", "say": "That costs gigabytes of disk, a lot of memory, and up to a minute to boot.",
+     "show": ["vm"], "note": "Typical values",
+     "rows": [
+       {"label": "Disk", "vm": 1.0, "vm_text": "~10 GB", "ct": 0.05, "ct_text": "~50 MB"},
+       {"label": "Memory", "vm": 0.7, "vm_text": "~2 GB", "ct": 0.06, "ct_text": "~100 MB"},
+       {"label": "Boot time", "vm": 0.85, "vm_text": "~60 sec", "ct": 0.03, "ct_text": "~1 sec"}
+     ]},
+    {"kind": "stack", "say": "A container is different. It shares the host operating system, and packs only the app with its libraries.",
+     "caption_tag": "CONTAINER", "color": [70, 220, 150],
+     "layers": [
+       {"label": "Server hardware", "h": 84, "color": [90, 100, 130]},
+       {"label": "Host operating system", "h": 84, "color": [60, 150, 220]},
+       {"label": "Container engine", "h": 84, "color": [120, 110, 190]},
+       {"cells": 3, "label": "Libs", "sub": "App", "h": 70, "sub_h": 70, "color": [70, 220, 150]}
+     ]},
+    {"kind": "bars", "say": "So it is measured in megabytes, and it starts in about a second.",
+     "show": ["vm", "ct"], "note": "Typical values",
+     "rows": [
+       {"label": "Disk", "vm": 1.0, "vm_text": "~10 GB", "ct": 0.05, "ct_text": "~50 MB"},
+       {"label": "Memory", "vm": 0.7, "vm_text": "~2 GB", "ct": 0.06, "ct_text": "~100 MB"},
+       {"label": "Boot time", "vm": 0.85, "vm_text": "~60 sec", "ct": 0.03, "ct_text": "~1 sec"}
+     ]},
+    {"kind": "grid", "say": "On the same server, you can often run ten times more containers than virtual machines.",
+     "left": {"label": "Virtual machines", "n": 3, "color": [255, 140, 90]},
+     "right": {"label": "Containers", "n": 30, "color": [70, 220, 150]}},
+    {"kind": "stack", "say": "But there is a catch. Containers share one kernel, so a virtual machine still gives stronger isolation.",
+     "caption_tag": "THE CATCH", "color": [70, 220, 150], "highlight": 1,
+     "layers": [
+       {"label": "Server hardware", "h": 84, "color": [90, 100, 130]},
+       {"label": "ONE shared kernel", "h": 96, "color": [235, 70, 90]},
+       {"cells": 3, "label": "Libs", "sub": "App", "h": 70, "sub_h": 70, "color": [70, 220, 150]}
+     ]},
+    {"kind": "cta", "say": "Follow Reddy Linux for a new tech idea every day.", "min_len": 6.0}
+  ]
+}
