@@ -43,7 +43,7 @@ def reschedule(settings, video_id: str, when: datetime) -> int:
         svc = blogger_service(settings)
         blog = settings.blogger_blog_id
         moved = 0
-        for post in svc.posts().list(blogId=blog, status=["scheduled"], fetchBodies=True, maxResults=50).execute().get("items", []):
+        for post in svc.posts().list(blogId=blog, status=["SCHEDULED"], fetchBodies=True, maxResults=50).execute().get("items", []):
             if video_id in post.get("content", ""):
                 svc.posts().patch(blogId=blog, postId=post["id"], body={"published": stamp}).execute()
                 moved += 1
