@@ -1,0 +1,253 @@
+{
+ "title": "Rust in the Linux Kernel Is No Longer Experimental: What Changed",
+ "headline": [
+  "Linux kernel gets",
+  "a second language",
+  "Rust is here to stay"
+ ],
+ "sub": "The Linux kernel declared its Rust experiment over. See what it means and what is still unfinished.",
+ "accent": [
+  255,
+  140,
+  60
+ ],
+ "category": "Linux",
+ "ask": "Would you learn Rust for Linux work, or stay with C? Tell us in the comments.",
+ "tags": [
+  "rust linux kernel",
+  "linux 7.0",
+  "rust for linux",
+  "memory safety",
+  "linux kernel",
+  "rust language",
+  "c language",
+  "kernel drivers",
+  "miguel ojeda",
+  "new technology 2026",
+  "reddy linux",
+  "how it works"
+ ],
+ "recap": [
+  "Rust is no longer an experiment in the Linux kernel",
+  "It was first merged in Linux 6.1",
+  "Linux 7.0 made the change official in the docs",
+  "New drivers use Rust and the core stays in C",
+  "The patch says there is still a ton of work to do"
+ ],
+ "slides": [
+  {
+   "heading": "Rust is now part of Linux for good",
+   "points": [
+    "Linux kernel developers declared that the Rust experiment is over.",
+    "A kernel patch says: the experiment is done, Rust is here to stay.",
+    "Here is what that means and what is still not finished."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+    "wait": 10
+   },
+   "chapter": "Rust in Linux"
+  },
+  {
+   "heading": "Why a kernel language matters",
+   "points": [
+    "The Linux kernel runs phones, servers, routers and supercomputers.",
+    "For decades its code has been written almost entirely in C.",
+    "C gives full control but lets small mistakes become serious bugs."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Linux_kernel",
+    "wait": 10,
+    "scroll": 200
+   },
+   "chapter": "The problem"
+  },
+  {
+   "heading": "The memory bug problem",
+   "points": [
+    "Bugs like use after free happen when code touches memory it should not.",
+    "A 2019 kernel talk, cited by The New Stack, put them at about two thirds.",
+    "Attackers like these bugs because they can lead to taking over a system."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Memory_safety",
+    "wait": 10,
+    "scroll": 200
+   }
+  },
+  {
+   "heading": "What Rust does differently",
+   "points": [
+    "Rust checks how memory is used while the code is being compiled.",
+    "Many memory mistakes become compile errors instead of crashes in production.",
+    "Wikipedia says Rust for Linux aims to use this safety to reduce bugs in drivers."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Rust_for_Linux",
+    "wait": 10
+   },
+   "chapter": "Why Rust"
+  },
+  {
+   "heading": "From idea to kernel",
+   "points": [
+    "Rust support was first merged into the kernel in version 6.1.",
+    "Wikipedia notes that this first support was intentionally kept minimal for testing.",
+    "The first Rust drivers were accepted in December 2023 and shipped in kernel 6.8."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Idea",
+     "Linux 6.1",
+     "First drivers 6.8",
+     "Experiment ends"
+    ]
+   },
+   "chapter": "The timeline"
+  },
+  {
+   "heading": "The day it stopped being an experiment",
+   "points": [
+    "Maintainers discussed Rust at their 2025 summit in December.",
+    "Miguel Ojeda sent a patch dated December 12, 2025 titled: conclude the Rust experiment.",
+    "It removes the experiment note from the kernel Rust documentation."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://lkml.iu.edu/hypermail/linux/kernel/2512.1/06411.html",
+    "wait": 10
+   },
+   "chapter": "The decision"
+  },
+  {
+   "heading": "What the patch actually says",
+   "points": [
+    "The patch says the experiment is done and Rust is here to stay.",
+    "It also says there is still a ton of work to do.",
+    "Some setups, such as mixed GCC and LLVM builds, are still called quite experimental."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://lkml.iu.edu/hypermail/linux/kernel/2512.1/06411.html",
+    "wait": 10,
+    "scroll": 400
+   }
+  },
+  {
+   "heading": "Linux 7.0 made it official",
+   "points": [
+    "Phoronix reported on 9 February 2026 that Linux 7.0 officially concludes the experiment.",
+    "The change was in the documentation, since the decision came in December 2025.",
+    "Phoronix says 7.0 is only the next number because of Linus Torvalds' numbering taste."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://thenewstack.io/rust-goes-mainstream-in-the-linux-kernel/",
+    "wait": 12
+   },
+   "chapter": "Linux 7.0"
+  },
+  {
+   "heading": "Rust is already running in real code",
+   "points": [
+    "Phoronix says there are already production uses of Rust in the kernel.",
+    "It mentions some distributions shipping Rust kernel code and millions of Android devices.",
+    "So this is not only a lab test, parts of it are already out in the world."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/Rust_for_Linux",
+    "wait": 10,
+    "scroll": 600
+   },
+   "chapter": "Real uses"
+  },
+  {
+   "heading": "Where Rust code lives today",
+   "points": [
+    "Wikipedia lists the Android Binder driver, an NVMe driver and some network PHY drivers.",
+    "It also lists a kernel panic screen that shows a QR code.",
+    "Nova, a Rust driver for Nvidia GPUs, is in development."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Binder",
+     "NVMe driver",
+     "PHY drivers",
+     "Panic QR",
+     "Nova GPU"
+    ]
+   }
+  },
+  {
+   "heading": "Not a rewrite of Linux",
+   "points": [
+    "The kernel is still overwhelmingly written in C.",
+    "The New Stack says April 2025 had about 34 million lines of C and 25 thousand of Rust.",
+    "Rust is mostly for new drivers, not for replacing old code."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://docs.kernel.org/rust/index.html",
+    "wait": 10
+   },
+   "chapter": "Not a rewrite"
+  },
+  {
+   "heading": "How a kernel developer sees Rust",
+   "points": [
+    "The Rust for Linux project keeps public docs, guides and a list of work.",
+    "New drivers can be written in Rust while the core stays in C.",
+    "Rust code talks to C through special wrappers made for the kernel."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://rust-for-linux.com/",
+    "wait": 10
+   },
+   "chapter": "The project"
+  },
+  {
+   "heading": "The honest limits",
+   "points": [
+    "The patch says not everything works on every setup, architecture or toolchain.",
+    "Some maintainers worry about the effort of learning a second language.",
+    "Wikipedia says progress has been slower than hoped, even by Torvalds."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "C stays",
+     "Two languages",
+     "More to learn",
+     "Work remains"
+    ]
+   },
+   "chapter": "Limits"
+  },
+  {
+   "heading": "What to remember",
+   "points": [
+    "Rust in the Linux kernel is no longer an experiment.",
+    "It is used for new drivers while C remains the base of the kernel.",
+    "The work is not finished, but the direction is now clear."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Experiment over",
+     "Real drivers",
+     "C stays",
+     "Work goes on"
+    ]
+   },
+   "chapter": "Recap"
+  }
+ ]
+}
