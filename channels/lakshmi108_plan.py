@@ -31,6 +31,11 @@ TE_NAME_MOVE = dt.date(2026, 11, 9)
 WINDOWS_TE_NAME_2PM = (dt.time(14, 0), 50, dt.time(15, 0))
 
 
+# 2026-12-21: the Hindi names and recap on Devotional Trance Beats get 0 views (median of the channel is 0, REACH
+# COLLAPSE two weeks running), so they are paused. The Telugu series is untouched. Set to False to resume.
+HI_PAUSED = True
+
+
 def plan(kind: str, d: dt.date) -> int | None:
     """name -> the name number 1..108 for that date; recap -> number of the first name of the week; None = nothing today."""
     if kind == "name":
@@ -52,7 +57,9 @@ def gate(kind: str, now: dt.datetime, lang: str = "te") -> int:
     ws, wm, latest = (WINDOWS_HI if lang == "hi" else WINDOWS)[kind]
     if lang != "hi" and kind == "name" and d >= TE_NAME_MOVE:
         ws, wm, latest = WINDOWS_TE_NAME_2PM
-    if num is None:
+    if lang == "hi" and HI_PAUSED and os.environ.get("FORCE_POST") != "true":
+        post, msg, iso = False, f"DECISION: skip, the Hindi Lakshmi {kind} Short is paused (reach collapse, 2026-12-21)", d.isoformat()
+    elif num is None:
         post, msg, iso = False, f"DECISION: skip, no Lakshmi {kind} Short on {d} (series {SERIES_START} to {LAST_DAY})", d.isoformat()
     else:
         post, msg, iso = gate_mod.decide(f"lakshmi108_{kind}" + ("_hi" if lang == "hi" else ""), now, state_mod.load(), ws, wm, latest,
