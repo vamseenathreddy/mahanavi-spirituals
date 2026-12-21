@@ -256,7 +256,28 @@ def scene_grid(cv: Cv, u: float, sc: dict, acc) -> None:
         cv.text(RX + RW / 2, RY + 955, "10x more per server", F2(BOLD, 48), WHITE, int(255 * k))
 
 
-SCENES = {"title": scene_title, "stack": scene_stack, "bars": scene_bars, "grid": scene_grid}
+def scene_list(cv: Cv, u: float, sc: dict, acc) -> None:
+    """two columns of check-marked points, one point at a time"""
+    cv.text(RX + RW / 2, RY + 56, sc.get("heading", ""), F2(BOLD, 54), WHITE)
+    for i, key in enumerate(("left", "right")):
+        s_ = sc[key]
+        col = tuple(s_["color"])
+        y0 = RY + 150 + i * 440
+        k = ease((u - i * 2.4) / 0.5)
+        cv.box(RX + 20, y0, RW - 40, 400, PANEL, col, 4, 28, int(255 * k))
+        cv.text(RX + 60, y0 + 56, s_["label"], F2(BOLD, 46), col, int(255 * k), anchor="lm")
+        for j, pt in enumerate(s_["points"]):
+            kk = back((u - i * 2.4 - 0.4 - j * 0.45) / 0.5)
+            if kk <= 0:
+                continue
+            yy = y0 + 150 + j * 78
+            m = min(1.0, kk)
+            cv.d.ellipse([cv.q(RX + 60, yy - 22 * m), cv.q(RX + 60 + 44 * m, yy + 22 * m)], fill=col + (255,))
+            cv.text(RX + 82, yy, "+", F2(BOLD, 36), INK, int(255 * m))
+            cv.text(RX + 130, yy, pt, F2(BOLD, 40), WHITE, int(255 * m), anchor="lm")
+
+
+SCENES = {"list": scene_list, "title": scene_title, "stack": scene_stack, "bars": scene_bars, "grid": scene_grid}
 
 
 # ---------------------------------------------------------------- frame pieces
@@ -377,7 +398,7 @@ def build(spec_path: Path, out: Path, fake: bool = False, still: tuple[float, Pa
                 tmp = Image.new("RGBA", (CTA.BW + 40, CTA.BH + 70), (0, 0, 0, 0))
                 CTA.draw(tmp, 0, 0, u, hold=True)
                 tmp = tmp.resize((int(tmp.width * 1.8), int(tmp.height * 1.8)), Image.LANCZOS)
-                im.alpha_composite(tmp, (500 - tmp.width // 2, 700 + int(10 * math.sin(u * 2.0))))
+                im.alpha_composite(tmp, (500 - tmp.width // 2 + 30, 700 + int(10 * math.sin(u * 2.0))))
                 d = ImageDraw.Draw(im)
                 d.text((500, 600), "One tech idea every day", font=F(BOLD, 60), fill=WHITE + (255,), anchor="mm")
             else:

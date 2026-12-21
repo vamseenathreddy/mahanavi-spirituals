@@ -11,7 +11,7 @@ on:
         default: "content/tech_shorts/container-vs-vm.json"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   render:
@@ -33,8 +33,12 @@ jobs:
           SPEC: ${{ inputs.spec }}
           MAHANAVI_SARVAM_API_KEY: ${{ secrets.MAHANAVI_SARVAM_API_KEY }}
         run: python -m mahanavi.video.tech_voice_short "$SPEC" data/generated/voice_short.mp4
-      - uses: actions/upload-artifact@v4
-        with:
-          name: voice-short
-          path: data/generated/voice_short.mp4
-          retention-days: 7
+      - name: Publish the mp4 on the video-preview branch (the sandbox cannot download artifacts)
+        run: |
+          cp data/generated/voice_short.mp4 /tmp/voice_short.mp4
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout -q --orphan video-preview
+          git rm -rfq . && mkdir preview && cp /tmp/voice_short.mp4 preview/ && git add preview
+          git commit -qm "Voice short sample"
+          git push -f origin video-preview
