@@ -66,4 +66,4 @@ def test_workflow_is_dispatch_only_with_the_right_inputs():
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / "post-rashi-money-rank.yml").read_text(encoding="utf-8"))
     on = wf.get("on") or wf.get(True)
     assert set(on) == {"workflow_dispatch"}
-    assert set(on["workflow_dispatch"]["inputs"]) == {"at", "plan", "public", "check"}
+    assert set(on["workflow_dispatch"]["inputs"]) == {"at", "plan", "public", "reschedule", "check"}

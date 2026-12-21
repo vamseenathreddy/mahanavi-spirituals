@@ -18,6 +18,10 @@ on:
         required: false
         type: boolean
         default: false
+      reschedule:
+        description: "A video id: move that uploaded Short (and its scheduled blog post) to the time in 'at'."
+        required: false
+        default: ""
       check:
         description: "A video id: only show how that Short is set up on YouTube (read-only)."
         required: false
@@ -82,8 +86,10 @@ jobs:
           PLAN: ${{ inputs.plan }}
           PUBLIC: ${{ inputs.public }}
           CHECK: ${{ inputs.check }}
+          RESCHEDULE: ${{ inputs.reschedule }}
         run: |
           if [ -n "$CHECK" ]; then python3 -m mahanavi.scripts.post_rashi_money_rank_short --check "$CHECK"; exit $?; fi
+          if [ -n "$RESCHEDULE" ]; then python3 -m mahanavi.scripts.post_rashi_money_rank_short --reschedule "$RESCHEDULE" --at "${AT:-2026-12-23T08:00}"; exit $?; fi
           ARGS=""
           if [ "$PUBLIC" = "true" ]; then ARGS="$ARGS --public"; fi
           if [ "$PLAN" = "true" ]; then ARGS="$ARGS --plan"; fi

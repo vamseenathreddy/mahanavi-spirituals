@@ -24,12 +24,42 @@ from mahanavi.scripts.post_rashi_topics_short import STOP_REASONS, check, set_th
 DEFAULT_AT = "2026-12-22T06:34"
 
 
+def reschedule(settings, video_id: str, when: datetime) -> int:
+    """owner 2026-12-21 09:47 IST: "don't publish now, make money ranking on Wednesday morning 8 am". Moves the private Short's go-live time and, best effort, its scheduled blog post."""
+    stamp = utc_stamp(when)
+    yt = YouTubeShortsUploader(settings)._build_service()  # noqa: SLF001
+    got = yt.videos().list(part="status", id=video_id).execute().get("items", [])
+    if not got:
+        print(f"::error::{video_id} was not found on the channel.", file=sys.stderr)
+        return 1
+    st = dict(got[0]["status"])
+    st["privacyStatus"] = "private"
+    st["publishAt"] = stamp
+    yt.videos().update(part="status", body={"id": video_id, "status": st}).execute()
+    print(f"{video_id}: goes public {when:%a %d %b %I:%M %p} IST")
+    try:
+        from mahanavi.publishers.blogger_publisher import _build_service as blogger_service
+
+        svc = blogger_service(settings)
+        blog = settings.blogger_blog_id
+        moved = 0
+        for post in svc.posts().list(blogId=blog, status=["scheduled"], fetchBodies=True, maxResults=50).execute().get("items", []):
+            if video_id in post.get("content", ""):
+                svc.posts().patch(blogId=blog, postId=post["id"], body={"published": stamp}).execute()
+                moved += 1
+        print(f"Blog post moved to the same time: {moved} found.")
+    except Exception as exc:  # noqa: BLE001
+        print(f"Note: the blog post time was not changed ({type(exc).__name__}: {str(exc)[:160]}).")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--public", action="store_true", help="schedule the Short to go public at its time (otherwise unlisted, not scheduled)")
     ap.add_argument("--plan", action="store_true", help="print the go-live time, then stop")
     ap.add_argument("--at", default=DEFAULT_AT, help="go-live time, YYYY-MM-DDTHH:MM in IST (default: Tue 22 Dec 2026 06:34)")
     ap.add_argument("--now", default=None, help="act as if it were this ISO time (with offset); tests only")
+    ap.add_argument("--reschedule", metavar="VIDEO_ID", default=None, help="move the uploaded Short (and its scheduled blog post) to the go-live time given by --at")
     ap.add_argument("--check", metavar="VIDEO_ID", default=None, help="read-only: show how uploaded Shorts are set up on YouTube")
     a = ap.parse_args(argv)
 
@@ -40,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
     now = datetime.fromisoformat(a.now).astimezone(tz) if a.now else datetime.now(tz)
     when = datetime.fromisoformat(a.at).replace(tzinfo=tz)
     print(f"  {when:%a %d %b %I:%M %p} IST  {mr.HEADLINE}")
+    if a.reschedule:
+        return reschedule(settings, a.reschedule, when)
     if a.plan:
         return 0
     if a.public and when <= now + timedelta(minutes=8):
