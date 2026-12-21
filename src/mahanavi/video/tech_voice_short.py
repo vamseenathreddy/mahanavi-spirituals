@@ -15,7 +15,9 @@ import asyncio
 import json
 import math
 import subprocess
+import os
 import tempfile
+import time
 import wave
 from pathlib import Path
 
@@ -32,6 +34,7 @@ BOLD = str(ROOT / "ramana/assets/fonts/Poppins-Bold.ttf")
 MED = str(ROOT / "ramana/assets/fonts/Poppins-Medium.ttf")
 WHITE, SOFT, PANEL, INK = (255, 255, 255), (170, 184, 214), (16, 24, 44), (6, 10, 22)
 GAP, TAIL = 0.28, 0.25
+FALLBACK_VOICES = ('en-US-GuyNeural', 'en-US-AriaNeural', 'en-GB-RyanNeural', 'en-IN-PrabhatNeural')
 RATE = 24000
 _FONTS: dict = {}
 
@@ -67,13 +70,38 @@ def speak(text: str, voice: str, dst: Path, fake: bool) -> float:
         secs = max(2.0, len(text.split()) * 0.36)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"anullsrc=r={RATE}:cl=mono", "-t", f"{secs:.2f}", str(dst)], check=True)
         return secs
-    import edge_tts
-
     raw = dst.with_suffix(".mp3")
+    errors = []
+    voices = [voice] + [v for v in FALLBACK_VOICES if v != voice]
+    ok = False
+    for v in voices:                                       # the service sometimes closes the connection for one voice or one moment: retry, then try another voice
+        for attempt in range(3):
+            try:
+                import edge_tts
 
-    async def go():
-        await edge_tts.Communicate(text, voice, rate="+3%").save(str(raw))
-    asyncio.run(go())
+                async def go():
+                    await edge_tts.Communicate(text, v, rate="+3%").save(str(raw))
+                asyncio.run(go())
+                if raw.exists() and raw.stat().st_size > 2000:
+                    ok = True
+                    break
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{v}: {type(exc).__name__}")
+                time.sleep(3 * (attempt + 1))
+        if ok:
+            break
+    if not ok:
+        if os.environ.get("MAHANAVI_SARVAM_API_KEY"):
+            import base64
+
+            from sarvamai import SarvamAI
+
+            client = SarvamAI(api_subscription_key=os.environ["MAHANAVI_SARVAM_API_KEY"])
+            r = client.text_to_speech.convert(text=text, target_language_code="en-IN", model="bulbul:v3", speaker="shubh", pace=1.0, output_audio_codec="wav")
+            raw = dst.with_suffix(".sarvam.wav")
+            raw.write_bytes(base64.b64decode(r.audios[0]))
+        else:
+            raise SystemExit("No voice available: " + "; ".join(errors[-4:]))
     _to_wav(raw, dst)
     with wave.open(str(dst)) as w:
         return w.getnframes() / w.getframerate()
