@@ -159,6 +159,16 @@
    "likes": 999,
    "uploads_7d": 49,
    "median_settled": 1229
+  },
+  {
+   "date": "2026-12-21",
+   "subs": 5070,
+   "views": 297152,
+   "prev_views": 46527,
+   "net": 239,
+   "likes": 999,
+   "uploads_7d": 49,
+   "median_settled": 1486.5
   }
  ],
  "mantra_sangam": [
@@ -311,6 +321,16 @@
    "likes": 39,
    "uploads_7d": 28,
    "median_settled": 8
+  },
+  {
+   "date": "2026-12-21",
+   "subs": 71,
+   "views": 490,
+   "prev_views": 547,
+   "net": 0,
+   "likes": 24,
+   "uploads_7d": 29,
+   "median_settled": 7
   },
   {
    "date": "2026-12-21",
@@ -483,6 +503,16 @@
    "likes": 17,
    "uploads_7d": 32,
    "median_settled": 0
+  },
+  {
+   "date": "2026-12-21",
+   "subs": 70,
+   "views": 590,
+   "prev_views": 1235,
+   "net": 5,
+   "likes": 17,
+   "uploads_7d": 32,
+   "median_settled": 0
   }
  ],
  "jesus": [
@@ -635,6 +665,16 @@
    "likes": 37,
    "uploads_7d": 22,
    "median_settled": 15.5
+  },
+  {
+   "date": "2026-12-21",
+   "subs": 33,
+   "views": 1135,
+   "prev_views": 281,
+   "net": 1,
+   "likes": 51,
+   "uploads_7d": 23,
+   "median_settled": 14.0
   },
   {
    "date": "2026-12-21",
@@ -807,6 +847,16 @@
    "likes": 45,
    "uploads_7d": 23,
    "median_settled": 27.5
+  },
+  {
+   "date": "2026-12-21",
+   "subs": 82,
+   "views": 1063,
+   "prev_views": 1986,
+   "net": 0,
+   "likes": 45,
+   "uploads_7d": 24,
+   "median_settled": 27.5
   }
  ],
  "pulse": [
@@ -957,6 +1007,16 @@
    "prev_views": 286,
    "net": 0,
    "likes": 1,
+   "uploads_7d": 0,
+   "median_settled": null
+  },
+  {
+   "date": "2026-12-21",
+   "subs": 74,
+   "views": 36,
+   "prev_views": 47,
+   "net": 0,
+   "likes": 0,
    "uploads_7d": 0,
    "median_settled": null
   },

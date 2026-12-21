@@ -2,21 +2,23 @@
 
 ## Flags
 - Divine Mantra Sangam: REACH COLLAPSE: median views of 27 settled posts is 7
+- Divine Mantra Sangam: NO SUBSCRIBER GROWTH for two weeks in a row
 - Devotional Trance Beats: REACH COLLAPSE: median views of 29 settled posts is 0
 - Devotional Trance Beats: VIEWS DOWN 52%: 590 vs 1235 the week before
 - Jesus Worship Waves: REACH COLLAPSE: median views of 24 settled posts is 14
 - Ramana Maharshi TV: VIEWS DOWN 46%: 1063 vs 1986 the week before
+- Ramana Maharshi TV: NO SUBSCRIBER GROWTH for two weeks in a row
 - Pulse Boosting: NO SUBSCRIBER GROWTH for two weeks in a row
 - Pulse Boosting: POSTING STALLED: last public upload 18 days ago
 
 ## Mahanavi Spirituals
-- subscribers 5010 (+239 this week)
+- subscribers 5070 (+239 this week)
 - views 297152 (previous week 46527), 49 uploads, about 6064 views per upload
-- median views of settled posts: 1229
-- best: 2652 views, వృశ్చిక రాశి వారికి ప్రేమలో మధురమైన నెల ఏది? | Vruschika in Love 2027 
-- best: 1832 views, కుంభ రాశి ప్రేమలో మధ్యస్థంగా ఉంది, ఆచితూచి అడుగేయండి | Kumbha in Love 
-- weakest: 151 views, జీవిత సత్యం | అసూయ | అసూయ లోపల ఉండే పురుగు
-- weakest: 191 views, లక్ష్మీ దేవి 108 నామాలు 44/108 | Padmasundari - Beautiful as a lotus |
+- median views of settled posts: 1486.5
+- best: 3040 views, వృశ్చిక రాశి వారికి ప్రేమలో మధురమైన నెల ఏది? | Vruschika in Love 2027 
+- best: 1879 views, కుంభ రాశి ప్రేమలో మధ్యస్థంగా ఉంది, ఆచితూచి అడుగేయండి | Kumbha in Love 
+- weakest: 165 views, జీవిత సత్యం | అసూయ | అసూయ లోపల ఉండే పురుగు
+- weakest: 208 views, లక్ష్మీ దేవి 108 నామాలు 44/108 | Padmasundari - Beautiful as a lotus |
 
 ## Divine Mantra Sangam
 - subscribers 71 (+0 this week)
@@ -27,6 +29,7 @@
 - weakest: 0 views, विष्णु सहस्रनाम | अजः सर्वेश्वरः सिद्धः सिद्धिः सर्वादिरच्युतः | अर्थ 
 - weakest: 0 views, श्री राम गायत्री मंत्र | शुक्ल नवमी | Mantra
 - FLAG: REACH COLLAPSE: median views of 27 settled posts is 7
+- FLAG: NO SUBSCRIBER GROWTH for two weeks in a row
 
 ## Devotional Trance Beats
 - subscribers 70 (+5 this week)
@@ -51,13 +54,14 @@
 
 ## Ramana Maharshi TV
 - subscribers 82 (+0 this week)
-- views 1063 (previous week 1986), 23 uploads, about 46 views per upload
+- views 1063 (previous week 1986), 24 uploads, about 44 views per upload
 - median views of settled posts: 27.5
 - best: 68 views, How does a jnani see the world? As the Self. | Ramana Maharshi | ప్ర: 
 - best: 66 views, God, Guru and Self are one. | Ramana Maharshi | దేవుడు, గురువు, ఆత్మ ఒ
 - weakest: 11 views, Seshadri Swami protected the young swami from… | Ramana Maharshi | శేష
 - weakest: 13 views, Know yourself and everything is known. | Ramana Maharshi | నిన్ను నువ్
 - FLAG: VIEWS DOWN 46%: 1063 vs 1986 the week before
+- FLAG: NO SUBSCRIBER GROWTH for two weeks in a row
 
 ## Pulse Boosting
 - subscribers 74 (+0 this week)

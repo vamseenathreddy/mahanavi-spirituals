@@ -3,13 +3,13 @@
   "label": "Mahanavi Spirituals",
   "row": {
    "date": "2026-12-21",
-   "subs": 5010,
+   "subs": 5070,
    "views": 297152,
    "prev_views": 46527,
    "net": 239,
    "likes": 999,
    "uploads_7d": 49,
-   "median_settled": 1229
+   "median_settled": 1486.5
   },
   "flags": [],
   "top": [
@@ -94,30 +94,30 @@
   ],
   "settled": {
    "uploads_7d": 49,
-   "settled_n": 9,
-   "median_settled": 1229,
-   "recent_n": 33,
-   "median_recent": 463,
+   "settled_n": 8,
+   "median_settled": 1486.5,
+   "recent_n": 32,
+   "median_recent": 519.5,
    "best_settled": [
     {
      "id": "kjpl2QbXCrM",
      "title": "వృశ్చిక రాశి వారికి ప్రేమలో మధురమైన నెల ఏది? | Vruschika in Love 2027 | Mahanavi Spirituals",
      "age": 2,
-     "views": 2652,
+     "views": 3040,
      "privacy": "public"
     },
     {
      "id": "59VOEXtGoPk",
      "title": "కుంభ రాశి ప్రేమలో మధ్యస్థంగా ఉంది, ఆచితూచి అడుగేయండి | Kumbha in Love 2027 | Mahanavi Spirituals",
      "age": 2,
-     "views": 1832,
+     "views": 1879,
      "privacy": "public"
     },
     {
      "id": "5BtP7TvI__Q",
      "title": "మీన రాశి వారికి ప్రేమలో అద్భుతమైన జీవితం ఎదురుచూస్తుంది | Meena in Love 2027 | Mahanavi Spirituals",
      "age": 2,
-     "views": 1758,
+     "views": 1803,
      "privacy": "public"
     }
    ],
@@ -126,21 +126,21 @@
      "id": "7amRL7fM-n4",
      "title": "జీవిత సత్యం | అసూయ | అసూయ లోపల ఉండే పురుగు",
      "age": 2,
-     "views": 151,
+     "views": 165,
      "privacy": "public"
     },
     {
      "id": "X12Uy3pvHA4",
      "title": "లక్ష్మీ దేవి 108 నామాలు 44/108 | Padmasundari - Beautiful as a lotus | Mahanavi Spirituals",
      "age": 2,
-     "views": 191,
+     "views": 208,
      "privacy": "public"
     },
     {
-     "id": "_TA8pbj9GzI",
-     "title": "కన్య రాశి వారికి ప్రేమలో మంచి రోజులు ఎప్పుడు? | Kanya in Love 2027 | Mahanavi Spirituals",
+     "id": "i2AsGWaVyX0",
+     "title": "తుల రాశి వారు ఏ నెలలో ప్రేమలో శుభవార్త వింటారు? | Tula in Love 2027 | Mahanavi Spirituals",
      "age": 2,
-     "views": 566,
+     "views": 876,
      "privacy": "public"
     }
    ],
@@ -160,7 +160,8 @@
    "median_settled": 7
   },
   "flags": [
-   "REACH COLLAPSE: median views of 27 settled posts is 7"
+   "REACH COLLAPSE: median views of 27 settled posts is 7",
+   "NO SUBSCRIBER GROWTH for two weeks in a row"
   ],
   "top": [
    {
@@ -543,11 +544,12 @@
    "prev_views": 1986,
    "net": 0,
    "likes": 45,
-   "uploads_7d": 23,
+   "uploads_7d": 24,
    "median_settled": 27.5
   },
   "flags": [
-   "VIEWS DOWN 46%: 1063 vs 1986 the week before"
+   "VIEWS DOWN 46%: 1063 vs 1986 the week before",
+   "NO SUBSCRIBER GROWTH for two weeks in a row"
   ],
   "top": [
    {
@@ -610,11 +612,11 @@
    ]
   ],
   "settled": {
-   "uploads_7d": 23,
+   "uploads_7d": 24,
    "settled_n": 24,
    "median_settled": 27.5,
    "recent_n": 12,
-   "median_recent": 25.5,
+   "median_recent": 26.5,
    "best_settled": [
     {
      "id": "kdYRju08MPQ",
