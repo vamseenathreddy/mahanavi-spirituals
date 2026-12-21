@@ -77,6 +77,20 @@ function cam(target, dist, az, polar) {
   camera.lookAt(target[0], target[1], target[2]);
 }
 
+// Presentation-style camera: a smooth path through keyframes (target, distance, azimuth, polar) over the scene's length, p = 0..1.
+function hermite(vals, ps, p) {
+  const n = vals.length; let i = 0;
+  while (i < n - 2 && p > ps[i + 1]) i++;
+  const m = (k) => (k <= 0 || k >= n - 1) ? 0 : (vals[k + 1] - vals[k - 1]) / (ps[k + 1] - ps[k - 1]);
+  const h = ps[i + 1] - ps[i], t = Math.max(0, Math.min(1, (p - ps[i]) / h)), t2 = t * t, t3 = t2 * t;
+  return (2 * t3 - 3 * t2 + 1) * vals[i] + (t3 - 2 * t2 + t) * h * m(i) + (-2 * t3 + 3 * t2) * vals[i + 1] + (t3 - t2) * h * m(i + 1);
+}
+function path(p, keys, u) {
+  p = Math.max(0, Math.min(1, p));
+  const ps = keys.map((k) => k.p), f = (g) => hermite(keys.map(g), ps, p);
+  cam([f((k) => k.t[0]), f((k) => k.t[1]), f((k) => k.t[2])], f((k) => k.d), f((k) => k.az) + 0.03 * Math.sin(u * 0.8), f((k) => k.pol));
+}
+
 const SC = [];
 
 // ---------- title: heavy VM tower against a light container cluster
@@ -91,12 +105,12 @@ function buildTitle(sc) {
   const vs = new THREE.Mesh(new THREE.SphereGeometry(0.8, 48, 32), new THREE.MeshStandardMaterial({ color: col([60, 190, 255]), roughness: 0.2, emissive: col([30, 120, 200]), emissiveIntensity: 0.6 }));
   vs.position.set(0, 1.9, 0.6); vs.castShadow = true; g.add(vs);
   const vl = label('VS', 2.4, '#06101c'); vl.position.set(0, 1.9, 1.64); g.add(vl);
-  return { group: g, update(u) {
+  return { group: g, update(u, p) {
     L.children.forEach((b, i) => { const k = back(u * 1.5 - i * 0.18); b.position.y = (0.55 + i * 1.12) + (1 - Math.min(1, k)) * 5; fadeAll(b, Math.min(1, k * 1.6)); });
     R.children.forEach((b, i) => { const k = back(u * 1.6 - 0.35 - i * 0.025); b.scale.setScalar(Math.max(0.001, Math.min(1.1, k))); });
     L.rotation.y = Math.sin(u * 0.8) * 0.25; R.rotation.y = -Math.sin(u * 0.8) * 0.25;
     const k = back(u * 1.4 - 0.6); vs.scale.setScalar(Math.max(0.001, k) * (1 + 0.04 * Math.sin(u * 7))); vl.scale.setScalar(Math.max(0.001, k));
-    cam([0, 1.7, 0], 16.5, Math.sin(u * 0.45) * 0.3, 1.15);
+    path(p, [{ p: 0, t: [-2.1, 1.5, 0], d: 11.5, az: 0.5, pol: 1.25 }, { p: 0.5, t: [0, 1.7, 0], d: 17.5, az: 0, pol: 1.15 }, { p: 1, t: [2.1, 1.4, 0], d: 12, az: -0.5, pol: 1.2 }], u);
   } };
 }
 
@@ -124,13 +138,13 @@ function buildStack(sc) {
     items.push(it); g.add(it.group);
   });
   const total = y;
-  return { group: g, update(u) {
+  return { group: g, update(u, p) {
     items.forEach((it) => {
       const k = back((u - 0.3 - it.i * 0.62) / 0.75);
       it.group.position.y = (1 - Math.min(1, k)) * 6; fadeAll(it.group, Math.max(0, Math.min(1, k * 1.5)));
       if (it.hl && it.main) { it.main.userData.mat.emissiveIntensity = 0.35 + 0.35 * Math.sin(u * 6); it.main.scale.set(1 + 0.012 * Math.sin(u * 6), 1, 1); }
     });
-    cam([0, total / 2, 0], 15.4, Math.sin(u * 0.5) * 0.4 + 0.15, 1.22);
+    path(p, [{ p: 0, t: [0, 0.5, 0], d: 11, az: 0.55, pol: 1.45 }, { p: 0.45, t: [0, total * 0.55, 0], d: 14, az: 0.15, pol: 1.28 }, { p: 1, t: [0, total / 2, 0], d: 16.2, az: -0.35, pol: 1.1 }], u);
   } };
 }
 
@@ -148,13 +162,13 @@ function buildBars(sc) {
     if (both) { ct = block(1, 0.62, 0.7, [70, 220, 150]); ct.position.set(0, 0.36, z + 0.95); rg.add(ct); ctt = label(r.ct_text, 2.6, '#46dc96'); rg.add(ctt); }
     g.add(rg); return { r, z, vm, vt, ct, ctt };
   });
-  return { group: g, update(u) {
+  return { group: g, update(u, p) {
     rowsG.forEach((o, i) => {
       const k = ease((u - 0.3 - i * 0.45) / 0.9), len = Math.max(0.18, LEN * o.r.vm * k);
       o.vm.scale.x = len; o.vm.position.x = -2.0 + len / 2; o.vt.position.set(-2.0 + len + 1.0, 0.4, o.z); o.vt.visible = k > 0.15;
       if (o.ct) { const k2 = ease((u - 0.9 - i * 0.45) / 0.9), l2 = Math.max(0.18, LEN * o.r.ct * k2); o.ct.scale.x = l2; o.ct.position.x = -2.0 + l2 / 2; o.ctt.position.set(-2.0 + l2 + 1.0, 0.4, o.z + 0.95); o.ctt.visible = k2 > 0.15; }
     });
-    cam([0.4, 0.4, -(rows.length - 1) * (both ? 1.3 : 1.1)], 17, 0.1 + Math.sin(u * 0.5) * 0.08, 1.2);
+    { const zr = -(rows.length - 1) * (both ? 1.3 : 1.1); path(p, [{ p: 0, t: [0.4, 0.4, 0.2], d: 9.5, az: 0.35, pol: 1.15 }, { p: 0.55, t: [0.4, 0.4, zr], d: 12, az: 0, pol: 1.2 }, { p: 1, t: [0.4, 0.4, zr * 0.9], d: 14, az: -0.15, pol: 1.25 }], u); }
   } };
 }
 
@@ -171,10 +185,10 @@ function buildGrid(sc) {
   const vms = [], cts = [];
   for (let i = 0; i < sc.left.n; i++) { const b = block(0.95, 2.1, 1.2, lc); b.position.set(-2.5 + (i - 1) * 1.18, 1.35, 0); g.add(b); vms.push(b); }
   const cols = 5; for (let i = 0; i < sc.right.n; i++) { const r = Math.floor(i / cols), c = i % cols; const b = block(0.5, 0.5, 0.5, rc); b.position.set(2.5 + (c - 2) * 0.68, 0.55, (r - 2.5) * 0.66); g.add(b); cts.push(b); }
-  return { group: g, update(u) {
+  return { group: g, update(u, p) {
     vms.forEach((b, i) => { const k = back((u - 0.3 - i * 0.35) / 0.45); b.scale.setScalar(Math.max(0.001, k)); b.position.y = 0.3 + 1.05 * Math.max(0.001, k); });
     cts.forEach((b, i) => { const k = back((u - 0.3 - i * 0.06) / 0.4); b.scale.setScalar(Math.max(0.001, k)); b.position.y = 0.3 + 0.25 * Math.max(0.001, k); });
-    cam([0, 0.7, 0.3], 21, Math.sin(u * 0.5) * 0.3, 1.05);
+    path(p, [{ p: 0, t: [-2.5, 1.2, 0], d: 12.5, az: 0.5, pol: 1.15 }, { p: 0.5, t: [2.5, 0.6, 0], d: 13.5, az: -0.4, pol: 1.1 }, { p: 1, t: [0, 0.7, 0.3], d: 21, az: 0, pol: 1.0 }], u);
   } };
 }
 
@@ -187,12 +201,12 @@ function buildList(sc) {
     const pts = s.points.map((p, j) => { const b = block(5.2, 0.62, 0.5, [22, 32, 58], p, '#ffffff'); b.position.set(0, 0.31, z + 1.15 + j * 0.9); sg.add(b); return b; });
     g.add(sg); return { sg, head, pts, si, s };
   });
-  return { group: g, update(u) {
+  return { group: g, update(u, p) {
     secs.forEach((o) => {
       const k0 = back((u - o.si * 2.4) / 0.5); o.head.scale.setScalar(Math.max(0.001, k0));
       o.pts.forEach((b, j) => { const k = back((u - o.si * 2.4 - 0.4 - j * 0.45) / 0.5); b.scale.setScalar(Math.max(0.001, k)); b.position.y = 0.31 * Math.max(0.001, k); });
     });
-    cam([0, 0.2, 1.0], 18.5, Math.sin(u * 0.5) * 0.2, 0.62);
+    path(p, [{ p: 0, t: [0, 0.4, -2.2], d: 12.5, az: 0.3, pol: 0.85 }, { p: 0.55, t: [0, 0.2, 2.4], d: 14.5, az: -0.3, pol: 0.75 }, { p: 1, t: [0, 0.2, 1.0], d: 18.5, az: 0, pol: 0.62 }], u);
   } };
 }
 
@@ -201,9 +215,9 @@ function buildCta(sc) {
   const g = new THREE.Group(); const cubes = [];
   const palette = [[60, 190, 255], [70, 220, 150], [255, 140, 90], [200, 140, 255]];
   for (let i = 0; i < 14; i++) { const b = block(0.7, 0.7, 0.7, palette[i % 4], '', '#fff', 0.25); g.add(b); cubes.push(b); }
-  return { group: g, update(u) {
+  return { group: g, update(u, p) {
     cubes.forEach((b, i) => { const a = u * 0.7 + i * (Math.PI * 2 / 14), r = 4.2 + 0.4 * Math.sin(u + i); b.position.set(Math.cos(a) * r, 0.9 + 0.9 * Math.sin(u * 1.3 + i), Math.sin(a) * r * 0.55); b.rotation.set(u + i, u * 0.7, 0); });
-    cam([0, 1.0, 0], 16, 0, 1.2);
+    path(p, [{ p: 0, t: [0, 1, 0], d: 18, az: -0.5, pol: 1.25 }, { p: 1, t: [0, 1, 0], d: 14.5, az: 0.5, pol: 1.15 }], u);
   } };
 }
 
@@ -214,11 +228,11 @@ window.initScenes = async (spec) => {
   spec.scenes.forEach((sc) => { const o = BUILD[sc.kind](sc); o.group.visible = false; scene.add(o.group); SC.push(o); });
   window.ready = true;
 };
-window.setState = (i, u) => {
+window.setState = (i, u, dur) => {
   SC.forEach((o, k) => { o.group.visible = k === i; });
   const acc = [[60, 150, 255], [255, 140, 90], [70, 220, 150]][i % 3];
   glow.material.map = glowTex(acc.join(',')); glow.material.needsUpdate = true;
-  SC[i].update(u);
+  SC[i].update(u, Math.min(1, u / Math.max(0.1, dur || 5)));
   renderer.render(scene, camera);
   return true;
 };

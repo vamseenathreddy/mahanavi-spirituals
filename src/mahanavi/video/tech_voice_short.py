@@ -307,10 +307,10 @@ class Three:
         self.page.evaluate("s=>window.initScenes(s)", spec)
         self.page.wait_for_function("window.ready===true", timeout=30000)
 
-    def frame(self, i: int, u: float) -> Image.Image:
+    def frame(self, i: int, u: float, dur: float = 5.0) -> Image.Image:
         import io
 
-        self.page.evaluate("a=>window.setState(a[0],a[1])", [i, u])
+        self.page.evaluate("a=>window.setState(a[0],a[1],a[2])", [i, u, dur])
         return Image.open(io.BytesIO(self.page.screenshot(type="png", omit_background=True))).convert("RGBA")
 
     def close(self) -> None:
@@ -467,7 +467,7 @@ def build(spec_path: Path, out: Path, fake: bool = False, still: tuple[float, Pa
             u = t - s["start"]
             if s["kind"] == "cta":
                 if three is not None:
-                    im.alpha_composite(three.frame(scenes.index(s), u), (RX, RY))
+                    im.alpha_composite(three.frame(scenes.index(s), u, s["len"]), (RX, RY))
                 tmp = Image.new("RGBA", (CTA.BW + 40, CTA.BH + 70), (0, 0, 0, 0))
                 CTA.draw(tmp, 0, 0, u, hold=True)
                 tmp = tmp.resize((int(tmp.width * 1.8), int(tmp.height * 1.8)), Image.LANCZOS)
@@ -475,7 +475,7 @@ def build(spec_path: Path, out: Path, fake: bool = False, still: tuple[float, Pa
                 d = ImageDraw.Draw(im)
                 d.text((500, 600), "One tech idea every day", font=F(BOLD, 60), fill=WHITE + (255,), anchor="mm")
             elif three is not None:
-                lay = three.frame(scenes.index(s), u)
+                lay = three.frame(scenes.index(s), u, s["len"])
                 overlay(lay, s, u, acc)
                 im.alpha_composite(lay, (RX, RY))
             else:
