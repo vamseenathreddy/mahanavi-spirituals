@@ -171,12 +171,16 @@ def photo(key: str, a: dict, out: Path) -> dict:
 
 
 FIND_JS = r"""(phrases) => {
+  // find the words on the page ("/.../" = regular expression), bring them into view, and return their exact boxes line by line (without leading spaces)
   const nodes = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let s = '', n;
   while ((n = w.nextNode())) { const p = n.parentElement; if (!p || ['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(p.tagName)) continue; const r = p.getBoundingClientRect(); if (!r.width || !r.height) continue; for (let i = 0; i < n.data.length; i++) { const c = n.data[i]; if (/\s/.test(c)) { if (s.length && s[s.length - 1] !== ' ') { s += ' '; nodes.push([n, i]); } } else { s += c; nodes.push([n, i]); } } }
-  const low = s.toLowerCase(); let first = true; const out = [];
-  for (const q of phrases) { const k = low.indexOf(q.toLowerCase().replace(/\s+/g, ' ')); if (k < 0) { out.push(null); continue; } const r = document.createRange(), a = nodes[k], b = nodes[k + q.replace(/\s+/g, ' ').length - 1]; r.setStart(a[0], a[1]); r.setEnd(b[0], b[1] + 1);
-    if (first) { const b0 = r.getBoundingClientRect(); window.scrollTo({ top: Math.max(0, window.scrollY + b0.top - innerHeight * .42), behavior: 'instant' }); first = false; } out.push(r); }
-  return new Promise(res => setTimeout(() => res(out.map(r => { if (!r) return null; const L = []; for (const c of r.getClientRects()) { if (c.width < 2) continue; const m = L.find(q => Math.abs(q[1] - c.top) < c.height * .5); if (m) { const x1 = Math.max(m[0] + m[2], c.right); m[0] = Math.min(m[0], c.left); m[2] = x1 - m[0]; m[1] = Math.min(m[1], c.top); m[3] = Math.max(m[3], c.height); } else L.push([c.left, c.top, c.width, c.height]); } return L; })), 900));
+  const low = s.toLowerCase(), out = []; let first = true;
+  for (const q of phrases) {
+    let k = -1, len = 0; if (q.length > 2 && q.startsWith('/') && q.endsWith('/')) { const m = new RegExp(q.slice(1, -1), 'i').exec(s); if (m) { k = m.index; len = m[0].length; } } else { const t = q.toLowerCase().replace(/\s+/g, ' '); k = low.indexOf(t); len = t.length; }
+    if (k < 0) { out.push(null); continue; } const cs = nodes.slice(k, k + len); out.push(cs);
+    if (first) { const r = document.createRange(); r.setStart(cs[0][0], cs[0][1]); r.setEnd(cs[0][0], cs[0][1] + 1); window.scrollTo({ top: Math.max(0, window.scrollY + r.getBoundingClientRect().top - innerHeight * .42), behavior: 'instant' }); first = false; }
+  }
+  return new Promise(res => setTimeout(() => res(out.map(cs => { if (!cs) return null; const L = []; for (const [nd, i] of cs) { if (/\s/.test(nd.data[i])) continue; const r = document.createRange(); r.setStart(nd, i); r.setEnd(nd, i + 1); const c = r.getBoundingClientRect(); if (c.width < .5) continue; const m = L.find(q => Math.abs(q[1] - c.top) < c.height * .5); if (m) { const x1 = Math.max(m[0] + m[2], c.right); m[0] = Math.min(m[0], c.left); m[2] = x1 - m[0]; m[1] = Math.min(m[1], c.top); m[3] = Math.max(m[3], c.height); } else L.push([c.left, c.top, c.width, c.height]); } return L; })), 900));
 }"""
 
 
@@ -198,11 +202,14 @@ def pages(todo: dict, out: Path) -> dict:
                 if r is not None and r.status >= 400:
                     raise RuntimeError(f"HTTP {r.status}")
                 pg.wait_for_timeout(int(a.get("wait", 7) * 1000))
-                for sel in a.get("close", []) + [".cn-closeButton", "#centralNotice .cn-close", "button[aria-label='Close banner']"]:      # close a banner the way a visitor would
+                for sel in a.get("close", []) + [".cn-closeButton", "#centralNotice .cn-close", "button[aria-label='Close banner']"]:      # close a banner or survey the way a visitor would
                     try:
-                        if pg.locator(sel).first.is_visible(timeout=300):
-                            pg.locator(sel).first.click(timeout=2000)
-                            pg.wait_for_timeout(800)
+                        loc = pg.locator(sel)
+                        for i in range(min(loc.count(), 8)):
+                            if loc.nth(i).is_visible():
+                                loc.nth(i).click(timeout=2500)
+                                pg.wait_for_timeout(900)
+                                break
                     except Exception:  # noqa: BLE001, S110
                         pass
                 if a.get("scroll"):

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 
 const KB = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 export class Browser {      // acts: type, go, load. data: {url, page: asset id of a real screenshot}
-  constructor(d, api, phone) { this.d = d; this.api = api; this.p = phone; [this.c, this.g] = canvas(phone ? 1080 : 2048, phone ? 2340 : 1280); this.t = tex(this.c); this.t.anisotropy = 12; this.key = null; this.typ = api.acts.find(a => a.act === 'type'); this.go = api.when('go'); this.ld = api.when('load'); }
+  constructor(d, api, phone) { this.d = d; this.api = api; this.p = phone; [this.c, this.g] = canvas(phone ? 1080 : 2048, phone ? 2340 : 1280); this.t = tex(this.c); this.t.anisotropy = 12; this.key = null; this.typ = api.acts.find(a => a.act === 'type'); this.go = api.when('go') ?? (d.waiting ? api.T0 - 9 : undefined); this.ld = api.when('load'); }
   update(t) {
     const g = this.g, w = this.c.width, h = this.c.height, P = this.p, ty = this.typ, txt = ty ? ty.text : (this.d.url || ''), n = ty ? Math.floor(clamp01((t - ty.t) / (ty.dur || 1.6)) * txt.length + 1e-6) : txt.length, go = this.go ?? 1e9, ld = this.ld ?? 1e9; const typing = ty && t < Math.min(go, ld) , car = Math.floor(t * 1.8) % 2, lp = t > go ? Math.min(.92, .92 * (1 - Math.exp(-(t - go) * .9))) : 0, done = prog(t, ld, .55, outCubic); const k = [n, typing, car, lp.toFixed(3), done.toFixed(2), t > ty?.t - .4].join(); if (k === this.key) return; this.key = k;
     g.fillStyle = '#f6f7fb'; g.fillRect(0, 0, w, h); const S = P ? 1 : .62, top = P ? 128 : 0;

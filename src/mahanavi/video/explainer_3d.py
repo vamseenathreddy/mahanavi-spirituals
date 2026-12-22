@@ -29,8 +29,8 @@ ROOT = Path(__file__).resolve().parents[3]
 DIR, WEB = ROOT / "content/tech_3d", ROOT / "web3d"
 W, H, FPS = 1920, 1080, 30
 VOICES = ("en-US-AndrewMultilingualNeural", "en-US-AndrewNeural", "en-US-BrianMultilingualNeural", "en-US-GuyNeural", "en-GB-RyanNeural")
-RATE = "+0%"
-WORDS = {"short": (560, 760), "long": (1120, 1420)}
+RATE = "-6%"      # a calm, clear pace, about 2.8 words a second
+WORDS = {"short": (600, 760), "long": (1190, 1400)}
 SECONDS = {"short": (240, 300), "long": (480, 540)}
 AHAS = {"short": 3, "long": 5}
 SETS = {"earth", "desk", "datacenter", "photo", "keys"}
@@ -124,33 +124,32 @@ def check(g: dict) -> list[str]:
 
 
 # ---------------------------------------------------------------- voice
-def _tts(text: str, voice: str, dst: Path) -> list:
+def _tts(text: str, v: str, dst: Path, tries: int = 7) -> list:
     """one passage in one breath, so the speech flows; returns [(start, length, word)] in seconds"""
     import edge_tts
-    errors = []
-    for v in [voice] + [x for x in VOICES if x != voice]:
-        for k in range(3):
-            try:
-                marks, buf = [], bytearray()
+    last = ""
+    for k in range(tries):
+        try:
+            marks, buf = [], bytearray()
 
-                async def go():
-                    async for c in edge_tts.Communicate(text, v, rate=RATE, boundary="WordBoundary").stream():  # noqa: B023
-                        if c["type"] == "audio":
-                            buf.extend(c["data"])  # noqa: B023
-                        elif c["type"] == "WordBoundary":
-                            marks.append((c["offset"] / 1e7, c["duration"] / 1e7, c["text"]))  # noqa: B023
-                asyncio.run(go())
-                if len(buf) > 2000 and len(marks) > .5 * len(text.split()):
-                    raw = dst.with_suffix(".mp3")
-                    raw.write_bytes(bytes(buf))
-                    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-ar", "48000", "-ac", "1", "-sample_fmt", "s16", str(dst)], check=True, timeout=180)
-                    print(f"voice {v}: {len(marks)} words, {marks[-1][0] + marks[-1][1]:.1f} s")
-                    return marks
-                errors.append(f"{v}: {len(buf)} bytes, {len(marks)} marks")
-            except Exception as exc:  # noqa: BLE001
-                errors.append(f"{v}: {type(exc).__name__}: {str(exc)[:80]}")
-            time.sleep(3 * (k + 1))
-    raise RuntimeError("no voice: " + " | ".join(errors[-5:]))
+            async def go():
+                async for c in edge_tts.Communicate(text, v, rate=RATE, boundary="WordBoundary").stream():  # noqa: B023
+                    if c["type"] == "audio":
+                        buf.extend(c["data"])  # noqa: B023
+                    elif c["type"] == "WordBoundary":
+                        marks.append((c["offset"] / 1e7, c["duration"] / 1e7, c["text"]))  # noqa: B023
+            asyncio.run(go())
+            if len(buf) > 2000 and len(marks) > .8 * len(re.findall(r"\w[\w.'-]*", text)):
+                raw = dst.with_suffix(".mp3")
+                raw.write_bytes(bytes(buf))
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-ar", "48000", "-ac", "1", "-sample_fmt", "s16", str(dst)], check=True, timeout=180)
+                return marks
+            last = f"{len(buf)} bytes, {len(marks)} word times"
+        except Exception as exc:  # noqa: BLE001
+            last = f"{type(exc).__name__}: {str(exc)[:120]}"
+        print(f"voice {v}, try {k + 1}: {last}")
+        time.sleep(2 + 3 * k)
+    raise RuntimeError(f"voice {v}: {last}")
 
 
 def _fake_tts(text: str, dst: Path) -> list:
@@ -194,9 +193,17 @@ def voice(g: dict, work: Path, fake: bool) -> dict:
         texts.append(t)
         spans.append(sp)
     v = g.get("voice", VOICES[0])
-    job = lambda i: _fake_tts(texts[i], work / f"v{i:02d}.wav") if fake else _tts(texts[i], v, work / f"v{i:02d}.wav")  # noqa: E731
-    with ThreadPoolExecutor(max_workers=3) as ex:
-        marks = list(ex.map(job, range(len(texts))))
+    marks: list = []
+    for name in [v] + [x for x in VOICES if x != v]:      # the whole video is spoken by ONE voice, never a mix
+        try:
+            with ThreadPoolExecutor(max_workers=3) as ex:
+                marks = list(ex.map(lambda i: _fake_tts(texts[i], work / f"v{i:02d}.wav") if fake else _tts(texts[i], name, work / f"v{i:02d}.wav"), range(len(texts))))  # noqa: B023
+            print(f"voice: {'stand-in' if fake else name}, {sum(len(q) for q in marks)} words timed")
+            break
+        except RuntimeError as exc:
+            print(f"::warning::{exc}; trying another voice for the whole video")
+    if not marks:
+        raise RuntimeError("no voice available")
     out, T, parts = json.loads(json.dumps(g)), HEAD, [np.zeros(int(HEAD * SR), np.float32)]
     for i, s in enumerate(out["scenes"]):
         x, al = read_wav(work / f"v{i:02d}.wav"), _align(texts[i], marks[i])
@@ -511,7 +518,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "check":
         g = load(a.spec)
-        print(f"ok: {words(g)} words, about {words(g) / 2.55 + 12:.0f} s")
+        print(f"ok: {words(g)} words, about {words(g) / 2.8 + 1.0 * len(g['scenes']) + 8:.0f} s")
     elif a.cmd == "make":
         make(a.spec, a.work, a.fake)
     elif a.cmd == "stills":

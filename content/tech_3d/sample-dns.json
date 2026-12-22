@@ -32,14 +32,17 @@
   "beat": 1,
   "at": 0.95,
   "text": [
-   "ONLY",
-   "**13 NAMES**"
+   "WHY ONLY",
+   "**13?**"
   ],
   "shot": {
-   "lat": 24,
-   "lon": 30,
-   "alt": 1.7,
-   "side": 1.0
+   "lat": 30,
+   "lon": 42,
+   "alt": 1.62,
+   "shift": [
+    0.21,
+    0
+   ]
   }
  },
  "assets": {
@@ -67,7 +70,11 @@
    "nasa": {
     "url": "https://www.nasa.gov/",
     "device": "phone",
-    "wait": 9
+    "wait": 4,
+    "close": [
+     "[aria-label*='close' i]",
+     "button:has-text('Close')"
+    ]
    },
    "rfc": {
     "url": "https://www.rfc-editor.org/rfc/rfc1034.html",
@@ -79,7 +86,7 @@
    "roots": {
     "url": "https://root-servers.org/",
     "find": [
-     "operational instances"
+     "/consists of [0-9,]+ operational instances operated by the 12 independent root server operators/"
     ],
     "show": "root-servers.org"
    }
@@ -356,7 +363,7 @@
    },
    "beats": [
     {
-     "say": "In 1969, the whole network was just four places. Somebody could draw it by hand, on a single page.",
+     "say": "In 1969, the whole network was just four places. You could draw it by hand, on a single page. This is that page.",
      "shot": {
       "view": "device",
       "from": "wide",
@@ -412,7 +419,7 @@
    },
    "beats": [
     {
-     "say": "It could not last. The document that created today's system explains why. The traffic grew with the square of the number of computers.",
+     "say": "It could not last. The document that defines today's system explains why. The traffic grew with the square of the number of computers.",
      "shot": {
       "mark": 0,
       "from": "wide",
@@ -452,7 +459,7 @@
    },
    "beats": [
     {
-     "say": "So in 1983, a better idea was born, and it runs in buildings like this one. Nobody has to know everything. Everyone just has to know who to ask next.",
+     "say": "So in 1983, a better idea was born, and today it runs on machines like these. Nobody has to know everything. Everyone just has to know who to ask next.",
      "shot": {
       "zoom": 1.12,
       "slide": 0.9
@@ -881,7 +888,7 @@
      },
      "do": [
       {
-       "act": "key",
+       "act": "aha",
        "text": "Old page, new page?\n**Someone still remembers.**",
        "at": "Somebody is still"
       }
@@ -957,6 +964,30 @@
        "good": true
       }
      ]
+    },
+    {
+     "say": "That is the whole journey you just took, in one command.",
+     "shot": {
+      "view": "wide",
+      "shift": [
+       0.08,
+       -0.02
+      ],
+      "move": 2.6
+     },
+     "do": [
+      {
+       "act": "mark",
+       "find": "/\\sA\\s/",
+       "at": 0.05,
+       "good": true
+      },
+      {
+       "act": "key",
+       "text": "The whole journey, **one command**",
+       "at": "whole journey"
+      }
+     ]
     }
    ]
   },
@@ -967,7 +998,7 @@
     "url": "nasa.gov",
     "page": "nasa",
     "room": "hall",
-    "loaded": true
+    "waiting": true
    },
    "beats": [
     {
@@ -981,11 +1012,10 @@
      "do": [
       {
        "act": "load",
-       "at": "The page simply",
-       "delay": 0.2
+       "at": "is over"
       }
      ],
-     "pause": 0.5
+     "pause": 1.3
     }
    ]
   },
@@ -1008,7 +1038,14 @@
       "side": 0,
       "dlat": -10
      },
-     "do": []
+     "do": [
+      {
+       "act": "aha",
+       "label": "REMEMBER THIS",
+       "text": "Nobody knows everything.\n**They know who to ask.**",
+       "at": "Nobody on the internet"
+      }
+     ]
     },
     {
      "say": "If you learned something, subscribe to Reddy Linux. And tell me in the comments, what should we open up next?",
