@@ -57,8 +57,14 @@ def licence_ok(meta: dict) -> tuple[bool, str]:
 def _info(params: dict) -> list[dict]:
     """file pages with their picture details. The service hands the details out in portions, so keep asking until every page has them."""
     q, seen, cont = {"action": "query", "format": "json", "formatversion": "2", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "640", **params}, {}, {}
-    for _ in range(25):
+    for k in range(40):
         r = json.loads(get(API + "?" + urllib.parse.urlencode({**q, **cont})))
+        if r.get("error"):      # busy or throttled: wait and ask again
+            print(f"photo service says: {r['error'].get('code')} {str(r['error'].get('info'))[:120]}")
+            if k > 20:
+                break
+            time.sleep(8)
+            continue
         for p in r.get("query", {}).get("pages", []):
             seen.setdefault(p["title"], p).update({k: v for k, v in p.items() if k == "imageinfo"})
         cont = r.get("continue", {})
@@ -84,7 +90,8 @@ def search(queries: list[str], out: Path, per: int = 12) -> None:
     font = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", s)  # noqa: E731
     allr = {}
     for qi, q in enumerate(queries, 1):
-        found = [e for e in (_entry(p) for p in sorted(_info({"generator": "search", "gsrsearch": f"filetype:bitmap {q}", "gsrnamespace": "6", "gsrlimit": "50"}), key=lambda p: p.get("index", 999))) if e and e["ok"] and e["w"] >= 1600 and .6 < e["w"] / max(1, e["h"]) < 2.6][:per]
+        raw = [e for e in (_entry(p) for p in sorted(_info({"generator": "search", "gsrsearch": f"filetype:bitmap {q}", "gsrnamespace": "6", "gsrlimit": "50"}), key=lambda p: p.get("index", 999))) if e]
+        found = [e for e in raw if e["ok"] and e["w"] >= 1500 and .6 < e["w"] / max(1, e["h"]) < 2.6][:per]
         allr[q] = found
         W, H, rows = 480, 380, (len(found) + 3) // 4
         sheet = Image.new("RGB", (W * 4, 60 + H * max(1, rows)), (18, 20, 28))
@@ -104,8 +111,8 @@ def search(queries: list[str], out: Path, per: int = 12) -> None:
             d.text((x + 8, y + 336), t[50:100], font=font(15), fill="white")
             d.text((x + 8, y + 356), e["author"][:52], font=font(14), fill=(170, 180, 200))
         sheet.save(out / f"photos_{qi:02d}.jpg", quality=86)
-        print(f"{q}: {len(found)} usable")
-        time.sleep(1)
+        print(f"{q}: {len(raw)} pictures, {sum(e['ok'] for e in raw)} with a usable licence, {len(found)} shown")
+        time.sleep(4)
     (out / "photos.json").write_text(json.dumps(allr, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
