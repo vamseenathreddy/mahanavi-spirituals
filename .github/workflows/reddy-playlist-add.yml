@@ -1,0 +1,44 @@
+name: Reddy Linux | File a Short in its playlist
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Spec file with the playlist"
+        required: false
+        default: "content/tech_shorts/container-vs-vm.json"
+      video_id:
+        description: "YouTube video id"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  add:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - run: |
+          pip install -r requirements.txt google-auth google-api-python-client
+          pip install -e .
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+      - name: Add to the playlist
+        env:
+          SPEC: ${{ inputs.spec }}
+          VID: ${{ inputs.video_id }}
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token_reddy_linux.json
+        run: python -m mahanavi.scripts.post_voice_short "$SPEC" /dev/null --add-only "$VID"
