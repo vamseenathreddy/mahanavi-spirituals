@@ -5,6 +5,7 @@ name: Reddy Linux | 3D Explainer Video
 # mode preview   real voice and real material, still pictures of every beat go to the video-preview branch, nothing is uploaded
 # mode unlisted  full video, uploaded unlisted (a sample to look at)
 # mode publish   full video, public at publish_at if the file has one, otherwise at once
+# mode release   an unlisted sample the owner approved goes public (video = its id, at = UTC time or empty for now)
 # Pushing new files to content/tech_3d on main starts one "publish" run per file (files named sample* are never posted by a push).
 on:
   push:
@@ -19,10 +20,18 @@ on:
       mode:
         description: "What to make"
         type: choice
-        options: [preview, unlisted, publish, photos]
+        options: [preview, unlisted, publish, photos, release]
         default: preview
       photos:
         description: "mode photos: search words, separated by ;"
+        required: false
+        default: ""
+      video:
+        description: "mode release: YouTube id of the approved unlisted video"
+        required: false
+        default: ""
+      at:
+        description: "mode release: UTC time like 2026-12-23T09:17:00Z, empty = now"
         required: false
         default: ""
 
@@ -36,6 +45,43 @@ permissions:
   actions: write
 
 jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - run: pip install -q -r requirements.txt google-auth google-api-python-client -e .
+      - name: Restore persistent state from Google Drive
+        id: pull
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+      - name: Release
+        env:
+          NAME: ${{ inputs.name }}
+          VIDEO: ${{ inputs.video }}
+          AT: ${{ inputs.at }}
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token_reddy_linux.json
+        run: python -m mahanavi.scripts.post_explainer_3d --name "$NAME" --release "$VIDEO" --at "$AT"
+      - name: Push state to Drive
+        if: always() && steps.pull.outcome == 'success'
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
+
   start:
     if: github.event_name == 'push'
     runs-on: ubuntu-24.04
@@ -53,7 +99,7 @@ jobs:
           done
 
   prepare:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.mode != 'release'
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     outputs:

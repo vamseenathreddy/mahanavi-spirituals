@@ -1,6 +1,7 @@
 """Join the rendered parts of one 3D explainer and post it (Reddy Linux channel).
 
     python -m mahanavi.scripts.post_explainer_3d --name NAME --work WORK [--public] [--dry-run]
+    python -m mahanavi.scripts.post_explainer_3d --name NAME --release VIDEO_ID [--at UTC_TIME]      an unlisted sample the owner approved goes public
 Content: content/tech_3d/NAME.json (format: its README). WORK holds timeline.json, sound.wav and the rendered parts (see mahanavi.video.explainer_3d).
 Without --public the video is unlisted. If the file has publish_at (UTC, ISO 8601) a public video is uploaded private and YouTube opens it at that time."""
 from __future__ import annotations
@@ -72,15 +73,46 @@ def add_to_playlist(youtube: Any, video_id: str) -> None:
             time.sleep(15)
 
 
+def _service(settings: Any) -> Any:
+    from mahanavi.publishers.youtube_shorts_uploader import YouTubeShortsUploader
+
+    youtube = YouTubeShortsUploader(settings)._build_service()  # noqa: SLF001
+    print(f"Token acts as channel: {youtube.channels().list(part='snippet', mine=True).execute()['items'][0]['snippet']['title']}")
+    return youtube
+
+
+def release(settings: Any, g: dict, video_id: str, at: str | None) -> int:
+    """approved sample: public now or at the given time, counted as posted, added to the playlist"""
+    youtube = _service(settings)
+    items = youtube.videos().list(part="snippet,status", id=video_id).execute().get("items", [])
+    if not items or items[0]["snippet"]["title"] != g["title"][:100]:
+        print(f"FAILED: {video_id} is not the video '{g['title']}' (found: {[i['snippet']['title'] for i in items]})", file=sys.stderr)
+        return 1
+    status = visibility(True, at)
+    youtube.videos().update(part="status", body={"id": video_id, "status": {**status, "license": "youtube", "embeddable": True, "publicStatsViewable": True}}).execute()
+    now = youtube.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
+    print(f"Released: {video_id} is {now['privacyStatus']}, goes public at {now.get('publishAt', 'once')}")
+    post_ledger.record(settings.youtube_token_file, g["title"][:100], items[0]["snippet"]["description"], video_id)
+    try:
+        add_to_playlist(youtube, video_id)
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: could not add to the playlist: {type(exc).__name__}: {exc}", file=sys.stderr)
+    return 0 if now["privacyStatus"] == status["privacyStatus"] and bool(now.get("publishAt")) == bool(status.get("publishAt")) else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--name", required=True)
-    ap.add_argument("--work", type=Path, required=True)
+    ap.add_argument("--work", type=Path)
+    ap.add_argument("--release", metavar="VIDEO_ID")
+    ap.add_argument("--at")
     ap.add_argument("--public", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     settings = get_settings()
     try:
+        if a.release:
+            return release(settings, E.load(a.name), a.release, a.at or None)
         g, js, m = E.load(a.name), json.loads((a.work / "timeline.json").read_text(encoding="utf-8")), json.loads((a.work / "assets.json").read_text(encoding="utf-8"))
         out = settings.output_dir / "tech3d"
         video = out / f"{a.name}.mp4"
@@ -104,10 +136,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         from googleapiclient.http import MediaFileUpload
 
-        from mahanavi.publishers.youtube_shorts_uploader import YouTubeShortsUploader
-
-        youtube = YouTubeShortsUploader(settings)._build_service()  # noqa: SLF001
-        print(f"Token acts as channel: {youtube.channels().list(part='snippet', mine=True).execute()['items'][0]['snippet']['title']}")
+        youtube = _service(settings)
         if a.public:
             post_ledger.check(tok, title, desc)
             jitter.pause("tech 3d")
