@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import bisect
 import http.server
 import json
 import math
@@ -440,14 +441,30 @@ def _frames(job: tuple) -> int:
     return len(idx)
 
 
-def bounds(total: float, k: int, n: int) -> tuple[int, int]:
-    f = int(math.ceil(total * FPS))
-    return f * k // n, f * (k + 1) // n
+COST = {"datacenter": 2.7, "cards": 1.9, "keys": 1.85, "chip": 1.8, "layers": 1.7, "compare": 1.7, "desk": 1.5, "earth": 1.0, "photo": .85}      # seconds per frame on one machine, measured
+
+
+def machines(js: dict, minutes: float = 14.0) -> int:
+    """how many machines finish all pictures in about this time"""
+    return max(4, math.ceil(sum((s["end"] - s["start"]) * FPS * COST.get(s["set"], 2) for s in js["scenes"]) / 60 / minutes))
+
+
+def bounds(js: dict, k: int, n: int) -> tuple[int, int]:
+    """frames of part K of N: every part takes about the same time to draw, so slow scenes are cut into shorter parts"""
+    f = int(math.ceil(js["total"] * FPS))
+    acc, i = [0.0], 0
+    for x in range(f):
+        while i + 1 < len(js["scenes"]) and x / FPS >= js["scenes"][i + 1]["start"]:
+            i += 1
+        acc.append(acc[-1] + COST.get(js["scenes"][i]["set"], 2))
+    cut = [bisect.bisect_left(acc, acc[-1] * q / n) for q in range(n + 1)]
+    cut[0], cut[-1] = 0, f
+    return cut[k], cut[k + 1]
 
 
 def part(work: Path, k: int, n: int, workers: int = 3, scale: float = 1.0) -> Path:
     js = json.loads((work / "timeline.json").read_text(encoding="utf-8"))
-    a, z = bounds(js["total"], k, n)
+    a, z = bounds(js, k, n)
     fr = work / f"frames_{k:02d}"
     shutil.rmtree(fr, ignore_errors=True)
     fr.mkdir(parents=True)

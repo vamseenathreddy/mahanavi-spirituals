@@ -64,6 +64,14 @@ def test_review_catches_a_broken_video(tmp_path):
         assert any("black" in x for x in found) == broken and any("silence" in x for x in found) == broken, found
 
 
+def test_parts_cover_every_frame_once():
+    js = {"total": 100.0, "scenes": [{"set": "earth", "start": 0, "end": 60}, {"set": "datacenter", "start": 60, "end": 100}]}
+    n = E.machines(js)
+    cuts = [E.bounds(js, k, n) for k in range(n)]
+    assert cuts[0][0] == 0 and cuts[-1][1] == 3000 and all(a[1] == b[0] and a[1] > a[0] for a, b in zip(cuts, cuts[1:]))
+    assert cuts[0][1] - cuts[0][0] > 2 * (cuts[-1][1] - cuts[-1][0])
+
+
 def _browser_or_skip():
     pw = pytest.importorskip("playwright.sync_api")
     try:

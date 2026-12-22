@@ -106,8 +106,9 @@ jobs:
         if: inputs.mode == 'unlisted' || inputs.mode == 'publish'
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, math
-          n = max(4, math.ceil(json.load(open("work/timeline.json"))["total"] / 27))
+          import json
+          from mahanavi.video.explainer_3d import machines
+          n = machines(json.load(open("work/timeline.json")))
           print("count=%d" % n)
           print("parts=" + json.dumps(list(range(n))))
           PY
@@ -122,9 +123,9 @@ jobs:
     needs: prepare
     if: inputs.mode == 'unlisted' || inputs.mode == 'publish'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 75
     strategy:
-      max-parallel: 10
+      max-parallel: 14
       matrix:
         part: ${{ fromJSON(needs.prepare.outputs.parts) }}
     steps:
