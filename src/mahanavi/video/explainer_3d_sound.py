@@ -4,7 +4,9 @@ mix(voice_wav, cues, total, scenes, out_wav): cues = [(seconds, kind, strength)]
 from __future__ import annotations
 
 import wave
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -32,14 +34,27 @@ def write_wav(path: Path, x: np.ndarray) -> None:
         w.writeframes(y.tobytes())
 
 
+def _fast(n: int) -> int:
+    """the next length that is quick to transform (2, 3 and 5 only)"""
+    while True:
+        m = n
+        for p in (2, 3, 5):
+            while m % p == 0:
+                m //= p
+        if m == 1:
+            return n
+        n += 1
+
+
 def _filt(x: np.ndarray, lo: float = 0, hi: float = 0, order: int = 4) -> np.ndarray:
-    X, f = np.fft.rfft(x), np.fft.rfftfreq(len(x), 1 / SR)
+    m = _fast(len(x))
+    X, f = np.fft.rfft(x, m), np.fft.rfftfreq(m, 1 / SR)
     g = np.ones_like(f)
     if hi:
         g /= np.sqrt(1 + (f / hi) ** order)
     if lo:
         g *= np.sqrt((f / lo) ** order / (1 + (f / lo) ** order))
-    return np.fft.irfft(X * g, len(x)).astype(np.float32)
+    return np.fft.irfft(X * g, m)[: len(x)].astype(np.float32)
 
 
 def _reverb(x: np.ndarray, secs: float = 2.6, wet: float = .35, seed: int = 1) -> np.ndarray:
@@ -50,7 +65,7 @@ def _reverb(x: np.ndarray, secs: float = 2.6, wet: float = .35, seed: int = 1) -
     for _ in range(2):
         ir = _filt(r.standard_normal(n).astype(np.float32), 180, 4200, 2) * np.exp(-t * 6.9 / secs) * np.minimum(1, t / .012)
         ir /= np.sqrt((ir ** 2).sum())
-        m = 1 << int(np.ceil(np.log2(len(x) + n)))
+        m = _fast(len(x) + n)
         out.append(np.fft.irfft(np.fft.rfft(x, m) * np.fft.rfft(ir, m), m)[: len(x)])
     y = np.stack(out, 1).astype(np.float32)
     return (1 - wet) * x[:, None] + wet * y
@@ -60,13 +75,13 @@ BPM = 84
 CHORDS = [(53, (0, 4, 7, 11, 14)), (57, (0, 3, 7, 10, 14)), (50, (0, 3, 7, 10, 14)), (55, (0, 5, 7, 10, 14)), (53, (0, 4, 7, 11, 14)), (52, (0, 3, 7, 10, 15)), (50, (0, 3, 7, 10, 17)), (48, (0, 4, 7, 14, 16))]      # F maj9, A m9, D m9, G sus, F maj9, E m, D m11, C add9
 
 
-def music(total: float, energy, seed: int = 7) -> np.ndarray:
+def music(total: float, energy: Callable[[float], float], seed: int = 7) -> np.ndarray:
     """energy(t) 0..1 opens the filter and brings in the soft pulse"""
     n, B = int(total * SR), 60 / BPM
     bar, r = 4 * B, np.random.default_rng(seed)
     pad, pluck, low, tick = (np.zeros(n + 6 * SR, np.float32) for _ in range(4))
 
-    def put(buf, x, t0):
+    def put(buf: np.ndarray, x: np.ndarray, t0: float) -> None:
         i = int(t0 * SR)
         if i < len(buf):
             k = min(len(x), len(buf) - i)
@@ -80,10 +95,13 @@ def music(total: float, energy, seed: int = 7) -> np.ndarray:
             d = 2 * bar + 2.4
             t = np.arange(int(d * SR)) / SR
             env = np.minimum(1, t / 1.6) ** 1.4 * np.minimum(1, (d - t) / 2.3)
+            t, env = t.astype(np.float32), env.astype(np.float32)
             for j, q in enumerate(iv):
-                f0 = _f(root + q + (12 if j in (0, 1) else 0))
-                v = sum(np.sin(2 * np.pi * f0 * (1 + dt) * t + r.random() * 6.28 + .35 * np.sin(2 * np.pi * (.11 + .03 * j) * t)) / (h ** 1.7) for h in (1, 2, 3, 4) for dt in (-.0016, .0016) for f0 in [_f(root + q + (12 if j in (0, 1) else 0)) * h])
-                put(pad, (v * env * .055).astype(np.float32), t0)
+                f0, v, sway = _f(root + q + (12 if j in (0, 1) else 0)), np.zeros(len(t), np.float32), .35 * np.sin(2 * np.pi * (.11 + .03 * j) * t)
+                for h in (1, 2, 3, 4):
+                    for dt in (-.0016, .0016):
+                        v += np.sin(2 * np.pi * f0 * h * (1 + dt) * t + r.random() * 6.28 + sway) / h ** 1.7
+                put(pad, v * env * .055, t0)
             t = np.arange(int((2 * bar + .4) * SR)) / SR
             put(low, (np.sin(2 * np.pi * _f(root - 12) * t) * np.minimum(1, t / .25) * np.minimum(1, (t[-1] - t) / .5) * .14).astype(np.float32), t0)
         if e > .22:      # felt-piano style arpeggio
@@ -110,10 +128,11 @@ def music(total: float, energy, seed: int = 7) -> np.ndarray:
     x[:f] *= np.linspace(0, 1, f)[:, None] ** 1.5
     g = int(3.5 * SR)
     x[-g:] *= np.linspace(1, 0, g)[:, None]
-    return x / (np.sqrt((x ** 2).mean()) + 1e-9) * .1
+    y: np.ndarray = x / (np.sqrt((x ** 2).mean()) + 1e-9) * .1
+    return y
 
 
-def _fx(kind: str, s: float, r) -> np.ndarray:
+def _fx(kind: str, s: float, r: Any) -> np.ndarray:
     T = lambda d: np.arange(int(d * SR)) / SR  # noqa: E731
     if kind == "whoosh":
         t = T(1.15)
@@ -165,12 +184,13 @@ def _fx(kind: str, s: float, r) -> np.ndarray:
 def lufs(x: np.ndarray) -> float:
     """integrated loudness (ITU-R BS.1770, gated)"""
     y = x if x.ndim == 2 else np.stack([x, x], 1)
-    f = np.fft.rfftfreq(len(y), 1 / SR)
+    m = _fast(len(y))
+    f = np.fft.rfftfreq(m, 1 / SR)
     s = 1j * f / 1681.97
     shelf = (1.58489 * s ** 2 + 1.2585 * s / .7071 * 1.0 + 1) / (s ** 2 + s / .7071 + 1)
     s2 = 1j * f / 38.135
     hp = s2 ** 2 / (s2 ** 2 + s2 / .5003 + 1)
-    p = sum(np.fft.irfft(np.fft.rfft(y[:, c]) * shelf * hp, len(y)) ** 2 for c in range(y.shape[1]))
+    p = sum(np.fft.irfft(np.fft.rfft(y[:, c], m) * shelf * hp, m)[: len(y)] ** 2 for c in range(y.shape[1]))
     w, h = int(.4 * SR), int(.1 * SR)
     cs = np.concatenate([[0], np.cumsum(p)])
     b = (cs[w::h] - cs[:-w:h][: len(cs[w::h])]) / w
@@ -183,7 +203,7 @@ def lufs(x: np.ndarray) -> float:
     return float(-.691 + 10 * np.log10(g.mean()))
 
 
-def mix(voice: Path, cues: list, total: float, scenes: list, out: Path, target: float = -14.0, seed: int = 7) -> dict:
+def mix(voice: Path, cues: list, total: float, scenes: list, out: Path, target: float = -14.0, seed: int = 7, bed: bool = True) -> dict:
     n, r = int(total * SR), np.random.default_rng(seed)
     v = read_wav(voice)
     v = np.pad(v, (0, max(0, n - len(v))))[:n]
@@ -201,12 +221,12 @@ def mix(voice: Path, cues: list, total: float, scenes: list, out: Path, target: 
     v = v * np.interp(np.arange(n), np.arange(len(gain)) * 240, gain).astype(np.float32)
     talk = np.interp(np.arange(n), np.arange(len(env)) * 240, np.convolve((env > .02).astype(float), np.hanning(81) / np.hanning(81).sum(), "same"))
 
-    def energy(t):
+    def energy(t: float) -> float:
         for s0, s1, e in scenes:
             if s0 <= t < s1:
-                return e
+                return float(e)
         return .4
-    m = music(total, energy, seed)
+    m = music(total, energy, seed) if bed else np.random.default_rng(1).standard_normal((n, 2)).astype(np.float32) * 1e-3
     m = m * 10 ** ((-25 - lufs(m)) / 20)
     m *= (10 ** (-(8.5 * np.clip(talk, 0, 1)) / 20))[:, None]      # music steps back while someone speaks
     fx = np.zeros((n + 5 * SR, 2), np.float32)

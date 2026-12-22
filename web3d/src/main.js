@@ -10,8 +10,12 @@ import DataCenter from './sets/datacenter.js';
 import Desk from './sets/desk.js';
 import Photo from './sets/photo.js';
 import Keys from './sets/keys.js';
+import Chip from './sets/chip.js';
+import Layers from './sets/layers.js';
+import Compare from './sets/compare.js';
+import Cards from './sets/cards.js';
 
-const SETS = { earth: Earth, datacenter: DataCenter, desk: Desk, photo: Photo, keys: Keys };
+const SETS = { earth: Earth, datacenter: DataCenter, desk: Desk, photo: Photo, keys: Keys, chip: Chip, layers: Layers, compare: Compare, cards: Cards };
 let R, POST, SPEC, OV, PR = 1; const LIVE = new Map(), ENV = new Map();
 
 async function env(name) {

@@ -19,6 +19,7 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import Any
 
 UA = "ReddyLinuxExplainer/2.0 (https://github.com/vamseenathreddy/mahanavi-spirituals; educational videos)"
 API = "https://commons.wikimedia.org/w/api.php"
@@ -30,7 +31,7 @@ def get(url: str, timeout: int = 60, tries: int = 4) -> bytes:
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=timeout) as r:
-                return r.read()
+                return bytes(r.read())
         except Exception:  # noqa: BLE001
             if k == tries - 1:
                 raise
@@ -56,7 +57,9 @@ def licence_ok(meta: dict) -> tuple[bool, str]:
 
 def _info(params: dict) -> list[dict]:
     """file pages with their picture details. The service hands the details out in portions, so keep asking until every page has them."""
-    q, seen, cont = {"action": "query", "format": "json", "formatversion": "2", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "640", **params}, {}, {}
+    q = {"action": "query", "format": "json", "formatversion": "2", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "640", **params}
+    seen: dict[str, dict] = {}
+    cont: dict[str, str] = {}
     for k in range(40):
         r = json.loads(get(API + "?" + urllib.parse.urlencode({**q, **cont})))
         if r.get("error"):      # busy or throttled: wait and ask again
@@ -116,10 +119,10 @@ def search(queries: list[str], out: Path, per: int = 12) -> None:
     (out / "photos.json").write_text(json.dumps(allr, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
-_SESSION = None
+_SESSION: Any = None
 
 
-def depth_map(im, dst: Path) -> bool:
+def depth_map(im: Any, dst: Path) -> bool:
     """near = white. Any failure only means the photo stays flat."""
     global _SESSION
     try:
@@ -135,12 +138,12 @@ def depth_map(im, dst: Path) -> bool:
         w, h = im.size
         k = 518 / min(w, h)
         nw, nh = int(round(w * k / 14)) * 14, int(round(h * k / 14)) * 14
-        x = np.asarray(im.convert("RGB").resize((nw, nh), Image.BICUBIC), dtype=np.float32) / 255
+        x = np.asarray(im.convert("RGB").resize((nw, nh), Image.Resampling.BICUBIC), dtype=np.float32) / 255
         x = ((x - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]).transpose(2, 0, 1)[None].astype(np.float32)
         y = np.squeeze(_SESSION.run(None, {_SESSION.get_inputs()[0].name: x})[0]).astype(np.float32)
         lo, hi = np.percentile(y, 1), np.percentile(y, 99)
         y = np.clip((y - lo) / max(1e-6, hi - lo), 0, 1)
-        d = Image.fromarray((y * 255).astype("uint8")).resize((1024, int(1024 * h / w)), Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.2))
+        d = Image.fromarray((y * 255).astype("uint8")).resize((1024, int(1024 * h / w)), Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(1.2))
         d.save(dst)
         return True
     except Exception as exc:  # noqa: BLE001
@@ -162,7 +165,7 @@ def photo(key: str, a: dict, out: Path) -> dict:
         w, h = im.size
         c = a["crop"]
         im = im.crop((int(c[0] * w), int(c[1] * h), int(c[2] * w), int(c[3] * h)))
-    im.thumbnail((2560, 2560), Image.LANCZOS)
+    im.thumbnail((2560, 2560), Image.Resampling.LANCZOS)
     im.save(out / f"photo_{key}.jpg", quality=90)
     dep = a.get("depth", True) and depth_map(im, out / f"photo_{key}_depth.png")
     lic = e["licence"] if not re.search(r"public domain|^pd", e["licence"], re.I) else "public domain"
@@ -186,7 +189,7 @@ FIND_JS = r"""(phrases) => {
 
 def pages(todo: dict, out: Path) -> dict:
     from playwright.sync_api import sync_playwright
-    res = {}
+    res: dict[str, dict] = {}
     if not todo:
         return res
     with sync_playwright() as p:
@@ -194,8 +197,10 @@ def pages(todo: dict, out: Path) -> dict:
         for key, a in todo.items():
             phone = a.get("device") == "phone"
             W, H = (390, 760) if phone else (a.get("width", 1280), a.get("height", 752))
-            cx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=3 if phone else 2, is_mobile=phone, has_touch=phone, locale="en-US", color_scheme=a.get("theme", "light"),
-                               **({"user_agent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36"} if phone else {}))
+            opts: dict[str, Any] = {"viewport": {"width": W, "height": H}, "device_scale_factor": 3 if phone else 2, "is_mobile": phone, "has_touch": phone, "locale": "en-US", "color_scheme": a.get("theme", "light")}
+            if phone:
+                opts["user_agent"] = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36"
+            cx = b.new_context(**opts)
             pg = cx.new_page()
             try:
                 r = pg.goto(a["url"], wait_until="domcontentloaded", timeout=60000)
@@ -268,7 +273,8 @@ def terminal(key: str, a: dict) -> dict:
 
 def root_instances() -> list:
     """true positions of the DNS root server instances from root-servers.org: [lat, lon, number of instances]"""
-    sites, shown = {}, False
+    sites: dict[tuple[float, float], int] = {}
+    shown = False
     for letter in "ABCDEFGHIJKLM":
         try:
             d = json.loads(get(f"https://root-servers.org/root/{letter}/json/"))

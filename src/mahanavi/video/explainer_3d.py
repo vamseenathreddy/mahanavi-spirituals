@@ -24,6 +24,7 @@ import threading
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
 DIR, WEB = ROOT / "content/tech_3d", ROOT / "web3d"
@@ -33,9 +34,9 @@ RATE = "-6%"      # a calm, clear pace, about 2.8 words a second
 WORDS = {"short": (600, 760), "long": (1190, 1400)}
 SECONDS = {"short": (240, 300), "long": (480, 540)}
 AHAS = {"short": 3, "long": 5}
-SETS = {"earth", "desk", "datacenter", "photo", "keys"}
+SETS = {"earth", "desk", "datacenter", "photo", "keys", "chip", "layers", "compare", "cards"}
 BEAT_ONLY = {"key", "talk", "aha", "num", "label", "pin", "list"}      # these leave with the beat unless "hold" says otherwise
-ACTS = BEAT_ONLY | {"subscribe", "light", "packet", "arc", "dots", "mark", "type", "go", "load", "out", "drop", "show", "link"}
+ACTS = BEAT_ONLY | {"subscribe", "light", "packet", "arc", "dots", "swarm", "mark", "type", "go", "load", "out", "drop", "show", "link", "tick", "cross", "open", "close", "flow", "grow"}
 CHAPTER_S, BEAT_GAP, SCENE_GAP, HEAD, TAIL = 2.9, .12, .75, .6, 2.6
 
 
@@ -43,7 +44,7 @@ CHAPTER_S, BEAT_GAP, SCENE_GAP, HEAD, TAIL = 2.9, .12, .75, .6, 2.6
 def load(path: str | Path) -> dict:
     p = Path(path)
     p = p if p.exists() else DIR / f"{path}.json"
-    g = json.loads(p.read_text(encoding="utf-8"))
+    g: dict = json.loads(p.read_text(encoding="utf-8"))
     bad = check(g)
     if bad:
         raise ValueError(f"{p.name}: " + "; ".join(bad))
@@ -132,7 +133,7 @@ def _tts(text: str, v: str, dst: Path, tries: int = 7) -> list:
         try:
             marks, buf = [], bytearray()
 
-            async def go():
+            async def go() -> None:
                 async for c in edge_tts.Communicate(text, v, rate=RATE, boundary="WordBoundary").stream():  # noqa: B023
                     if c["type"] == "audio":
                         buf.extend(c["data"])  # noqa: B023
@@ -204,7 +205,8 @@ def voice(g: dict, work: Path, fake: bool) -> dict:
             print(f"::warning::{exc}; trying another voice for the whole video")
     if not marks:
         raise RuntimeError("no voice available")
-    out, T, parts = json.loads(json.dumps(g)), HEAD, [np.zeros(int(HEAD * SR), np.float32)]
+    out: dict = json.loads(json.dumps(g))
+    T, parts = HEAD, [np.zeros(int(HEAD * SR), np.float32)]
     for i, s in enumerate(out["scenes"]):
         x, al = read_wav(work / f"v{i:02d}.wav"), _align(texts[i], marks[i])
         if not al:
@@ -244,8 +246,8 @@ def _when(b: dict, phrase: str, end: bool = False) -> float:
     k = text.find(_norm(phrase))
     if end:
         k += len(_norm(phrase)) - 1
-        return next((q for c, p, q in reversed(b["_w"]) if c <= k), b["end"])
-    return next((p for c, p, q in b["_w"] if c >= k - 1), b["start"])
+        return float(next((q for c, p, q in reversed(b["_w"]) if c <= k), b["end"]))
+    return float(next((p for c, p, q in b["_w"] if c >= k - 1), b["start"]))
 
 
 def timeline(g: dict, m: dict) -> dict:
@@ -308,9 +310,11 @@ def timeline(g: dict, m: dict) -> dict:
                 cues += [(t + i * e + .61, "clack", .42) for i in range(n)]
             elif k == "mark":
                 cues.append((t, "swipe", .55))
-            elif k in ("talk", "packet"):
+            elif k in ("talk", "packet", "arc", "link", "tick", "cross"):
                 cues.append((t, "blip", .26 if k == "talk" else .18))
-            elif k == "dots":
+            elif k in ("show", "open", "close", "grow"):
+                cues.append((t, "swipe", .5))
+            elif k in ("dots", "swarm"):
                 cues.append((t, "rise", .9))
             elif k == "go":
                 cues.append((t, "click", .5))
@@ -333,7 +337,7 @@ def _stand_ins(g: dict, out: Path) -> dict:
     """grey placeholders so layouts can be tested without a network"""
     from PIL import Image, ImageDraw
     out.mkdir(parents=True, exist_ok=True)
-    m = {"photos": {}, "pages": {}, "terminals": {}, "data": {}}
+    m: dict[str, dict] = {"photos": {}, "pages": {}, "terminals": {}, "data": {}}
     A = g.get("assets", {})
     for k in A.get("photos", {}):
         im = Image.linear_gradient("L").resize((1920, 1200)).convert("RGB")
@@ -368,7 +372,7 @@ def make(spec: Path, work: Path, fake: bool = False) -> dict:
     g = voice(g, work, fake)
     js = timeline(g, m)
     lift = [(s["start"], s["end"], s.get("energy", .75 if i in (0, len(g["scenes"]) - 1) else .30 + .30 * ((i * 5) % 4) / 3)) for i, s in enumerate(g["scenes"])]
-    info = explainer_3d_sound.mix(work / "voice.wav", js["cues"], js["total"], lift, work / "sound.wav", seed=sum(map(ord, g["title"])) % 1000)
+    info = explainer_3d_sound.mix(work / "voice.wav", js["cues"], js["total"], lift, work / "sound.wav", seed=sum(map(ord, g["title"])) % 1000, bed=not fake)
     (work / "timeline.json").write_text(json.dumps(js, ensure_ascii=False), encoding="utf-8")
     print(f"SECONDS {js['total']:.0f} (target {SECONDS[g['length']]}), sound {info}")
     return js
@@ -382,7 +386,7 @@ def _serve(work: Path) -> http.server.ThreadingHTTPServer:
             f = (base / rel).resolve()
             return str(f) if f.is_relative_to(base.resolve()) else str(base / "missing")
 
-        def log_message(self, *a) -> None:
+        def log_message(self, *a: Any) -> None:
             pass
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Q)
     threading.Thread(target=s.serve_forever, daemon=True).start()
@@ -394,12 +398,13 @@ class Browser:
         from playwright.sync_api import sync_playwright
         self.srv, self.pw = _serve(work), sync_playwright().start()
         self.b = self.pw.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-dev-shm-usage", "--no-proxy-server"])
-        self.pg, self.err = self.b.new_page(viewport={"width": W, "height": H}, device_scale_factor=scale), []
+        self.pg = self.b.new_page(viewport={"width": W, "height": H}, device_scale_factor=scale)
+        self.err: list[str] = []
         self.pg.on("pageerror", lambda e: self.err.append(str(e)))
         self.pg.goto(f"http://127.0.0.1:{self.srv.server_address[1]}/index.html")
         self.pg.evaluate("s => window.setup(s)", json.loads((work / "timeline.json").read_text(encoding="utf-8")))
 
-    def shot(self, t: float, dst: Path, quality: int = 95, **opt) -> None:
+    def shot(self, t: float, dst: Path, quality: int = 95, **opt: Any) -> None:
         self.pg.evaluate("([t, o]) => window.frame(t, o)", [t, opt])
         if self.err:
             raise RuntimeError("page error: " + self.err[0])
@@ -467,7 +472,7 @@ def thumbnail(work: Path, dst: Path) -> Path:
     b.pg.screenshot(path=str(dst.with_suffix(".png")))
     b.close()
     from PIL import Image
-    Image.open(dst.with_suffix(".png")).convert("RGB").resize((1280, 720), Image.LANCZOS).save(dst, "JPEG", quality=93)
+    Image.open(dst.with_suffix(".png")).convert("RGB").resize((1280, 720), Image.Resampling.LANCZOS).save(dst, "JPEG", quality=93)
     dst.with_suffix(".png").unlink()
     return dst
 
@@ -476,7 +481,8 @@ def stills(work: Path, out: Path, scale: float = .5) -> list[Path]:
     """three pictures per beat (soon after it starts, in the middle, near its end) on labelled sheets, plus the thumbnail"""
     from PIL import Image, ImageDraw, ImageFont
     out.mkdir(parents=True, exist_ok=True)
-    js, b, shots = json.loads((work / "timeline.json").read_text(encoding="utf-8")), Browser(work, scale), []
+    js, b = json.loads((work / "timeline.json").read_text(encoding="utf-8")), Browser(work, scale)
+    shots: list[tuple[Path, str]] = []
     for si, s in enumerate(js["scenes"], 1):
         for bi, q in enumerate(s["beats"], 1):
             d = q["end"] - q["start"]
@@ -486,7 +492,8 @@ def stills(work: Path, out: Path, scale: float = .5) -> list[Path]:
                 b.shot(t, p)
                 shots.append((p, f"scene {si} {s['set']} beat {bi}   {int(t) // 60}:{t % 60:04.1f}"))
     b.close()
-    w, h, f, sheets = 960, 540, ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20), []
+    w, h, f = 960, 540, ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20)
+    sheets: list[Path] = []
     for i in range(0, len(shots), 9):
         sh = Image.new("RGB", (w * 3, (h + 28) * 3), (12, 12, 16))
         for j, (p, t) in enumerate(shots[i:i + 9]):
@@ -506,8 +513,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     for n, args in {"check": ["spec"], "make": ["spec", "work"], "stills": ["work", "out"], "part": ["work", "k", "n"], "join": ["work", "out"], "thumb": ["work", "out"]}.items():
         p = sub.add_parser(n)
-        for a in args:
-            p.add_argument(a, type=int if a in ("k", "n") else Path)
+        for arg in args:
+            p.add_argument(arg, type=int if arg in ("k", "n") else Path)
         if n == "make":
             p.add_argument("--fake", action="store_true")
         if n == "part":

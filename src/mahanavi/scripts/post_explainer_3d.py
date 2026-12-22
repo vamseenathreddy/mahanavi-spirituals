@@ -11,6 +11,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Any
 
 from mahanavi.config import get_settings
 from mahanavi.exceptions import MahanaviError, YouTubeUploadError
@@ -56,7 +57,7 @@ def visibility(public: bool, publish_at: str | None, now: datetime | None = None
     return status
 
 
-def add_to_playlist(youtube, video_id: str) -> None:
+def add_to_playlist(youtube: Any, video_id: str) -> None:
     from channels.beej import playlists as pl
     from channels.engine import upload
 
