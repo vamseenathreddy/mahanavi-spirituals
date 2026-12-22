@@ -58,7 +58,7 @@ from __future__ import annotations
 
 import os
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from datetime import time as dt_time
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -67,6 +67,7 @@ IST = ZoneInfo("Asia/Kolkata")
 DATA_DIR = Path("data")
 WINDOW_START = dt_time(0, 0)  # 12:00 AM IST -- never fire before this
 CATCHUP_END = dt_time(9, 0)  # missed Shorts are retried until 9:00 AM IST
+RETIRED_FROM = date(2026, 12, 23)  # see _decide: the three timing Shorts stop here
 WINDOW_END = dt_time(3, 0)  # 3:00 AM IST -- exclusive upper bound (extended for the 3rd Short, Durmuhurtham)
 
 
@@ -80,6 +81,12 @@ def _decide(now: datetime, force_target: str) -> str:
 
     if force_target in ("rahu_kalam", "shubha_ghadiyalu", "durmuhurtham", "both"):
         return force_target
+
+    # RETIRED 2026-12-22 (owner: "all muhurta Shorts into one ... start from tomorrow onwards"): from 23 Dec the three separate
+    # 5-second Shorts are replaced by ONE combined "నేటి ముహూర్తాలు" Short (post-muhurta-today.yml). The workflow and the cron-job.org
+    # pings stay in place (cheap no-ops); to bring the three Shorts back, set RETIRED_FROM to None.
+    if RETIRED_FROM and now.date() >= RETIRED_FROM:
+        return "none"
 
     # Late catch-up: if a Short missed its hour (e.g. runner/apt failure on the last tick), the
     # hourly and 10-minute pings retry it until CATCHUP_END instead of losing the day.
