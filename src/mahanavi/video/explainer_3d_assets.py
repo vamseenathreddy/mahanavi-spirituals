@@ -261,14 +261,20 @@ def terminal(key: str, a: dict) -> dict:
 
 def root_instances() -> list:
     """true positions of the DNS root server instances from root-servers.org: [lat, lon, number of instances]"""
-    sites: dict = {}
+    sites, shown = {}, False
     for letter in "ABCDEFGHIJKLM":
         try:
-            for i in json.loads(get(f"https://root-servers.org/root/{letter}/json/")).get("Instances", []):
+            d = json.loads(get(f"https://root-servers.org/root/{letter}/json/"))
+            rows = next((v for v in d.values() if isinstance(v, list) and v and isinstance(v[0], dict) and "Latitude" in v[0]), [])
+            if not shown:
+                print("root data fields:", sorted(d), "| one place:", rows[0] if rows else None)
+                shown = True
+            for i in rows:
+                n = next((int(i[k]) for k in ("Instances", "Sites", "Count") if isinstance(i.get(k), int)), 1)
                 k = (round(float(i["Latitude"]), 1), round(float(i["Longitude"]), 1))
-                sites[k] = sites.get(k, 0) + int(i.get("Sites") or 1)
+                sites[k] = sites.get(k, 0) + n
         except Exception as exc:  # noqa: BLE001
-            print(f"::warning::root {letter}: {type(exc).__name__}: {str(exc)[:120]}")
+            print(f"::warning::root {letter}: {type(exc).__name__}: {str(exc)[:160]}")
     out = [[a, b, n] for (a, b), n in sites.items()]
     print(f"root instances: {sum(x[2] for x in out)} at {len(out)} places")
     return out
