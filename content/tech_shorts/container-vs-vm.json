@@ -271,5 +271,32 @@
       "say": "Follow Reddy Linux for a new tech idea every day.",
       "min_len": 6.0
     }
-  ]
+  ],
+  "seo": {
+    "title": "Containers vs Virtual Machines in 60 Seconds | Docker vs VM Explained #Shorts",
+    "description": "Containers vs virtual machines, explained in 60 seconds. What is the real difference, which one is faster, and when should you use Docker containers or a VM?\n\nSubscribe to Reddy Linux for a new tech idea every day, and tap the bell so you do not miss one.\n\nThe short answer:\n1. A virtual machine carries a full operating system for every app. That means gigabytes of disk, more memory and up to a minute to boot.\n2. A container shares the host kernel and packs only the app with its libraries. It is measured in megabytes and starts in about a second.\n3. On the same server you can often run ten times more containers than virtual machines.\n4. The catch: containers share one kernel, so a virtual machine still gives stronger isolation.\n\nUse containers for: microservices, fast scaling, CI/CD pipelines.\nUse virtual machines for: legacy apps, other operating systems, strict isolation.\n\nWhich one do you use in production, containers or VMs? Tell us in the comments.\nLike and share this with a teammate who is learning Docker.\n\n#Docker #Containers #DevOps #Shorts\n\nMore: docker vs virtual machine, container vs vm, what is a container, what is a virtual machine, kubernetes basics, devops for beginners, cloud engineer, sre.",
+    "tags": [
+      "containers vs virtual machines",
+      "docker vs vm",
+      "container vs vm",
+      "docker vs virtual machine",
+      "what is a container",
+      "what is a virtual machine",
+      "docker explained",
+      "containers explained",
+      "devops for beginners",
+      "kubernetes basics",
+      "cloud engineer",
+      "devops tutorial",
+      "reddy linux",
+      "tech in 60 seconds",
+      "shorts",
+      "learn devops",
+      "virtualization"
+    ],
+    "playlist": [
+      "Tech in 60 Seconds | Reddy Linux",
+      "One tech idea explained in about a minute: containers, Docker, Kubernetes, cloud, Linux and LLMs. docker vs vm, devops for beginners, cloud engineer, tech explained."
+    ]
+  }
 }

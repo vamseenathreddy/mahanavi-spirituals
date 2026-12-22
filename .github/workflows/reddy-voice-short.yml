@@ -1,4 +1,4 @@
-name: Reddy Linux | Voice Short sample (render only, nothing is uploaded)
+name: Reddy Linux | Voice Short (render, optional upload)
 
 # 2026-12-21 (owner): narrated one-minute explainer Short in English for Reddy Linux, sample for approval. The voice needs the network, so it is made here.
 # Output: the mp4 as a workflow artifact. Spec files: content/tech_shorts/*.json. Module: mahanavi.video.tech_voice_short.
@@ -9,6 +9,16 @@ on:
         description: "Spec file"
         required: false
         default: "content/tech_shorts/container-vs-vm.json"
+      upload:
+        description: "Upload to the Reddy Linux channel with the spec's seo block"
+        required: false
+        type: boolean
+        default: false
+      public:
+        description: "Public (unchecked = unlisted)"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -38,6 +48,33 @@ jobs:
           SPEC: ${{ inputs.spec }}
           MAHANAVI_SARVAM_API_KEY: ${{ secrets.MAHANAVI_SARVAM_API_KEY }}
         run: python -m mahanavi.video.tech_voice_short "$SPEC" data/generated/voice_short.mp4
+      - name: Restore persistent state from Google Drive
+        if: ${{ inputs.upload }}
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: |
+          pip install google-auth google-api-python-client
+          python scripts/ci/drive_state_sync.py pull
+      - name: Upload to YouTube (Reddy Linux)
+        if: ${{ inputs.upload }}
+        env:
+          SPEC: ${{ inputs.spec }}
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token_reddy_linux.json
+        run: |
+          ARGS=""
+          if [ "${{ inputs.public }}" != "false" ]; then ARGS="--public"; fi
+          python -m mahanavi.scripts.post_voice_short "$SPEC" data/generated/voice_short.mp4 $ARGS
+      - name: Push state to Drive
+        if: ${{ always() && inputs.upload }}
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
       - name: Publish the mp4 on the video-preview branch (the sandbox cannot download artifacts)
         run: |
           cp data/generated/voice_short.mp4 /tmp/voice_short.mp4
