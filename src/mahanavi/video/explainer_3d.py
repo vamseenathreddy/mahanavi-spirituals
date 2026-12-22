@@ -482,8 +482,11 @@ def part(work: Path, k: int, n: int, workers: int = 3, scale: float = 1.0) -> Pa
 
 
 def duration(path: Path) -> float:
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True)
-    return float(r.stdout.strip())
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path)], capture_output=True, text=True).stderr
+    m = re.search(r"Duration: (\d+):(\d+):([0-9.]+)", r)
+    if not m:
+        raise RuntimeError(f"{path} is not a finished video: {r[-200:]}")
+    return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3])
 
 
 def join(work: Path, out: Path) -> Path:
@@ -546,7 +549,7 @@ def stills(work: Path, out: Path, scale: float = .5) -> list[Path]:
                 b.shot(t, p)
                 shots.append((p, f"scene {si} {s['set']} beat {bi}   {int(t) // 60}:{t % 60:04.1f}"))
     b.close()
-    w, h, f = 960, 540, ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20)
+    w, h, f = 960, 540, ImageFont.load_default(size=20)
     sheets: list[Path] = []
     for i in range(0, len(shots), 9):
         sh = Image.new("RGB", (w * 3, (h + 28) * 3), (12, 12, 16))

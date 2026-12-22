@@ -71,10 +71,8 @@ jobs:
           key: depth-v2-small
       - name: Install tools
         run: |
-          bash scripts/ci/apt_install.sh ffmpeg fonts-dejavu-core bind9-dnsutils traceroute
-          pip install -r requirements.txt playwright onnxruntime
-          pip install -e .
-          python -m playwright install --with-deps chromium
+          bash scripts/ci/setup_3d.sh -r requirements.txt onnxruntime -e .
+          command -v dig >/dev/null || bash scripts/ci/apt_install.sh bind9-dnsutils
       - name: Find free photos
         if: inputs.mode == 'photos'
         env:
@@ -125,6 +123,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
+      fail-fast: false      # if one machine fails, "rerun-failed-jobs" makes only that part again
       max-parallel: 14
       matrix:
         part: ${{ fromJSON(needs.prepare.outputs.parts) }}
@@ -135,10 +134,7 @@ jobs:
           python-version: "3.13"
           cache: "pip"
       - name: Install tools
-        run: |
-          bash scripts/ci/apt_install.sh ffmpeg
-          pip install numpy pillow playwright
-          python -m playwright install --with-deps chromium
+        run: bash scripts/ci/setup_3d.sh numpy pillow
       - uses: actions/download-artifact@v4
         with:
           name: work
@@ -167,11 +163,7 @@ jobs:
           python-version: "3.13"
           cache: "pip"
       - name: Install tools
-        run: |
-          bash scripts/ci/apt_install.sh ffmpeg
-          pip install -r requirements.txt playwright google-auth google-api-python-client
-          pip install -e .
-          python -m playwright install --with-deps chromium
+        run: bash scripts/ci/setup_3d.sh -r requirements.txt google-auth google-api-python-client -e .
       - uses: actions/download-artifact@v4
         with:
           name: work

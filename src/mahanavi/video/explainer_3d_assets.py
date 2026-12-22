@@ -90,7 +90,7 @@ def _entry(p: dict) -> dict | None:
 def search(queries: list[str], out: Path, per: int = 12) -> None:
     from PIL import Image, ImageDraw, ImageFont
     out.mkdir(parents=True, exist_ok=True)
-    font = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", s)  # noqa: E731
+    font = lambda s: ImageFont.load_default(size=s)  # noqa: E731
     allr = {}
     for qi, q in enumerate(queries, 1):
         raw = [e for e in (_entry(p) for p in sorted(_info({"generator": "search", "gsrsearch": f"filetype:bitmap {q}", "gsrnamespace": "6", "gsrlimit": "50"}), key=lambda p: p.get("index", 999))) if e]
