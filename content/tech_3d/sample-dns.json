@@ -176,25 +176,6 @@
   },
   {
    "layout": "line",
-   "title": "The official steps",
-   "chapter": "The official steps",
-   "items": [
-    {
-     "label": "Cloudflare: What is DNS?",
-     "shape": "box",
-     "shot": "https://www.cloudflare.com/learning/dns/what-is-dns/"
-    }
-   ],
-   "beats": [
-    {
-     "say": "Cloudflare describes the whole process as typically eight steps, from your browser's question to the final answer.",
-     "focus": 0,
-     "caption": "Typically 8 steps in a lookup"
-    }
-   ]
-  },
-  {
-   "layout": "line",
    "title": "The lookup, step by step",
    "chapter": "The lookup",
    "items": [
@@ -226,6 +207,11 @@
    ],
    "beats": [
     {
+     "say": "Cloudflare describes the whole process as typically eight steps. Here are the important ones, in order.",
+     "focus": -1,
+     "caption": "Typically 8 steps in a lookup"
+    },
+    {
      "say": "Step one. You type a name, and your browser asks the recursive resolver for its address.",
      "focus": 0,
      "caption": "Step 1: the browser asks"
@@ -254,6 +240,11 @@
      "say": "Only now does your browser request the page.",
      "focus": -1,
      "caption": "Now the page can load"
+    },
+    {
+     "say": "Notice that no single server knows everything. Each one only knows who to ask next, and that is how the work is shared.",
+     "focus": -1,
+     "caption": "Each server knows only the next step"
     }
    ]
   },

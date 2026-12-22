@@ -50,7 +50,7 @@ function layout(sc) {
     let p;
     switch (sc.layout) {
       case 'ring': { const a = (i / n) * Math.PI * 2 - Math.PI / 2, r = 2.6 + n * 0.55; p = new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r); break; }
-      case 'stack': p = new THREE.Vector3(0, ((n - 1) / 2 - i) * 1.5, 0); break;
+      case 'stack': p = new THREE.Vector3(0, ((n - 1) / 2 - i) * 2.1, 0); break;
       case 'grid': { const c = Math.ceil(Math.sqrt(n)); p = new THREE.Vector3((i % c - (c - 1) / 2) * 3.6, 0, (Math.floor(i / c) - (Math.ceil(n / c) - 1) / 2) * 3.6); break; }
       case 'bars': p = new THREE.Vector3((i - (n - 1) / 2) * 2.6, 0, 0); break;
       case 'arc': { const a = Math.PI * (0.15 + 0.7 * (n === 1 ? 0.5 : i / (n - 1))); p = new THREE.Vector3(Math.cos(a) * 7 - 0, Math.sin(a) * 0.01, -Math.sin(a) * 6 + 3); p.x = (i - (n - 1) / 2) * 3.8; p.z = -Math.sin(Math.PI * (i / Math.max(1, n - 1))) * 3.5; break; }
@@ -70,7 +70,7 @@ function buildScene(sc, si, shots) {
     const holder = new THREE.Group(); holder.position.copy(pos[i]);
     let top = 1.2, body;
     if (it.shot && shots[it.shot]) {
-      const tex = shots[it.shot].tex, asp = shots[it.shot].asp, w = 6.4, h = w / asp;
+      const tex = shots[it.shot].tex, asp = shots[it.shot].asp, w = 9.2, h = w / asp;
       body = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
       const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.25, h + 0.25, 0.08), mat(color, 0.6)); frame.position.z = -0.06; body.add(frame); top = h / 2 + 0.5;
       holder.add(body);
@@ -81,7 +81,7 @@ function buildScene(sc, si, shots) {
     }
     const lab = labelSprite(it.label || '', it.sub || '', color); lab.position.set(0, top + 0.35, 0); if (sc.layout === 'stack') { lab.position.set(0, 0.0, 1.7); lab.scale.set(3.4, 1.13, 1); } holder.add(lab);
     holder.scale.setScalar(0.001); grp.add(holder);
-    items.push({ holder, body, lab, color, pos: pos[i].clone(), top });
+    items.push({ holder, body, lab, color, pos: pos[i].clone(), top, isShot: !!(it.shot && shots[it.shot]) });
   });
   // links with travelling packets
   const links = [];
@@ -93,7 +93,7 @@ function buildScene(sc, si, shots) {
       grp.add(line, pk); links.push({ line, pk, a, b, i });
     }
   }
-  const floor = new THREE.GridHelper(60, 60, 0x24407a, 0x14264d); floor.position.y = sc.layout === 'stack' ? -((n) * 0.85) - 1 : -1.6; grp.add(floor);
+  const floor = new THREE.GridHelper(60, 60, 0x24407a, 0x14264d); floor.position.y = sc.layout === 'stack' ? -((n) * 1.05) - 1 : -1.6; grp.add(floor);
   const center = new THREE.Vector3(); pos.forEach(p => center.add(p)); center.divideScalar(Math.max(1, n));
   return { sc, grp, items, links, center, pos };
 }
@@ -115,6 +115,7 @@ function pose(S, sc, bi, t) {
   if (wide && !b.cam) return poseWide(S, t);
   const tgt = wide ? S.center.clone() : S.pos[Math.min(b.focus, n - 1)].clone();
   const look = tgt.clone(); look.y += (lay === 'bars' ? 1.6 : 0.9);
+  if (!wide && S.items[Math.min(b.focus, n - 1)].isShot && !b.cam) { look.y = tgt.y + 0.2; return { p: new THREE.Vector3(tgt.x + 1.0 * Math.sin(t * 0.2), tgt.y + 0.4, tgt.z + 9.2 - 1.2 * ease(s / Math.max(2, b.dur))), look }; }
   let off, cam = b.cam || null;
   if (cam === 'wide') return poseWide(S, t);
   if (cam === 'top') off = new THREE.Vector3(0.5 * Math.sin(t * 0.2), 10, 5.5);
@@ -125,7 +126,7 @@ function pose(S, sc, bi, t) {
     off = new THREE.Vector3(Math.cos(a) * r - tgt.x + tgt.x * 0, 2.8, Math.sin(a) * r);
     return { p: new THREE.Vector3(tgt.x + Math.cos(a) * 9, 2.8, tgt.z + Math.sin(a) * 9), look };
   }
-  else if (lay === 'stack') off = new THREE.Vector3(3.5 + 1.5 * Math.sin(t * 0.2), 1.2 + 0.4 * Math.sin(t * 0.3), 7.2);
+  else if (lay === 'stack') off = new THREE.Vector3(3.5 + 1.5 * Math.sin(t * 0.2), 1.2 + 0.4 * Math.sin(t * 0.3), 8.4);
   else if (lay === 'bars') off = new THREE.Vector3(4 * Math.sin(t * 0.14), 3.6, 12);
   else off = new THREE.Vector3(3 * Math.sin(t * 0.17 + bi), 1.8 + 0.5 * Math.sin(t * 0.23), 8.6);
   return { p: look.clone().add(off), look };

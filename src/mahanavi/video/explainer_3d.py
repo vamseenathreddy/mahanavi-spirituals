@@ -126,10 +126,14 @@ def make_voice(g: dict, work: Path, fake: bool) -> tuple[dict, Path]:
     parts.append((0.6, None))
     spec = json.loads(json.dumps(g))
     marks = []
+    from concurrent.futures import ThreadPoolExecutor
+    todo = [(si, bi, work / f"v_{si:02d}_{bi:02d}.wav", b["say"]) for si, s in enumerate(spec["scenes"]) for bi, b in enumerate(s["beats"])]
+    with ThreadPoolExecutor(max_workers=1 if fake else 4) as ex:
+        durs = list(ex.map(lambda x: speak(x[3], voice, x[2], fake), todo))
+    clips = {(x[0], x[1]): (x[2], d) for x, d in zip(todo, durs)}
     for si, s in enumerate(spec["scenes"]):
         for bi, b in enumerate(s["beats"]):
-            clip = work / f"v_{si:02d}_{bi:02d}.wav"
-            dur = speak(b["say"], voice, clip, fake)
+            clip, dur = clips[(si, bi)]
             b["start"], b["dur"] = round(t, 3), round(dur + BEAT_GAP, 3)
             parts.append((0, clip))
             parts.append((BEAT_GAP, None))
