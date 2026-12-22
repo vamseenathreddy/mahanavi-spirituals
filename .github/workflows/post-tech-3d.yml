@@ -107,7 +107,7 @@ jobs:
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json, math
-          n = max(4, math.ceil(json.load(open("work/timeline.json"))["total"] / 34))
+          n = max(4, math.ceil(json.load(open("work/timeline.json"))["total"] / 27))
           print("count=%d" % n)
           print("parts=" + json.dumps(list(range(n))))
           PY
@@ -124,7 +124,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
-      max-parallel: 8
+      max-parallel: 10
       matrix:
         part: ${{ fromJSON(needs.prepare.outputs.parts) }}
     steps:
