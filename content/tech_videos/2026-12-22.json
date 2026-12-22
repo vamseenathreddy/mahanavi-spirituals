@@ -1,0 +1,255 @@
+{
+ "title": "PostgreSQL 19 Is Out: How Async I/O Makes Databases Read Faster",
+ "headline": [
+  "Postgres just changed",
+  "how it reads data",
+  "PostgreSQL 19 is here"
+ ],
+ "sub": "PostgreSQL 19 builds on async I/O. See what it means, what is new and what to check before upgrading.",
+ "accent": [
+  80,
+  150,
+  255
+ ],
+ "category": "Databases",
+ "ask": "Which PostgreSQL feature do you want explained next? Tell us in the comments.",
+ "tags": [
+  "postgresql 19",
+  "postgres 19",
+  "postgresql async io",
+  "io_uring",
+  "postgresql 18",
+  "database performance",
+  "repack concurrently",
+  "postgres explain analyze",
+  "open source database",
+  "new technology 2026",
+  "reddy linux",
+  "how it works"
+ ],
+ "recap": [
+  "PostgreSQL 19 was released on November 19, 2026",
+  "Async I/O started in version 18",
+  "Version 19 scales I/O workers automatically",
+  "REPACK CONCURRENTLY replaces VACUUM FULL and CLUSTER",
+  "Test your own workload before upgrading"
+ ],
+ "slides": [
+  {
+   "heading": "PostgreSQL 19 is out: what changed",
+   "points": [
+    "PostgreSQL 19 was released on November 19, 2026.",
+    "Its biggest story is how the database reads data from storage.",
+    "We explain async I/O, the new commands and what to watch for."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+    "wait": 10
+   },
+   "chapter": "PostgreSQL 19"
+  },
+  {
+   "heading": "The database most developers rely on",
+   "points": [
+    "PostgreSQL is a free and open source relational database.",
+    "It stores data for web apps, analytics tools and many cloud services.",
+    "A new major version arrives about once a year."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://en.wikipedia.org/wiki/PostgreSQL",
+    "wait": 10
+   },
+   "chapter": "What is PostgreSQL"
+  },
+  {
+   "heading": "The old problem: waiting for the disk",
+   "points": [
+    "Reading from storage is far slower than working in memory.",
+    "The PostgreSQL 18 announcement says reads used to wait for each request in sequence.",
+    "While one read finishes, the query can sit idle."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Ask for page",
+     "Wait",
+     "Page arrives",
+     "Ask again"
+    ]
+   },
+   "chapter": "The problem"
+  },
+  {
+   "heading": "PostgreSQL 18 added asynchronous I/O",
+   "points": [
+    "Released on September 25, 2025, version 18 added a new async I/O subsystem.",
+    "It lets PostgreSQL issue many read requests at the same time.",
+    "The release says tests showed gains of up to 3x in certain scenarios."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.postgresql.org/about/news/postgresql-18-released-3142/",
+    "wait": 10
+   },
+   "chapter": "Async I/O arrives"
+  },
+  {
+   "heading": "Where async I/O is used",
+   "points": [
+    "The PostgreSQL 18 announcement lists sequential scans, bitmap heap scans and vacuum.",
+    "A sequential scan reads a whole table, so overlapping reads can help a lot.",
+    "Other kinds of queries do not all gain the same way."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.postgresql.org/about/news/postgresql-18-released-3142/",
+    "wait": 10,
+    "scroll": 700
+   }
+  },
+  {
+   "heading": "Three ways to run it",
+   "points": [
+    "A setting called io_method chooses how reads are done.",
+    "The choices are worker, io_uring and sync, and sync keeps the old behavior.",
+    "The 19 announcement says worker is the default."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "# postgresql.conf",
+     "io_method = worker",
+     "# or",
+     "io_method = io_uring",
+     "# or the old behavior",
+     "io_method = sync"
+    ]
+   },
+   "chapter": "The io_method setting"
+  },
+  {
+   "heading": "What is io_uring",
+   "points": [
+    "io_uring is a Linux kernel interface for fast asynchronous input and output.",
+    "Instead of one system call per read, programs share queues with the kernel.",
+    "PostgreSQL can use it when it is built with liburing support."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://man7.org/linux/man-pages/man7/io_uring.7.html",
+    "wait": 10
+   },
+   "chapter": "io_uring"
+  },
+  {
+   "heading": "PostgreSQL 19 builds on it",
+   "points": [
+    "The 19 announcement says it builds on the async I/O added in version 18.",
+    "With worker mode, I/O workers now scale up and down on their own.",
+    "New settings io_min_workers and io_max_workers replace io_workers."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.postgresql.org/docs/19/release-19.html",
+    "wait": 12
+   },
+   "chapter": "What 19 changes"
+  },
+  {
+   "heading": "See the I/O in your own query",
+   "points": [
+    "EXPLAIN ANALYZE gets a new IO option in version 19.",
+    "It reports asynchronous I/O activity for the query you are tuning.",
+    "The auto_explain setting matches, so slow queries can log the same detail."
+   ],
+   "visual": {
+    "type": "code",
+    "lines": [
+     "EXPLAIN (ANALYZE, IO)",
+     "SELECT * FROM orders",
+     "WHERE total > 1000;"
+    ]
+   },
+   "chapter": "Check your queries"
+  },
+  {
+   "heading": "REPACK: a new tool for bloated tables",
+   "points": [
+    "The release introduces the REPACK (CONCURRENTLY) command.",
+    "It replaces VACUUM FULL and CLUSTER, which remain available for compatibility.",
+    "The word concurrently is meant to keep a table usable while it is rebuilt."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+    "wait": 10,
+    "scroll": 900
+   },
+   "chapter": "New commands"
+  },
+  {
+   "heading": "Plans that stay stable",
+   "points": [
+    "pg_plan_advice allows stabilization of plan choices.",
+    "A companion, pg_stash_advice, stores advice and applies it by query identifier.",
+    "This helps when a query suddenly picks a slower plan."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+    "wait": 10,
+    "scroll": 1500
+   }
+  },
+  {
+   "heading": "Smaller changes developers will notice",
+   "points": [
+    "INSERT with ON CONFLICT DO SELECT supports a get or create pattern.",
+    "COPY can now output JSON, and window functions get IGNORE NULLS.",
+    "Foreign key checks made bulk inserts nearly 2x faster in testing."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.postgresql.org/docs/19/release-19.html",
+    "wait": 12,
+    "scroll": 2500
+   },
+   "chapter": "Developer features"
+  },
+  {
+   "heading": "Before you upgrade",
+   "points": [
+    "The release notes say you need dump and restore, pg_upgrade or logical replication.",
+    "JIT is now off by default, and max_locks_per_transaction goes from 64 to 128.",
+    "RADIUS authentication was removed, so check your login setup."
+   ],
+   "visual": {
+    "type": "shot",
+    "url": "https://www.postgresql.org/docs/19/release-19.html",
+    "wait": 10,
+    "scroll": 300
+   },
+   "chapter": "Upgrade notes"
+  },
+  {
+   "heading": "What to remember",
+   "points": [
+    "PostgreSQL 19 came out on November 19, 2026.",
+    "Async I/O began in 18 and 19 improves how its workers scale.",
+    "Test your own workload before you trust any headline speed-up."
+   ],
+   "visual": {
+    "type": "flow",
+    "steps": [
+     "Async reads",
+     "Auto workers",
+     "IO in EXPLAIN",
+     "Test first"
+    ]
+   },
+   "chapter": "Recap"
+  }
+ ]
+}
