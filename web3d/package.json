@@ -1,0 +1,8 @@
+{
+  "name": "reddy-3d-engine",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=dist/engine.js --log-level=warning" },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

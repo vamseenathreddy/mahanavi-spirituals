@@ -1,16 +1,82 @@
-One JSON file per 3D video, posted by .github/workflows/post-tech-3d.yml (renderer: src/mahanavi/video/explainer_3d.py, scenes: web3d/engine.js).
-English voice (edge-tts), a 3D camera that flies to whatever the voice is explaining. Files named sample-* are never posted by a push.
-Name files YYYY-MM-DD-a.json and YYYY-MM-DD-b.json for the two videos of a day.
+# 3D explainer videos (Reddy Linux)
 
-Top level: title (max 100), length ("short" = 4 to 5 minutes, 560 to 720 narration words; "long" = 8 to 9 minutes, 1150 to 1450 words),
-headline (up to 3 lines of 22), sub, accent [r,g,b], category, ask, tags, recap (for humans), voice (optional, default en-US-AndrewNeural),
-publish_at (UTC ISO 8601, e.g. 2026-12-23T09:30:00Z: uploaded private, YouTube makes it public then), scenes.
+One JSON file = one video, 1920x1080, English voice, original music. Files named `sample*` are never posted by a push.
+Name the two videos of a day `YYYY-MM-DD-a.json` and `YYYY-MM-DD-b.json`. Model to copy: `sample-dns.json`.
+Program: `src/mahanavi/video/explainer_3d.py`. Scenes: `web3d/src/sets/`. Workflow: `.github/workflows/post-tech-3d.yml`.
 
-scene: {layout, title, chapter (optional, at least 4 in total, first scene must have one), headline (true on the first scene only), items (1 to 8), beats}
-- layout: line, ring, stack, grid, bars, arc.
-- item: {label (max 26), sub (max 34), shape, color "#rrggbb", value (bars), shot "https://..."}
-  shape: box, sphere, globe, cylinder, disc, torus, cone, octa, server, cloud, chip, slab (stack uses slab).
-  shot shows a screenshot of a public page as a floating panel (no login, no donation banner; some sites such as cloudflare.com refuse the screenshot).
-- beat: {say (max 70 words, one spoken passage), focus (item number the camera flies to, -1 = overview), caption (max 70, shown on screen), cam (optional: wide, top, low, dolly)}
-Items appear when the beat that focuses them starts, so order the beats the way the story builds. Links with moving packets join neighbouring items (line, ring, stack, arc).
-Never use the em dash symbol.
+## What the owner wants (22 Dec 2026)
+"User should feel happy after knowing something, not just moving and shaking. Make it professionally rich every time. Use practical realistic images."
+So: the viewer must LEARN something and enjoy it. Nothing moves without a reason. Real photos, real web pages, real terminal output.
+
+## The story (write this first, as plain text)
+1. Hook (first 8 seconds): a question about something the viewer does every day, with a surprise in it.
+2. Take ONE concrete example and follow it from start to end (in the sample: opening nasa.gov on a phone). Do not list facts, tell what happens next.
+3. Every chapter answers one question and ends with a payoff the viewer can repeat to a friend. Those payoffs are the `aha` acts: 3 to 6 in a short video, 5 to 8 in a long one.
+4. Use comparisons from daily life (a pizza chain with one phone number), then show the real thing.
+5. Explain at least one small mystery from the viewer's own life ("why does my friend see the new page and I see the old one?").
+6. Let the viewer take a guess once (`quiz`) just before the biggest surprise.
+7. Give something to try (a command, a setting, something to look for).
+8. End by coming back to the first scene: the page opens. Then one warm sentence and a question for the comments.
+Speak like a friendly teacher: short sentences, one idea each, everyday words. Numbers in words when spoken. Write "dot gov", not ".gov", in `say`.
+Check every fact on a page you have read, and list it in `sources`. Never invent. Never use the em dash symbol. No private people, no photos of famous people.
+
+## Top level
+`title` (max 100, honest and searchable), `length`: `short` (4 to 5 minutes, about 600 to 740 words) or `long` (8 to 9 minutes, about 1200 to 1340 words; `check` prints the exact estimate),
+`headline` (1 to 3 lines of 20) and `kicker` for the opening, `sub` (first line of the description), `category`, `ask`, `tags`,
+`accent` and `warm` colours, `publish_at` (UTC ISO time, optional), `sources` [{fact, url}] (3 or more),
+`thumb`: {scene, beat, at, text: 1 to 3 lines of 14 ("**13?**" = coloured; short words become huge), shot, side: left|right}.
+`**words**` are coloured in every on-screen text.
+
+## assets: real material, fetched when the video is made
+- `photos`: {key: {"commons": "File:Name.jpg", "author": "Name", "depth": true, "crop": [l,t,r,b]}}. Only public domain, CC0 and CC BY are accepted. `depth: false` for maps, drawings and documents.
+  Find photos: run the workflow with mode `photos` and search words, look at the sheets on branch `video-preview`, copy the file name. Use simple search words ("server room racks", "ARPANET").
+- `pages`: {key: {"url", "find": ["exact words" or "/regular expression/"], "show": "address to display", "device": "desktop"|"phone", "wait": seconds, "close": ["css of a pop-up's close button"]}}. No login, no cookie wall. Refused so far: cloudflare.com, usgs.gov, jpl.nasa.gov.
+- `terminals`: {key: {"run": "command", "show": "shorter form", "keep": [regex], "few": {regex: n}, "need": [text], "vars": {"ip": "regex with (group)"}}}. The command really runs. Use the value anywhere as `{{ip}}`.
+- `data`: {key: [[lat, lon, size], ...]} or {"source": "root-servers"} for lights on the Earth.
+
+## Scenes
+{`set`, `title` (2 lines with \n, becomes a chapter; every second or third scene, not all), `data`, `beats`}
+Beat: {`say` (4 to 62 words), `shot` (where the camera goes), `do` [acts], `pause` (extra seconds after)}. The camera glides to the shot once and then keeps pushing slowly. `from` + `hold` open on a wide view first.
+
+| set | what you see | data | shots |
+|---|---|---|---|
+| `earth` | NASA Earth, city lights, true coordinates | `sun` [lat, lon] of noon, `points` [{id, lat, lon}] | {lat, lon, alt (1 = one Earth radius up), side -1..1} or {fit: [ids], pad} |
+| `desk` | `device`: `phone`, `laptop`, `monitor` or `paper` on a wooden desk, `room`: hall, city, lobby, studio, apartment | phone: `url`, `page`, `waiting`; monitor: `page`; laptop: `terminal` {title, size}; paper: `image` | "wide", "device", {view: "screen", v, zoom}, {mark: n} = go to highlight n |
+| `datacenter` | server aisle | `racks` [{id, label, side l/r, slot 1..18, color}] | {on: id} or {z, walk} to walk down the aisle |
+| `photo` | a real photo with depth | `image` | {u, v (0..1, point of interest), zoom 1.12 to 2, slide} |
+| `keys` | keyboard keys dropping into a case | `items` (letters or short words, up to 16), `caseText`, `rows` | "left", "front", "top", "low", {on: item} |
+
+| `chip` | macro view of a processor with memory stacks on its circuit board | `cores` (16 or 32), `memory` (0 to 8 stacks) | "whole", "wide", "top", {view: "macro", on}, {on: die, memory, package, power, board} |
+| `layers` | exploded view of a product: battery cell, phone screen, network layers | `layers` top first [{id, look, color, h}], look: metal, copper, gold, glass, plastic, rubber, carbon, crystal, pixels, circuit, light | "whole", "wide", "top", {on: id} |
+| `compare` | glass tubes that fill with glowing liquid, for 2 to 5 real numbers | `items` [{id, label, value, color}], `max` | "front", "left", "low", {on: id} |
+| `cards` | glass cards with an icon, linked by light: steps, choices, a tree | `items` [{id, icon, title, sub, color, level}], `layout`: row, vs, loop, tree, `links` | "front", "left", "low", "high", {on: id or [ids]} |
+
+Earth also shows satellites: `sats` [{id, lat, lon, alt, size, speed}] with shot {sat: id}, and `swarm` {n, alt, planes} for a constellation.
+Card icons (Lucide names): see `web3d/src/icons.js` (server, smartphone, database, lock, key-round, shield-check, satellite, router, battery-charging, brain, bug, user, globe, ...).
+
+Use at least 4 different sets, at least 2 photos and at least 4 scenes with real material. Never 3 scenes of the same set in a row.
+
+## Acts (`at` = words spoken in this beat; the action starts exactly on them)
+- Words on screen: `key` {text, max 2 lines of 40}, `aha` {text, max 2 lines of 34, label}, `num` {value, from, prefix, suffix, label}, `talk` {on, name, text max 90, who: q question / a answer / y success, tail}, `label` {on, label, sub}, `list` {items}, `subscribe` (once, near the end).
+- `quiz` {q (max 80), options (2 or 3 of 14 characters), answer (0 to 2), reveal: "words"}: the viewer guesses, a 3 second countdown runs, then the answer lights up when a LATER beat says the reveal words. Give the question beat `pause` 2.7. One in a short video, two in a long one: this is the most interactive moment, so ask something surprising.
+- earth: `pin` {on, label, sub}, `arc` {from, to, dur, color}, `dots` {set: key in assets.data}
+- desk: `type` {text or asset, dur}, `go`, `load`, `out` {asset, every}, `mark` {n} on a page or {find, good} in a terminal
+- datacenter: `light` {on}, `packet` {from, to, dur}; keys: `drop` {dur}, `light` {on}
+- chip: `light` {on: die or memory}, `flow` {from, to} (data racing between parts), `open` / `close` (parts lift apart); layers: `open`, `close`, `light` {on}
+- compare: `grow` (all, or {on}); cards: `show` {on: id or [ids]}, `light` {on}, `link` {from, to}, `tick` {on}, `cross` {on}; earth: `swarm`, `arc` also between a satellite and a place
+Texts leave when the beat ends (`hold`: "scene" keeps them, `until`: "words" ends them earlier). At most one text and one label at a time.
+
+## Placement and common mistakes
+- `shift` [x, y] in a shot moves the subject aside so words have free space: [0.17, 0] puts it right (texts `key`, `num`, `list` and titles stand on the left), [-0.17, 0] left. `dist` 1.2 = farther, 0.8 = closer. `angle` and `up` in degrees.
+- `key` with `pos`: "left" stands in the middle left, "top" at the top. `talk` with `tail`: "right" stands left of its subject, "left" right of it, `dx` and `dy` in pixels.
+- Do not cover what the voice talks about: if a caption would lie on the important part, use `shift` or start the caption later.
+- One camera move per beat. Give a beat at least 4 seconds. The same view twice in a row is fine, the camera then just carries on inwards.
+- `find` must be the page's own words (copy them from the page). Highlight few words: they are shown large.
+- A photo must show exactly what is said in that moment. Say "machines like these", not "this is the server", unless it is.
+- Vary the scenes: a video about chips lives in `chip`, `layers` and `compare`, one about networks in `datacenter` and `earth`, one about apps in `desk` and `cards`.
+- Numbers on screen and in the voice must be the same number.
+
+## Before publishing
+1. `PYTHONPATH=src python -m mahanavi.video.explainer_3d check content/tech_3d/NAME.json`
+2. Preview (mode `preview`), look at EVERY sheet: right page shown, nothing cut off or covered, text readable, photo fits the words, picture agrees with what is said. The log shows SECONDS: 240 to 300 or 480 to 540.
+3. Fix and preview again. Only then publish.
