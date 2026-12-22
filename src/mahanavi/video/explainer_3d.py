@@ -280,6 +280,9 @@ def timeline(g: dict, m: dict) -> dict:
                     L = m["terminals"][a["asset"]]["lines"] if a.get("asset") else a["lines"]
                     a["lines"] = L[a.get("from", 0): a.get("to")]
                 acts.append(a)
+        term = sorted((a for a in acts if a["act"] == "mark" and a.get("find")), key=lambda a: a["t"])
+        for a, b2 in zip(term, term[1:]):      # in a terminal the highlight moves on, so the eye follows the voice
+            a["until"] = round(b2["t"] + .15, 3)
         for k in ("key", "talk", "num", "aha"):      # a new one replaces the old one
             same = sorted((a for a in acts if a["act"] == k), key=lambda a: a["t"])
             for a, b2 in zip(same, same[1:]):

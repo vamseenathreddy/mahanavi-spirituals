@@ -22,9 +22,9 @@ export default class Earth {
           float raw=dot(N,sun), nl=dot(n,sun), lit=smoothstep(-.12,.22,raw);
           vec2 cu=vU+vec2(shift,0.); float cl=pow(texture2D(clouds,cu).r,1.15)*cloudK; float sh=pow(texture2D(clouds,cu+vec2(dot(sun,T),dot(sun,B))*.0022).r,1.2)*cloudK;
           vec3 dcol=texture2D(day,vU).rgb; dcol=mix(dcol,mix(vec3(dot(dcol,vec3(.3,.5,.2))),dcol,.62)*vec3(.72,.98,1.02)+vec3(.001,.006,.012),w); dcol=mix(vec3(dot(dcol,vec3(.3,.59,.11))),dcol,.9); vec3 c=dcol*(max(nl,0.)*1.75+.012)*(1.-sh*.55);
-          vec3 hv=normalize(sun+E); float hd=max(dot(n,hv),0.); float sp=pow(hd,46.)*.34+pow(hd,220.)*.5; float fr=pow(1.-max(dot(n,E),0.),4.); c+=vec3(1.,.90,.74)*sp*w*(.7+2.*fr)*step(0.,raw)*(1.-cl*.8);
+          vec3 hv=normalize(sun+E); float hd=max(dot(n,hv),0.); float sp=pow(hd,26.)*.10+pow(hd,120.)*.20; float fr=pow(1.-max(dot(n,E),0.),4.); c+=vec3(1.,.90,.74)*sp*w*(.7+2.*fr)*step(0.,raw)*(1.-cl*.8);
           vec3 cc=vec3(1.)*(max(raw,0.)*1.7+.01); cc=mix(cc,cc*vec3(1.25,.72,.5),smoothstep(.28,.0,raw)); c=mix(c,cc,cl*smoothstep(-.05,.1,raw+.05));
-          vec3 g=texture2D(night,vU).rgb; float L=max(0.,g.r*1.35-g.g*.55-g.b*.32); vec3 city=vec3(1.,.66,.34)*(pow(L*2.6,1.35)*5.5)*lights; vec3 ng=g*vec3(.32,.42,.62)*.10+city*(1.-cl*.72);
+          vec3 g=texture2D(night,vU).rgb; float L=max(0.,g.r*1.35-g.g*.55-g.b*.32); vec3 city=vec3(1.,.66,.34)*(pow(L*2.6,1.35)*5.5)*lights; vec3 ng=g*vec3(.42,.52,.70)*.34+city*(1.-cl*.72);
           ng+=vec3(.10,.15,.26)*cl*.045; c+=ng*(1.-lit);
           float rim=pow(1.-max(dot(N,E),0.),3.1); vec3 atm=mix(vec3(.10,.28,.95),vec3(.36,.62,1.),smoothstep(-.1,.6,raw)); c+=atm*rim*(smoothstep(-.35,.45,raw)*1.25+.05);
           c+=vec3(1.,.38,.12)*rim*smoothstep(.22,.0,abs(raw-.02))*.35; gl_FragColor=vec4(c,1.); }` });
@@ -47,9 +47,9 @@ export default class Earth {
     const P = new Float32Array(n * 3), D = new Float32Array(n), S = new Float32Array(n), o = dir(...(a.from || [20, 0])), r = rng(9);
     list.forEach((p, i) => { const v = dir(p[0], p[1]); P.set(v.toArray(), i * 3); D[i] = Math.acos(clamp01((v.dot(o) + 1) / 2) * 2 - 1) / Math.PI + r() * .1; S[i] = Math.pow(p[2] || 1, .36); });
     g.setAttribute('iP', new THREE.InstancedBufferAttribute(P, 3)); g.setAttribute('iD', new THREE.InstancedBufferAttribute(D, 1)); g.setAttribute('iS', new THREE.InstancedBufferAttribute(S, 1)); g.instanceCount = n;
-    const u = { t: { value: 0 }, c: { value: new THREE.Color(a.color || '#ffc36b') }, sz: { value: (a.size || 1) * .062 }, R: { value: R * 1.006 }, o: { value: 1 } };
+    const u = { t: { value: 0 }, c: { value: new THREE.Color(a.color || '#ffc36b') }, sz: { value: (a.size || 1) * .036 }, R: { value: R * 1.006 }, o: { value: 1 } };
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: `attribute vec3 iP; attribute float iD,iS; uniform float t,sz,R; varying vec2 q; varying float k; void main(){ q=uv-.5; float a=clamp((t-iD)*5.5,0.,1.); k=a; float pop=1.+1.6*(1.-a)*a*4.*.6; vec3 N=normalize(iP), T=normalize(cross(vec3(0.,1.,0.),N)), B=cross(N,T); vec3 w=N*R+(T*position.x+B*position.y)*sz*iS*4.2*pop*step(.001,a); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`,
-      fragmentShader: `uniform vec3 c; uniform float o; varying vec2 q; varying float k; void main(){ float d=length(q)*2.; float core=smoothstep(.27,.17,d), gl=pow(max(0.,1.-d),2.6)*.62; gl_FragColor=vec4((vec3(1.,.96,.88)*core*2.6+c*gl*1.6)*k*o,1.); }` })); m.frustumCulled = false; this.scene.add(m); this.dots.push({ a, u });
+      fragmentShader: `uniform vec3 c; uniform float o; varying vec2 q; varying float k; void main(){ float d=length(q)*2.; float core=smoothstep(.27,.17,d), gl=pow(max(0.,1.-d),2.6)*.62; gl_FragColor=vec4((vec3(1.,.94,.84)*core*2.0+c*gl*.9)*k*o,1.); }` })); m.frustumCulled = false; this.scene.add(m); this.dots.push({ a, u });
   }
   addArc(a) {
     const A = this.pts[a.from].dir, B = this.pts[a.to].dir, an = A.angleTo(B), n = 120, pts = []; const h = Math.min(.42, .10 + an * .20) * (a.height ?? 1);

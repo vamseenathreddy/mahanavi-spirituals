@@ -28,7 +28,7 @@
   "reddy linux"
  ],
  "thumb": {
-  "scene": 10,
+  "scene": 11,
   "beat": 1,
   "at": 0.95,
   "text": [
@@ -44,14 +44,23 @@
  },
  "assets": {
   "photos": {
-   "map": {
-    "commons": "File:x.jpg"
+   "sketch": {
+    "commons": "File:A sketch of the ARPANET in December 1969.png",
+    "author": "DARPA",
+    "depth": false
+   },
+   "map82": {
+    "commons": "File:ARPANET as of Jun 30, 1982 - BBN map - DSC00123.JPG",
+    "author": "BBN Technologies",
+    "depth": false
    },
    "hall": {
-    "commons": "File:y.jpg"
+    "commons": "File:NOIRLab HQ Server Racks (6V6A0395-CC).jpg",
+    "author": "NOIRLab/NSF/AURA/T. Slovinsky"
    },
-   "cable": {
-    "commons": "File:z.jpg"
+   "fiber": {
+    "commons": "File:Fiber Optical Cable.jpg",
+    "author": "Bquast"
    }
   },
   "pages": {
@@ -77,8 +86,16 @@
   },
   "terminals": {
    "trace": {
-    "run": "dig @1.1.1.1 +trace +nodnssec nasa.gov",
+    "run": "dig -4 @1.1.1.1 +trace +nodnssec nasa.gov",
     "show": "dig +trace nasa.gov",
+    "keep": [
+     "^\\S.*\\sIN\\s",
+     "Received"
+    ],
+    "few": {
+     "^gov\\.": 2,
+     "^nasa\\.gov\\..*NS": 2
+    },
     "need": [
      "root-servers.net",
      "nasa.gov."
@@ -91,6 +108,16 @@
      ".        518400  IN  NS  a.root-servers.net.",
      ".        518400  IN  NS  b.root-servers.net.",
      ".        518400  IN  NS  c.root-servers.net.",
+     ".        518400  IN  NS  d.root-servers.net.",
+     ".        518400  IN  NS  e.root-servers.net.",
+     ".        518400  IN  NS  f.root-servers.net.",
+     ".        518400  IN  NS  g.root-servers.net.",
+     ".        518400  IN  NS  h.root-servers.net.",
+     ".        518400  IN  NS  i.root-servers.net.",
+     ".        518400  IN  NS  j.root-servers.net.",
+     ".        518400  IN  NS  k.root-servers.net.",
+     ".        518400  IN  NS  l.root-servers.net.",
+     ".        518400  IN  NS  m.root-servers.net.",
      ";; Received 239 bytes from 1.1.1.1#53 in 3 ms",
      "gov.     172800  IN  NS  a.ns.gov.",
      "gov.     172800  IN  NS  b.ns.gov.",
@@ -109,6 +136,14 @@
   }
  },
  "sources": [
+  {
+   "fact": "Hand drawn sketch of the ARPANET, December 1969, 4 nodes (DARPA)",
+   "url": "https://commons.wikimedia.org/wiki/File:A_sketch_of_the_ARPANET_in_December_1969.png"
+  },
+  {
+   "fact": "Map of the ARPANET on 30 June 1982 (BBN)",
+   "url": "https://commons.wikimedia.org/wiki/File:ARPANET_as_of_Jun_30,_1982_-_BBN_map_-_DSC00123.JPG"
+  },
   {
    "fact": "HOSTS.TXT was one file copied by every host; the cost grew with the square of the number of hosts",
    "url": "https://www.rfc-editor.org/rfc/rfc1034.txt"
@@ -242,8 +277,10 @@
      "shot": {
       "view": "screen",
       "v": 0.44,
-      "dist": 1.12,
-      "move": 3.0
+      "dist": 1.1,
+      "from": "wide",
+      "hold": 1.5,
+      "move": 2.4
      },
      "do": [
       {
@@ -264,9 +301,10 @@
      "shot": {
       "view": "device",
       "shift": [
-       -0.2,
+       0.2,
        0
-      ]
+      ],
+      "angle": 20
      },
      "do": [
       {
@@ -275,8 +313,8 @@
        "who": "q",
        "name": "Your phone",
        "text": "Where is **nasa.gov**?",
-       "tail": "left",
-       "dx": 330,
+       "tail": "right",
+       "dx": 300,
        "dy": 60,
        "at": "has a problem",
        "hold": 0
@@ -293,10 +331,10 @@
      "shot": {
       "view": "device",
       "shift": [
-       -0.2,
+       0.2,
        0
       ],
-      "angle": -9
+      "angle": 12
      },
      "do": [
       {
@@ -309,39 +347,57 @@
    ]
   },
   {
-   "set": "photo",
+   "set": "desk",
    "title": "The first\n**address book**",
    "data": {
-    "image": "map"
+    "device": "paper",
+    "image": "sketch",
+    "room": "hall"
    },
    "beats": [
     {
-     "say": "In the beginning, the translator was one single text file. This is the whole network in March 1977. It fits on one page.",
+     "say": "In 1969, the whole network was just four places. Somebody could draw it by hand, on a single page.",
      "shot": {
-      "zoom": 1.12,
-      "slide": 0.7
+      "view": "device",
+      "from": "wide",
+      "hold": 1.4,
+      "move": 2.6
      },
      "do": [
       {
        "act": "key",
-       "text": "The whole network, **March 1977**",
-       "at": "whole network in"
+       "text": "The whole network, **December 1969**",
+       "at": "draw it by hand"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "map82"
+   },
+   "beats": [
     {
-     "say": "Every computer kept its own copy of that file, and had to keep downloading it again.",
+     "say": "By 1982, it looked like this. And still, every name was kept in one single text file, that every computer had to keep downloading.",
      "shot": {
-      "u": 0.36,
-      "v": 0.42,
-      "zoom": 1.7,
-      "slide": 0.5
+      "u": 0.52,
+      "v": 0.5,
+      "zoom": 1.12,
+      "slide": 0.6
      },
      "do": [
       {
        "act": "key",
-       "text": "One file. **Everyone copies it.**",
-       "at": "had to keep"
+       "text": "The network, **June 1982**",
+       "at": "it looked like this",
+       "until": "And still"
+      },
+      {
+       "act": "key",
+       "text": "One text file. **Everyone downloads it.**",
+       "at": "one single text file"
       }
      ]
     }
@@ -359,7 +415,9 @@
      "say": "It could not last. The document that created today's system explains why. The traffic grew with the square of the number of computers.",
      "shot": {
       "mark": 0,
-      "move": 3.2
+      "from": "wide",
+      "hold": 1.5,
+      "move": 2.6
      },
      "do": [
       {
@@ -494,7 +552,7 @@
      ]
     },
     {
-     "say": "The dot gov server says: not me either. But NASA keeps its own list. Ask there.",
+     "say": "The dot gov server says: not me either. But I know who keeps the list for NASA. Ask there.",
      "shot": {
       "on": "gov"
      },
@@ -516,7 +574,7 @@
        "on": "gov",
        "who": "a",
        "name": ".gov server",
-       "text": "Not me either. But **NASA keeps its own list**. Ask there.",
+       "text": "Not me either. But I know **who keeps NASA's list**. Ask there.",
        "at": "not me either",
        "dy": -30
       }
@@ -544,7 +602,7 @@
        "act": "talk",
        "on": "nasa",
        "who": "y",
-       "name": "NASA's server",
+       "name": "NASA's name server",
        "text": "Yes. It is **{{ip}}**",
        "at": "somebody knows",
        "dy": -30
@@ -557,19 +615,21 @@
   {
    "set": "photo",
    "data": {
-    "image": "cable"
+    "image": "fiber"
    },
    "beats": [
     {
-     "say": "That number now travels home to your phone. Often it crosses an ocean as flashes of light, inside a real cable like this one, resting on the sea floor.",
+     "say": "And that number races home to your phone, as flashes of light, through threads of glass about as thin as a hair. Often under an ocean.",
      "shot": {
+      "u": 0.6,
+      "v": 0.45,
       "zoom": 1.12,
-      "slide": 0.8
+      "slide": 0.7
      },
      "do": [
       {
        "act": "key",
-       "text": "Your answer, as **light**\nunder the sea",
+       "text": "Your answer travels as **light**",
        "at": "flashes of light"
       }
      ]
@@ -606,8 +666,8 @@
      "do": [
       {
        "act": "drop",
-       "at": "only thirteen",
-       "dur": 2.9
+       "at": "the top again",
+       "dur": 3.1
       }
      ]
     },
@@ -661,7 +721,9 @@
      "say": "But do not picture thirteen computers. This is the official count today. More than two thousand, run by twelve independent organizations.",
      "shot": {
       "mark": 0,
-      "move": 3.0
+      "from": "wide",
+      "hold": 1.3,
+      "move": 2.6
      },
      "do": [
       {
@@ -717,12 +779,6 @@
       "side": 0.7
      },
      "do": [
-      {
-       "act": "dots",
-       "set": "inst",
-       "at": "Think",
-       "dur": 0.1
-      },
       {
        "act": "pin",
        "on": "you",
@@ -808,11 +864,12 @@
       {
        "act": "num",
        "value": 5000,
+       "from": 5000,
        "prefix": "1 in ",
        "suffix": "+",
-       "label": "questions ever needs the root",
+       "label": "questions needs the root",
        "at": "one question in five",
-       "dur": 1.6
+       "width": 820
       }
      ]
     },
@@ -839,7 +896,7 @@
     "device": "laptop",
     "terminal": {
      "title": "reddy@linux: ~",
-     "size": 36
+     "size": 32
     },
     "room": "city"
    },
@@ -848,7 +905,13 @@
      "say": "Want to watch it happen? Open a terminal and type: dig, plus trace, nasa dot gov.",
      "shot": {
       "view": "device",
-      "move": 2.6
+      "from": "wide",
+      "hold": 1.4,
+      "move": 2.4,
+      "shift": [
+       0.05,
+       -0.03
+      ]
      },
      "do": [
       {
@@ -860,11 +923,10 @@
      ]
     },
     {
-     "say": "First the root. Then dot gov. Then NASA's own servers. And at the bottom, the number.",
+     "say": "First the root, all thirteen names. Then dot gov. Then the servers that speak for NASA. And at the bottom, the number.",
      "shot": {
       "view": "screen",
-      "v": 0.47,
-      "zoom": 1.02
+      "v": 0.5
      },
      "do": [
       {
@@ -875,18 +937,24 @@
       },
       {
        "act": "mark",
-       "find": "root-servers.net",
+       "find": "/^\\.\\s/",
        "at": "First the root"
       },
       {
        "act": "mark",
-       "find": "gov.  ",
+       "find": "/^gov\\./",
        "at": "Then dot gov"
       },
       {
        "act": "mark",
-       "find": "{{ip}}",
-       "at": "the number"
+       "find": "/^nasa.*NS/",
+       "at": "Then the servers"
+      },
+      {
+       "act": "mark",
+       "find": "/\\sA\\s/",
+       "at": "the number",
+       "good": true
       }
      ]
     }

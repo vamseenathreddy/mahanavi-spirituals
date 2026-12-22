@@ -24,7 +24,7 @@ async function live(i) {
   const sc = SPEC.scenes[i], C = SETS[sc.set]; if (!C) throw new Error('unknown set ' + sc.set);
   const api = { env, acts: sc.acts, beats: sc.beats, T0: sc.start, T1: sc.end, accent: new THREE.Color(SPEC.accentCss), warm: new THREE.Color(SPEC.warmCss), data: SPEC.data || {}, assets: SPEC.assets || {}, pr: PR, renderer: R, when: (act, on) => { const a = sc.acts.find(a => a.act === act && (on === undefined || a.on === on)); return a ? a.t : undefined; } };
   const s = await C.create(sc.data || {}, api); s.cam = new THREE.PerspectiveCamera(34, W / H, s.near || .05, s.far || 400);
-  s.rig = new Rig(sc.beats.map((b, k) => ({ t: b.start, end: k + 1 < sc.beats.length ? sc.beats[k + 1].start : sc.end + .4, pose: s.shot(b.shot, b, k, sc.beats.length) })));
+  const keys = []; sc.beats.forEach((b, k) => { const end = k + 1 < sc.beats.length ? sc.beats[k + 1].start : sc.end + .4, S0 = b.shot, p = s.shot(S0, b, k, sc.beats.length); let t = b.start; if (S0 && S0.from) { const h = S0.hold ?? 1.6; const f = s.shot(typeof S0.from === 'string' ? { view: S0.from } : S0.from, b, k, sc.beats.length); f.dolly *= .6; f.az *= .5; keys.push({ t, end: t + h, pose: f }); t += h; } keys.push({ t, end, pose: p }); }); s.rig = new Rig(keys);
   LIVE.set(i, s); for (const k of [...LIVE.keys()]) if (LIVE.size > 3 && k < i - 1) LIVE.delete(k); return s;
 }
 function shoot(s, t, slot, extra) {
@@ -37,7 +37,7 @@ const pv = new THREE.Vector3();
 function projector(s, c) { return id => { const w = s.anchor && s.anchor(id); if (!w) return null; pv.copy(w).project(c); return { x: (pv.x * .5 + .5) * W, y: (-.5 * pv.y + .5) * H, ok: pv.z < 1 && (!s.visible || s.visible(id, c)) }; }; }
 
 window.setup = async (spec) => {
-  SPEC = spec; PR = window.devicePixelRatio || 1; await Promise.all(['400 20px Inter', '500 20px Inter', '600 20px Inter', '700 20px Inter', '800 20px Inter', '500 20px "Space Grotesk"', '600 20px "Space Grotesk"', '700 20px "Space Grotesk"', '400 20px "JetBrains Mono"', '700 20px "JetBrains Mono"'].map(f => document.fonts.load(f)));
+  SPEC = spec; PR = window.devicePixelRatio || 1; await Promise.all(['400 20px Inter', '500 20px Inter', '600 20px Inter', '700 20px Inter', '800 20px Inter', '600 20px Figtree', '700 20px Figtree', '800 20px Figtree', '400 20px "JetBrains Mono"', '700 20px "JetBrains Mono"'].map(f => document.fonts.load(f)));
   R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false, powerPreference: 'high-performance' }); R.setPixelRatio(1); const w = Math.round(W * PR), h = Math.round(H * PR); R.setSize(w, h, false);
   R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.info.autoReset = true;
   POST = new Post(R, w, h); OV = new Overlay(spec); return true;

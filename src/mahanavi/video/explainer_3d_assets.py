@@ -242,6 +242,15 @@ def terminal(key: str, a: dict) -> dict:
         got[n] = hit.group(1)
     if a.get("keep"):
         lines = [ln for ln in lines if any(re.search(k, ln) for k in a["keep"])]
+    for rx, n in a.get("few", {}).items():      # keep only the first n of many similar lines
+        seen, out = 0, []
+        for ln in lines:
+            if re.search(rx, ln):
+                seen += 1
+                if seen > n:
+                    continue
+            out.append(ln)
+        lines = out
     for old, new in a.get("tidy", []):
         lines = [re.sub(old, new, ln) for ln in lines]
     lines = [ln for ln in lines if ln.strip()] if a.get("noblank", True) else lines
