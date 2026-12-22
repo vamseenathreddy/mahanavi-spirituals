@@ -92,5 +92,5 @@ export default class Earth {
     for (const a of this.arcs) { const k = prog(t, a.a.t, a.a.dur || 1.5, smooth); a.u.h.value = k; a.u.f.value = a.a.hold === false ? 1 - prog(t, a.a.t + (a.a.dur || 1.5) + .6, .9) : 1; a.m.visible = k > 0 && a.u.f.value > 0; a.head.visible = k > 0 && k < 1; a.head.material.uniforms.k.value = Math.min(1, k * 8, (1 - k) * 8); if (a.head.visible) a.head.position.copy(a.cu.getPointAt(k)); }
     for (const p of this.pins) p.ring.material.uniforms.k.value = Math.max(0, Math.min(.9999, prog(t, p.a.t, 1.5, outCubic)));
   }
-  look() { return { bloom: .75, threshold: .85, exposure: this.d.exposure ?? 1.0, vignette: .55, sat: 1.1, contrast: 1.06, grain: .022 }; }
+  look() { return { bloom: .75, threshold: .85, exposure: this.d.exposure ?? 1.0, vignette: .55, sat: 1.1, contrast: 1.06, grain: .014 }; }
 }

@@ -86,7 +86,8 @@
    "roots": {
     "url": "https://root-servers.org/",
     "find": [
-     "/consists of [0-9,]+ operational instances operated by the 12 independent root server operators/"
+     "/[0-9,]+ operational instances/",
+     "/12 independent root server operators/"
     ],
     "show": "root-servers.org"
    }
@@ -96,8 +97,7 @@
     "run": "dig -4 @1.1.1.1 +trace +nodnssec nasa.gov",
     "show": "dig +trace nasa.gov",
     "keep": [
-     "^\\S.*\\sIN\\s",
-     "Received"
+     "^\\S.*\\sIN\\s"
     ],
     "few": {
      "^gov\\.": 2,
@@ -111,7 +111,6 @@
      "ip": "^nasa\\.gov\\..*IN\\s+A\\s+([0-9.]+)"
     },
     "sample": [
-     ";; global options: +cmd",
      ".        518400  IN  NS  a.root-servers.net.",
      ".        518400  IN  NS  b.root-servers.net.",
      ".        518400  IN  NS  c.root-servers.net.",
@@ -125,14 +124,10 @@
      ".        518400  IN  NS  k.root-servers.net.",
      ".        518400  IN  NS  l.root-servers.net.",
      ".        518400  IN  NS  m.root-servers.net.",
-     ";; Received 239 bytes from 1.1.1.1#53 in 3 ms",
      "gov.     172800  IN  NS  a.ns.gov.",
      "gov.     172800  IN  NS  b.ns.gov.",
-     ";; Received 281 bytes from 199.7.91.13#53(d.root-servers.net) in 2 ms",
      "nasa.gov. 10800 IN  NS  a1-32.akam.net.",
-     ";; Received 200 bytes from 199.33.230.1#53(a.ns.gov) in 8 ms",
-     "nasa.gov.   300 IN  A   192.0.2.10",
-     ";; Received 53 bytes from 193.108.91.32#53 in 2 ms"
+     "nasa.gov.   300 IN  A   192.0.2.10"
     ]
    }
   },
@@ -368,7 +363,11 @@
       "view": "device",
       "from": "wide",
       "hold": 1.4,
-      "move": 2.6
+      "move": 2.6,
+      "shift": [
+       0.17,
+       0
+      ]
      },
      "do": [
       {
@@ -759,7 +758,10 @@
     {
      "say": "Here is the proof, today's official count. All of them are run by just twelve independent organizations.",
      "shot": {
-      "mark": 0,
+      "mark": [
+       0,
+       1
+      ],
       "from": "wide",
       "hold": 1.2,
       "move": 2.4
@@ -769,7 +771,13 @@
        "act": "mark",
        "n": 0,
        "at": "official count",
-       "dur": 1.8
+       "dur": 1.0
+      },
+      {
+       "act": "mark",
+       "n": 1,
+       "at": "twelve independent",
+       "dur": 1.2
       }
      ]
     }
@@ -934,8 +942,8 @@
    "data": {
     "device": "laptop",
     "terminal": {
-     "title": "reddy@linux: ~",
-     "size": 32
+     "title": "reddy@linux: ~   (output shortened)",
+     "size": 40
     },
     "room": "city"
    },
@@ -943,14 +951,13 @@
     {
      "say": "Want to watch it happen? Open a terminal and type: dig, plus trace, nasa dot gov.",
      "shot": {
-      "view": "device",
+      "view": "screen",
+      "u": 0.4,
+      "v": 0.26,
+      "zoom": 1.75,
       "from": "wide",
-      "hold": 1.4,
-      "move": 2.4,
-      "shift": [
-       0.05,
-       -0.03
-      ]
+      "hold": 1.5,
+      "move": 2.4
      },
      "do": [
       {
@@ -965,7 +972,8 @@
      "say": "First the root, all thirteen names. Then dot gov. Then the servers that speak for NASA. And at the bottom, the number.",
      "shot": {
       "view": "screen",
-      "v": 0.5
+      "v": 0.5,
+      "zoom": 1.16
      },
      "do": [
       {

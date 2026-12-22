@@ -83,7 +83,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         g, js, m = E.load(a.name), json.loads((a.work / "timeline.json").read_text(encoding="utf-8")), json.loads((a.work / "assets.json").read_text(encoding="utf-8"))
         out = settings.output_dir / "tech3d"
-        video = E.join(a.work, out / f"{a.name}.mp4")
+        video = out / f"{a.name}.mp4"
+        if not video.exists():
+            E.join(a.work, video)
         thumb = E.thumbnail(a.work, out / f"{a.name}.jpg")
         title, desc, tags = metadata(g, js["chapters"], m.get("photos"), m.get("pages"))
         secs, (lo, hi) = E.duration(video), E.SECONDS[g["length"]]

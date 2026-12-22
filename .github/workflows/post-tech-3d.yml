@@ -175,12 +175,29 @@ jobs:
           pattern: part-*
           path: work
           merge-multiple: true
+      - name: Join the parts and check the finished video
+        env:
+          NAME: ${{ inputs.name }}
+        run: |
+          python -m mahanavi.video.explainer_3d join work "data/generated/tech3d/$NAME.mp4"
+          python -m mahanavi.video.explainer_3d review work "data/generated/tech3d/$NAME.mp4" /tmp/preview
+      - name: Publish the small review copy
+        if: always()
+        run: |
+          [ -d /tmp/preview ] || exit 0
+          rm -rf /tmp/rv && git worktree add -q --detach /tmp/rv && cd /tmp/rv
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout -q --orphan rv-tmp && git rm -rfq . && mkdir -p preview && cp /tmp/preview/* preview/ && git add -f preview
+          git commit -qm "Review ${{ inputs.name }}"
+          git push -f origin HEAD:video-preview
       - name: Restore persistent state from Google Drive
+        id: pull
         env:
           GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: python scripts/ci/drive_state_sync.py pull
-      - name: Join and upload
+      - name: Upload
         env:
           NAME: ${{ inputs.name }}
           MODE: ${{ inputs.mode }}
@@ -201,7 +218,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
       - name: Push state to Drive
-        if: always()
+        if: always() && steps.pull.outcome == 'success'
         env:
           GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}

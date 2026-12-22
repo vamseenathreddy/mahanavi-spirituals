@@ -29,5 +29,5 @@ export default class Cards {      // data: {items: [{id, icon, title, sub, color
     this.it.forEach((o, i) => { const k = o.t0 === undefined ? 1 : prog(t, o.t0, .95, smoother), M = this.mirIt[i]; o.g.visible = M.visible = k > .001; o.g.position.set(o.home.x, o.home.y - (1 - k) * 2.6, o.home.z); o.k = k; let l = 0; for (const a of this.lights) if ((a.on === o.q.id || a.on === 'all') && t >= a.t) l = Math.max(l, Math.min(prog(t, a.t, .45, outCubic), 1 - prog(t, a.until - .45, .45))); o.edge.emissiveIntensity = .12 + l * 2.2; o.face.material.emissiveIntensity = .55 + l * .35; M.position.copy(o.g.position); if (o.m.k) { const q = prog(t, o.m.a.t, .45, x => x >= 1 ? 1 : 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2)); o.m.k.scale.setScalar(Math.max(.001, q)); o.m.k.visible = q > .01; } });
     for (const l of this.links) { const A = this.it.find(o => o.q.id === l.a), B = this.it.find(o => o.q.id === l.b), t0 = l.act ? l.act.t : Math.max(A.t0 ?? -9, B.t0 ?? -9) + .7; l.u.h.value = prog(t, t0, .7, smooth); l.u.t.value = t; l.t.visible = l.u.h.value > 0; }
   }
-  look() { return { bloom: .55, threshold: .95, exposure: this.d.exposure ?? 1.12, vignette: .6, sat: 1.05, contrast: 1.05, grain: .02 }; }
+  look() { return { bloom: .55, threshold: .95, exposure: this.d.exposure ?? 1.12, vignette: .6, sat: 1.05, contrast: 1.05, grain: .014 }; }
 }

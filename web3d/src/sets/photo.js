@@ -22,5 +22,5 @@ export default class Photo {
     const look = V(cx - sl / 2, cy, 0); return pose(V(cx - sl / 2 - sl * (s.parallax ?? .55), cy, D), look, 34, { dolly: s.push ?? .055, az: 0, track: [sl, 0, 0], move: s.move ?? 2.6, cut: s.cut, focus: s.near !== undefined ? D - (s.near - .5) * this.rel : undefined, aperture: this.rel ? (s.aperture ?? .0) : 0, shift: s.shift ?? [0, 0] });
   }
   update() { }
-  look() { return { bloom: .18, threshold: 1.1, exposure: this.d.exposure ?? 1, vignette: .5, sat: this.d.sat ?? 1.02, contrast: 1.03, grain: .02, flat: 1 }; }
+  look() { return { bloom: .18, threshold: 1.1, exposure: this.d.exposure ?? 1, vignette: .5, sat: this.d.sat ?? 1.02, contrast: 1.03, grain: .014, flat: 1 }; }
 }

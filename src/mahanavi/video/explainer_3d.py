@@ -8,6 +8,7 @@ Steps (GitHub Actions runs them on several machines; the voice and the real page
     python -m mahanavi.video.explainer_3d stills WORK OUT                      contact sheets to look at before publishing
     python -m mahanavi.video.explainer_3d part   WORK K N                      render part K of N -> WORK/part_KK.mp4
     python -m mahanavi.video.explainer_3d join   WORK OUT.mp4                  all parts + sound
+    python -m mahanavi.video.explainer_3d review WORK OUT.mp4 DIR              checks the finished file (fails if something is wrong) and makes a small copy to look at
 --fake: silent stand-in voice and stand-in pictures (layout tests without a network)."""
 from __future__ import annotations
 
@@ -449,7 +450,7 @@ def part(work: Path, k: int, n: int, workers: int = 3, scale: float = 1.0) -> Pa
     with ProcessPoolExecutor(max_workers=w) as ex:
         list(ex.map(_frames, [(str(work), str(fr), c, scale) for c in cut]))
     dst = work / f"part_{k:02d}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-start_number", str(a), "-i", str(fr / "%06d.jpg"), "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-start_number", str(a), "-i", str(fr / "%06d.jpg"), "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-g", str(FPS * 2), "-bf", "2", str(dst)], check=True, timeout=3600)
     shutil.rmtree(fr, ignore_errors=True)
     print(f"part {k + 1} of {n}: frames {a} to {z}, {(time.time() - t0) / max(1, z - a):.2f} s per frame")
@@ -470,6 +471,27 @@ def join(work: Path, out: Path) -> Path:
     if abs(d - js["total"]) > .5:
         raise RuntimeError(f"the joined video is {d:.1f} s, expected {js['total']:.1f} s: a part is missing")
     return out
+
+
+def review(work: Path, video: Path, out: Path) -> list[str]:
+    """look at the finished file the way a viewer gets it: returns what is wrong with it, and leaves a small copy, a sheet and the numbers in OUT"""
+    out.mkdir(parents=True, exist_ok=True)
+    js = json.loads((work / "timeline.json").read_text(encoding="utf-8"))
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-vf", "scale=640:-2,blackdetect=d=1.3:pix_th=0.05:pic_th=0.995,freezedetect=n=-62dB:d=5", "-af", "silencedetect=noise=-52dB:d=3.5,ebur128=peak=true:framelog=quiet", "-f", "null", "-"],
+                       capture_output=True, text=True, timeout=3000).stderr
+    end, bad = js["total"], []
+    for name, rx in (("black picture", r"black_start:([0-9.]+) black_end:([0-9.]+)"), ("silence", r"silence_start: ([0-9.]+)[\s\S]*?silence_end: ([0-9.]+)"), ("frozen picture", r"freeze_start: ([0-9.]+)[\s\S]*?freeze_end: ([0-9.]+)")):
+        bad += [f"{name} from {float(x):.1f} to {float(y):.1f} s" for x, y in re.findall(rx, r) if float(x) < end - 4]
+    loud = re.findall(r"I:\s+(-?[0-9.]+) LUFS", r)
+    peak = re.findall(r"Peak:\s+(-?[0-9.]+) dBFS", r)
+    if not loud or not -16.5 <= float(loud[-1]) <= -12:
+        bad.append(f"loudness {loud[-1:]} LUFS, expected about -14")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", "scale=640:-2,fps=15", "-c:v", "libx264", "-preset", "veryfast", "-crf", "31", "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-movflags", "+faststart", str(out / "review.mp4")], check=True, timeout=3000)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", f"fps=1/{max(4.0, end / 47):.3f},scale=480:-2,tile=6x8:padding=4", "-frames:v", "1", "-q:v", "4", str(out / "review.jpg")], check=True, timeout=3000)
+    text = f"{video.name}: {duration(video):.1f} s, {video.stat().st_size / 1e6:.0f} MB, loudness {loud[-1:]} LUFS, peak {peak[-1:]} dBFS\n" + ("PROBLEMS\n" + "\n".join(bad) if bad else "no problems found")
+    (out / "review.txt").write_text(text, encoding="utf-8")
+    print(text)
+    return bad
 
 
 def thumbnail(work: Path, dst: Path) -> Path:
@@ -519,7 +541,7 @@ def stills(work: Path, out: Path, scale: float = .5) -> list[Path]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for n, args in {"check": ["spec"], "make": ["spec", "work"], "stills": ["work", "out"], "part": ["work", "k", "n"], "join": ["work", "out"], "thumb": ["work", "out"]}.items():
+    for n, args in {"check": ["spec"], "make": ["spec", "work"], "stills": ["work", "out"], "part": ["work", "k", "n"], "join": ["work", "out"], "review": ["work", "video", "out"], "thumb": ["work", "out"]}.items():
         p = sub.add_parser(n)
         for arg in args:
             p.add_argument(arg, type=int if arg in ("k", "n") else Path)
@@ -542,6 +564,8 @@ def main(argv: list[str] | None = None) -> int:
         part(a.work, a.k, a.n, a.workers, a.scale)
     elif a.cmd == "join":
         join(a.work, a.out)
+    elif a.cmd == "review":
+        return 1 if review(a.work, a.video, a.out) else 0
     else:
         thumbnail(a.work, a.out)
     return 0

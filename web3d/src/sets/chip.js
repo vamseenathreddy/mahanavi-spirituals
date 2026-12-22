@@ -41,5 +41,5 @@ export default class Chip {      // data: {label, cores, memory: 0..8, dark}. id
     const L = id => { let l = 0; for (const a of this.lights) if (a.on === id && t >= a.t) l = Math.max(l, Math.min(prog(t, a.t, .6, outCubic), 1 - prog(t, a.until - .5, .5))); return l; }; this.die.material[2].emissiveIntensity = L('die') * .42; const lm = L('memory'); this.mems.forEach(g => g.children.forEach(m => { m.material.emissiveIntensity = lm * (.25 + .12 * m.userData.l); }));
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)); for (const f of this.flows) { const on = Math.min(prog(t, f.a.t, .5), 1 - prog(t, f.a.until - .5, .5)); f.im.visible = on > 0; f.im.material.opacity = on; if (!on) continue; let i = 0; for (const m of f.ms) for (let k = 0; k < 3; k++) { const u = ((t - f.a.t) * (f.a.speed || .8) + m.f + k / 3) % 1; M.compose(m.p.clone().lerp(m.q, u).setY(.45 + this.lift.die.position.y * .5), Q, V(Math.min(1, u * 6, (1 - u) * 6), 1, 1)); f.im.setMatrixAt(i++, M); } f.im.instanceMatrix.needsUpdate = true; }
   }
-  look() { return { bloom: .55, threshold: 1.0, exposure: this.d.exposure ?? 1.15, vignette: .6, sat: 1.06, contrast: 1.07, grain: .022 }; }
+  look() { return { bloom: .55, threshold: 1.0, exposure: this.d.exposure ?? 1.15, vignette: .6, sat: 1.06, contrast: 1.07, grain: .014 }; }
 }

@@ -55,6 +55,15 @@ def test_visibility():
     assert P.visibility(True, "2026-12-23T06:05:00Z", now) == {"privacyStatus": "public", "selfDeclaredMadeForKids": False}
 
 
+def test_review_catches_a_broken_video(tmp_path):
+    import subprocess
+    (tmp_path / "timeline.json").write_text(json.dumps({"total": 16.0}), encoding="utf-8")
+    for name, v, a, broken in (("good.mp4", "testsrc=s=320x180:r=10:d=16", "sine=440:d=16,volume=2.2", False), ("bad.mp4", "testsrc=s=320x180:r=10:d=6,tpad=stop=100:stop_mode=add:color=black", "sine=440:d=6,volume=2.2,apad=pad_dur=10", True)):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", v, "-f", "lavfi", "-i", a, "-pix_fmt", "yuv420p", str(tmp_path / name)], check=True)
+        found = E.review(tmp_path, tmp_path / name, tmp_path / ("rv_" + name))
+        assert any("black" in x for x in found) == broken and any("silence" in x for x in found) == broken, found
+
+
 def test_offline_build_times_acts_to_words_and_renders(tmp_path):
     pw = pytest.importorskip("playwright.sync_api")
     try:

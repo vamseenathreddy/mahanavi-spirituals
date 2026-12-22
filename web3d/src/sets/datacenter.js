@@ -76,5 +76,5 @@ export default class DataCenter {
     this.T.value = t; for (const k in this.racks) { const R = this.racks[k], o = R.on === undefined ? 0 : prog(t, R.on, .9, smooth); R.bars.forEach(b => b.material.color.copy(R.col).multiplyScalar(2.7 * o + .02)); R.pl.intensity = 3.4 * o; R.plate.material.color.setScalar(.35 + 1.5 * o); }
     for (const p of this.packets) { const d = p.a.dur || 1.6, k = prog(t, p.a.t, d, smooth), f = 1 - prog(t, p.a.t + d + .15, .7); p.u.h.value = k; p.u.f.value = f; p.m.visible = k > 0 && f > 0; p.l.intensity = k > 0 && k < 1 ? 1.6 * Math.min(1, k * 8, (1 - k) * 8) : 0; p.hd.visible = p.l.intensity > 0; if (p.hd.visible) { p.l.position.copy(p.cu.getPointAt(k)); p.hd.position.copy(p.l.position); } }
   }
-  look() { return { bloom: .62, threshold: 1.0, exposure: this.d.exposure ?? 1.25, vignette: .55, sat: 1.04, contrast: 1.06, grain: .024 }; }
+  look() { return { bloom: .62, threshold: 1.0, exposure: this.d.exposure ?? 1.25, vignette: .55, sat: 1.04, contrast: 1.06, grain: .014 }; }
 }
