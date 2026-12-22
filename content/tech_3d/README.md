@@ -14,8 +14,9 @@ So: the viewer must LEARN something and enjoy it. Nothing moves without a reason
 3. Every chapter answers one question and ends with a payoff the viewer can repeat to a friend. Those payoffs are the `aha` acts: 3 to 6 in a short video, 5 to 8 in a long one.
 4. Use comparisons from daily life (a pizza chain with one phone number), then show the real thing.
 5. Explain at least one small mystery from the viewer's own life ("why does my friend see the new page and I see the old one?").
-6. Give something to try (a command, a setting, something to look for).
-7. End by coming back to the first scene: the page opens. Then one warm sentence and a question for the comments.
+6. Let the viewer take a guess once (`quiz`) just before the biggest surprise.
+7. Give something to try (a command, a setting, something to look for).
+8. End by coming back to the first scene: the page opens. Then one warm sentence and a question for the comments.
 Speak like a friendly teacher: short sentences, one idea each, everyday words. Numbers in words when spoken. Write "dot gov", not ".gov", in `say`.
 Check every fact on a page you have read, and list it in `sources`. Never invent. Never use the em dash symbol. No private people, no photos of famous people.
 
@@ -57,6 +58,7 @@ Use at least 4 different sets, at least 2 photos and at least 4 scenes with real
 
 ## Acts (`at` = words spoken in this beat; the action starts exactly on them)
 - Words on screen: `key` {text, max 2 lines of 40}, `aha` {text, max 2 lines of 34, label}, `num` {value, from, prefix, suffix, label}, `talk` {on, name, text max 90, who: q question / a answer / y success, tail}, `label` {on, label, sub}, `list` {items}, `subscribe` (once, near the end).
+- `quiz` {q (max 80), options (2 or 3 of 14 characters), answer (0 to 2), reveal: "words"}: the viewer guesses, a 3 second countdown runs, then the answer lights up when a LATER beat says the reveal words. Give the question beat `pause` 2.7. One in a short video, two in a long one: this is the most interactive moment, so ask something surprising.
 - earth: `pin` {on, label, sub}, `arc` {from, to, dur, color}, `dots` {set: key in assets.data}
 - desk: `type` {text or asset, dur}, `go`, `load`, `out` {asset, every}, `mark` {n} on a page or {find, good} in a terminal
 - datacenter: `light` {on}, `packet` {from, to, dur}; keys: `drop` {dur}, `light` {on}

@@ -217,7 +217,7 @@
    },
    "beats": [
     {
-     "say": "Every time you open a website, your phone asks the planet a question. And the answer starts with just thirteen names.",
+     "say": "When you open a website, your phone asks a question that can travel around the planet. And at the very top, only thirteen names are waiting.",
      "shot": {
       "lat": 24,
       "lon": 58,
@@ -363,7 +363,7 @@
    },
    "beats": [
     {
-     "say": "In 1969, the whole network was just four places. You could draw it by hand, on a single page. This is that page.",
+     "say": "In 1969, the network that became the internet was just four places. You could draw it by hand, on a single page. This is that page.",
      "shot": {
       "view": "device",
       "from": "wide",
@@ -374,7 +374,7 @@
       {
        "act": "key",
        "text": "The whole network, **December 1969**",
-       "at": "draw it by hand"
+       "at": "on a single page"
       }
      ]
     }
@@ -626,7 +626,7 @@
    },
    "beats": [
     {
-     "say": "And that number races home to your phone, as flashes of light, through threads of glass about as thin as a hair. Often under an ocean.",
+     "say": "And that number races home. For most of the way it is flashes of light, inside threads of glass about as thin as a hair. Sometimes under an ocean.",
      "shot": {
       "u": 0.6,
       "v": 0.45,
@@ -713,6 +713,38 @@
        "dur": 0.9
       }
      ]
+    },
+    {
+     "say": "Now, take a guess. How many computers do you think share those thirteen names?",
+     "shot": {
+      "view": "front",
+      "dist": 1.12
+     },
+     "do": [
+      {
+       "act": "quiz",
+       "q": "How many computers share the **13 names**?",
+       "options": [
+        "13",
+        "130",
+        "2,000+"
+       ],
+       "answer": 2,
+       "reveal": "more than two thousand",
+       "at": "How many computers"
+      }
+     ],
+     "pause": 2.7
+    },
+    {
+     "say": "The answer is, more than two thousand.",
+     "shot": {
+      "view": "front",
+      "dist": 1.12,
+      "dolly": 0.02
+     },
+     "do": [],
+     "pause": 0.5
     }
    ]
   },
@@ -725,12 +757,12 @@
    },
    "beats": [
     {
-     "say": "But do not picture thirteen computers. This is the official count today. More than two thousand, run by twelve independent organizations.",
+     "say": "Here is the proof, today's official count. All of them are run by just twelve independent organizations.",
      "shot": {
       "mark": 0,
       "from": "wide",
-      "hold": 1.3,
-      "move": 2.6
+      "hold": 1.2,
+      "move": 2.4
      },
      "do": [
       {

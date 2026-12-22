@@ -18,7 +18,10 @@ function blend(a, b, k) {
   return { pos: V().setFromSpherical(sph).add(look), look, fov: lerp(a.fov, b.fov, k), shift: [lerp(a.shift[0], b.shift[0], k), lerp(a.shift[1], b.shift[1], k)], focus: F(a.focus, b.focus), aperture: F(a.aperture, b.aperture) };
 }
 export class Rig {
-  constructor(keys) { this.k = keys; }      // [{t, end, pose}]
+  constructor(keys) {      // [{t, end, pose}]
+    this.k = keys;      // when two ideas share nearly the same view the camera carries on inwards, it never pulls back a little and pushes in again
+    for (let i = 1; i < keys.length; i++) { const p = keys[i].pose, e = this.endOf(i - 1), r1 = e.pos.distanceTo(e.look), off = p.pos.clone().sub(p.look), r0 = off.length(), q = r1 / r0; if (q > .78 && q < 1 && e.look.distanceTo(p.look) < r0 * .3) p.pos.copy(p.look).add(off.multiplyScalar(q)); }
+  }
   at(t) {
     let i = 0; while (i + 1 < this.k.length && t >= this.k[i + 1].t) i++;
     const K = this.k[i], d = K.end - K.t, here = drifted(K.pose, smooth(clamp01((t - K.t) / d)));

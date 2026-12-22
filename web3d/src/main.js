@@ -53,7 +53,7 @@ window.frame = async (t, opt = {}) => {
   if (i + 1 < S.length && !cut(i + 1) && t > S[i + 1].start - FADE / 2) { b = i + 1; k = smooth((t - (S[i + 1].start - FADE / 2)) / FADE); }
   else if (i > 0 && !cut(i) && t < cur.start + FADE / 2) { a = i - 1; b = i; k = smooth((t - (cur.start - FADE / 2)) / FADE); }
   const s = await live(a), main = i === a ? s : await live(b); const other = b >= 0 ? await live(b) : null;
-  const dimAt = (sc) => { let d = 0; for (const q of sc.acts) if (q.act === 'aha') d = Math.max(d, Math.min(prog(t, q.t - .2, .9), 1 - prog(t, (q.until ?? q.end) - .5, .6))); return d * .30; };
+  const dimAt = (sc) => { let d = 0; for (const q of sc.acts) if (q.act === 'aha' || q.act === 'quiz') d = Math.max(d, (q.act === 'quiz' ? .72 : .30) * Math.min(prog(t, q.t - .2, .9), 1 - prog(t, (q.until ?? q.end) - .5, .6))); return d; };
   const c1 = shoot(s, t, 0, { dim: dimAt(S[a]) }); let c = c1; if (other) { const c2 = shoot(other, t, 1, { dim: dimAt(S[b]) }); if (main === other) c = c2; }
   POST.present(other ? k : 0); const fin = prog(t, SPEC.total - 1.0, .9), fi = 1 - prog(t, 0, .8); document.getElementById('c').style.opacity = (1 - Math.max(fin, fi)).toFixed(3); document.getElementById('ui').style.opacity = (1 - fin).toFixed(3);
   if (!opt.clean) OV.draw(t, { si: i, anchor: projector(main, c), credit: cur.credit, scrim: main.scrim }); document.getElementById('ui').style.display = opt.clean ? 'none' : '';
@@ -68,4 +68,6 @@ window.thumb = async () => {
   const e = document.createElement('div'); e.className = 'thumb ' + (T.side || 'left'); e.innerHTML = `<div class="g"></div><div class="x">${T.text.map(x => `<div><span>${x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</span></div>`).join('')}</div>`; e.style.position = 'absolute'; u.appendChild(e);
   const rows = [...e.querySelectorAll('span')], want = T.width || 900; let tot = 0; const fs = rows.map(r => { r.style.fontSize = '100px'; const f = Math.min(T.max || 560, 100 * want / r.offsetWidth); tot += f * .92; return f; }), k = Math.min(1, 900 / tot); rows.forEach((r, i) => { r.style.fontSize = Math.round(fs[i] * k) + 'px'; }); return true;
 };
+// camera position, target and screen place of the scene's subject at second t (used by the test that nothing sways)
+window.path = async ts => { const S = SPEC.scenes, out = []; for (const t of ts) { let i = 0; while (i + 1 < S.length && t >= S[i + 1].start) i++; const s = await live(i), p = s.rig.at(t); out.push([i, ...p.pos.toArray(), ...p.look.toArray(), p.fov]); } return out; };
 window.ENGINE = 2;

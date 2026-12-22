@@ -68,7 +68,7 @@ export default class DataCenter {
   }
   shot(s) {
     s = typeof s === 'string' ? { on: s } : (s || {});
-    if (s.on && this.racks[s.on]) { const R = this.racks[s.on], a = (s.angle ?? 38) * Math.PI / 180, D = s.dist ?? 2.15, look = V(R.side * (FX - .02), s.y ?? 1.42, R.z - .04); const p = V(R.side * FX - R.side * Math.cos(a) * Math.min(D, 1.72), s.h ?? 1.56, R.z + Math.sin(a) * D); return pose(p, look, s.fov ?? 40, { shift: s.shift ?? [0, 0], dolly: s.dolly ?? .10, az: s.az ?? -.05 * R.side, move: s.move ?? 2.4, cut: s.cut, aperture: s.aperture ?? 1.5 }); }
+    if (s.on && this.racks[s.on]) { const R = this.racks[s.on], a = (s.angle ?? 38) * Math.PI / 180, D = s.dist ?? 2.15, look = V(R.side * (FX - .02), s.y ?? 1.42, R.z - .04); const p = V(R.side * FX - R.side * Math.cos(a) * Math.min(D, 1.72), s.h ?? 1.56, R.z + Math.sin(a) * D); return pose(p, look, s.fov ?? 40, { shift: s.shift ?? [0, 0], dolly: s.dolly ?? .10, az: s.az ?? -.05 * R.side, move: s.move ?? 2.9, cut: s.cut, aperture: s.aperture ?? 1.5 }); }
     const z = s.z ?? 1.6; return pose(V(s.x ?? .05, s.h ?? 1.5, z), V(s.lx ?? 0, s.y ?? 1.36, z - 4), s.fov ?? 46, { shift: s.shift ?? [0, 0], dolly: 0, az: 0, track: [0, 0, -(s.walk ?? 1.3)], move: s.move ?? 2.4, cut: s.cut, focus: s.focus ?? 4, aperture: s.aperture ?? .9 });
   }
   anchor(id) { const R = this.racks[id]; return R ? V(R.side * (FX - .04), 1.72, R.z) : null; }

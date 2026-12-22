@@ -81,5 +81,11 @@ def test_offline_build_times_acts_to_words_and_renders(tmp_path):
     b = E.Browser(tmp_path / "w", .25)
     b.shot(3.0, tmp_path / "a.jpg")
     b.shot(js["scenes"][6]["start"] + 6, tmp_path / "b.jpg")
+    for s in js["scenes"]:      # the owner's rule: nothing sways. In each beat the camera may glide once and then only keep going
+        for q in s["beats"]:
+            ts = [q["start"] + .1 * k for k in range(int((q["end"] - q["start"]) / .1))]
+            r = [sum((p[i + 1] - p[i + 4]) ** 2 for i in range(3)) ** .5 for p in b.pg.evaluate("t => window.path(t)", ts)]
+            up = [y > x for x, y in zip(r, r[1:]) if abs(y - x) / x > 2e-4]
+            assert sum(1 for x, y in zip(up, up[1:]) if x != y) <= 1, (s["set"], q)
     b.close()
     assert (tmp_path / "a.jpg").stat().st_size > 5000 and (tmp_path / "b.jpg").stat().st_size > 5000

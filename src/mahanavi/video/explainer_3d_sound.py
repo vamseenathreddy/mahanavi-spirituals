@@ -172,6 +172,9 @@ def _fx(kind: str, s: float, r: Any) -> np.ndarray:
             u = np.maximum(0, t - u0)
             x += (np.sin(2 * np.pi * _f(m + 12) * u) * np.exp(-u / .09) * (t >= u0) * np.minimum(1, u / .003) * .05).astype(np.float32)
         return _reverb(x * s, 2.2, .5, 10)
+    if kind == "tick":      # countdown clock, soft wood
+        t = T(.18)
+        return _reverb(((np.sin(2 * np.pi * 920 * t) * np.exp(-t / .022) + .5 * np.sin(2 * np.pi * 1840 * t) * np.exp(-t / .012)) * .42 * s).astype(np.float32), .6, .22, 12)
     if kind == "click":
         t = T(.05)
         return np.repeat((_filt(r.standard_normal(len(t)).astype(np.float32), 1500, 6500) * np.exp(-t / .006) * .5 * s)[:, None], 2, 1)

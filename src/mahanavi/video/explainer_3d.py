@@ -35,7 +35,7 @@ WORDS = {"short": (600, 760), "long": (1190, 1400)}
 SECONDS = {"short": (240, 300), "long": (480, 540)}
 AHAS = {"short": 3, "long": 5}
 SETS = {"earth", "desk", "datacenter", "photo", "keys", "chip", "layers", "compare", "cards"}
-BEAT_ONLY = {"key", "talk", "aha", "num", "label", "pin", "list"}      # these leave with the beat unless "hold" says otherwise
+BEAT_ONLY = {"key", "talk", "aha", "num", "label", "pin", "list", "quiz"}      # these leave with the beat unless "hold" says otherwise
 ACTS = BEAT_ONLY | {"subscribe", "light", "packet", "arc", "dots", "swarm", "mark", "type", "go", "load", "out", "drop", "show", "link", "tick", "cross", "open", "close", "flow", "grow"}
 CHAPTER_S, BEAT_GAP, SCENE_GAP, HEAD, TAIL = 2.9, .12, .75, .6, 2.6
 
@@ -117,6 +117,8 @@ def check(g: dict) -> list[str]:
                 lim = {"key": (2, 40), "aha": (2, 34), "talk": (1, 90)}.get(k)
                 if lim and (len(a["text"].split("\n")) > lim[0] or any(len(_plain(x)) > lim[1] for x in a["text"].split("\n"))):
                     bad.append(f"{t2}: {k} text, at most {lim[0]} lines of {lim[1]} characters")
+                if k == "quiz" and (len(a.get("options", [])) not in (2, 3) or not 0 <= a.get("answer", -1) < len(a["options"]) or len(_plain(a.get("q"))) > 80 or any(len(_plain(x)) > 14 for x in a["options"]) or _norm(a.get("reveal", "?")) not in _norm(" ".join(x["say"] for x in s["beats"][j:]))):
+                    bad.append(f"{t2}: quiz needs q (max 80), 2 or 3 options of 14 characters, answer (0 to 2) and reveal: words spoken in a later beat of this scene")
                 if k in ("label", "pin") and (len(_plain(a.get("label"))) > 30 or len(_plain(a.get("sub"))) > 44):
                     bad.append(f"{t2}: label up to 30, sub up to 44 characters")
     if "\u2014" in json.dumps(g, ensure_ascii=False):
@@ -282,6 +284,10 @@ def timeline(g: dict, m: dict) -> dict:
                 else:
                     e = b["end"] - .05
                 a.pop("at", None)
+                if a["act"] == "quiz":      # the answer lights up when it is spoken, in a later beat
+                    nb = next(x for x in s["beats"][j + 1:] if _norm(a["reveal"]) in _norm(x["say"]))
+                    a["revealT"] = round(_when(nb, a["reveal"]), 3)
+                    e = nb["end"] - .05
                 a["t"], a["until"], a["end"] = round(t, 3), round(max(e, t + 1.1), 3), s["end"]
                 if a["act"] == "type" and a.get("asset"):
                     a["text"] = m["terminals"][a["asset"]]["run"]
@@ -301,6 +307,8 @@ def timeline(g: dict, m: dict) -> dict:
             k, t = a["act"], a["t"]
             if k == "aha":
                 cues.append((t + .1, "chime", .62))
+            elif k == "quiz":
+                cues += [(a["revealT"] - n, "tick", .5) for n in (3, 2, 1) if a["revealT"] - n > t + .9] + [(a["revealT"], "chime", .7)]
             elif k in ("type",):
                 n = len(a["text"])
                 cues += [(t + (i + .6) / n * a.get("dur", 1.6), "key", .30) for i in range(n)]
