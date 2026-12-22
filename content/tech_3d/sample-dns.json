@@ -1,0 +1,484 @@
+{
+ "title": "How a Website Name Finds Its Server: 13 Names, 2,060 Machines",
+ "length": "short",
+ "headline": [
+  "13 names run",
+  "the internet's",
+  "address book"
+ ],
+ "sub": "Follow one DNS lookup in 3D, and see why 13 root names need 2,060 machines.",
+ "accent": [
+  80,
+  150,
+  255
+ ],
+ "category": "Networking",
+ "ask": "Which technology should we explain next in 3D? Tell us in the comments.",
+ "tags": [
+  "how dns works",
+  "dns explained",
+  "root servers",
+  "anycast",
+  "domain name system",
+  "dns lookup",
+  "recursive resolver",
+  "networking explained",
+  "3d explainer",
+  "new technology 2026",
+  "reddy linux",
+  "how the internet works"
+ ],
+ "recap": [
+  "DNS turns names into numbers",
+  "Four kinds of servers work together",
+  "A lookup typically takes 8 steps",
+  "13 root names, 12 organizations",
+  "2,060 instances spread by anycast"
+ ],
+ "scenes": [
+  {
+   "layout": "line",
+   "title": "One question",
+   "headline": true,
+   "chapter": "The question",
+   "items": [
+    {
+     "label": "Your phone",
+     "shape": "chip"
+    },
+    {
+     "label": "Resolver",
+     "shape": "server",
+     "sub": "your helper"
+    },
+    {
+     "label": "Root",
+     "shape": "globe",
+     "sub": "top of DNS"
+    },
+    {
+     "label": "Website",
+     "shape": "cloud",
+     "sub": "the answer"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Every time you open a website, your device first has to answer one question. Where does this name live? Computers do not find websites by name. They need a number.",
+     "focus": -1,
+     "caption": "Websites have names. Computers need numbers."
+    },
+    {
+     "say": "Today we follow one lookup through the system that answers it. It is called the Domain Name System, or DNS.",
+     "focus": 0,
+     "caption": "Following one DNS lookup"
+    },
+    {
+     "say": "At the very top sits a surprise: only thirteen names, but more than two thousand machines behind them.",
+     "focus": 2,
+     "caption": "13 names, 2,000+ machines"
+    }
+   ]
+  },
+  {
+   "layout": "line",
+   "title": "Why DNS exists",
+   "chapter": "Why DNS exists",
+   "items": [
+    {
+     "label": "HOSTS.TXT",
+     "shape": "box",
+     "sub": "one shared file"
+    },
+    {
+     "label": "1983",
+     "shape": "disc",
+     "sub": "Paul Mockapetris"
+    },
+    {
+     "label": "DNS",
+     "shape": "globe",
+     "sub": "many servers"
+    }
+   ],
+   "beats": [
+    {
+     "say": "In the early days, names were handled by a single text file called HOSTS.TXT, kept at SRI. It matched host names to numerical addresses.",
+     "focus": 0,
+     "caption": "Early days: one shared text file"
+    },
+    {
+     "say": "In 1983, Paul Mockapetris, at the USC Information Sciences Institute, created the Domain Name System instead.",
+     "focus": 1,
+     "caption": "1983: DNS is created"
+    },
+    {
+     "say": "DNS spreads the work across many servers, each responsible for only a part of all the names.",
+     "focus": 2,
+     "caption": "Many servers share the work",
+     "cam": "dolly"
+    }
+   ]
+  },
+  {
+   "layout": "line",
+   "title": "Four kinds of servers",
+   "chapter": "Four kinds of servers",
+   "items": [
+    {
+     "label": "Recursive resolver",
+     "shape": "server",
+     "sub": "asks for you"
+    },
+    {
+     "label": "Root nameserver",
+     "shape": "globe",
+     "sub": "points to .com"
+    },
+    {
+     "label": "TLD nameserver",
+     "shape": "cloud",
+     "sub": "handles one ending"
+    },
+    {
+     "label": "Authoritative server",
+     "shape": "server",
+     "sub": "has the answer"
+    }
+   ],
+   "beats": [
+    {
+     "say": "According to Cloudflare, loading a web page involves four kinds of DNS servers. Let us meet them.",
+     "focus": -1,
+     "caption": "Four kinds of DNS servers"
+    },
+    {
+     "say": "First, the recursive resolver. This helper does the asking on your behalf.",
+     "focus": 0,
+     "caption": "1. Recursive resolver"
+    },
+    {
+     "say": "Second, the root nameserver. It sits at the top and points the way for endings such as dot com or dot net.",
+     "focus": 1,
+     "caption": "2. Root nameserver"
+    },
+    {
+     "say": "Third, the top level domain server. It handles one ending and knows which server is in charge of your domain.",
+     "focus": 2,
+     "caption": "3. TLD nameserver"
+    },
+    {
+     "say": "Fourth, the authoritative nameserver. It holds the real answer: the address your browser needs.",
+     "focus": 3,
+     "caption": "4. Authoritative nameserver"
+    }
+   ]
+  },
+  {
+   "layout": "line",
+   "title": "The official steps",
+   "chapter": "The official steps",
+   "items": [
+    {
+     "label": "Cloudflare: What is DNS?",
+     "shape": "box",
+     "shot": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Cloudflare describes the whole process as typically eight steps, from your browser's question to the final answer.",
+     "focus": 0,
+     "caption": "Typically 8 steps in a lookup"
+    }
+   ]
+  },
+  {
+   "layout": "line",
+   "title": "The lookup, step by step",
+   "chapter": "The lookup",
+   "items": [
+    {
+     "label": "Browser",
+     "shape": "chip",
+     "sub": "1. asks the resolver"
+    },
+    {
+     "label": "Resolver",
+     "shape": "server",
+     "sub": "2. asks the root"
+    },
+    {
+     "label": "Root",
+     "shape": "globe",
+     "sub": "3. points to .com"
+    },
+    {
+     "label": "TLD server",
+     "shape": "cloud",
+     "sub": "4. points to the domain"
+    },
+    {
+     "label": "Authoritative",
+     "shape": "server",
+     "sub": "5. gives the address"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Step one. You type a name, and your browser asks the recursive resolver for its address.",
+     "focus": 0,
+     "caption": "Step 1: the browser asks"
+    },
+    {
+     "say": "Step two. The resolver does not know yet, so it queries a root nameserver.",
+     "focus": 1,
+     "caption": "Step 2: ask the root"
+    },
+    {
+     "say": "The root does not give the final answer. It replies with the address of a TLD server, such as for dot com.",
+     "focus": 2,
+     "caption": "The root points to the TLD"
+    },
+    {
+     "say": "The resolver then asks that TLD server, and it responds with the address of the domain's own nameserver.",
+     "focus": 3,
+     "caption": "The TLD points to the domain"
+    },
+    {
+     "say": "Finally, the authoritative nameserver returns the website's address, and the resolver passes it to your browser.",
+     "focus": 4,
+     "caption": "The authoritative server answers"
+    },
+    {
+     "say": "Only now does your browser request the page.",
+     "focus": -1,
+     "caption": "Now the page can load"
+    }
+   ]
+  },
+  {
+   "layout": "line",
+   "title": "Thirteen names",
+   "chapter": "Thirteen names",
+   "items": [
+    {
+     "label": "root-servers.org",
+     "shape": "box",
+     "shot": "https://root-servers.org/"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Now, the surprise. The root is not one computer. The website root-servers.org lists thirteen root server identities, A to M.",
+     "focus": 0,
+     "caption": "13 root identities, A to M"
+    },
+    {
+     "say": "That page says they are operated by twelve independent organizations.",
+     "focus": 0,
+     "caption": "12 independent organizations"
+    },
+    {
+     "say": "As of December 21, 2026, it counts two thousand and sixty operational instances. Thirteen names, far more machines.",
+     "focus": 0,
+     "caption": "2,060 instances, Dec 21, 2026",
+     "cam": "dolly"
+    }
+   ]
+  },
+  {
+   "layout": "line",
+   "title": "Who runs the root",
+   "chapter": "Who runs the root",
+   "items": [
+    {
+     "label": "IANA: root servers",
+     "shape": "box",
+     "shot": "https://www.iana.org/domains/root/servers"
+    }
+   ],
+   "beats": [
+    {
+     "say": "The IANA website lists who operates each one. Verisign runs both a and j. NASA's Ames Research Center runs e, ICANN runs l, and RIPE NCC runs k.",
+     "focus": 0,
+     "caption": "Verisign runs a and j"
+    },
+    {
+     "say": "The Internet Systems Consortium runs f, and Netnod runs i.",
+     "focus": 0,
+     "caption": "Many different operators"
+    },
+    {
+     "say": "The WIDE Project runs m. So the root is run by a mix of different organizations.",
+     "focus": 0,
+     "caption": "A mix of operators",
+     "cam": "dolly"
+    }
+   ]
+  },
+  {
+   "layout": "arc",
+   "title": "One address, many places",
+   "chapter": "Anycast",
+   "items": [
+    {
+     "label": "One address",
+     "shape": "sphere",
+     "sub": "shared by many"
+    },
+    {
+     "label": "Copy A",
+     "shape": "server",
+     "sub": "one location"
+    },
+    {
+     "label": "Copy B",
+     "shape": "server",
+     "sub": "another location"
+    },
+    {
+     "label": "Copy C",
+     "shape": "server",
+     "sub": "a third location"
+    }
+   ],
+   "beats": [
+    {
+     "say": "How can thirteen names be backed by so many machines? The trick is called anycast.",
+     "focus": -1,
+     "caption": "The trick: anycast"
+    },
+    {
+     "say": "Wikipedia explains that with anycast, a single IP address is shared by devices in multiple locations.",
+     "focus": 0,
+     "caption": "One address, many locations"
+    },
+    {
+     "say": "Your request goes to the location nearest the sender, typically the one with the lowest number of network hops.",
+     "focus": 1,
+     "caption": "You reach the nearest copy"
+    },
+    {
+     "say": "Wikipedia notes that all thirteen root servers exist in multiple locations, eleven of them on multiple continents.",
+     "focus": 2,
+     "caption": "11 of the 13 span continents"
+    },
+    {
+     "say": "So a nearby copy can answer your resolver, and the load is spread across the world.",
+     "focus": 3,
+     "caption": "The load is spread out",
+     "cam": "top"
+    }
+   ]
+  },
+  {
+   "layout": "line",
+   "title": "Caching",
+   "chapter": "Caching",
+   "items": [
+    {
+     "label": "Saved answer",
+     "shape": "sphere",
+     "sub": "kept for a while"
+    },
+    {
+     "label": "Time to live",
+     "shape": "disc",
+     "sub": "the timer, TTL"
+    },
+    {
+     "label": "Faster lookup",
+     "shape": "cone",
+     "sub": "steps are skipped"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Doing this whole walk every time would be wasteful. So answers are cached, meaning saved, in several places.",
+     "focus": 0,
+     "caption": "Answers are cached"
+    },
+    {
+     "say": "Each cached record is kept for a set amount of time, called the time to live, or TTL.",
+     "focus": 1,
+     "caption": "TTL: how long to keep it"
+    },
+    {
+     "say": "When an answer is cached, steps of the lookup are skipped, which makes it quicker.",
+     "focus": 2,
+     "caption": "Cached means skipped steps"
+    },
+    {
+     "say": "So a changed address may not show up everywhere at once. Until the timer runs out, a resolver may keep the saved answer.",
+     "focus": 1,
+     "caption": "Changes take time to spread"
+    }
+   ]
+  },
+  {
+   "layout": "stack",
+   "title": "What to remember",
+   "chapter": "Recap",
+   "items": [
+    {
+     "label": "Names become numbers",
+     "shape": "slab",
+     "sub": "DNS is the address book"
+    },
+    {
+     "label": "Four kinds of servers",
+     "shape": "slab",
+     "sub": "resolver, root, TLD, authoritative"
+    },
+    {
+     "label": "Typically 8 steps",
+     "shape": "slab",
+     "sub": "fewer when cached"
+    },
+    {
+     "label": "13 root names, A to M",
+     "shape": "slab",
+     "sub": "12 organizations"
+    },
+    {
+     "label": "2,060 instances",
+     "shape": "slab",
+     "sub": "anycast spreads the load"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Let us recap. DNS turns the name you type into the number computers need.",
+     "focus": 0,
+     "caption": "DNS turns names into numbers"
+    },
+    {
+     "say": "A lookup involves four kinds of servers, working together.",
+     "focus": 1,
+     "caption": "Four kinds of servers"
+    },
+    {
+     "say": "It typically takes eight steps, and fewer when an answer is cached.",
+     "focus": 2,
+     "caption": "Typically 8 steps"
+    },
+    {
+     "say": "The root has thirteen names, run by twelve organizations.",
+     "focus": 3,
+     "caption": "13 names, 12 organizations"
+    },
+    {
+     "say": "And behind them, anycast spreads more than two thousand instances around the world.",
+     "focus": 4,
+     "caption": "2,060 instances worldwide"
+    },
+    {
+     "say": "If you enjoyed this, subscribe to Reddy Linux, and tell us in the comments: which technology should we explain next, in three D?",
+     "focus": -1,
+     "caption": "Which technology next?"
+    }
+   ]
+  }
+ ]
+}
