@@ -66,6 +66,16 @@ Use at least 4 different sets, at least 2 photos and at least 4 scenes with real
 - compare: `grow` (all, or {on}); cards: `show` {on: id or [ids]}, `light` {on}, `link` {from, to}, `tick` {on}, `cross` {on}; earth: `swarm`, `arc` also between a satellite and a place
 Texts leave when the beat ends (`hold`: "scene" keeps them, `until`: "words" ends them earlier). At most one text and one label at a time.
 
+## Placement and common mistakes
+- `shift` [x, y] in a shot moves the subject aside so words have free space: [0.17, 0] puts it right (texts `key`, `num`, `list` and titles stand on the left), [-0.17, 0] left. `dist` 1.2 = farther, 0.8 = closer. `angle` and `up` in degrees.
+- `key` with `pos`: "left" stands in the middle left, "top" at the top. `talk` with `tail`: "right" stands left of its subject, "left" right of it, `dx` and `dy` in pixels.
+- Do not cover what the voice talks about: if a caption would lie on the important part, use `shift` or start the caption later.
+- One camera move per beat. Give a beat at least 4 seconds. The same view twice in a row is fine, the camera then just carries on inwards.
+- `find` must be the page's own words (copy them from the page). Highlight few words: they are shown large.
+- A photo must show exactly what is said in that moment. Say "machines like these", not "this is the server", unless it is.
+- Vary the scenes: a video about chips lives in `chip`, `layers` and `compare`, one about networks in `datacenter` and `earth`, one about apps in `desk` and `cards`.
+- Numbers on screen and in the voice must be the same number.
+
 ## Before publishing
 1. `PYTHONPATH=src python -m mahanavi.video.explainer_3d check content/tech_3d/NAME.json`
 2. Preview (mode `preview`), look at EVERY sheet: right page shown, nothing cut off or covered, text readable, photo fits the words, picture agrees with what is said. The log shows SECONDS: 240 to 300 or 480 to 540.
