@@ -64,13 +64,45 @@ def test_review_catches_a_broken_video(tmp_path):
         assert any("black" in x for x in found) == broken and any("silence" in x for x in found) == broken, found
 
 
-def test_offline_build_times_acts_to_words_and_renders(tmp_path):
+def _browser_or_skip():
     pw = pytest.importorskip("playwright.sync_api")
     try:
         with pw.sync_playwright() as p:
             p.chromium.launch().close()
     except Exception:  # noqa: BLE001
         pytest.skip("no browser on this machine")
+
+
+def test_every_scene_type_draws_a_picture(tmp_path):
+    _browser_or_skip()
+    from PIL import Image, ImageStat
+    say = "First look at the whole thing, then watch what happens to this one part."
+    B = lambda shot, *do: {"say": say, "shot": shot, "do": list(do)}  # noqa: E731
+    g = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    g["scenes"] = [
+        {"set": "earth", "data": {"sun": [10, 60], "points": [{"id": "a", "lat": 17, "lon": 78}], "sats": [{"id": "s", "lat": 10, "lon": 62, "alt": .4}], "swarm": {"n": 200}}, "beats": [B({"sat": "s"}, {"act": "label", "on": "s", "label": "Satellite", "at": "First"}, {"act": "arc", "from": "s", "to": "a", "at": "watch"})]},
+        {"set": "chip", "data": {"memory": 4}, "beats": [B("whole", {"act": "light", "on": "die", "at": "First"}, {"act": "flow", "from": "memory", "to": "die", "at": "then"}, {"act": "open", "at": "watch"})]},
+        {"set": "layers", "data": {"layers": [{"id": x, "look": x} for x in ("metal", "glass", "carbon", "crystal", "copper", "circuit", "pixels")]}, "beats": [B("whole", {"act": "open", "at": "First"}, {"act": "light", "on": "carbon", "at": "watch"})]},
+        {"set": "compare", "data": {"items": [{"id": "a", "label": "Old", "value": 3}, {"id": "b", "label": "New", "value": 9}]}, "beats": [B("front", {"act": "grow", "at": "First"}, {"act": "label", "on": "b", "label": "3 times", "at": "watch"})]},
+        {"set": "cards", "data": {"items": [{"id": "a", "icon": "server", "title": "One"}, {"id": "b", "icon": "lock", "title": "Two", "sub": "words"}]}, "beats": [B("front", {"act": "show", "on": ["a", "b"], "at": "First"}, {"act": "tick", "on": "b", "at": "watch"})]},
+        *[s for s in g["scenes"] if s["set"] in ("keys", "photo")][:2], *[s for s in g["scenes"] if s["data"].get("device") in ("paper", "monitor", "laptop", "phone")][:4], *[s for s in g["scenes"] if s["set"] == "datacenter"][:1]]
+    bad = [x for x in E.check(g) if "narration" not in x and "aha" not in x and "title" not in x and "in a row" not in x]
+    assert bad == []
+    g["length"] = "short"
+    (tmp_path / "x.json").write_text(json.dumps(g), encoding="utf-8")
+    m = E._stand_ins(g, tmp_path)  # noqa: SLF001
+    js = E.timeline(E.voice(g, tmp_path, True), m)
+    (tmp_path / "timeline.json").write_text(json.dumps(js), encoding="utf-8")
+    b = E.Browser(tmp_path, .25)
+    for i, s in enumerate(js["scenes"]):
+        p = tmp_path / f"s{i}.jpg"
+        b.shot(s["start"] + (s["end"] - s["start"]) * .7, p)
+        assert ImageStat.Stat(Image.open(p).convert("L")).stddev[0] > 12, (i, s["set"])
+    b.close()
+
+
+def test_offline_build_times_acts_to_words_and_renders(tmp_path):
+    _browser_or_skip()
     js = E.make(SAMPLE, tmp_path / "w", fake=True)
     assert abs(js["total"] - E.duration(tmp_path / "w/sound.wav")) < .1 and 200 < js["total"] < 340
     ends = 0.0
