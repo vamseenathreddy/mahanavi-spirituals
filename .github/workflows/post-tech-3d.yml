@@ -26,6 +26,11 @@ on:
         required: false
         default: ""
 
+# videos that go public are made one after the other, so the machines of the other channels stay free
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && 'post-tech-3d-publish' || github.run_id }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   actions: write

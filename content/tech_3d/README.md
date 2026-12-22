@@ -21,7 +21,7 @@ Speak like a friendly teacher: short sentences, one idea each, everyday words. N
 Check every fact on a page you have read, and list it in `sources`. Never invent. Never use the em dash symbol. No private people, no photos of famous people.
 
 ## Top level
-`title` (max 100, honest and searchable), `length`: `short` (4 to 5 minutes, 600 to 760 words) or `long` (8 to 9 minutes, 1190 to 1400 words),
+`title` (max 100, honest and searchable), `length`: `short` (4 to 5 minutes, about 600 to 740 words) or `long` (8 to 9 minutes, about 1200 to 1340 words; `check` prints the exact estimate),
 `headline` (1 to 3 lines of 20) and `kicker` for the opening, `sub` (first line of the description), `category`, `ask`, `tags`,
 `accent` and `warm` colours, `publish_at` (UTC ISO time, optional), `sources` [{fact, url}] (3 or more),
 `thumb`: {scene, beat, at, text: 1 to 3 lines of 14 ("**13?**" = coloured; short words become huge), shot, side: left|right}.

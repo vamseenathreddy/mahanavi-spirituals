@@ -31,8 +31,8 @@ ROOT = Path(__file__).resolve().parents[3]
 DIR, WEB = ROOT / "content/tech_3d", ROOT / "web3d"
 W, H, FPS = 1920, 1080, 30
 VOICES = ("en-US-AndrewMultilingualNeural", "en-US-AndrewNeural", "en-US-BrianMultilingualNeural", "en-US-GuyNeural", "en-GB-RyanNeural")
-RATE = "-6%"      # a calm, clear pace, about 2.8 words a second
-WORDS = {"short": (600, 760), "long": (1190, 1400)}
+RATE = "-6%"      # a calm, clear pace
+WPS = 2.75        # words a second at that pace (measured on 22 Dec 2026: 643 words, 259 s)
 SECONDS = {"short": (240, 300), "long": (480, 540)}
 AHAS = {"short": 3, "long": 5}
 SETS = {"earth", "desk", "datacenter", "photo", "keys", "chip", "layers", "compare", "cards"}
@@ -56,6 +56,12 @@ def words(g: dict) -> int:
     return sum(len(b["say"].split()) for s in g["scenes"] for b in s["beats"])
 
 
+def estimate(g: dict) -> float:
+    """length of the finished video in seconds, right to about 3 percent"""
+    beats = [b for s in g["scenes"] for b in s["beats"]]
+    return words(g) / WPS + len(g["scenes"]) * (SCENE_GAP + .15) + len(beats) * BEAT_GAP + sum(float(b.get("pause", 0)) for b in beats) + HEAD + TAIL
+
+
 _plain = lambda s: str(s or "").replace("**", "")  # noqa: E731
 _norm = lambda s: re.sub(r"\s+", " ", s).strip().lower()  # noqa: E731
 
@@ -64,13 +70,13 @@ def check(g: dict) -> list[str]:
     bad = [f"missing {k}" for k in ("title", "length", "headline", "sub", "category", "ask", "tags", "scenes", "sources", "thumb") if k not in g]
     if bad:
         return bad
-    if g["length"] not in WORDS:
+    if g["length"] not in SECONDS:
         return ["length must be short or long"]
     if len(g["title"]) > 100:
         bad.append("title over 100 characters")
-    lo, hi = WORDS[g["length"]]
-    if not lo <= words(g) <= hi:
-        bad.append(f"narration has {words(g)} words, a {g['length']} video needs {lo} to {hi}")
+    lo, hi = SECONDS[g["length"]]
+    if not lo + 4 <= estimate(g) <= hi - 4:
+        bad.append(f"narration has {words(g)} words, that makes about {estimate(g):.0f} s, a {g['length']} video needs {lo + 4} to {hi - 4} s (one second is {WPS} words)")
     if not 1 <= len(g["headline"]) <= 3 or any(len(_plain(x)) > 20 for x in g["headline"]):
         bad.append("headline: 1 to 3 lines of 20 characters")
     if len(g["thumb"].get("text", [])) not in (1, 2, 3) or any(len(_plain(x)) > 14 for x in g["thumb"]["text"]):
@@ -555,7 +561,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "check":
         g = load(a.spec)
-        print(f"ok: {words(g)} words, about {words(g) / 2.8 + 1.0 * len(g['scenes']) + 8:.0f} s")
+        print(f"ok: {words(g)} words, about {estimate(g):.0f} s")
     elif a.cmd == "make":
         make(a.spec, a.work, a.fake)
     elif a.cmd == "stills":
