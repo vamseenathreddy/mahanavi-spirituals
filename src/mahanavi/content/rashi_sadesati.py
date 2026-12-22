@@ -53,25 +53,36 @@ def ingresses() -> list[tuple[dt.datetime, int, int]]:
     return out
 
 
-def period(rashi: int, after: dt.date) -> tuple[dt.datetime, dt.datetime]:
-    """the Sade Sati of this rashi that is on or next after `after`: (first entry of Saturn into the sign before, final exit from the sign after).
+def spans(rashi: int) -> list[tuple[dt.datetime, dt.datetime]]:
+    """every Sade Sati of this rashi from 2005 on: (first entry of Saturn into the sign before, final exit from the sign after).
     Stays in the three signs are joined when Saturn is away for less than a year (a retrograde return), so such a return neither ends nor restarts it."""
     ing = ingresses()
     mine = {(rashi - 1) % 12, rashi, (rashi + 1) % 12}
-    spans: list[list[dt.datetime]] = []
+    out: list[list[dt.datetime]] = []
     for k, (t, _f, to) in enumerate(ing):
         came_in = to in mine and (k == 0 or ing[k - 1][2] not in mine)
         if came_in:                                                                 # Saturn comes in from outside the three signs
-            if spans and t - spans[-1][1] < dt.timedelta(days=366):
-                spans[-1][1] = dt.datetime.max.replace(tzinfo=IST)                  # a return after a short absence: the same Sade Sati goes on
+            if out and t - out[-1][1] < dt.timedelta(days=366):
+                out[-1][1] = dt.datetime.max.replace(tzinfo=IST)                    # a return after a short absence: the same Sade Sati goes on
             else:
-                spans.append([t, dt.datetime.max.replace(tzinfo=IST)])
-        elif spans and ing[k - 1][2] in mine and to not in mine:                    # Saturn goes out of the three signs
-            spans[-1][1] = t
-    for s, e in spans:
-        if e.date() >= after and e.year < 3000:
+                out.append([t, dt.datetime.max.replace(tzinfo=IST)])
+        elif out and ing[k - 1][2] in mine and to not in mine:                      # Saturn goes out of the three signs
+            out[-1][1] = t
+    return [(s, e) for s, e in out if e.year < 3000]
+
+
+def period(rashi: int, after: dt.date) -> tuple[dt.datetime, dt.datetime]:
+    """the Sade Sati of this rashi that is on or next after `after`"""
+    for s, e in spans(rashi):
+        if e.date() >= after:
             return s, e
     raise ValueError("no Sade Sati found")
+
+
+def last_ended(rashi: int, before: dt.date) -> tuple[dt.datetime, dt.datetime] | None:
+    """the latest Sade Sati of this rashi that ended before `before`, else None"""
+    done = [(s, e) for s, e in spans(rashi) if e.date() < before]
+    return done[-1] if done else None
 
 
 def _my(t: dt.datetime) -> str:
@@ -228,3 +239,71 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+# ---- the table card (owner 2026-12-22, from a competitor's 607K-view Short): every rashi with its dates, a status, and what "రాజయోగం" means ----
+YEARS_NEAR = 8                                     # an ended Sade Sati is shown only if it ended within 8 years and the next is further than 8 years away
+RAJA_RASHIS = (1, 6, 9, 10)                        # Vrushabha, Tula (Venus-ruled, Saturn is a friend), Makara, Kumbha (Saturn's own signs): the usual "mild or good" Sade Sati signs
+RAJA_NAME, RAJA_TAG = "రాజయోగం", "రాజయోగ అవకాశం"
+RAJA_HEAD = "రాజయోగం అంటే ఏమిటి?"
+RAJA_BODY = ("పేరు, పదవి, ధనం, గౌరవం తెచ్చిపెట్టే శుభ యోగం. కొన్ని రాశుల వారికి ఏలినాటి శని కష్టాల బదులు ఎదుగుదల ఇస్తుందని నమ్మకం. "
+             "అది మీ జాతకంలో శని స్థానాన్ని బట్టి ఉంటుంది.")
+TABLE_HEAD = ("ఏలినాటి శని కాలవ్యవధి", "మీ రాశికి ఎప్పుడు? ఎప్పటి వరకు?")
+STATUS_TE = {"ended": "ముగిసింది", "now": "నడుస్తోంది", "next": "రాబోతోంది"}
+
+
+def table_rows(today: dt.date) -> list[dict]:
+    """12 rows in the order the Sade Sati starts: {r, name, start, end, status, raja}"""
+    rows = []
+    for r in range(12):
+        s, e = period(r, today)
+        status = "now" if s.date() <= today <= e.date() else "next"
+        if status == "next" and (s.date() - today).days > YEARS_NEAR * 365:
+            last = last_ended(r, today)
+            if last and (today - last[1].date()).days <= YEARS_NEAR * 365:
+                (s, e), status = last, "ended"
+        rows.append({"r": r, "name": RASHIS[r][0], "start": s, "end": e, "status": status, "raja": r in RAJA_RASHIS and status != "ended"})
+    return sorted(rows, key=lambda x: x["start"])
+
+
+# ---- SEO for the table Short ----
+TABLE_TITLE = "ఏలినాటి శని కాలవ్యవధి వివరాలు ✨ #Shorts"                       # the same words as the 607K-view Short the owner picked as the model (2026-12-22)
+TABLE_NEEDLE = "ఏలినాటి శని కాలవ్యవధి వివరాలు"
+TABLE_TITLE_EN = "Sade Sati Duration for All 12 Rashis: Start and End Dates, What Rajayogam Means"
+
+
+def _line(row: dict) -> str:
+    return f"• {row['name']}: {_my(row['start'])} నుండి {_my(row['end'])} వరకు ({STATUS_TE[row['status']]})" + (f", {RAJA_TAG}" if row["raja"] else "")
+
+
+def table_english(today: dt.date) -> str:
+    rows = table_rows(today)
+    en = "; ".join(f"{TRANSLIT[x['r']]} {_my_en(x['start'])} to {_my_en(x['end'])}" for x in rows)
+    return (f"Sade Sati (Elinati Shani) duration for all twelve rashis in Telugu: {en}. "
+            "Sade Sati of a rashi is the time Saturn spends in the sign before it, in the sign itself and in the sign after it, about seven and a half years. "
+            "Saturn turns retrograde and briefly returns to the previous sign, and that return is counted as part of the same Sade Sati, so Kumbha ends in February 2028 and Meena in April 2030 "
+            "(some panchangs show the first exit instead, June 2027 and August 2029). "
+            "Rajayogam means a favourable combination that brings name, position, wealth and respect; for a few Moon signs, Vrushabha, Tula and Kumbha, Sade Sati is traditionally believed to be mild or even good. "
+            "Dates use the sidereal (Lahiri) sky and can differ by a few hours between panchangs. General guidance by Moon sign, not a personal horoscope.\n\n"
+            "Tell us your Moon sign in the comments. Subscribe to Mahanavi Spirituals and press the bell icon for all notifications.")
+
+
+def table_seo(today: dt.date) -> ShortSeoContent:
+    rows = table_rows(today)
+    te = [
+        f"{TABLE_NEEDLE}: మీ రాశికి ఏలినాటి శని ఎప్పుడు మొదలవుతుంది, ఎప్పటి వరకు ఉంటుంది? 12 రాశుల తేదీలు, ఇప్పుడు నడుస్తున్న రాశులు, రాజయోగం అంటే ఏమిటో ఈ షార్ట్‌లో చూడండి.",
+        "రాశి వారీగా ఏలినాటి శని కాలవ్యవధి:\n" + "\n".join(_line(x) for x in rows),
+        f"{RAJA_HEAD}\n{RAJA_BODY}",
+        "కుంభ, మీన రాశుల ముగింపు తేదీలు ఎందుకు భిన్నంగా కనిపిస్తాయి? శని వక్రగతిలో కొన్ని నెలలు వెనక్కి వచ్చి మళ్ళీ ముందు రాశిలోకి వెళ్తాడు. ఆ కాలాన్ని కూడా కలిపి లెక్కిస్తే కుంభ రాశికి ఫిబ్రవరి 2028, మీన రాశికి ఏప్రిల్ 2030 వరకు. "
+        "కొన్ని పంచాంగాలు మొదటిసారి శని బయటకు వెళ్లే తేదీని (జూన్ 2027, ఆగస్టు 2029) చూపిస్తాయి.",
+        "తరచూ అడిగే ప్రశ్నలు\n" + "\n".join(FAQ_TE[:2]),
+        f"{ENGAGE}\n{SUBSCRIBE}", NOTE_TE]
+    words = ("ఏలినాటి శని కాలవ్యవధి వివరాలు, ఏలినాటి శని కాలవ్యవధి, ఏలినాటి శని ఎప్పటివరకు, ఏలినాటి శని రాశి వారీగా, ఏలినాటి శని 2027, ఏలినాటి శని తేదీలు, రాజయోగం అంటే ఏమిటి, "
+             "కుంభ రాశి ఏలినాటి శని, మీన రాశి ఏలినాటి శని, మేష రాశి ఏలినాటి శని, వృషభ రాశి ఏలినాటి శని, "
+             "elinati shani kalavyavadhi, sade sati duration telugu, sade sati dates all rashis, sade sati 2027, sade sati rasi wise, rajayogam meaning telugu, shani sade sati telugu")
+    return ShortSeoContent(title=TABLE_TITLE, description="\n\n".join(te) + f"\n\n{table_english(today)}\n\nSearch: {words}",
+                           hashtags=["#Shorts", "#ఏలినాటిశని", "#SadeSati", "#శని", "#రాజయోగం", "#TeluguAstrology", "#MahanaviSpirituals"])
+
+
+def table_localizations(today: dt.date) -> dict[str, dict[str, str]]:
+    return {"en": {"title": TABLE_TITLE_EN, "description": f"{table_english(today)}\n\n#Shorts #SadeSati #Rajayogam #MahanaviSpirituals"}}

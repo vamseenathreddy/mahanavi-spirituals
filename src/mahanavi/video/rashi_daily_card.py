@@ -41,8 +41,8 @@ def _alpha(m: np.ndarray, color, size: int) -> Image.Image:
     return im.resize((size, size), Image.LANCZOS) if im.size != (size, size) else im
 
 
-def _medallion(size: int, ring: int = 8) -> Image.Image:
-    im = Image.open(SURYA).convert("RGB")
+def _medallion(size: int, ring: int = 8, src: Path = SURYA) -> Image.Image:
+    im = Image.open(src).convert("RGB")
     s = min(im.size)
     im = im.crop(((im.width - s) // 2, (im.height - s) // 2, (im.width + s) // 2, (im.height + s) // 2)).resize((size, size), Image.LANCZOS)
     m = Image.new("L", (size * 4, size * 4), 0)
