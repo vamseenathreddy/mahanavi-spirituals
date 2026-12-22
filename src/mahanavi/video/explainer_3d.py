@@ -247,6 +247,8 @@ def timeline(g: dict, m: dict) -> dict:
     js = {"fps": FPS, "total": g["total"], "accentCss": acc, "warmCss": warm, "brand": "REDDY LINUX", "headline": g["headline"], "kicker": g.get("kicker"), "headlineFor": min(5.2, g["scenes"][0]["beats"][0]["end"] - .8),
           "data": m.get("data", {}), "assets": {k: {i: {**v, "src": "work/" + v["src"], **({"depth": "work/" + v["depth"]} if v.get("depth") else {})} for i, v in m.get(k, {}).items()} for k in ("photos", "pages")}, "scenes": [], "thumb": g["thumb"]}
     cues, chapters, no = [], [], 0
+    val = {k: v for t in m.get("terminals", {}).values() for k, v in t.get("vars", {}).items()}
+    fill = lambda x: re.sub(r"\{\{(\w+)\}\}", lambda q: val[q.group(1)], x) if isinstance(x, str) else x  # noqa: E731
     for si, s in enumerate(g["scenes"]):
         d = dict(s.get("data", {}))
         if s.get("title"):
@@ -256,7 +258,7 @@ def timeline(g: dict, m: dict) -> dict:
         acts = []
         for j, b in enumerate(s["beats"]):
             for a in b.get("do", []):
-                a = dict(a)
+                a = {k: fill(v) for k, v in a.items()}
                 lead = {"key": .15, "aha": .2, "talk": .12, "label": .1, "light": .1}.get(a["act"], 0)
                 t = (_when(b, a["at"]) - lead if isinstance(a.get("at"), str) else b["start"] + float(a.get("at") or .25)) + a.get("delay", 0)
                 if a["act"] == "key" and s.get("title") and si and t < s["start"] + CHAPTER_S:
@@ -341,7 +343,7 @@ def _stand_ins(g: dict, out: Path) -> dict:
         im.save(out / f"page_{k}.png")
         m["pages"][k] = {"src": f"page_{k}.png", "url": a["url"], "w": dw, "marks": [[[dw * .1, 290 + i * 60, dw * .55, 24]] for i in range(len(a.get("find", [])))]}
     for k, a in A.get("terminals", {}).items():
-        m["terminals"][k] = {"run": a.get("show") or a["run"], "lines": a.get("sample") or [f"line {i} of stand-in output" for i in range(12)]}
+        m["terminals"][k] = {"run": a.get("show") or a["run"], "lines": a.get("sample") or [f"line {i} of stand-in output" for i in range(12)], "vars": {n: "192.0.2.10" for n in a.get("vars", {})}}
     for k, a in A.get("data", {}).items():
         m["data"][k] = a if isinstance(a, list) else [[50, 8, 6], [40, -74, 5], [1.3, 103.8, 4], [19, 72.8, 3], [-23, -46, 2], [35, 139, 4], [-33, 151, 3], [6, 3, 2]]
     (out / "assets.json").write_text(json.dumps(m), encoding="utf-8")

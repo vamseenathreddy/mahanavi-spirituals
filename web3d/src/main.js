@@ -55,4 +55,11 @@ window.frame = async (t, opt = {}) => {
   if (!opt.clean) OV.draw(t, { si: i, anchor: projector(main, c), credit: cur.credit, scrim: main.scrim }); document.getElementById('ui').style.display = opt.clean ? 'none' : '';
   const gl = R.getContext(), px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return true;
 };
+// thumbnail: a clean frame of one scene (own camera pose allowed) with very large words
+window.thumb = async () => {
+  const T = SPEC.thumb, i = (T.scene || 1) - 1, sc = SPEC.scenes[i], b = sc.beats[(T.beat || 1) - 1], t = T.beat ? b.start + (b.end - b.start) * (T.at ?? .8) : sc.start + (sc.end - sc.start) * (T.at ?? .8); const s = await live(i);
+  if (T.shot) { const keep = s.rig; s.rig = new Rig([{ t: t - 1, end: t + 1, pose: s.shot({ ...T.shot, dolly: 0, az: 0 }) }]); shoot(s, t, 0, {}); s.rig = keep; } else shoot(s, t, 0, {});
+  POST.present(0); document.getElementById('c').style.opacity = 1; const u = document.getElementById('ui'); u.style.display = ''; u.style.opacity = 1; [...u.children].forEach(e => { e.style.display = 'none'; });
+  const e = document.createElement('div'); e.className = 'thumb ' + (T.side || 'left'); const L = T.text, n = Math.max(...L.map(x => x.replace(/\*\*/g, '').length)); e.innerHTML = `<div class="g"></div><div class="x" style="font-size:${Math.min(300, Math.round(1780 / Math.max(5.2, n)))}px">${L.map(x => `<div>${x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</div>`).join('')}</div>`; e.style.position = 'absolute'; u.appendChild(e); return true;
+};
 window.ENGINE = 2;

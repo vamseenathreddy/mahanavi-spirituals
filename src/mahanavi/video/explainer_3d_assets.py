@@ -55,8 +55,16 @@ def licence_ok(meta: dict) -> tuple[bool, str]:
 
 
 def _info(params: dict) -> list[dict]:
-    q = {"action": "query", "format": "json", "formatversion": "2", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "640", **params}
-    return json.loads(get(API + "?" + urllib.parse.urlencode(q))).get("query", {}).get("pages", [])
+    """file pages with their picture details. The service hands the details out in portions, so keep asking until every page has them."""
+    q, seen, cont = {"action": "query", "format": "json", "formatversion": "2", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "640", **params}, {}, {}
+    for _ in range(25):
+        r = json.loads(get(API + "?" + urllib.parse.urlencode({**q, **cont})))
+        for p in r.get("query", {}).get("pages", []):
+            seen.setdefault(p["title"], p).update({k: v for k, v in p.items() if k == "imageinfo"})
+        cont = r.get("continue", {})
+        if not cont or all(p.get("imageinfo") for p in seen.values()):
+            break
+    return list(seen.values())
 
 
 def _entry(p: dict) -> dict | None:
@@ -219,6 +227,12 @@ def terminal(key: str, a: dict) -> dict:
         time.sleep(5)
     else:
         raise RuntimeError(f"terminal {key}: '{a['run']}' never showed {need}; last output:\n" + "\n".join(lines[-20:]))
+    got = {}
+    for n, rx in a.get("vars", {}).items():      # e.g. {"ip": "nasa\\.gov\\..*IN\\s+A\\s+([0-9.]+)"}
+        hit = next((q for q in (re.search(rx, ln) for ln in lines) if q), None)
+        if not hit:
+            raise RuntimeError(f"terminal {key}: '{rx}' not found in the output of '{a['run']}'")
+        got[n] = hit.group(1)
     if a.get("keep"):
         lines = [ln for ln in lines if any(re.search(k, ln) for k in a["keep"])]
     for old, new in a.get("tidy", []):
@@ -226,7 +240,7 @@ def terminal(key: str, a: dict) -> dict:
     lines = [ln for ln in lines if ln.strip()] if a.get("noblank", True) else lines
     lines = [ln[: a.get("cols", 84)] for ln in lines][: a.get("max", 24)]
     print(f"terminal {key}: {a['run']}\n    " + "\n    ".join(lines))
-    return {"run": a.get("show") or a["run"], "lines": lines}
+    return {"run": a.get("show") or a["run"], "lines": lines, "vars": got}
 
 
 def root_instances() -> list:

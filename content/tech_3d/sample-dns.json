@@ -1,473 +1,960 @@
 {
- "title": "How a Website Name Finds Its Server: 13 Names, 2,060 Machines",
+ "format": 2,
+ "title": "Why the Internet Has Only 13 Root Names (and 2,000 Machines Behind Them)",
  "length": "short",
  "headline": [
-  "13 names run",
-  "the internet's",
-  "address book"
+  "13 names.",
+  "**One internet.**"
  ],
- "sub": "Follow one DNS lookup in 3D, and see why 13 root names need 2,060 machines.",
- "accent": [
-  80,
-  150,
-  255
- ],
+ "kicker": "What really happens when you open a website",
+ "sub": "Follow one question from your phone to the top of the internet and back, in realistic 3D, and see it yourself in a terminal.",
+ "accent": "#62b0ff",
+ "warm": "#ffc36b",
  "category": "Networking",
- "ask": "Which technology should we explain next in 3D? Tell us in the comments.",
+ "ask": "What should we open up next? Tell us in the comments.",
  "tags": [
   "how dns works",
   "dns explained",
-  "root servers",
-  "anycast",
+  "13 root servers",
+  "root name servers",
+  "how the internet works",
   "domain name system",
+  "dig trace",
+  "anycast",
   "dns lookup",
-  "recursive resolver",
   "networking explained",
   "3d explainer",
-  "new technology 2026",
-  "reddy linux",
-  "how the internet works"
+  "linux networking",
+  "reddy linux"
  ],
- "recap": [
-  "DNS turns names into numbers",
-  "Four kinds of servers work together",
-  "A lookup typically takes 8 steps",
-  "13 root names, 12 organizations",
-  "2,060 instances spread by anycast"
+ "thumb": {
+  "scene": 10,
+  "beat": 1,
+  "at": 0.95,
+  "text": [
+   "ONLY",
+   "**13 NAMES**"
+  ],
+  "shot": {
+   "lat": 24,
+   "lon": 30,
+   "alt": 1.7,
+   "side": 1.0
+  }
+ },
+ "assets": {
+  "photos": {
+   "map": {
+    "commons": "File:x.jpg"
+   },
+   "hall": {
+    "commons": "File:y.jpg"
+   },
+   "cable": {
+    "commons": "File:z.jpg"
+   }
+  },
+  "pages": {
+   "nasa": {
+    "url": "https://www.nasa.gov/",
+    "device": "phone",
+    "wait": 9
+   },
+   "rfc": {
+    "url": "https://www.rfc-editor.org/rfc/rfc1034.html",
+    "find": [
+     "proportional to the square of the number of hosts in the network"
+    ],
+    "show": "rfc-editor.org/rfc/rfc1034"
+   },
+   "roots": {
+    "url": "https://root-servers.org/",
+    "find": [
+     "operational instances"
+    ],
+    "show": "root-servers.org"
+   }
+  },
+  "terminals": {
+   "trace": {
+    "run": "dig @1.1.1.1 +trace +nodnssec nasa.gov",
+    "show": "dig +trace nasa.gov",
+    "need": [
+     "root-servers.net",
+     "nasa.gov."
+    ],
+    "vars": {
+     "ip": "^nasa\\.gov\\..*IN\\s+A\\s+([0-9.]+)"
+    },
+    "sample": [
+     ";; global options: +cmd",
+     ".        518400  IN  NS  a.root-servers.net.",
+     ".        518400  IN  NS  b.root-servers.net.",
+     ".        518400  IN  NS  c.root-servers.net.",
+     ";; Received 239 bytes from 1.1.1.1#53 in 3 ms",
+     "gov.     172800  IN  NS  a.ns.gov.",
+     "gov.     172800  IN  NS  b.ns.gov.",
+     ";; Received 281 bytes from 199.7.91.13#53(d.root-servers.net) in 2 ms",
+     "nasa.gov. 10800 IN  NS  a1-32.akam.net.",
+     ";; Received 200 bytes from 199.33.230.1#53(a.ns.gov) in 8 ms",
+     "nasa.gov.   300 IN  A   192.0.2.10",
+     ";; Received 53 bytes from 193.108.91.32#53 in 2 ms"
+    ]
+   }
+  },
+  "data": {
+   "inst": {
+    "source": "root-servers"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "HOSTS.TXT was one file copied by every host; the cost grew with the square of the number of hosts",
+   "url": "https://www.rfc-editor.org/rfc/rfc1034.txt"
+  },
+  {
+   "fact": "13 root identities, 12 operators, 2060 instances on 21 December 2026, with their locations",
+   "url": "https://root-servers.org/"
+  },
+  {
+   "fact": "The list of root names had to fit in a 512 byte UDP message",
+   "url": "https://www.icann.org/resources/pages/rssac-faq-2018-03-05-en"
+  },
+  {
+   "fact": "Only one of every 5,000 to 10,000 questions needs the root; most answers come from memory",
+   "url": "https://blog.apnic.net/2025/02/05/the-dns-root-server-system-gets-surprisingly-few-queries/"
+  },
+  {
+   "fact": "The root zone file is about 2 MB",
+   "url": "https://en.wikipedia.org/wiki/Root_name_server"
+  },
+  {
+   "fact": "DNS was created in 1983 by Paul Mockapetris",
+   "url": "https://en.wikipedia.org/wiki/Domain_Name_System"
+  },
+  {
+   "fact": "Anycast: one address shared by machines in many places, traffic goes to the nearest",
+   "url": "https://en.wikipedia.org/wiki/Anycast"
+  },
+  {
+   "fact": "dig +trace asks from the root downwards and prints every step",
+   "url": "https://kb.isc.org/aa-00208"
+  }
  ],
  "scenes": [
   {
-   "layout": "line",
-   "title": "One question",
-   "headline": true,
-   "chapter": "The question",
-   "items": [
-    {
-     "label": "Your phone",
-     "shape": "chip"
-    },
-    {
-     "label": "Resolver",
-     "shape": "server",
-     "sub": "your helper"
-    },
-    {
-     "label": "Root",
-     "shape": "globe",
-     "sub": "top of DNS"
-    },
-    {
-     "label": "Website",
-     "shape": "cloud",
-     "sub": "the answer"
-    }
-   ],
+   "set": "earth",
+   "data": {
+    "sun": [
+     10,
+     118
+    ],
+    "points": [
+     {
+      "id": "you",
+      "lat": 17.4,
+      "lon": 78.5
+     },
+     {
+      "id": "eu",
+      "lat": 50.1,
+      "lon": 8.7
+     },
+     {
+      "id": "us",
+      "lat": 38.9,
+      "lon": -77.0
+     },
+     {
+      "id": "sg",
+      "lat": 1.35,
+      "lon": 103.8
+     }
+    ]
+   },
    "beats": [
     {
-     "say": "Every time you open a website, your device first has to answer one question. Where does this name live? Computers do not find websites by name. They need a number.",
-     "focus": -1,
-     "caption": "Websites have names. Computers need numbers."
+     "say": "Every time you open a website, your phone asks the planet a question. And the answer starts with just thirteen names.",
+     "shot": {
+      "lat": 24,
+      "lon": 58,
+      "alt": 1.75,
+      "side": 1.15,
+      "dlat": -6
+     },
+     "do": []
     },
     {
-     "say": "Today we follow one lookup through the system that answers it. It is called the Domain Name System, or DNS.",
-     "focus": 0,
-     "caption": "Following one DNS lookup"
-    },
-    {
-     "say": "At the very top sits a surprise: only thirteen names, but more than two thousand machines behind them.",
-     "focus": 2,
-     "caption": "13 names, 2,000+ machines"
+     "say": "Follow that question with me. From your hand, to the very top of the internet, and back.",
+     "shot": {
+      "fit": [
+       "you",
+       "eu"
+      ],
+      "pad": 0.55,
+      "side": 0.25
+     },
+     "do": [
+      {
+       "act": "pin",
+       "on": "you",
+       "label": "You",
+       "at": "From your hand"
+      },
+      {
+       "act": "arc",
+       "from": "you",
+       "to": "eu",
+       "at": "to the very top",
+       "dur": 1.5
+      },
+      {
+       "act": "pin",
+       "on": "eu",
+       "at": "top of the internet",
+       "delay": 0.5
+      },
+      {
+       "act": "arc",
+       "from": "eu",
+       "to": "you",
+       "at": "and back",
+       "dur": 1.2,
+       "color": "#4dffa6"
+      }
+     ]
     }
    ]
   },
   {
-   "layout": "line",
-   "title": "Why DNS exists",
-   "chapter": "Why DNS exists",
-   "items": [
-    {
-     "label": "HOSTS.TXT",
-     "shape": "box",
-     "sub": "one shared file"
-    },
-    {
-     "label": "1983",
-     "shape": "disc",
-     "sub": "Paul Mockapetris"
-    },
-    {
-     "label": "DNS",
-     "shape": "globe",
-     "sub": "many servers"
-    }
-   ],
+   "set": "desk",
+   "title": "One little\n**question**",
+   "data": {
+    "device": "phone",
+    "url": "nasa.gov",
+    "page": "nasa",
+    "room": "hall"
+   },
    "beats": [
     {
-     "say": "In the early days, names were handled by a single text file called HOSTS.TXT, kept at SRI. It matched host names to numerical addresses.",
-     "focus": 0,
-     "caption": "Early days: one shared text file"
+     "say": "Say you want to visit NASA. You pick up your phone, you type nasa dot gov, and you tap go.",
+     "shot": {
+      "view": "screen",
+      "v": 0.44,
+      "dist": 1.12,
+      "move": 3.0
+     },
+     "do": [
+      {
+       "act": "type",
+       "text": "nasa.gov",
+       "at": "type nasa",
+       "dur": 1.5
+      },
+      {
+       "act": "go",
+       "at": "tap go",
+       "delay": 0.35
+      }
+     ]
     },
     {
-     "say": "In 1983, Paul Mockapetris, at the USC Information Sciences Institute, created the Domain Name System instead.",
-     "focus": 1,
-     "caption": "1983: DNS is created"
+     "say": "Now your phone has a problem. Computers do not find each other by name. They use numbers, a bit like phone numbers.",
+     "shot": {
+      "view": "device",
+      "shift": [
+       -0.2,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "talk",
+       "on": "bar",
+       "who": "q",
+       "name": "Your phone",
+       "text": "Where is **nasa.gov**?",
+       "tail": "left",
+       "dx": 330,
+       "dy": 60,
+       "at": "has a problem",
+       "hold": 0
+      },
+      {
+       "act": "key",
+       "text": "Computers use **numbers**",
+       "at": "They use numbers"
+      }
+     ]
     },
     {
-     "say": "DNS spreads the work across many servers, each responsible for only a part of all the names.",
-     "focus": 2,
-     "caption": "Many servers share the work",
-     "cam": "dolly"
+     "say": "Names are for people. Numbers are for machines. So something has to translate between the two.",
+     "shot": {
+      "view": "device",
+      "shift": [
+       -0.2,
+       0
+      ],
+      "angle": -9
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "Names are for people.\n**Numbers are for machines.**",
+       "at": "Names are for people"
+      }
+     ]
     }
    ]
   },
   {
-   "layout": "line",
-   "title": "Four kinds of servers",
-   "chapter": "Four kinds of servers",
-   "items": [
-    {
-     "label": "Recursive resolver",
-     "shape": "server",
-     "sub": "asks for you"
-    },
-    {
-     "label": "Root nameserver",
-     "shape": "globe",
-     "sub": "points to .com"
-    },
-    {
-     "label": "TLD nameserver",
-     "shape": "cloud",
-     "sub": "handles one ending"
-    },
-    {
-     "label": "Authoritative server",
-     "shape": "server",
-     "sub": "has the answer"
-    }
-   ],
+   "set": "photo",
+   "title": "The first\n**address book**",
+   "data": {
+    "image": "map"
+   },
    "beats": [
     {
-     "say": "According to Cloudflare, loading a web page involves four kinds of DNS servers. Let us meet them.",
-     "focus": -1,
-     "caption": "Four kinds of DNS servers"
+     "say": "In the beginning, the translator was one single text file. This is the whole network in March 1977. It fits on one page.",
+     "shot": {
+      "zoom": 1.12,
+      "slide": 0.7
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "The whole network, **March 1977**",
+       "at": "whole network in"
+      }
+     ]
     },
     {
-     "say": "First, the recursive resolver. This helper does the asking on your behalf.",
-     "focus": 0,
-     "caption": "1. Recursive resolver"
-    },
-    {
-     "say": "Second, the root nameserver. It sits at the top and points the way for endings such as dot com or dot net.",
-     "focus": 1,
-     "caption": "2. Root nameserver"
-    },
-    {
-     "say": "Third, the top level domain server. It handles one ending and knows which server is in charge of your domain.",
-     "focus": 2,
-     "caption": "3. TLD nameserver"
-    },
-    {
-     "say": "Fourth, the authoritative nameserver. It holds the real answer: the address your browser needs.",
-     "focus": 3,
-     "caption": "4. Authoritative nameserver"
+     "say": "Every computer kept its own copy of that file, and had to keep downloading it again.",
+     "shot": {
+      "u": 0.36,
+      "v": 0.42,
+      "zoom": 1.7,
+      "slide": 0.5
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "One file. **Everyone copies it.**",
+       "at": "had to keep"
+      }
+     ]
     }
    ]
   },
   {
-   "layout": "line",
-   "title": "The lookup, step by step",
-   "chapter": "The lookup",
-   "items": [
-    {
-     "label": "Browser",
-     "shape": "chip",
-     "sub": "1. asks the resolver"
-    },
-    {
-     "label": "Resolver",
-     "shape": "server",
-     "sub": "2. asks the root"
-    },
-    {
-     "label": "Root",
-     "shape": "globe",
-     "sub": "3. points to .com"
-    },
-    {
-     "label": "TLD server",
-     "shape": "cloud",
-     "sub": "4. points to the domain"
-    },
-    {
-     "label": "Authoritative",
-     "shape": "server",
-     "sub": "5. gives the address"
-    }
-   ],
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "rfc",
+    "room": "city"
+   },
    "beats": [
     {
-     "say": "Cloudflare describes the whole process as typically eight steps. Here are the important ones, in order.",
-     "focus": -1,
-     "caption": "Typically 8 steps in a lookup"
+     "say": "It could not last. The document that created today's system explains why. The traffic grew with the square of the number of computers.",
+     "shot": {
+      "mark": 0,
+      "move": 3.2
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "at": "grew with the square",
+       "dur": 1.8
+      }
+     ]
     },
     {
-     "say": "Step one. You type a name, and your browser asks the recursive resolver for its address.",
-     "focus": 0,
-     "caption": "Step 1: the browser asks"
-    },
-    {
-     "say": "Step two. The resolver does not know yet, so it queries a root nameserver.",
-     "focus": 1,
-     "caption": "Step 2: ask the root"
-    },
-    {
-     "say": "The root does not give the final answer. It replies with the address of a TLD server, such as for dot com.",
-     "focus": 2,
-     "caption": "The root points to the TLD"
-    },
-    {
-     "say": "The resolver then asks that TLD server, and it responds with the address of the domain's own nameserver.",
-     "focus": 3,
-     "caption": "The TLD points to the domain"
-    },
-    {
-     "say": "Finally, the authoritative nameserver returns the website's address, and the resolver passes it to your browser.",
-     "focus": 4,
-     "caption": "The authoritative server answers"
-    },
-    {
-     "say": "Only now does your browser request the page.",
-     "focus": -1,
-     "caption": "Now the page can load"
-    },
-    {
-     "say": "Notice that no single server knows everything. Each one only knows who to ask next, and that is how the work is shared.",
-     "focus": -1,
-     "caption": "Each server knows only the next step"
+     "say": "Ten times more computers meant a hundred times more copying.",
+     "shot": {
+      "mark": 0,
+      "zoom": 1.5
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "10x computers = **100x traffic**",
+       "at": "Ten times"
+      }
+     ]
     }
    ]
   },
   {
-   "layout": "line",
-   "title": "Thirteen names",
-   "chapter": "Thirteen names",
-   "items": [
-    {
-     "label": "root-servers.org",
-     "shape": "box",
-     "shot": "https://root-servers.org/"
-    }
-   ],
+   "set": "photo",
+   "title": "Nobody knows\n**everything**",
+   "data": {
+    "image": "hall"
+   },
    "beats": [
     {
-     "say": "Now, the surprise. The root is not one computer. The website root-servers.org lists thirteen root server identities, A to M.",
-     "focus": 0,
-     "caption": "13 root identities, A to M"
-    },
-    {
-     "say": "That page says they are operated by twelve independent organizations.",
-     "focus": 0,
-     "caption": "12 independent organizations"
-    },
-    {
-     "say": "As of December 21, 2026, it counts two thousand and sixty operational instances. Thirteen names, far more machines.",
-     "focus": 0,
-     "caption": "2,060 instances, Dec 21, 2026",
-     "cam": "dolly"
+     "say": "So in 1983, a better idea was born, and it runs in buildings like this one. Nobody has to know everything. Everyone just has to know who to ask next.",
+     "shot": {
+      "zoom": 1.12,
+      "slide": 0.9
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "Nobody knows everything.\n**Everyone knows who to ask.**",
+       "at": "Nobody has to know"
+      }
+     ]
     }
    ]
   },
   {
-   "layout": "line",
-   "title": "Who runs the root",
-   "chapter": "Who runs the root",
-   "items": [
-    {
-     "label": "IANA: root servers",
-     "shape": "box",
-     "shot": "https://www.iana.org/domains/root/servers"
-    }
-   ],
+   "set": "datacenter",
+   "title": "Follow the\n**question**",
+   "data": {
+    "racks": [
+     {
+      "id": "res",
+      "label": "RESOLVER",
+      "side": "l",
+      "slot": 2
+     },
+     {
+      "id": "root",
+      "label": "ROOT",
+      "side": "r",
+      "slot": 6,
+      "color": "#ffc36b"
+     },
+     {
+      "id": "gov",
+      "label": ".GOV",
+      "side": "l",
+      "slot": 10,
+      "color": "#5eead4"
+     },
+     {
+      "id": "nasa",
+      "label": "NASA.GOV",
+      "side": "r",
+      "slot": 13,
+      "color": "#ff8f8f"
+     }
+    ]
+   },
    "beats": [
     {
-     "say": "The IANA website lists who operates each one. Verisign runs both a and j. NASA's Ames Research Center runs e, ICANN runs l, and RIPE NCC runs k.",
-     "focus": 0,
-     "caption": "Verisign runs a and j"
+     "say": "Your question first reaches a resolver, a helper that does the asking for you.",
+     "shot": {
+      "on": "res"
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "res",
+       "at": "resolver"
+      },
+      {
+       "act": "label",
+       "on": "res",
+       "label": "The resolver",
+       "sub": "asks on your behalf",
+       "at": "a helper"
+      }
+     ]
     },
     {
-     "say": "The Internet Systems Consortium runs f, and Netnod runs i.",
-     "focus": 0,
-     "caption": "Many different operators"
+     "say": "It starts at the top, with a root server. The root says: I do not know nasa dot gov. But I know who looks after dot gov.",
+     "shot": {
+      "on": "root"
+     },
+     "do": [
+      {
+       "act": "packet",
+       "from": "res",
+       "to": "root",
+       "at": "starts at the top",
+       "dur": 1.6
+      },
+      {
+       "act": "light",
+       "on": "root",
+       "at": "root server"
+      },
+      {
+       "act": "talk",
+       "on": "root",
+       "who": "a",
+       "name": "Root server",
+       "text": "I don't know nasa.gov. But I know who runs **.gov**.",
+       "at": "I do not know",
+       "dy": -30
+      }
+     ]
     },
     {
-     "say": "The WIDE Project runs m. So the root is run by a mix of different organizations.",
-     "focus": 0,
-     "caption": "A mix of operators",
-     "cam": "dolly"
+     "say": "The dot gov server says: not me either. But NASA keeps its own list. Ask there.",
+     "shot": {
+      "on": "gov"
+     },
+     "do": [
+      {
+       "act": "packet",
+       "from": "root",
+       "to": "gov",
+       "at": "The dot gov",
+       "dur": 1.4
+      },
+      {
+       "act": "light",
+       "on": "gov",
+       "at": "dot gov server"
+      },
+      {
+       "act": "talk",
+       "on": "gov",
+       "who": "a",
+       "name": ".gov server",
+       "text": "Not me either. But **NASA keeps its own list**. Ask there.",
+       "at": "not me either",
+       "dy": -30
+      }
+     ]
+    },
+    {
+     "say": "And there, finally, somebody knows. Here is the number.",
+     "shot": {
+      "on": "nasa"
+     },
+     "do": [
+      {
+       "act": "packet",
+       "from": "gov",
+       "to": "nasa",
+       "at": "And there",
+       "dur": 1.3
+      },
+      {
+       "act": "light",
+       "on": "nasa",
+       "at": "finally"
+      },
+      {
+       "act": "talk",
+       "on": "nasa",
+       "who": "y",
+       "name": "NASA's server",
+       "text": "Yes. It is **{{ip}}**",
+       "at": "somebody knows",
+       "dy": -30
+      }
+     ],
+     "pause": 0.35
     }
    ]
   },
   {
-   "layout": "arc",
-   "title": "One address, many places",
-   "chapter": "Anycast",
-   "items": [
-    {
-     "label": "One address",
-     "shape": "sphere",
-     "sub": "shared by many"
-    },
-    {
-     "label": "Copy A",
-     "shape": "server",
-     "sub": "one location"
-    },
-    {
-     "label": "Copy B",
-     "shape": "server",
-     "sub": "another location"
-    },
-    {
-     "label": "Copy C",
-     "shape": "server",
-     "sub": "a third location"
-    }
-   ],
+   "set": "photo",
+   "data": {
+    "image": "cable"
+   },
    "beats": [
     {
-     "say": "How can thirteen names be backed by so many machines? The trick is called anycast.",
-     "focus": -1,
-     "caption": "The trick: anycast"
-    },
-    {
-     "say": "Wikipedia explains that with anycast, a single IP address is shared by devices in multiple locations.",
-     "focus": 0,
-     "caption": "One address, many locations"
-    },
-    {
-     "say": "Your request goes to the location nearest the sender, typically the one with the lowest number of network hops.",
-     "focus": 1,
-     "caption": "You reach the nearest copy"
-    },
-    {
-     "say": "Wikipedia notes that all thirteen root servers exist in multiple locations, eleven of them on multiple continents.",
-     "focus": 2,
-     "caption": "11 of the 13 span continents"
-    },
-    {
-     "say": "So a nearby copy can answer your resolver, and the load is spread across the world.",
-     "focus": 3,
-     "caption": "The load is spread out",
-     "cam": "top"
+     "say": "That number now travels home to your phone. Often it crosses an ocean as flashes of light, inside a real cable like this one, resting on the sea floor.",
+     "shot": {
+      "zoom": 1.12,
+      "slide": 0.8
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Your answer, as **light**\nunder the sea",
+       "at": "flashes of light"
+      }
+     ]
     }
    ]
   },
   {
-   "layout": "line",
-   "title": "Caching",
-   "chapter": "Caching",
-   "items": [
-    {
-     "label": "Saved answer",
-     "shape": "sphere",
-     "sub": "kept for a while"
-    },
-    {
-     "label": "Time to live",
-     "shape": "disc",
-     "sub": "the timer, TTL"
-    },
-    {
-     "label": "Faster lookup",
-     "shape": "cone",
-     "sub": "steps are skipped"
-    }
-   ],
+   "set": "keys",
+   "title": "Why **13**?",
+   "data": {
+    "items": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L",
+     "M"
+    ],
+    "caseText": "ONE PACKET   =   512 BYTES"
+   },
    "beats": [
     {
-     "say": "Doing this whole walk every time would be wasteful. So answers are cached, meaning saved, in several places.",
-     "focus": 0,
-     "caption": "Answers are cached"
+     "say": "Now look at the top again. The root answers to only thirteen names, the letters A to M.",
+     "shot": {
+      "view": "left"
+     },
+     "do": [
+      {
+       "act": "drop",
+       "at": "only thirteen",
+       "dur": 2.9
+      }
+     ]
     },
     {
-     "say": "Each cached record is kept for a set amount of time, called the time to live, or TTL.",
-     "focus": 1,
-     "caption": "TTL: how long to keep it"
+     "say": "Why thirteen? In the early days, the whole list had to fit inside one tiny packet of 512 bytes. Thirteen names fit.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "The list had to fit in **512 bytes**",
+       "at": "had to fit inside"
+      }
+     ]
     },
     {
-     "say": "When an answer is cached, steps of the lookup are skipped, which makes it quicker.",
-     "focus": 2,
-     "caption": "Cached means skipped steps"
-    },
-    {
-     "say": "So a changed address may not show up everywhere at once. Until the timer runs out, a resolver may keep the saved answer.",
-     "focus": 1,
-     "caption": "Changes take time to spread"
+     "say": "And the complete list they look after is tiny. About two megabytes. That is smaller than many photos on your phone.",
+     "shot": {
+      "on": "G",
+      "dist": 8.5,
+      "angle": -34,
+      "up": 26,
+      "shift": [
+       0.17,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "num",
+       "value": 2,
+       "suffix": " MB",
+       "label": "the complete top list of the internet",
+       "at": "About two",
+       "dur": 0.9
+      }
+     ]
     }
    ]
   },
   {
-   "layout": "stack",
-   "title": "What to remember",
-   "chapter": "Recap",
-   "items": [
-    {
-     "label": "Names become numbers",
-     "shape": "slab",
-     "sub": "DNS is the address book"
-    },
-    {
-     "label": "Four kinds of servers",
-     "shape": "slab",
-     "sub": "resolver, root, TLD, authoritative"
-    },
-    {
-     "label": "Typically 8 steps",
-     "shape": "slab",
-     "sub": "fewer when cached"
-    },
-    {
-     "label": "13 root names, A to M",
-     "shape": "slab",
-     "sub": "12 organizations"
-    },
-    {
-     "label": "2,060 instances",
-     "shape": "slab",
-     "sub": "anycast spreads the load"
-    }
-   ],
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "roots",
+    "room": "hall"
+   },
    "beats": [
     {
-     "say": "Let us recap. DNS turns the name you type into the number computers need.",
-     "focus": 0,
-     "caption": "DNS turns names into numbers"
+     "say": "But do not picture thirteen computers. This is the official count today. More than two thousand, run by twelve independent organizations.",
+     "shot": {
+      "mark": 0,
+      "move": 3.0
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "at": "official count",
+       "dur": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "earth",
+   "title": "13 names,\n**everywhere**",
+   "data": {
+    "sun": [
+     14,
+     -70
+    ],
+    "points": [
+     {
+      "id": "you",
+      "lat": 17.4,
+      "lon": 78.5
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Now look at the planet. Every light is a real place where the root answers. And they all share those same thirteen names.",
+     "shot": {
+      "lat": 26,
+      "lon": 22,
+      "alt": 1.95,
+      "side": 0.9
+     },
+     "do": [
+      {
+       "act": "dots",
+       "set": "inst",
+       "at": "Now look",
+       "dur": 3.6
+      }
+     ]
     },
     {
-     "say": "A lookup involves four kinds of servers, working together.",
-     "focus": 1,
-     "caption": "Four kinds of servers"
+     "say": "Think of a pizza chain with one phone number. You dial the same number in every city, and a shop near you picks up. The root works like that.",
+     "shot": {
+      "lat": 22,
+      "lon": 84,
+      "alt": 1.7,
+      "side": 0.7
+     },
+     "do": [
+      {
+       "act": "dots",
+       "set": "inst",
+       "at": "Think",
+       "dur": 0.1
+      },
+      {
+       "act": "pin",
+       "on": "you",
+       "label": "Same number",
+       "sub": "a nearby shop answers",
+       "at": "You dial"
+      }
+     ]
     },
     {
-     "say": "It typically takes eight steps, and fewer when an answer is cached.",
-     "focus": 2,
-     "caption": "Typically 8 steps"
+     "say": "Thirteen names. More than two thousand machines.",
+     "shot": {
+      "lat": 14,
+      "lon": 60,
+      "alt": 2.3
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "13 names.\n**2,000+ machines.**",
+       "at": "Thirteen names"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "datacenter",
+   "title": "The **shortcut**",
+   "data": {
+    "racks": [
+     {
+      "id": "res",
+      "label": "RESOLVER",
+      "side": "r",
+      "slot": 4
+     },
+     {
+      "id": "root",
+      "label": "ROOT",
+      "side": "l",
+      "slot": 10,
+      "color": "#ffc36b"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "And here is the best part. Most of the time, your question never travels that far. The resolver remembers what it just looked up, and answers at once.",
+     "shot": {
+      "on": "res"
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "res",
+       "at": "The resolver remembers"
+      },
+      {
+       "act": "talk",
+       "on": "res",
+       "who": "y",
+       "name": "Resolver",
+       "text": "I just looked that up. **Here you go.**",
+       "at": "answers at once",
+       "dy": -30,
+       "hold": 0
+      }
+     ]
     },
     {
-     "say": "The root has thirteen names, run by twelve organizations.",
-     "focus": 3,
-     "caption": "13 names, 12 organizations"
+     "say": "Only about one question in five thousand, or even ten thousand, needs the root at all.",
+     "shot": {
+      "on": "res",
+      "dist": 2.6,
+      "angle": 52,
+      "shift": [
+       0.2,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "num",
+       "value": 5000,
+       "prefix": "1 in ",
+       "suffix": "+",
+       "label": "questions ever needs the root",
+       "at": "one question in five",
+       "dur": 1.6
+      }
+     ]
     },
     {
-     "say": "And behind them, anycast spreads more than two thousand instances around the world.",
-     "focus": 4,
-     "caption": "2,060 instances worldwide"
+     "say": "It also explains a small mystery. When a website moves, you may still see the old one while your friend sees the new one. Somebody is still remembering.",
+     "shot": {
+      "z": -1.5,
+      "walk": 1.6
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Old page, new page?\n**Someone still remembers.**",
+       "at": "Somebody is still"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "title": "See it\n**yourself**",
+   "data": {
+    "device": "laptop",
+    "terminal": {
+     "title": "reddy@linux: ~",
+     "size": 36
+    },
+    "room": "city"
+   },
+   "beats": [
+    {
+     "say": "Want to watch it happen? Open a terminal and type: dig, plus trace, nasa dot gov.",
+     "shot": {
+      "view": "device",
+      "move": 2.6
+     },
+     "do": [
+      {
+       "act": "type",
+       "asset": "trace",
+       "at": "dig, plus",
+       "dur": 2.2
+      }
+     ]
     },
     {
-     "say": "If you enjoyed this, subscribe to Reddy Linux, and tell us in the comments: which technology should we explain next, in three D?",
-     "focus": -1,
-     "caption": "Which technology next?"
+     "say": "First the root. Then dot gov. Then NASA's own servers. And at the bottom, the number.",
+     "shot": {
+      "view": "screen",
+      "v": 0.47,
+      "zoom": 1.02
+     },
+     "do": [
+      {
+       "act": "out",
+       "asset": "trace",
+       "at": 0.1,
+       "every": 0.09
+      },
+      {
+       "act": "mark",
+       "find": "root-servers.net",
+       "at": "First the root"
+      },
+      {
+       "act": "mark",
+       "find": "gov.  ",
+       "at": "Then dot gov"
+      },
+      {
+       "act": "mark",
+       "find": "{{ip}}",
+       "at": "the number"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "phone",
+    "url": "nasa.gov",
+    "page": "nasa",
+    "room": "hall",
+    "loaded": true
+   },
+   "beats": [
+    {
+     "say": "On your phone, all of that is over before you even notice. The page simply opens.",
+     "shot": {
+      "view": "screen",
+      "v": 0.5,
+      "dist": 1.25,
+      "angle": -14
+     },
+     "do": [
+      {
+       "act": "load",
+       "at": "The page simply",
+       "delay": 0.2
+      }
+     ],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "earth",
+   "data": {
+    "sun": [
+     8,
+     150
+    ],
+    "points": []
+   },
+   "beats": [
+    {
+     "say": "So next time a page appears, remember. Nobody on the internet knows everything. They just know who to ask.",
+     "shot": {
+      "lat": 12,
+      "lon": 96,
+      "alt": 1.5,
+      "side": 0,
+      "dlat": -10
+     },
+     "do": []
+    },
+    {
+     "say": "If you learned something, subscribe to Reddy Linux. And tell me in the comments, what should we open up next?",
+     "shot": {
+      "lat": 10,
+      "lon": 84,
+      "alt": 2.0
+     },
+     "do": [
+      {
+       "act": "subscribe",
+       "at": "subscribe"
+      }
+     ]
     }
    ]
   }
