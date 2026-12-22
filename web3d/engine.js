@@ -93,7 +93,7 @@ function buildScene(sc, si, shots) {
       grp.add(line, pk); links.push({ line, pk, a, b, i });
     }
   }
-  const floor = new THREE.GridHelper(60, 60, 0x24407a, 0x14264d); floor.position.y = sc.layout === 'stack' ? -((n) * 1.05) - 1 : -1.6; grp.add(floor);
+  const floor = new THREE.GridHelper(60, 60, 0x24407a, 0x14264d); floor.position.y = sc.layout === 'stack' ? -((n) * 1.05) - 1 : sc.items.some(i => i.shot && shots[i.shot]) ? -4.6 : -1.6; grp.add(floor);
   const center = new THREE.Vector3(); pos.forEach(p => center.add(p)); center.divideScalar(Math.max(1, n));
   return { sc, grp, items, links, center, pos };
 }
@@ -115,7 +115,7 @@ function pose(S, sc, bi, t) {
   if (wide && !b.cam) return poseWide(S, t);
   const tgt = wide ? S.center.clone() : S.pos[Math.min(b.focus, n - 1)].clone();
   const look = tgt.clone(); look.y += (lay === 'bars' ? 1.6 : 0.9);
-  if (!wide && S.items[Math.min(b.focus, n - 1)].isShot && !b.cam) { look.y = tgt.y + 0.2; return { p: new THREE.Vector3(tgt.x + 1.0 * Math.sin(t * 0.2), tgt.y + 0.4, tgt.z + 9.2 - 1.2 * ease(s / Math.max(2, b.dur))), look }; }
+  if (!wide && S.items[Math.min(b.focus, n - 1)].isShot && !b.cam) { look.y = tgt.y - 0.5; return { p: new THREE.Vector3(tgt.x + 1.6 * Math.sin(t * 0.2), tgt.y - 0.2, tgt.z + 11.2 - 1.4 * ease(s / Math.max(2, b.dur))), look }; }
   let off, cam = b.cam || null;
   if (cam === 'wide') return poseWide(S, t);
   if (cam === 'top') off = new THREE.Vector3(0.5 * Math.sin(t * 0.2), 10, 5.5);
@@ -168,7 +168,7 @@ window.frame = function (t) {
     const a = (t - rt) / 0.9, sc = a <= 0 ? 0.001 : Math.max(0.001, back(a));
     const active = b.focus === i; const pulse = active ? 1 + 0.06 * Math.sin(t * 4) : 1;
     it.holder.scale.setScalar(sc * pulse);
-    it.holder.rotation.y = (S.sc.layout === 'stack' ? 0 : 0.35 * Math.sin(t * 0.5 + i)) + (it.body && it.body.isMesh && it.body.material && it.body.material.map ? 0 : 0);
+    it.holder.rotation.y = (it.isShot ? 0.12 * Math.sin(t * 0.4) : S.sc.layout === 'stack' ? 0 : 0.35 * Math.sin(t * 0.5 + i)) + (it.body && it.body.isMesh && it.body.material && it.body.material.map ? 0 : 0);
     it.holder.position.y = it.pos.y + (S.sc.layout === 'stack' ? 0 : 0.18 * Math.sin(t * 1.2 + i));
     it.lab.material.opacity = active ? 1 : 0.55;
     it.revealed = a > 0.05;

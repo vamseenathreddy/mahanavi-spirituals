@@ -9,6 +9,7 @@ import argparse
 import json
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from mahanavi.config import get_settings
@@ -97,6 +98,9 @@ def main(argv: list[str] | None = None) -> int:
         jitter.pause("tech 3d")
         status = {"privacyStatus": "public" if a.public else "unlisted", "selfDeclaredMadeForKids": False}
         publish_at = g.get("publish_at")
+        if publish_at and datetime.fromisoformat(publish_at.replace("Z", "+00:00")) < datetime.now(timezone.utc) + timedelta(minutes=10):
+            print(f"publish_at {publish_at} has passed: posting now")
+            publish_at = None
         if a.public and publish_at:
             status = {"privacyStatus": "private", "publishAt": publish_at, "selfDeclaredMadeForKids": False}
             print(f"Scheduled to go public at {publish_at}")
