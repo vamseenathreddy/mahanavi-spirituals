@@ -1,7 +1,11 @@
 name: Reddy Linux | 3D Explainer Video
 
-# Renders and posts the 3D explainer in content/tech_3d/NAME.json. Run by hand, or by pushing new files there (files named sample-* are never posted by a push).
-# A file with publish_at is uploaded private and goes public at that time (two videos a day at random times).
+# Makes the 3D explainer described in content/tech_3d/NAME.json (engine: web3d/, program: src/mahanavi/video/explainer_3d.py).
+# mode photos    find free photos for the search words, contact sheets go to the video-preview branch
+# mode preview   real voice and real material, still pictures of every beat go to the video-preview branch, nothing is uploaded
+# mode unlisted  full video, uploaded unlisted (a sample to look at)
+# mode publish   full video, public at publish_at if the file has one, otherwise at once
+# Pushing new files to content/tech_3d on main starts one "publish" run per file (files named sample* are never posted by a push).
 on:
   push:
     branches: [main]
@@ -10,72 +14,176 @@ on:
     inputs:
       name:
         description: "File name in content/tech_3d without .json"
-        required: true
-      public:
-        description: "Upload as public. Uncheck for an unlisted test run."
         required: false
-        type: boolean
-        default: true
-      preview:
-        description: "Upload nothing: push preview frames to the video-preview branch."
+        default: ""
+      mode:
+        description: "What to make"
+        type: choice
+        options: [preview, unlisted, publish, photos]
+        default: preview
+      photos:
+        description: "mode photos: search words, separated by ;"
         required: false
-        type: boolean
-        default: false
-      fake_voice:
-        description: "Silent stand-in voice (layout test only)."
-        required: false
-        type: boolean
-        default: false
-
-concurrency:
-  group: post-tech-3d
-  cancel-in-progress: false
+        default: ""
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 jobs:
-  post-tech-3d:
+  start:
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+      - name: Start one run per new video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for N in $(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'content/tech_3d/*.json' | xargs -r -n1 basename -s .json | grep -v '^sample'); do
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/post-tech-3d.yml/dispatches" -f ref=main -f "inputs[name]=$N" -f 'inputs[mode]=publish' && echo "started $N"
+          done
 
+  prepare:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    outputs:
+      parts: ${{ steps.split.outputs.parts }}
+      count: ${{ steps.split.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
           cache: "pip"
-
-      - name: Find the video files
-        id: pick
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/depth_v2_small.onnx
+          key: depth-v2-small
+      - name: Install tools
+        run: |
+          bash scripts/ci/apt_install.sh ffmpeg fonts-dejavu-core bind9-dnsutils traceroute
+          pip install -r requirements.txt playwright onnxruntime
+          pip install -e .
+          python -m playwright install --with-deps chromium
+      - name: Find free photos
+        if: inputs.mode == 'photos'
+        env:
+          Q: ${{ inputs.photos }}
+        run: |
+          if [ -f scripts/ci/_probe3d.py ]; then python scripts/ci/_probe3d.py; fi
+          python -m mahanavi.video.explainer_3d_assets search "$Q" /tmp/preview
+      - name: Real material, voice, sound and timeline
+        if: inputs.mode != 'photos'
         env:
           NAME: ${{ inputs.name }}
+        run: python -m mahanavi.video.explainer_3d make "content/tech_3d/$NAME.json" work
+      - name: Still pictures of every beat
+        if: inputs.mode == 'preview'
         run: |
-          if [ -z "$NAME" ]; then NAME=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'content/tech_3d/*.json' | xargs -r -n1 basename -s .json | grep -v '^sample' | tr '\n' ' '); fi
-          echo "names=$NAME" >> "$GITHUB_OUTPUT"
+          python -m mahanavi.video.explainer_3d stills work /tmp/preview
+          cp work/timeline.json /tmp/preview/
+      - name: Publish the preview
+        if: inputs.mode == 'photos' || inputs.mode == 'preview'
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout -q --orphan video-preview
+          git rm -rfq . && mkdir -p preview && cp /tmp/preview/* preview/ && git add -f preview
+          git commit -qm "Preview ${{ inputs.mode }} ${{ inputs.name }}"
+          git push -f origin video-preview
+      - name: Split the work
+        id: split
+        if: inputs.mode == 'unlisted' || inputs.mode == 'publish'
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          n = max(4, math.ceil(json.load(open("work/timeline.json"))["total"] / 34))
+          print("count=%d" % n)
+          print("parts=" + json.dumps(list(range(n))))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'unlisted' || inputs.mode == 'publish'
+        with:
+          name: work
+          path: work
+          retention-days: 3
 
-      - name: Install ffmpeg, fonts and Python dependencies
-        if: steps.pick.outputs.names != ''
+  render:
+    needs: prepare
+    if: inputs.mode == 'unlisted' || inputs.mode == 'publish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 8
+      matrix:
+        part: ${{ fromJSON(needs.prepare.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install tools
         run: |
-          bash scripts/ci/apt_install.sh ffmpeg fonts-dejavu-core
+          bash scripts/ci/apt_install.sh ffmpeg
+          pip install numpy pillow playwright
+          python -m playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: work
+          path: work
+      - name: Render
+        env:
+          PYTHONPATH: src
+        run: python -m mahanavi.video.explainer_3d part work ${{ matrix.part }} ${{ needs.prepare.outputs.count }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: work/part_*.mp4
+          retention-days: 3
+
+  post:
+    needs: [prepare, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    concurrency:
+      group: post-tech-3d-upload
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install tools
+        run: |
+          bash scripts/ci/apt_install.sh ffmpeg
           pip install -r requirements.txt playwright google-auth google-api-python-client
           pip install -e .
           python -m playwright install --with-deps chromium
-
+      - uses: actions/download-artifact@v4
+        with:
+          name: work
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: work
+          merge-multiple: true
       - name: Restore persistent state from Google Drive
-        if: steps.pick.outputs.names != ''
         env:
           GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: python scripts/ci/drive_state_sync.py pull
-
-      - name: Render and upload
-        if: steps.pick.outputs.names != ''
+      - name: Join and upload
         env:
-          NAMES: ${{ steps.pick.outputs.names }}
+          NAME: ${{ inputs.name }}
+          MODE: ${{ inputs.mode }}
           STATE_FILE: data/tech_state.json
           MAHANAVI_IMAGES_ROOT: ./Images
           MAHANAVI_ASSETS_DIR: ./assets
@@ -84,36 +192,29 @@ jobs:
           MAHANAVI_LOG_DIR: ./data/logs
           MAHANAVI_TIMEZONE: Asia/Kolkata
           MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token_reddy_linux.json
-        run: |
-          for NAME in $NAMES; do
-            python scripts/ci/capture_shots_3d.py "content/tech_3d/$NAME.json" data/generated/shots3d
-            ARGS="--name $NAME --workers 4"
-            if [ "${{ inputs.fake_voice }}" = "true" ]; then ARGS="$ARGS --fake"; fi
-            if [ "${{ inputs.preview }}" = "true" ]; then ARGS="$ARGS --stills data/generated/preview"
-            elif [ "${{ inputs.public }}" != "false" ]; then ARGS="$ARGS --public"; fi
-            python -m mahanavi.scripts.post_explainer_3d $ARGS
-          done
-
-      - name: Publish preview frames
-        if: ${{ inputs.preview }}
-        run: |
-          cp -r data/generated/preview /tmp/preview
-          git config user.name github-actions
-          git config user.email github-actions@users.noreply.github.com
-          git checkout -q --orphan video-preview
-          git rm -rfq . && mkdir preview && cp /tmp/preview/* preview/ && git add preview
-          git commit -qm "Preview frames 3D"
-          git push -f origin video-preview
-
+        run: python -m mahanavi.scripts.post_explainer_3d --name "$NAME" --work work $([ "$MODE" = publish ] && echo --public)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finished-video
+          path: data/generated/tech3d/*
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Push state to Drive
-        if: always() && steps.pick.outputs.names != '' && !inputs.preview
+        if: always()
         env:
           GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: python scripts/ci/drive_state_sync.py push
 
+  notify:
+    needs: [prepare, render, post]
+    if: failure()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
       - name: Notify on failure
-        if: failure()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

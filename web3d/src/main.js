@@ -1,0 +1,58 @@
+// Reddy Linux 3D engine. window.setup(spec) prepares the video; await window.frame(t) draws second t. Every frame depends only on t, so frames can be made in any order.
+import * as THREE from 'three';
+import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
+import { W, H, V, prog, smooth, clamp01, css } from './util.js';
+import { Post } from './post.js';
+import { Rig } from './cam.js';
+import { Overlay } from './overlay.js';
+import Earth from './sets/earth.js';
+import DataCenter from './sets/datacenter.js';
+import Desk from './sets/desk.js';
+import Photo from './sets/photo.js';
+import Keys from './sets/keys.js';
+
+const SETS = { earth: Earth, datacenter: DataCenter, desk: Desk, photo: Photo, keys: Keys };
+let R, POST, SPEC, OV, PR = 1; const LIVE = new Map(), ENV = new Map();
+
+async function env(name) {
+  if (ENV.has(name)) return ENV.get(name);
+  const p = new EXRLoader().loadAsync(`assets/hdri/${name}.exr`).then(t => { t.mapping = THREE.EquirectangularReflectionMapping; const g = new THREE.PMREMGenerator(R), rt = g.fromEquirectangular(t); g.dispose(); rt.texture.__keep = 1; return { map: rt.texture, sky: t }; });
+  ENV.set(name, p); return p;
+}
+async function live(i) {
+  if (LIVE.has(i)) return LIVE.get(i);
+  const sc = SPEC.scenes[i], C = SETS[sc.set]; if (!C) throw new Error('unknown set ' + sc.set);
+  const api = { env, acts: sc.acts, beats: sc.beats, T0: sc.start, T1: sc.end, accent: new THREE.Color(SPEC.accentCss), warm: new THREE.Color(SPEC.warmCss), data: SPEC.data || {}, assets: SPEC.assets || {}, pr: PR, renderer: R, when: (act, on) => { const a = sc.acts.find(a => a.act === act && (on === undefined || a.on === on)); return a ? a.t : undefined; } };
+  const s = await C.create(sc.data || {}, api); s.cam = new THREE.PerspectiveCamera(34, W / H, s.near || .05, s.far || 400);
+  s.rig = new Rig(sc.beats.map((b, k) => ({ t: b.start, end: k + 1 < sc.beats.length ? sc.beats[k + 1].start : sc.end + .4, pose: s.shot(b.shot, b, k, sc.beats.length) })));
+  LIVE.set(i, s); for (const k of [...LIVE.keys()]) if (LIVE.size > 3 && k < i - 1) LIVE.delete(k); return s;
+}
+function shoot(s, t, slot, extra) {
+  const p = s.rig.at(t); const c = s.cam; c.position.copy(p.pos); c.up.set(0, 1, 0); c.lookAt(p.look); c.fov = p.fov;
+  if (p.shift[0] || p.shift[1]) c.setViewOffset(W, H, -p.shift[0] * W, p.shift[1] * H, W, H); else c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld();
+  s.update(t, c); const l = { ...s.look(t), ...(s.d && s.d.look) }; l.focus = p.focus ?? l.focus ?? c.position.distanceTo(p.look); l.aperture = p.aperture ?? l.aperture ?? 0; l.dim = Math.max(l.dim || 0, extra.dim || 0); if (s.d && s.d.dofOff) l.aperture = 0;
+  POST.draw(s.scene, c, l, slot, (t * 61.7) % 97); return c;
+}
+const pv = new THREE.Vector3();
+function projector(s, c) { return id => { const w = s.anchor && s.anchor(id); if (!w) return null; pv.copy(w).project(c); return { x: (pv.x * .5 + .5) * W, y: (-.5 * pv.y + .5) * H, ok: pv.z < 1 && (!s.visible || s.visible(id, c)) }; }; }
+
+window.setup = async (spec) => {
+  SPEC = spec; PR = window.devicePixelRatio || 1; await Promise.all(['400 20px Inter', '500 20px Inter', '600 20px Inter', '700 20px Inter', '800 20px Inter', '500 20px "Space Grotesk"', '600 20px "Space Grotesk"', '700 20px "Space Grotesk"', '400 20px "JetBrains Mono"', '700 20px "JetBrains Mono"'].map(f => document.fonts.load(f)));
+  R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false, powerPreference: 'high-performance' }); R.setPixelRatio(1); const w = Math.round(W * PR), h = Math.round(H * PR); R.setSize(w, h, false);
+  R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.info.autoReset = true;
+  POST = new Post(R, w, h); OV = new Overlay(spec); return true;
+};
+const FADE = .7;
+window.frame = async (t, opt = {}) => {
+  const S = SPEC.scenes; let i = 0; while (i + 1 < S.length && t >= S[i + 1].start) i++;
+  const cur = S[i], cut = k => (S[k] && S[k].enter === 'cut'); let a = i, b = -1, k = 0;
+  if (i + 1 < S.length && !cut(i + 1) && t > S[i + 1].start - FADE / 2) { b = i + 1; k = smooth((t - (S[i + 1].start - FADE / 2)) / FADE); }
+  else if (i > 0 && !cut(i) && t < cur.start + FADE / 2) { a = i - 1; b = i; k = smooth((t - (cur.start - FADE / 2)) / FADE); }
+  const s = await live(a), main = i === a ? s : await live(b); const other = b >= 0 ? await live(b) : null;
+  const dimAt = (sc) => { let d = 0; for (const q of sc.acts) if (q.act === 'aha') d = Math.max(d, Math.min(prog(t, q.t - .2, .9), 1 - prog(t, (q.until ?? q.end) - .5, .6))); return d * .30; };
+  const c1 = shoot(s, t, 0, { dim: dimAt(S[a]) }); let c = c1; if (other) { const c2 = shoot(other, t, 1, { dim: dimAt(S[b]) }); if (main === other) c = c2; }
+  POST.present(other ? k : 0); const fin = prog(t, SPEC.total - 1.0, .9), fi = 1 - prog(t, 0, .8); document.getElementById('c').style.opacity = (1 - Math.max(fin, fi)).toFixed(3); document.getElementById('ui').style.opacity = (1 - fin).toFixed(3);
+  if (!opt.clean) OV.draw(t, { si: i, anchor: projector(main, c), credit: cur.credit, scrim: main.scrim }); document.getElementById('ui').style.display = opt.clean ? 'none' : '';
+  const gl = R.getContext(), px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return true;
+};
+window.ENGINE = 2;
