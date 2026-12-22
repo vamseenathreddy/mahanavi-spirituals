@@ -1,7 +1,7 @@
 # 3D explainer videos (Reddy Linux)
 
 One JSON file = one video, 1920x1080, English voice, original music. Files named `sample*` are never posted by a push.
-Name the two videos of a day `YYYY-MM-DD-a.json` and `YYYY-MM-DD-b.json`. Model to copy: `sample-dns.json`.
+Name the two videos `YYYY-MM-DD-a.json` and `YYYY-MM-DD-b.json`, with the date on which they go public. Model to copy: `sample-dns.json`.
 Program: `src/mahanavi/video/explainer_3d.py`. Scenes: `web3d/src/sets/`. Workflow: `.github/workflows/post-tech-3d.yml`.
 
 ## What the owner wants (22 Dec 2026)

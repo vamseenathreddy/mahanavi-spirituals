@@ -88,9 +88,14 @@ def release(settings: Any, g: dict, video_id: str, at: str | None) -> int:
     if not items or items[0]["snippet"]["title"] != g["title"][:100]:
         print(f"FAILED: {video_id} is not the video '{g['title']}' (found: {[i['snippet']['title'] for i in items]})", file=sys.stderr)
         return 1
-    status = visibility(True, at)
-    youtube.videos().update(part="status", body={"id": video_id, "status": {**status, "license": "youtube", "embeddable": True, "publicStatsViewable": True}}).execute()
-    now = youtube.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
+    status, keep = visibility(True, at), {"license": "youtube", "embeddable": True, "publicStatsViewable": True}
+    now = items[0]["status"]
+    for _ in range(4):      # YouTube takes a publish time only once the video is already private, so this can need two rounds
+        youtube.videos().update(part="status", body={"id": video_id, "status": {**status, **keep}}).execute()
+        time.sleep(6)
+        now = youtube.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
+        if bool(now.get("publishAt")) == bool(status.get("publishAt")):
+            break
     print(f"Released: {video_id} is {now['privacyStatus']}, goes public at {now.get('publishAt', 'once')}")
     post_ledger.record(settings.youtube_token_file, g["title"][:100], items[0]["snippet"]["description"], video_id)
     try:
