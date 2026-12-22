@@ -138,7 +138,7 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://en.wikipedia.org/wiki/Io_uring",
+    "url": "https://man7.org/linux/man-pages/man7/io_uring.7.html",
     "wait": 10
    },
    "chapter": "io_uring"
@@ -227,8 +227,9 @@
    ],
    "visual": {
     "type": "shot",
-    "url": "https://www.postgresql.org/support/versioning/",
-    "wait": 10
+    "url": "https://www.postgresql.org/docs/19/release-19.html",
+    "wait": 10,
+    "scroll": 300
    },
    "chapter": "Upgrade notes"
   },
