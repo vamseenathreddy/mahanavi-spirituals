@@ -1,0 +1,109 @@
+name: Mahanavi | Today Muhurtalu Short (5-6 AM IST)
+
+# Owner 2026-12-22: one "నేటి ముహూర్తాలు" Short (Rahu Kalam, Yamagandam, Gulika, Durmuhurtham, Varjyam, good times) replaces the three separate
+# Rahu Kalam / Shubha / Durmuhurtham Shorts from 23 Dec 2026. Public every morning at a random minute between 5:00 and 5:55 IST (channels/muhurta_today_gate.py).
+# GitHub's own schedule pings every 10 minutes from 5:00 to 7:00 IST and cron-job.org pings every 10 minutes until 7:50 (scripts/ci/cronjob_create.py); the gate decides.
+# Posts PUBLIC by default. The old three Shorts are switched off by RETIRED_FROM in scripts/ci/scheduler_gate.py (set it to None to bring them back).
+on:
+  schedule:
+    - cron: "30,40,50 23 * * *"
+    - cron: "*/10 0 * * *"
+    - cron: "0,10,20,30 1 * * *"
+  workflow_dispatch:
+    inputs:
+      public:
+        description: "Upload as public. Uncheck for a private test run."
+        required: false
+        type: boolean
+        default: true
+      bypass_gate:
+        description: "Post immediately, ignoring the window and today's already-posted marker (testing)."
+        required: false
+        type: boolean
+        default: false
+      date:
+        description: "Optional ISO date to build the card for (testing). Blank = today."
+        required: false
+        default: ''
+
+concurrency:
+  group: post-muhurta-today-mahanavi
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  post-muhurta-today:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install minimal deps for state sync + gate
+        run: pip install google-auth google-api-python-client
+
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+
+      - name: Install full Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Decide whether this call should post today
+        id: gate
+        env:
+          STATE_FILE: data/beej_state.json
+          POST_SLOT: muhurta_today
+          FORCE_POST: ${{ inputs.bypass_gate && 'true' || 'false' }}
+        run: python -m channels.muhurta_today_gate
+
+      - name: Install ffmpeg + text shaping libs
+        if: steps.gate.outputs.post == 'true'
+        run: bash scripts/ci/apt_install.sh ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+
+      - name: Build and upload today's muhurta Short
+        if: steps.gate.outputs.post == 'true'
+        env:
+          STATE_FILE: data/beej_state.json
+          POST_SLOT: muhurta_today
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token.json
+          MAHANAVI_PLAYLIST_ID_MUHURTAS: ${{ secrets.MAHANAVI_PLAYLIST_ID_MUHURTAS }}
+          MAHANAVI_BLOGGER_BLOG_ID: ${{ secrets.MAHANAVI_BLOGGER_BLOG_ID }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.public }}" != "false" ]; then ARGS="--public"; fi
+          if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
+          python3 -m mahanavi.scripts.post_muhurta_today_short $ARGS
+
+      - name: Push state to Drive
+        if: always() && steps.gate.outputs.post == 'true'
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/ci/notify_failure.py "Mahanavi | Today Muhurtalu Short (5-6 AM IST)"

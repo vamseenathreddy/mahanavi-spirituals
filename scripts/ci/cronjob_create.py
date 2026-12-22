@@ -123,6 +123,8 @@ TARGETS = [
     # 2027 Rashi Business Shorts (12 days from Fri 18 Dec 2026): the first ping of the day builds and schedules the Short inside that day's
     # Abhijit/Amrit window, the later pings are backups and do nothing once it is on the channel. The workflow stops itself after 29 Dec.
     ("post-rashi-business.yml", "Mahanavi - 2027 Rashi Business Short (hourly 6:10-10:10 AM, 18-29 Dec)", [6, 7, 8, 9, 10], [10]),
+    # Combined "Today's muhurtalu" Short (from 23 Dec 2026, replaces the three midnight Rahu / Shubh / Durm Shorts): the gate picks a random minute between 5:00 and 5:55.
+    ("post-muhurta-today.yml", "Mahanavi - Today Muhurtalu Short (5-7:50 AM)", *_every_10(5, 0, 18)),
 ]
 
 # ONLY_TARGETS="frag1,frag2" limits a run to matching workflows (cron-job.org caps API calls per day).

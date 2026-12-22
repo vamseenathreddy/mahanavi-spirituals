@@ -199,3 +199,24 @@ def test_post_slot_gives_second_daily_post_its_own_marker(monkeypatch):
     state_mod.mark_posted(state, "2026-10-10", "v2", "b", False, "y")
     assert "2026-10-10#pm" in state["posted"] and "2026-10-10" in state["posted"]
     assert gate.decide("chan_b", now, state, *args)[0] is False
+
+
+class TestRetiredFromDecember2026:
+    """Owner 2026-12-22: the three separate Rahu / Shubh / Durm Shorts stop on Wed 23 Dec 2026 (one combined muhurta Short replaces them)."""
+
+    @pytest.fixture(autouse=True)
+    def _retire_date(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from datetime import date
+
+        monkeypatch.setattr(scheduler_gate, "RETIRED_FROM", date(2026, 12, 23))
+
+    def test_nothing_is_due_from_the_retire_date(self, isolated_data_dir: Path) -> None:
+        for hh, mm in ((0, 10), (1, 20), (2, 40), (6, 0)):
+            assert scheduler_gate._decide(_ist(2026, 12, 23, hh, mm), "") == "none"
+        assert scheduler_gate._decide(_ist(2027, 1, 5, 1, 20), "") == "none"
+
+    def test_the_day_before_still_posts(self, isolated_data_dir: Path) -> None:
+        assert scheduler_gate._decide(_ist(2026, 12, 22, 0, 10), "") == "rahu_kalam"
+
+    def test_a_forced_run_still_works(self, isolated_data_dir: Path) -> None:
+        assert scheduler_gate._decide(_ist(2026, 12, 23, 1, 20), "rahu_kalam") == "rahu_kalam"
