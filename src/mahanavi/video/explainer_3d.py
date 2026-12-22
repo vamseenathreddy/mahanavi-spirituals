@@ -446,7 +446,8 @@ COST = {"datacenter": 2.7, "cards": 1.9, "keys": 1.85, "chip": 1.8, "layers": 1.
 
 def machines(js: dict, minutes: float = 14.0) -> int:
     """how many machines finish all pictures in about this time"""
-    return max(4, math.ceil(sum((s["end"] - s["start"]) * FPS * COST.get(s["set"], 2) for s in js["scenes"]) / 60 / minutes))
+    work = float(sum((s["end"] - s["start"]) * FPS * COST.get(s["set"], 2) for s in js["scenes"]))
+    return max(4, math.ceil(work / 60 / minutes))
 
 
 def bounds(js: dict, k: int, n: int) -> tuple[int, int]:
