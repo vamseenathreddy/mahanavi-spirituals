@@ -62,6 +62,9 @@ SERIES = {
     # Sri Mahalakshmi Ashtakam (YouTube "content gap"), 11 verses, on the days Vishnu Sahasranamam does not post (alternate days, 10:00-10:55 AM IST,
     # from Sun 29 Nov 2026). Mahanavi (Telugu + English) and Divine Mantra Sangam (Hindi + English); Lakshmi pictures, each channel's own music.
     "mlakshmi_te": Series("mlakshmi_te", dt.date(2026, 11, 29), 11, (dt.time(10, 0), 50, dt.time(10, 55)), "mlakshmi", "te", "mahanavi", "mahanavi", "", "meaning", "dir:assets/images/lakshmi108", "", "", "", 0, 8, "rose", 2),
+    # Divine Mantra Sangam, 7 weekday mantra Shorts from the channel's YouTube Top searches, Wed 23 to Tue 29 Dec 2026 (owner 2026-12-22), 8:00-8:55 AM IST.
+    # Pictures follow the day's god (content GODS), Sangam's own Om music.
+    "sangam_top_hi": Series("sangam_top_hi", dt.date(2026, 12, 23), 7, (dt.time(8, 0), 50, dt.time(8, 55)), "sangam_top", "hi", "mantra_sangam", "mantra sangam", "", "meaning", "", "", "", "", 0, 0, "gold"),
     "mlakshmi_hi": Series("mlakshmi_hi", dt.date(2026, 11, 29), 11, (dt.time(10, 0), 50, dt.time(10, 55)), "mlakshmi", "hi", "mantra_sangam", "mantra sangam", "", "meaning", "dir:assets/images/lakshmi108", "", "", "", 1, 8, "aqua", 2),
 }
 

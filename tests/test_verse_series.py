@@ -153,3 +153,18 @@ def test_mahalakshmi_ashtakam_fills_the_off_days_of_vishnu():
         for d in range(11):
             title, desc, tags, title_en, desc_en = pv.metadata(k, d)
             assert len(title) <= 100 and "Mahalakshmi Ashtakam" in title and "http" not in desc
+
+
+def test_sangam_top_hi_seven_days_clean():
+    import datetime as dt
+    from mahanavi.content import sangam_top_hi as c
+    from mahanavi.scripts import post_verse_series as p
+
+    assert c.count() == 7 == len(c.MEANING_EN) == len(c.HEADS) == len(c.SUBS) == len(c.GODS) == len(c.TITLES) == len(c.SEARCH)
+    assert vs.plan("sangam_top_hi", dt.date(2026, 12, 22)) is None and vs.plan("sangam_top_hi", dt.date(2026, 12, 23)) == 0
+    assert vs.plan("sangam_top_hi", dt.date(2026, 12, 29)) == 6 and vs.plan("sangam_top_hi", dt.date(2026, 12, 30)) is None
+    assert len(set(c.TITLES)) == 7
+    for d in range(7):
+        title, desc, tags, title_en, desc_en = p.metadata("sangam_top_hi", d)
+        assert len(title) <= 100 and len(title_en) <= 100 and "—" not in title + desc and "–" not in title + desc
+        assert "http" not in desc

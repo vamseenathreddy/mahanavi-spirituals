@@ -43,7 +43,13 @@ SERIES_TAGS["shiva_te"] = ["Shiva slokam", "Shiva slokalu telugu", "Shivaya slok
                            "Sivayya mantralu", "Om Namah Shivaya", "Shiva stotram telugu", "Telugu devotional", "శివ శ్లోకాలు", "లింగాష్టకం", "మహా భక్తి", "Shorts"]
 SERIES_TAGS["jeevitha_te"] = ["జీవిత సత్యాలు", "Jeevitha Satyalu", "Jeevitha satyalu telugu", "life quotes telugu", "Telugu quotes", "Telugu motivational quotes",
                               "life lessons telugu", "మంచి మాటలు", "Telugu life truths", "Telugu devotional", "Shorts"]
+SERIES_TAGS["sangam_top_hi"] = ["Divine Mantras and Slokas", "Peaceful Mantra Chanting", "Bhakti Mantras India", "Divine Protection Mantra", "Gayatri Mantra Vedic Chant",
+                                "Shiva Stotras and Mantras", "Divine Hare Krishna Mahamantra", "Sanskrit shloka chanting", "Vedic mantra", "Hindu mantra",
+                                "Hindi devotional", "जरूर सुनें", "Shorts"]
 PLAYLISTS = {
+    "sangam_top_hi": ("रोज़ का मंत्र | जरूर सुनें | Divine Mantras and Slokas",
+                      "हर दिन के देवता का एक मंत्र या श्लोक, हिंदी अर्थ के साथ। गणेश, विष्णु, दुर्गा, महामृत्युंजय, गायत्री, शिव पंचाक्षर, हरे कृष्ण महामंत्र।\n"
+                      "One mantra or shloka for the day's deity with its meaning in Hindi: divine mantras and slokas, peaceful mantra chanting, divine protection mantra, Gayatri mantra Vedic chant."),
     "jeevitha_te": ("జీవిత సత్యాలు | రోజుకో సత్యం | Jeevitha Satyalu Telugu Life Quotes",
                     "జీవిత సత్యాలు తెలుగులో, రోజుకొక మంచి మాట, సులభమైన వివరణతో. jeevitha satyalu telugu, life quotes in telugu, telugu good words, మంచి మాటలు, జీవిత పాఠాలు.\n"
                     "Life truths in Telugu, one a day, with a simple explanation in Telugu and English."),
@@ -96,6 +102,15 @@ def metadata(key: str, day: int) -> tuple[str, str, list[str], str, str]:
                     f"Vishnu Sahasranamam, one verse a day with its meaning in Hindi and English.\n\n{hashtags}")
         title_en = "Vishnu Sahasranamam verse with meaning | Daily Vishnu Stotram"
         return title[:100], desc, SERIES_TAGS[key], title_en, f"Vishnu Sahasranamam: {en}\n\n{hashtags}"
+    if key == "sangam_top_hi":
+        en = c.MEANING_EN[day]
+        title = c.TITLES[day]
+        hashtags = "#मंत्र #SanskritShloka #DivineMantras #Shorts"
+        desc = (f"{c.HEADS[day]}\n\n{verse}\n\nअर्थ: {meaning}\n\nMeaning in English: {en}\n\n"
+                f"{c.SUBS[day]}। हर दिन के देवता का एक मंत्र, हिंदी अर्थ सहित। शांत मन से सुनिए और दोहराइए।\n\n"
+                f"One mantra or shloka for the day with its meaning in Hindi and English.\n\n"
+                f"खोज शब्द: {c.SEARCH[day]}\n\n{hashtags}")
+        return title[:100], desc, SERIES_TAGS[key], c.TITLES_EN[day], f"{c.TITLES_EN[day]}: {en}\n\n{hashtags}"
     if key == "jeevitha_te":
         first = verse.split("\n")[0]
         en = c.MEANING_EN[day]
