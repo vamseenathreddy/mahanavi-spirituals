@@ -90,7 +90,9 @@ def weekday(day: dt.date) -> str:
 
 def moon_line(day: dt.date) -> str:
     sign, nak = moon(day)
-    return f"ఉదయం చంద్రుడు {RASHIS[sign][0]} రాశిలో, {NAKSHATRAS[nak]} నక్షత్రంలో"
+    name = RASHIS[sign][0]
+    name = name[:-1] if name.endswith("ం") else name                  # వృషభం -> వృషభ, so it reads "వృషభ రాశిలో"
+    return f"ఈ రోజు నక్షత్రం {NAKSHATRAS[nak]}, చంద్రుడు {name} రాశిలో ఉన్నాడు"
 
 
 # ---- SEO, titles, playlist (the Short goes public every morning between 4 and 5 AM IST) ----
