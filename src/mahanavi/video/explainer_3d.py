@@ -444,7 +444,7 @@ def _frames(job: tuple) -> int:
 COST = {"datacenter": 2.7, "cards": 1.9, "keys": 1.85, "chip": 1.8, "layers": 1.7, "compare": 1.7, "desk": 1.5, "earth": 1.0, "photo": .85}      # seconds per frame on one machine, measured
 
 
-def machines(js: dict, minutes: float = 14.0) -> int:
+def machines(js: dict, minutes: float = 16.0) -> int:
     """how many machines finish all pictures in about this time"""
     work = float(sum((s["end"] - s["start"]) * FPS * COST.get(s["set"], 2) for s in js["scenes"]))
     return max(4, math.ceil(work / 60 / minutes))
