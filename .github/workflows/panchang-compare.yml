@@ -1,0 +1,53 @@
+name: Tools | Panchang compare, Prokerala vs local (read-only)
+
+# Prints the Prokerala panchang (the numbers the Rahu Kalam, Shubha Ghadiyalu and Durmuhurtham Shorts use) next to the local Swiss
+# Ephemeris one (the combined Today Muhurtalu Short), with the difference in minutes. Nothing is posted, and no state or Drive
+# file is written. Each date is one Prokerala call (100 credits), so keep the list short.
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "Dates, comma separated (YYYY-MM-DD). Blank is today. Each one costs 100 Prokerala credits."
+        required: false
+        default: ""
+
+concurrency:
+  group: panchang-compare
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Compare
+        env:
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_PANCHANG_PROVIDER: prokerala
+          MAHANAVI_PROKERALA_CLIENT_ID: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_ID }}
+          MAHANAVI_PROKERALA_CLIENT_SECRET: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_SECRET }}
+          MAHANAVI_PROKERALA_CLIENT_ID_2: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_ID_2 }}
+          MAHANAVI_PROKERALA_CLIENT_SECRET_2: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_SECRET_2 }}
+          DATES: ${{ inputs.dates }}
+        run: python3 scripts/ci/panchang_compare.py "$DATES"
