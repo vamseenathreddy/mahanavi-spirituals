@@ -1,5 +1,6 @@
 """Posts today's "నేటి ముహూర్తాలు" Short on the Mahanavi channel: Rahu Kalam, Yamagandam, Gulika, Durmuhurtham, Varjyam and the good times in one card
-(card: video/muhurta_today_card.py, words and SEO: content/muhurta_today.py). It replaces the three separate Rahu Kalam / Shubha / Durmuhurtham Shorts from 23 Dec 2026.
+(card: video/muhurta_today_card.py, words and SEO: content/muhurta_today.py). It runs next to the three separate Rahu Kalam / Shubha / Durmuhurtham Shorts and
+takes its times from the same Prokerala panchang (MAHANAVI_PANCHANG_PROVIDER=prokerala); if Prokerala does not answer it uses the local calculation and says so on Telegram.
 
     python -m mahanavi.scripts.post_muhurta_today_short --dry-run [--date 2026-12-23]
     POST_SLOT=muhurta_today STATE_FILE=data/beej_state.json python -m mahanavi.scripts.post_muhurta_today_short --public
@@ -17,6 +18,8 @@ from mahanavi.config import get_settings
 from mahanavi.content import muhurta_today as C
 from mahanavi.content.branding import brand_title
 from mahanavi.content.category_comments import build_category_comment
+from mahanavi.notifications.telegram_alert import send_telegram_alert
+from mahanavi.panchang.factory import get_panchang_provider
 from mahanavi.publishers import post_ledger
 from mahanavi.publishers.blogger_publisher import post_to_blogger
 from mahanavi.publishers.recent_titles import is_posted, recent_titles
@@ -27,6 +30,22 @@ from mahanavi.video import muhurta_today_card as card
 IST = ZoneInfo("Asia/Kolkata")
 
 
+def load_panchang(settings, day: dt.date) -> str:  # noqa: ANN001
+    """Today's Prokerala numbers, the ones the three timing Shorts post (account 1, then account 2). Returns "prokerala" or "local"."""
+    if str(getattr(settings, "panchang_provider", "")).lower() != "prokerala":
+        return "local"
+    try:
+        data = get_panchang_provider(settings).fetch(day)
+        C.use_prokerala(day, data)
+    except Exception as exc:  # noqa: BLE001
+        msg = (f"Today Muhurtalu Short {day}: Prokerala gave no usable data ({type(exc).__name__}: {str(exc)[:150]}), so it uses the local calculation. "
+               "Its times can differ by a few minutes from the Rahu Kalam, Shubha Ghadiyalu and Durmuhurtham Shorts.")
+        print(f"::warning::{msg}")
+        send_telegram_alert(msg, settings)
+        return "local"
+    return "prokerala"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--public", action="store_true")
@@ -35,18 +54,19 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     settings = get_settings()
     day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(IST).date()
-    seo = C.build_seo(day)
     out = settings.output_dir / f"muhurta_today_{day.isoformat()}.mp4"
     try:
         uploader = YouTubeShortsUploader(settings)
         yt = None if a.dry_run else uploader._build_service()  # noqa: SLF001
+        if yt is not None and is_posted(recent_titles(yt), C.needle(day)):    # asked first, so an already posted day costs no Prokerala credits
+            print(f"SKIP: today's card ({C.needle(day)}) is already on the channel.")
+            return 0
+        print(f"Panchang: {load_panchang(settings, day)}")
+        seo = C.build_seo(day)
         print(f"{day}: {seo.title}\n{seo.description[:700]}\n")
         if yt is not None:
             try:
                 post_ledger.check(settings.youtube_token_file, brand_title(seo.title), seo.description)
-                if is_posted(recent_titles(yt), C.needle(day)):
-                    print(f"SKIP: today's card ({C.needle(day)}) is already on the channel.")
-                    return 0
             except post_ledger.DuplicatePost as dup:
                 print(f"SKIP: {dup}")
                 return 0

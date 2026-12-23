@@ -3,6 +3,7 @@ import datetime as dt
 import importlib
 import re
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -11,6 +12,8 @@ from channels import muhurta_today_gate as G
 from channels.engine import gate
 from mahanavi.content import muhurta_today as C
 from mahanavi.content.branding import brand_title
+from mahanavi.core.models import PanchangData
+from mahanavi.scripts import post_muhurta_today_short as P
 from mahanavi.video import muhurta_today_card as K
 
 START = dt.date(2026, 12, 23)
@@ -179,8 +182,121 @@ def test_workflow_calls_modules_that_exist_and_uses_its_own_slot():
     assert "group: post-muhurta-today-mahanavi" in text
 
 
-def test_the_old_three_shorts_are_off_from_the_start_date():
+def test_the_retire_switch_of_the_three_shorts_is_off_or_starts_no_earlier_than_23_dec():
     sg = importlib.util.spec_from_file_location("scheduler_gate_for_muhurta", Path(__file__).resolve().parents[1] / "scripts" / "ci" / "scheduler_gate.py")
     mod = importlib.util.module_from_spec(sg)
     sg.loader.exec_module(mod)
     assert mod.RETIRED_FROM is None or mod.RETIRED_FROM >= dt.date(2026, 12, 23)
+
+
+def test_the_workflow_takes_the_same_prokerala_keys_as_the_three_shorts():
+    root = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+    mine = (root / "post-muhurta-today.yml").read_text(encoding="utf-8")
+    old = (root / "daily-shorts.yml").read_text(encoding="utf-8")
+    for name in ("MAHANAVI_PANCHANG_PROVIDER: prokerala", "MAHANAVI_PROKERALA_CLIENT_ID:", "MAHANAVI_PROKERALA_CLIENT_SECRET:",
+                 "MAHANAVI_PROKERALA_CLIENT_ID_2:", "MAHANAVI_PROKERALA_CLIENT_SECRET_2:"):
+        assert name in mine and name in old, name
+
+
+def _prokerala(day, **over):
+    """The Prokerala numbers of Wed 23 Dec 2026 (read on 23 Dec), with any field replaced."""
+    base = {"date_": day, "tithi": "చతుర్దశి, పౌర్ణమి", "nakshatram": "రోహిణి", "varjyam": "12:49 PM - 02:13 PM", "rahu_kalam": "12:14 PM - 01:37 PM",
+            "yamagandam": "08:08 AM - 09:30 AM", "gulika_kalam": "10:52 AM - 12:14 PM", "durmuhurtham": "11:53 AM - 12:36 PM", "abhijit_muhurtham": "",
+            "sunrise": dt.time(6, 46), "sunset": dt.time(17, 43), "amrit_kaal": "09:11 PM - 10:35 PM", "source": "prokerala"}
+    base.update(over)
+    return PanchangData(**base)
+
+
+@pytest.fixture
+def with_prokerala(monkeypatch):
+    """Loads Prokerala data for a day and leaves no cached facts or card layers behind."""
+    def load(day, **over):
+        monkeypatch.setitem(C._PROKERALA, day, _prokerala(day, **over))
+        C.facts.cache_clear()
+        K.layers.cache_clear()
+
+    C.facts.cache_clear()
+    yield load
+    C.facts.cache_clear()
+    K.layers.cache_clear()
+
+
+class TestProkeralaTimes:
+    def test_card_and_words_use_the_numbers_of_the_three_shorts(self, with_prokerala):
+        with_prokerala(START)
+        f = C.facts(START)
+        assert f["source"] == "prokerala"
+        assert (f["rahu"], f["yama"], f["gulika"]) == ("12:14 PM - 01:37 PM", "08:08 AM - 09:30 AM", "10:52 AM - 12:14 PM")
+        assert f["good"] == [("అమృత కాలం", "09:11 PM - 10:35 PM")]                       # Wednesday: no Abhijit, exactly the old Shubha card
+        assert "6:46 AM" in f["sun"] and "5:43 PM" in f["sun"]
+        s = C.build_seo(START)
+        assert "రాహు కాలం 12:14 PM-1:37 PM" in s.title and len(brand_title(s.title)) <= 100
+        assert "అమృత కాలం" in s.description and "9:11 PM" in s.description and "లాభ ఘడియ" not in s.description
+        assert len(s.full_caption().encode()) <= 4300
+        en = C.english_block(START)
+        assert "Auspicious times (Amrit Kaal): 9:11 PM to 10:35 PM" in en and "chaughadiya" not in en
+        assert not any(d in s.full_caption() + en for d in DASHES)
+
+    def test_abhijit_then_amrit_in_the_order_of_the_shubha_short(self, with_prokerala):
+        day = dt.date(2026, 12, 24)
+        with_prokerala(day, abhijit_muhurtham="11:52 AM - 12:36 PM", amrit_kaal="03:00 AM - 04:30 AM")
+        assert C.facts(day)["good"] == [("అభిజిత్ ముహూర్తం", "11:52 AM - 12:36 PM"), ("అమృత కాలం", "03:00 AM - 04:30 AM")]
+
+    def test_the_tithi_stays_the_local_sunrise_tithi(self, with_prokerala):
+        local = C.facts(START)["tithi"]
+        with_prokerala(START)
+        assert C.facts(START)["tithi"] == local == "Shukla Chaturdashi"
+
+    def test_the_busiest_day_still_fits_the_card(self, with_prokerala):
+        day = dt.date(2026, 12, 25)
+        with_prokerala(day, abhijit_muhurtham="11:52 AM - 12:36 PM", amrit_kaal="01:10 AM - 02:40 AM, 11:30 PM - 12:58 AM",
+                       durmuhurtham="08:55 AM - 09:39 AM, 12:36 PM - 01:20 PM", varjyam="04:04 AM - 05:39 AM, 10:40 PM - 12:12 AM")
+        L = K.layers(day)
+        assert L["size"] >= 36 and L["boxes"][-1]["bot"] - 6 <= K.YMAX, (L["size"], L["boxes"][-1]["bot"])
+        assert len(L["boxes"]) == len(C.panels(C.facts(day))) == 6
+
+    def test_a_day_without_a_good_window_still_renders(self, with_prokerala):
+        with_prokerala(START, amrit_kaal="")
+        assert C.facts(START)["good"] == []
+        assert len(K.layers(START)["boxes"]) == 5 and C.build_seo(START).title
+
+    def test_data_without_a_needed_time_is_refused(self):
+        C.facts.cache_clear()
+        with pytest.raises(ValueError, match="rahu_kalam"):
+            C.use_prokerala(START, _prokerala(START, rahu_kalam=""))
+        assert C.facts(START)["source"] == "local"
+
+
+class TestLoadPanchang:
+    @pytest.fixture(autouse=True)
+    def _clean(self, monkeypatch):
+        monkeypatch.setattr(C, "_PROKERALA", {})
+        C.facts.cache_clear()
+        self.sent = []
+        monkeypatch.setattr(P, "send_telegram_alert", lambda msg, settings: self.sent.append(msg))
+        yield
+        C.facts.cache_clear()
+
+    def _provider(self, monkeypatch, result):
+        def fetch(day):
+            if isinstance(result, Exception):
+                raise result
+            return result
+        monkeypatch.setattr(P, "get_panchang_provider", lambda settings: SimpleNamespace(fetch=fetch))
+
+    def test_prokerala_is_used_when_it_is_the_configured_provider(self, monkeypatch):
+        self._provider(monkeypatch, _prokerala(START))
+        assert P.load_panchang(SimpleNamespace(panchang_provider="prokerala"), START) == "prokerala"
+        assert C.facts(START)["rahu"] == "12:14 PM - 01:37 PM" and not self.sent
+
+    def test_other_providers_leave_the_local_calculation(self, monkeypatch):
+        self._provider(monkeypatch, AssertionError("must not be asked"))
+        assert P.load_panchang(SimpleNamespace(panchang_provider="dummy"), START) == "local"
+        assert C.facts(START)["source"] == "local" and not self.sent
+
+    @pytest.mark.parametrize("result", [RuntimeError("insufficient credits"), _prokerala(START, gulika_kalam="")])
+    def test_a_refusal_or_a_hole_falls_back_to_local_and_says_so(self, monkeypatch, result):
+        self._provider(monkeypatch, result)
+        assert P.load_panchang(SimpleNamespace(panchang_provider="prokerala"), START) == "local"
+        assert C.facts(START)["source"] == "local"
+        assert len(self.sent) == 1 and "local calculation" in self.sent[0]

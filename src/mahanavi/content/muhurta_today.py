@@ -1,11 +1,15 @@
 """Facts and words for the combined daily "నేటి ముహూర్తాలు" Short (owner 2026-12-22: all the muhurta Shorts in one, from 23 Dec 2026).
 
-Facts come from the local Swiss Ephemeris panchang for Hyderabad (no API). The card (video/muhurta_today_card.py) draws them; this module also words the YouTube
-title, description, tags and English localisation. It replaces the three separate 5-second Rahu Kalam / Shubha Ghadiyalu / Durmuhurtham Shorts.
+The times come from the Prokerala panchang for Hyderabad, the same source and numbers as the three separate Rahu Kalam / Shubha Ghadiyalu / Durmuhurtham
+Shorts (owner 2026-12-23: this Short runs next to them and must agree with them). The poster loads the day with use_prokerala(); without it, or when Prokerala
+does not answer, the local Swiss Ephemeris panchang is used. The card (video/muhurta_today_card.py) draws the facts; this module also words the YouTube title,
+description, tags and English localisation. The tithi is always the local sunrise tithi, as in the titles of the three Shorts.
 
-    Shubha ghadiyalu = Abhijit Muhurtham (when it does not overlap Rahu Kalam, Yamagandam, Gulika or Durmuhurtham; it is also not given on Wednesdays) plus the first
-    Amrit / Shubh / Labh chaughadiya, cut down to the part that none of them touches and at least 30 minutes long (two good times in all, at least one every day of the
-    year), so the good times on the card never contradict the bad ones. Wording on the card tells viewers what to start and what not to start in each period."""
+    Shubha ghadiyalu with Prokerala = Abhijit Muhurtham and Amrit Kaal, exactly as the Shubha Ghadiyalu Short shows them (Wednesdays have no Abhijit, and Amrit
+    Kaal can be at night).
+    Shubha ghadiyalu in the local fallback = Abhijit Muhurtham (when clear of Rahu, Yama, Gulika and Durmuhurtham) plus the first Amrit / Shubh / Labh
+    chaughadiya, cut down to the part none of them touches and at least 30 minutes long (two in all, at least one every day of the year).
+    Wording on the card tells viewers what to start and what not to start in each period."""
 from __future__ import annotations
 
 import datetime as dt
@@ -16,6 +20,8 @@ from mahanavi.content import rashi_daily as rd
 from mahanavi.content.alert_seo import telugu_tithi
 from mahanavi.content.branding import BRAND_TITLE_SUFFIX
 from mahanavi.content.rashi_luck import LuckSeo
+from mahanavi.core.models import PanchangData
+from mahanavi.images.telugu_text import PANCHANG_LABELS
 from mahanavi.panchang.local_provider import HYDERABAD, LocalPanchangProvider
 
 TITLE = "నేటి ముహూర్తాలు"
@@ -40,7 +46,10 @@ NOTES_EN = {
     "varjyam": "avoid auspicious work",
 }
 NAMES_EN = {"shubha": "Auspicious times", "rahu": "Rahu Kalam", "yama": "Yamagandam", "gulika": "Gulika Kalam", "durm": "Durmuhurtham", "varjyam": "Varjyam"}
-LABEL_EN = {"అభిజిత్ ముహూర్తం": "Abhijit Muhurtham", "అమృత ఘడియ": "Amrit Ghadiya", "శుభ ఘడియ": "Shubh Ghadiya", "లాభ ఘడియ": "Labh Ghadiya"}
+LABEL_EN = {"అభిజిత్ ముహూర్తం": "Abhijit Muhurtham", "అమృత కాలం": "Amrit Kaal", "అమృత ఘడియ": "Amrit Ghadiya", "శుభ ఘడియ": "Shubh Ghadiya",
+            "లాభ ఘడియ": "Labh Ghadiya"}
+_PROKERALA: dict[dt.date, PanchangData] = {}     # the day's Prokerala data once the poster has loaded it (use_prokerala)
+NEEDED = ("rahu_kalam", "yamagandam", "gulika_kalam", "durmuhurtham")     # a Prokerala answer without one of these is not used
 SERIES = "Daily Muhurtams (Rahu Kalam, Shubha Ghadiyalu, Durmuhurtham)"     # the channel's existing muhurta playlist (playlist_links.TITLES["muhurtas"])
 SERIES_DESC = ("నేటి ముహూర్తాలు: రాహు కాలం, యమగండం, గుళిక కాలం, దుర్ముహూర్తం, వర్జ్యం, శుభ ఘడియలు, ప్రతి రోజూ ఉదయం. "
                "Daily muhurtams in Telugu: Rahu Kalam, Yamagandam, Gulika, Durmuhurtham, Varjyam and good times.")
@@ -114,11 +123,23 @@ def _en(s: str) -> str:
     return ", ".join(f"{_nz(a)} to {_nz(b)}" for a, _, b in (p.strip().partition(" - ") for p in s.split(",") if p.strip()))
 
 
-@functools.lru_cache(maxsize=64)
-def facts(day: dt.date) -> dict:
-    prov = LocalPanchangProvider(*HYDERABAD)
-    p = prov.fetch(day)
-    good = []
+def missing_fields(data: PanchangData) -> list[str]:
+    """The times a card cannot do without that are empty in `data`."""
+    return [name for name in NEEDED if not getattr(data, name, "")]
+
+
+def use_prokerala(day: dt.date, data: PanchangData) -> None:
+    """From now on the card and the words for `day` use these Prokerala numbers. Call before anything is built for the day."""
+    gaps = missing_fields(data)
+    if gaps:
+        raise ValueError(f"Prokerala data for {day} lacks {', '.join(gaps)}")
+    _PROKERALA[day] = data
+    facts.cache_clear()
+
+
+def _local_good(day: dt.date, prov: LocalPanchangProvider, p: PanchangData) -> list[tuple[str, str]]:
+    """The good times of the local fallback: Abhijit and chaughadiya, only the parts no bad period touches."""
+    good: list[tuple[str, str]] = []
     bad = [r for x in (p.rahu_kalam, p.yamagandam, p.gulika_kalam, p.durmuhurtham) for r in _mins(x)]
     if p.abhijit_muhurtham and not any(_overlap(_mins(p.abhijit_muhurtham)[0], b) for b in bad):    # left out when it overlaps a bad period: the card must not give two opposite instructions
         good.append(("అభిజిత్ ముహూర్తం", p.abhijit_muhurtham))
@@ -131,10 +152,24 @@ def facts(day: dt.date) -> dict:
         if parts:
             good.append((label, f"{_fmt(parts[0][0])} - {_fmt(parts[0][1])}"))
     good.sort(key=lambda g: _mins(g[1])[0][0])                                                   # in the order of the day
+    return good
+
+
+@functools.lru_cache(maxsize=64)
+def facts(day: dt.date) -> dict:
+    prov = LocalPanchangProvider(*HYDERABAD)
+    local = prov.fetch(day)
+    p = _PROKERALA.get(day)
+    if p is None:
+        p, source = local, "local"
+        good = _local_good(day, prov, local)
+    else:
+        source = "prokerala"     # the two windows the Shubha Ghadiyalu Short shows, in its order
+        good = [(PANCHANG_LABELS[k], v) for k, v in (("abhijit_muhurtham", p.abhijit_muhurtham), ("amrit_kaal", p.amrit_kaal)) if v]
     fmt = lambda t: re.sub(r"^0", "", t.strftime("%I:%M %p"))  # noqa: E731
     return {
         "good": good, "rahu": p.rahu_kalam, "yama": p.yamagandam, "gulika": p.gulika_kalam, "durm": p.durmuhurtham,
-        "varjyam": p.varjyam, "tithi": p.tithi or "", "sun": f"సూర్యోదయం {fmt(p.sunrise)}  •  సూర్యాస్తమయం {fmt(p.sunset)}",
+        "varjyam": p.varjyam, "tithi": local.tithi or "", "sun": f"సూర్యోదయం {fmt(p.sunrise)}  •  సూర్యాస్తమయం {fmt(p.sunset)}", "source": source,
     }
 
 
@@ -204,7 +239,8 @@ def english_block(day: dt.date, compact: bool = False) -> str:
     head = f"Today's muhurtham, {rd.EN_DAYS[day.weekday()]} {rd.en_date(day)}: Rahu Kalam, Yamagandam, Gulika Kalam, Durmuhurtham, Varjyam and the auspicious times"
     if compact:
         return f"{head} in one Telugu Short.\n\n" + "\n".join(_en_lines(f, notes=False))
-    return (f"{head} (Abhijit Muhurtham and the best Amrit, Shubh or Labh chaughadiya) in one Telugu Short, with what to start and what not to start in each period.\n\n"
+    how = "Abhijit Muhurtham and Amrit Kaal" if f["source"] == "prokerala" else "Abhijit Muhurtham and the best Amrit, Shubh or Labh chaughadiya"
+    return (f"{head} ({how}) in one Telugu Short, with what to start and what not to start in each period.\n\n"
             + "\n".join(_en_lines(f)) + f"\n\n{PLACE_EN}\n\nSubscribe to Mahanavi Spirituals and press the bell icon for every morning's muhurtham.")
 
 
