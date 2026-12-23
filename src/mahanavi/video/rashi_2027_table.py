@@ -7,18 +7,18 @@ be paused and read; every moving thing repeats exactly once per loop, so the Sho
 from __future__ import annotations
 
 import argparse
+import functools
 import math
 import random
 from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from mahanavi.config import PROJECT_ROOT
 from mahanavi.content import rashi_2027_table as T
-from mahanavi.images.opinion_line import lines_for
 from mahanavi.video import rashi_business_anim as A
-from mahanavi.video.rashi_month_short import tf
 from mahanavi.video.rashi_year_short import CH, CW
 
 SECONDS = 14.0
@@ -28,11 +28,13 @@ MINT = (160, 236, 200)
 APRICOT = (255, 196, 160)
 SOFTBLUE = (182, 212, 230)
 
-ROW_Y, ROW_H = 414, 77                       # first row and row pitch (card units, 1080 x 1920)
-NAME_X = 66
-GOOD_MID, CARE_MID = 450, 781                # column centres; the right column ends before the Shorts buttons
-COL_W = 318
-WORD_BOX = (80, 1346, 1000, 1536)
+ROW_Y, ROW_H = 328, 89                       # first row and row pitch (card units, 1080 x 1920)
+NAME_X, RIGHT = 58, 940                      # text stays between these: the Shorts buttons sit to the right of RIGHT
+WIDTH_AXIS = 87                              # slightly narrow Noto Sans Telugu, so the letters can be taller
+WORD_BOX = (60, 1402, 1020, 1568)
+CTA_Y = 1586                                 # the last line; the Shorts title bar begins below about 1640
+SHORT_MONTH = {"ఫిబ్రవరి": "ఫిబ్ర", "సెప్టెంబర్": "సెప్టెం", "అక్టోబర్": "అక్టో", "నవంబర్": "నవం", "డిసెంబర్": "డిసెం"}    # calendar short forms, so the rows can be big
+CTA = "సబ్\u200cస్క్రైబ్ చేసి బెల్ ఐకాన్ నొక్కండి"
 DIYAS = ((236, 1806, 1.0), (548, 1852, 1.18), (846, 1800, 0.92))
 LANES = ((70, 0.00, 34), (318, 0.55, 26), (604, 0.21, 22), (866, 0.78, 30), (1018, 0.40, 36))    # x, start offset, petal width
 PER_LANE = 3
@@ -52,7 +54,7 @@ def _background() -> Image.Image:
         return (np.clip(1 - d, 0, 1) ** 2 * k)[..., None] * np.asarray(color, np.float32)
 
     g += glow(CW * 0.5, 140, 820, 420, (84, 120, 150), 0.55)                # moonlight behind the heading
-    g += glow(108, 96, 260, 260, (150, 150, 130), 0.55)                     # halo of the moon
+    g += glow(88, 78, 240, 240, (150, 150, 130), 0.55)                       # halo of the moon
     g += glow(CW * 0.92, 1120, 640, 700, (40, 116, 120), 0.35)
     g += glow(CW * 0.05, 1560, 620, 520, (120, 74, 120), 0.30)              # a little lotus violet low down
     img = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)).convert("RGBA")
@@ -60,8 +62,8 @@ def _background() -> Image.Image:
     # crescent moon
     m = Image.new("L", (CW, CH), 0)
     md = ImageDraw.Draw(m)
-    md.ellipse([70, 58, 146, 134], fill=255)
-    md.ellipse([92, 46, 168, 122], fill=0)
+    md.ellipse([54, 44, 120, 110], fill=255)
+    md.ellipse([74, 34, 140, 100], fill=0)
     img.paste(Image.new("RGBA", (CW, CH), (255, 244, 210, 255)), (0, 0), m.filter(ImageFilter.GaussianBlur(1.2)))
 
     # far hills and the water
@@ -109,43 +111,60 @@ class _Ink:
     def __init__(self):
         self.items: list[tuple] = []
 
-    def add(self, xy, text, font, fill) -> None:
-        self.items.append((xy, text, font, fill))
+    def add(self, xy, text, face, fill, anchor: str = "la") -> None:
+        self.items.append((xy, text, face, fill, anchor))
 
-    def centre(self, d: ImageDraw.ImageDraw, cx: float, y: float, text: str, size: int, fill, weight: str = "Black", width: float = CW - 80) -> None:
-        f = _fit(d, text, size, weight, width)
-        self.add((cx - d.textlength(text, font=f) / 2, y), text, f, fill)
+    def centre(self, cx: float, y: float, text: str, size: int, fill, weight: int = 900, width: float = CW - 70, anchor: str = "ma") -> None:
+        self.add((cx, y), text, fit(text, size, weight, width), fill, anchor)
 
     def paint(self, base: Image.Image) -> None:
         sh = Image.new("L", base.size, 0)
         sd = ImageDraw.Draw(sh)
-        for (x, y), text, f, _fill in self.items:
-            sd.text((x + 2, y + 4), text, font=f, fill=180, stroke_width=2, stroke_fill=180)
+        for (x, y), text, f, _fill, anchor in self.items:
+            sd.text((x + 2, y + 4), text, font=f, fill=180, anchor=anchor, stroke_width=2, stroke_fill=180)
         black = Image.new("RGBA", base.size, (2, 10, 22, 0))
         black.putalpha(sh.filter(ImageFilter.GaussianBlur(3.6)))
         base.alpha_composite(black)
         d = ImageDraw.Draw(base)
-        for (x, y), text, f, fill in self.items:
-            d.text((x, y), text, font=f, fill=tuple(fill) + (255,), stroke_width=1, stroke_fill=(6, 22, 38, 255))
+        for (x, y), text, f, fill, anchor in self.items:
+            d.text((x, y), text, font=f, fill=tuple(fill) + (255,), anchor=anchor, stroke_width=1, stroke_fill=(6, 22, 38, 255))
 
 
-def _fit(d: ImageDraw.ImageDraw, text: str, size: int, weight: str, width: float):
-    while size > 22 and d.textlength(text, font=tf(size, weight)) > width:
+@functools.lru_cache(maxsize=256)
+def font(size: int, weight: int = 900, width: int = WIDTH_AXIS) -> ImageFont.FreeTypeFont:
+    f = ImageFont.truetype(str(PROJECT_ROOT / "assets" / "fonts" / "NotoSansTelugu-Variable.ttf"), size)
+    f.set_variation_by_axes([weight, width])
+    return f
+
+
+def text_width(text: str, size: int, weight: int = 900) -> float:
+    return font(size, weight).getlength(text)
+
+
+def fit(text: str, size: int, weight: int, width: float) -> ImageFont.FreeTypeFont:
+    while size > 22 and text_width(text, size, weight) > width:
         size -= 1
-    return tf(size, weight)
+    return font(size, weight)
 
 
-def month_size(d: ImageDraw.ImageDraw, rows: list[dict]) -> int:
-    """the largest size at which every month cell fits its column, so all cells look the same"""
-    texts = [T.month_text(r[k]) for r in rows for k in ("good", "care")]
-    size = 44
-    while size > 30 and max(d.textlength(t, font=tf(size, "Bold")) for t in texts) > COL_W:
-        size -= 1
-    return size
+def cell_text(months: list[str]) -> str:
+    return ", ".join(SHORT_MONTH.get(m, m) for m in months)
+
+
+def columns(rows: list[dict]) -> dict:
+    """the largest month size at which the name column and the two month columns fit between NAME_X and RIGHT, and where each column sits"""
+    for size in range(72, 30, -1):
+        name = max(text_width(r["name"], size + 4) for r in rows)
+        good = max(text_width(cell_text(r["good"]), size, 800) for r in rows)
+        care = max(text_width(cell_text(r["care"]), size, 800) for r in rows)
+        if NAME_X + name + 16 + good + 24 + care <= RIGHT:
+            break
+    spare = RIGHT - (NAME_X + name + 16 + good + 24 + care)
+    return {"size": size, "good": NAME_X + name + 16 + spare / 2 + good / 2, "care": RIGHT - care / 2}
 
 
 def _petal_mark(d: ImageDraw.ImageDraw, x: float, y: float, s: float, fill) -> None:
-    """a tiny three-petal flower used beside the good-word heading (no emoji fonts in the renderer)"""
+    """a tiny three-petal flower at each side of the good word (no emoji fonts in the renderer)"""
     for ang in (-48, 0, 48):
         a = math.radians(ang)
         tip = (x + math.sin(a) * s * 1.5, y - math.cos(a) * s * 1.5)
@@ -157,48 +176,39 @@ def _petal_mark(d: ImageDraw.ImageDraw, x: float, y: float, s: float, fill) -> N
 def text_layer() -> Image.Image:
     img = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
-    probe = ImageDraw.Draw(Image.new("L", (8, 8)))
     ink = _Ink()
     rows = T.table()
+    col = columns(rows)
 
     # panels first
-    d.rounded_rectangle([104, 246, CW - 104, 316], radius=35, fill=(255, 214, 128, 30), outline=(255, 214, 128, 150), width=2)
-    d.rounded_rectangle([44, 332, CW - 44, 402], radius=20, fill=(2, 16, 32, 120))
+    d.rounded_rectangle([40, 242, CW - 40, 320], radius=24, fill=(2, 16, 32, 140))
     for i in range(12):
         y = ROW_Y + i * ROW_H
-        d.rounded_rectangle([44, y, CW - 44, y + ROW_H - 8], radius=20, fill=(255, 250, 236, 30 if i % 2 == 0 else 15))
-        d.rounded_rectangle([44, y + 14, 51, y + ROW_H - 22], radius=3, fill=GOLD + (210,))
-    d.rounded_rectangle(list(WORD_BOX), radius=34, fill=(255, 212, 138, 34), outline=(255, 220, 150, 190), width=3)
+        d.rounded_rectangle([40, y + 2, CW - 40, y + ROW_H - 4], radius=22, fill=(255, 250, 236, 32 if i % 2 == 0 else 15))
+        d.rounded_rectangle([40, y + 18, 47, y + ROW_H - 20], radius=3, fill=GOLD + (215,))
+    d.rounded_rectangle(list(WORD_BOX), radius=36, fill=(255, 212, 138, 34), outline=(255, 220, 150, 190), width=3)
 
-    ink.centre(probe, CW / 2, 56, T.HEAD_SMALL, 54, GOLD)
-    ink.centre(probe, CW / 2, 134, T.HEAD, 80, IVORY, width=CW - 76)
-    ink.centre(probe, CW / 2, 257, T.lead_line(), 36, GOLD, "Bold", width=CW - 250)
+    ink.centre(CW / 2, 74, T.HEAD_SMALL, 70, GOLD, anchor="mm")
+    ink.centre(CW / 2, 176, T.HEAD, 100, IVORY, width=CW - 70, anchor="mm")
 
-    f = tf(38, "Black")
-    ink.add((NAME_X, 340), T.COL_RASHI, f, SOFTBLUE)
-    ink.centre(probe, GOOD_MID, 340, T.COL_GOOD, 40, MINT, width=COL_W)
-    ink.centre(probe, CARE_MID, 340, T.COL_CARE, 40, APRICOT, width=COL_W)
+    ink.add((NAME_X, 281), T.COL_RASHI, font(52, 900), SOFTBLUE, "lm")
+    ink.centre(col["good"], 281, T.COL_GOOD, 56, MINT, width=330, anchor="mm")
+    ink.centre(col["care"], 281, T.COL_CARE, 56, APRICOT, width=2 * (RIGHT + 10 - col["care"]), anchor="mm")
 
-    cell = month_size(probe, rows)
     for i, r in enumerate(rows):
-        y = ROW_Y + i * ROW_H
-        ink.add((NAME_X + 6, y + 3), r["name"], _fit(probe, r["name"], 48, "Black", 212), IVORY)
-        ink.centre(probe, GOOD_MID, y + 8, T.month_text(r["good"]), cell, MINT, "Bold", COL_W)
-        ink.centre(probe, CARE_MID, y + 8, T.month_text(r["care"]), cell, APRICOT, "Bold", COL_W)
+        mid = ROW_Y + i * ROW_H + ROW_H / 2 - 1
+        ink.add((NAME_X, mid), r["name"], font(col["size"] + 4, 900), IVORY, "lm")
+        ink.add((col["good"], mid), cell_text(r["good"]), font(col["size"], 800), MINT, "mm")
+        ink.add((col["care"], mid), cell_text(r["care"]), font(col["size"], 800), APRICOT, "mm")
 
-    x0, y0, x1, _y1 = WORD_BOX
-    cx = (x0 + x1) / 2
-    ink.centre(probe, cx, y0 + 10, T.WORD_HEAD, 36, GOLD)
-    half = probe.textlength(T.WORD_HEAD, font=tf(36, "Black")) / 2
-    for sx in (cx - half - 36, cx + half + 36):
-        _petal_mark(d, sx, y0 + 50, 13, (255, 168, 190, 235))
-    ink.centre(probe, cx, y0 + 60, T.WORD[0], 46, IVORY, width=x1 - x0 - 60)
-    ink.centre(probe, cx, y0 + 120, T.WORD[1], 46, IVORY, width=x1 - x0 - 60)
+    x0, y0, x1, y1 = WORD_BOX
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    ink.centre(cx, cy - 37, T.WORD[0], 56, IVORY, width=x1 - x0 - 70, anchor="mm")
+    ink.centre(cx, cy + 39, T.WORD[1], 56, IVORY, width=x1 - x0 - 70, anchor="mm")
+    for sx in (x0 + 74, x1 - 74):
+        _petal_mark(d, sx, cy - 16, 17, (255, 168, 190, 235))
 
-    l1, l2 = lines_for("rashi_business")
-    ink.centre(probe, CW / 2, 1550, l1, 40, IVORY, width=CW - 200)
-    ink.centre(probe, CW / 2, 1606, l2, 40, GOLD, width=CW - 200)
-    ink.centre(probe, CW / 2, 1672, T.NOTE, 27, SOFTBLUE, "Medium", width=CW - 140)
+    ink.centre(CW / 2, CTA_Y + 26, CTA, 50, GOLD, width=CW - 210, anchor="mm")
     ink.paint(img)
     return img
 

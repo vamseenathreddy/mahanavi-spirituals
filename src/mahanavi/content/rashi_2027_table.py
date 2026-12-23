@@ -17,10 +17,8 @@ YEAR = 2027
 HEAD_SMALL = "2027 రాశి ఫలాలు"
 HEAD = "మీ రాశికి శుభ నెలలు ఏవి?"
 LEAD = "ఈ ఏడాది ముందంజలో"
-COL_RASHI, COL_GOOD, COL_CARE = "రాశి", "శుభ నెలలు", "జాగ్రత్త నెలలు"
-WORD_HEAD = "మంచి మాట"
+COL_RASHI, COL_GOOD, COL_CARE = "జన్మ రాశి", "శుభ నెలలు", "జాగ్రత్త నెలలు"
 WORD = ("గ్రహాలు దారి చూపిస్తాయి,", "మీ కృషే మిమ్మల్ని గెలిపిస్తుంది")
-NOTE = "శని, గురు, రాహు గోచారం ప్రకారం · సాధారణ సూచనలు మాత్రమే"
 TITLE = "2027లో మీ రాశికి శుభ నెలలు ఏవి? 12 రాశుల ఫలాలు | Rasi Phalalu 2027"
 TITLE_EN = "2027 Rashi Phalalu: Good Months and Careful Months for All 12 Rashis"
 NEEDLE = "2027లో మీ రాశికి శుభ నెలలు ఏవి"                       # duplicate guard: part of the title that no other Short of ours carries
@@ -80,7 +78,7 @@ def build_seo(year: int = YEAR) -> ShortSeoContent:
           lead_line(year),
           "తరచూ అడిగే ప్రశ్నలు\n" + "\n".join(faq),
           "జాగ్రత్త నెలల్లో పెద్ద నిర్ణయాలకు ముందు పెద్దల సలహా తీసుకోండి, రోజూ కాసేపు దైవ నామం చేయండి.",
-          f"{WORD_HEAD}: {WORD[0]} {WORD[1]}.\n\n{rt.ENGAGE}\n{rt.SUBSCRIBE}",
+          f"{WORD[0]} {WORD[1]}.\n\n{rt.ENGAGE}\n{rt.SUBSCRIBE}",
           rt.NOTE_TE]
     words = (f"{year} రాశి ఫలాలు, రాశి ఫలితాలు {year}, {year} మీ రాశికి ఎలా ఉంటుంది, {year} శుభ నెలలు, {year} జాగ్రత్త నెలలు, "
              + ", ".join(f"{r['name']} రాశి {year}" for r in rows)
@@ -93,7 +91,7 @@ def review_sheet() -> str:
     out = ["2027 ALL-RASHI TABLE: TELUGU FOR PROOFREADING (nothing is posted)", "", f"{HEAD_SMALL} / {HEAD}", lead_line(), "",
            f"{COL_RASHI} | {COL_GOOD} | {COL_CARE}"]
     out += [f"  {r['name']} | {month_text(r['good'])} | {month_text(r['care'])}" for r in table()]
-    out += ["", f"{WORD_HEAD}: {WORD[0]} {WORD[1]}", NOTE, "", "YOUTUBE TITLE", TITLE, "ENGLISH TITLE", TITLE_EN, "", "DESCRIPTION", build_seo().full_caption(), ""]
+    out += ["", f"{WORD[0]} {WORD[1]}", "", "YOUTUBE TITLE", TITLE, "ENGLISH TITLE", TITLE_EN, "", "DESCRIPTION", build_seo().full_caption(), ""]
     return "\n".join(out)
 
 

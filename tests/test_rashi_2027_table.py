@@ -47,9 +47,24 @@ def test_title_and_description():
     assert set(T.localizations()) == {"en"} and len(T.localizations()["en"]["title"]) <= 100
 
 
-def test_month_cells_are_large_and_fit():
-    d = ImageDraw.Draw(Image.new("L", (8, 8)))
-    assert V.month_size(d, T.table()) >= 38
+def test_month_cells_are_big_and_stay_clear_of_the_buttons():
+    rows = T.table()
+    col = V.columns(rows)
+    size = col["size"]
+    assert size >= 54                                                    # owner 2026-12-23: as big as possible
+    for r in rows:
+        name_end = V.NAME_X + V.text_width(r["name"], size + 4)
+        good = V.text_width(V.cell_text(r["good"]), size, 800)
+        care = V.text_width(V.cell_text(r["care"]), size, 800)
+        assert name_end < col["good"] - good / 2
+        assert col["good"] + good / 2 < col["care"] - care / 2
+        assert col["care"] + care / 2 <= V.RIGHT + 0.5
+    assert V.RIGHT <= 940 and V.CTA_Y + 56 <= 1650                       # right of this are the Shorts buttons, below it the title bar
+
+
+def test_short_month_names_are_only_on_the_card():
+    assert V.cell_text(["సెప్టెంబర్", "డిసెంబర్"]) == "సెప్టెం, డిసెం"
+    assert "సెప్టెంబర్" in T.build_seo().description and "మంచి మాట" not in T.build_seo().description
 
 
 @pytest.fixture(scope="module")
