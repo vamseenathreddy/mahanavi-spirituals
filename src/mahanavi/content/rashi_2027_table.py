@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from mahanavi.content import rashi_topics as rt
 from mahanavi.content import rashi_year as ry
-from mahanavi.content.alert_seo import ShortSeoContent
+from mahanavi.content.rashi_luck import LuckSeo
 from mahanavi.content.rashi_weekly import RASHIS
 
 YEAR = 2027
@@ -19,9 +19,9 @@ HEAD = "మీ రాశికి శుభ నెలలు ఏవి?"
 LEAD = "ఈ ఏడాది ముందంజలో"
 COL_RASHI, COL_GOOD, COL_CARE = "జన్మ రాశి", "శుభ నెలలు", "జాగ్రత్త నెలలు"
 WORD = ("గ్రహాలు దారి చూపిస్తాయి,", "మీ కృషే మిమ్మల్ని గెలిపిస్తుంది")
-TITLE = "2027లో మీ రాశికి శుభ నెలలు ఏవి? 12 రాశుల ఫలాలు | Rasi Phalalu 2027"
-TITLE_EN = "2027 Rashi Phalalu: Good Months and Careful Months for All 12 Rashis"
-NEEDLE = "2027లో మీ రాశికి శుభ నెలలు ఏవి"                       # duplicate guard: part of the title that no other Short of ours carries
+TITLE = "2027లో మీకు కలిసొచ్చే నెలలు ఏవి? ✨ 12 రాశి ఫలాలు | Rasi Phalalu 2027"
+TITLE_EN = "2027 Rasi Phalalu: Which Months Favour Your Rashi? All 12 Signs"
+NEEDLE = "2027లో మీకు కలిసొచ్చే నెలలు ఏవి"                       # duplicate guard: part of the title that no other Short of ours carries
 
 
 def table(year: int = YEAR) -> list[dict]:
@@ -51,40 +51,47 @@ def month_text(months: list[str]) -> str:
     return " · ".join(months)
 
 
+def rows_text(year: int = YEAR) -> list[str]:
+    """one line per rashi for the description and the comment, with the search forms "మేష రాశి" and "Mesha" and full month names"""
+    out = []
+    for r in table(year):
+        disp = r["name"][:-1] if r["name"].endswith("ం") else r["name"]
+        out.append(f"{disp} రాశి ({rt.TRANSLIT[r['rashi']]}): శుభం {', '.join(r['good'])} | జాగ్రత్త {', '.join(r['care'])}")
+    return out
+
+
+def comment_text(year: int = YEAR) -> str:
+    """the card's content as the first comment (the channel adds its hashtags)"""
+    return "\n".join([f"{year} రాశి ఫలాలు: శుభ నెలలు, జాగ్రత్త నెలలు", *rows_text(year), "", "మీ జన్మ రాశి ఏదో కామెంట్ చేయండి 🙏"])
+
+
 def english_block(year: int = YEAR) -> str:
-    names = ", ".join(f"{rt.TRANSLIT[r]} ({RASHIS[r][2]})" for r in range(12))
-    return (f"{TITLE_EN.upper()}. For each of the twelve Moon signs, the two most favourable months of {year} and the two months that need extra care, "
-            "from our sidereal transit calculation.\n\n"
-            f"Rashis covered: {names}.\n\nTell us your Moon sign in the comments. Subscribe to Mahanavi Spirituals and press the bell icon for all notifications.\n\n"
-            "General guidance only by Moon sign, not a personal horoscope. Dates use the sidereal (Lahiri) sky and can differ by a few hours between panchangs.")
+    return (f"Rasi Phalalu {year} in Telugu: the months that favour you and the months that need extra care for all 12 Moon signs, Mesha to Meena (Aries to Pisces). "
+            f"A general {year} horoscope by Moon sign, not a personal one. Comment your rashi and share with your family.")
 
 
 def localizations(year: int = YEAR) -> dict[str, dict[str, str]]:
     return {"en": {"title": TITLE_EN, "description": english_block(year)}}
 
 
-def build_seo(year: int = YEAR) -> ShortSeoContent:
-    rows = table(year)
-    lines = [f"{r['name']}: శుభం {', '.join(r['good'])}; జాగ్రత్త {', '.join(r['care'])}" for r in rows]
+def build_seo(year: int = YEAR) -> LuckSeo:
     top = ", ".join(leaders(3, year))
-    faq = [
-        f"{year}లో ఏ రాశికి ఎక్కువ కలిసొస్తుంది? మా గోచార లెక్కల ప్రకారం ఏడాది సగటులో {top} రాశులు ముందంజలో ఉన్నాయి.",
-        "శుభ నెలలు, జాగ్రత్త నెలలు ఎలా తీశారు? శని, గురు, రాహు, కేతు, మిగతా గ్రహాల గోచారాన్ని జన్మ రాశి నుంచి లెక్కించి, ప్రతి రాశికి అత్యంత అనుకూలమైన రెండు నెలలు, జాగ్రత్త అవసరమైన రెండు నెలలు తీశాము.",
-        f"{year}లో ముఖ్యమైన గ్రహ మార్పులు ఏవి? గురుడు జనవరి 25న కర్కాటకంలోకి, శని జూన్ 3న మేషంలోకి వస్తారు.",
-        "మీ జన్మ రాశి ఎలా తెలుసుకోవాలి? పుట్టిన తేదీ, సమయం, ప్రదేశం ప్రకారం పుట్టిన రోజున చంద్రుడు ఉన్న రాశే మీ జన్మ రాశి.",
-    ]
-    te = [f"{year} రాశి ఫలాలు: మీ రాశికి ఏ నెలలు శుభంగా ఉంటాయి, ఏ నెలల్లో జాగ్రత్తగా ఉండాలి? 12 రాశుల వివరాలు ఈ షార్ట్‌లో చూడండి.",
-          f"రాశి వారీగా {year} శుభ నెలలు, జాగ్రత్త నెలలు:\n" + "\n".join(lines),
-          lead_line(year),
-          "తరచూ అడిగే ప్రశ్నలు\n" + "\n".join(faq),
+    faq = [f"❓ {year}లో ఏ రాశికి ఎక్కువ కలిసొస్తుంది?\nగోచార లెక్కల ప్రకారం ఏడాది సగటులో {top} రాశులు ముందంజలో ఉన్నాయి.",
+           f"❓ {year}లో పెద్ద గ్రహ మార్పులు ఎప్పుడు?\nజనవరి 25న గురుడు కర్కాటకంలోకి, జూన్ 3న శని మేషంలోకి వస్తారు.",
+           "❓ మీ జన్మ రాశి ఏది?\nమీరు పుట్టినప్పుడు చంద్రుడు ఉన్న రాశే మీ జన్మ రాశి."]
+    te = [f"{year} రాశి ఫలాలు (Rasi Phalalu {year}): మీ రాశికి కలిసొచ్చే నెలలు, జాగ్రత్తగా ఉండాల్సిన నెలలు ఏవి? మేషం నుంచి మీనం వరకు 12 రాశుల వివరాలు.",
+          "మీ రాశి నెలలు స్క్రీన్\u200cషాట్ తీసి పెట్టుకోండి, ఇంట్లో వాళ్లకు షేర్ చేయండి.",
+          f"రాశి వారీగా {year} శుభ నెలలు, జాగ్రత్త నెలలు\n" + "\n".join(rows_text(year)),
+          "\n".join(faq),
           "జాగ్రత్త నెలల్లో పెద్ద నిర్ణయాలకు ముందు పెద్దల సలహా తీసుకోండి, రోజూ కాసేపు దైవ నామం చేయండి.",
-          f"{WORD[0]} {WORD[1]}.\n\n{rt.ENGAGE}\n{rt.SUBSCRIBE}",
-          rt.NOTE_TE]
-    words = (f"{year} రాశి ఫలాలు, రాశి ఫలితాలు {year}, {year} మీ రాశికి ఎలా ఉంటుంది, {year} శుభ నెలలు, {year} జాగ్రత్త నెలలు, "
-             + ", ".join(f"{r['name']} రాశి {year}" for r in rows)
-             + f", rasi phalalu {year} telugu, {year} horoscope telugu, lucky months {year}, zodiac {year} telugu, {year} rashifal telugu")
-    return ShortSeoContent(title=TITLE, description="\n\n".join(te) + f"\n\n{english_block(year)}\n\nSearch: {words}",
-                           hashtags=["#Shorts", f"#రాశిఫలాలు{year}", f"#RasiPhalalu{year}", f"#{year}Horoscope", "#శుభనెలలు", "#TeluguAstrology", "#MahanaviSpirituals"])
+          f"{WORD[0]} {WORD[1]} 🙏\n{rt.ENGAGE}\n{rt.SUBSCRIBE}",
+          "ఇవి చంద్ర రాశి ప్రకారం సాధారణ సూచనలు మాత్రమే, వ్యక్తిగత జాతకం కాదు."]
+    words = f"{year} రాశి ఫలాలు, రాశి ఫలితాలు {year}, {year} మీ రాశికి ఎలా ఉంటుంది, rashi phalalu {year} telugu, {year} horoscope telugu, lucky months {year}"
+    extra = [f"{year} రాశి ఫలాలు", f"రాశి ఫలితాలు {year}", f"{year} శుభ నెలలు", f"rasi phalalu {year}", f"{year} rasi phalalu telugu", f"rashi phalalu {year}",
+             f"{year} horoscope telugu", f"{year} rashifal telugu", f"lucky months {year}", f"yearly horoscope {year}", "telugu astrology", "rasi phalalu"]
+    extra += [f"{rt.TRANSLIT[i]} rasi {year}".lower() for i in range(12)]
+    return LuckSeo(title=TITLE, description="\n\n".join(te) + f"\n\n{english_block(year)}\n\n{words}",
+                   hashtags=["#Shorts", f"#RasiPhalalu{year}", f"#రాశిఫలాలు{year}", f"#{year}Horoscope", "#రాశిఫలాలు", "#TeluguAstrology", "#MahanaviSpirituals"], extra_tags=extra)
 
 
 def review_sheet() -> str:

@@ -16,13 +16,12 @@ from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 from mahanavi.config import get_settings
+from mahanavi.content import card_text
 from mahanavi.content import rashi_2027_table as T
 from mahanavi.publishers.blogger_publisher import post_to_blogger
 from mahanavi.publishers.recent_titles import is_posted, recent_titles
 from mahanavi.publishers.youtube_shorts_uploader import YouTubeShortsUploader
 from mahanavi.scripts.post_rashi_topics_short import PLAYLIST_2027, check, set_thumbnail, utc_stamp
-
-COMMENT = "మీ జన్మ రాశి ఏదో కామెంట్ చేయండి 🙏"
 
 
 def add_to_2027_playlist(uploader: YouTubeShortsUploader, yt, video_id: str, say=print) -> bool:
@@ -105,7 +104,10 @@ def main(argv: list[str] | None = None) -> int:
 
     card.render(out)
     thumb = card.thumbnail(out.with_suffix(".jpg"))
-    print(f"Rendered {out} and {thumb}")
+    print(f"Rendered {out} and {thumb} | card layout {card.columns(T.table())}")
+    # The description already carries every row with full month names: the card's own drawn text must not be appended
+    # to it a second time (that would also push it past YouTube's 5000 byte limit). The comment gets the rows instead.
+    card_text.LAST.clear()
     publish_at = utc_stamp(when) if (a.public and when) else ""
     res = uploader.upload(out, seo, privacy_status="public" if (a.public and not when) else "unlisted", publish_at=publish_at, language="te", localizations=T.localizations())
     if not res.success:
@@ -120,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     set_thumbnail(yt, vid, thumb)
     print("Blog post " + ("done." if post_to_blogger(settings, vid, seo.title, seo.full_caption(), publish_at=publish_at) else "skipped (not configured or failed)."))
     if a.public and not when:
-        print("Comment: " + ("posted." if uploader.post_comment(vid, COMMENT) else "not posted (non-fatal)."))
+        print("Comment: " + ("posted." if uploader.post_comment(vid, T.comment_text()) else "not posted (non-fatal)."))
         add_to_2027_playlist(uploader, yt, vid)
     try:
         from mahanavi.notifications.telegram_alert import send_telegram_alert
