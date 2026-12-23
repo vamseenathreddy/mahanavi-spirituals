@@ -4,6 +4,7 @@ name: Reddy Linux | 3D Explainer Video
 # mode photos    find free photos for the search words, contact sheets go to the video-preview branch
 # mode preview   real voice and real material, still pictures of every beat go to the video-preview branch, nothing is uploaded
 # mode unlisted  full video, uploaded unlisted (a sample to look at)
+# mode sample    full video, nothing uploaded anywhere: a 720p copy goes to the video-preview branch to be shown to the owner
 # mode publish   full video, public at publish_at if the file has one, otherwise at once
 # mode release   an unlisted sample the owner approved goes public (video = its id, at = UTC time or empty for now)
 # Pushing new files to content/tech_3d on main starts one "publish" run per file (files named sample* are never posted by a push).
@@ -20,7 +21,7 @@ on:
       mode:
         description: "What to make"
         type: choice
-        options: [preview, unlisted, publish, photos, release]
+        options: [preview, unlisted, publish, photos, release, sample]
         default: preview
       photos:
         description: "mode photos: search words, separated by ;"
@@ -147,7 +148,7 @@ jobs:
           git push -f origin video-preview
       - name: Split the work
         id: split
-        if: inputs.mode == 'unlisted' || inputs.mode == 'publish'
+        if: inputs.mode == 'unlisted' || inputs.mode == 'publish' || inputs.mode == 'sample'
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
@@ -157,7 +158,7 @@ jobs:
           print("parts=" + json.dumps(list(range(n))))
           PY
       - uses: actions/upload-artifact@v4
-        if: inputs.mode == 'unlisted' || inputs.mode == 'publish'
+        if: inputs.mode == 'unlisted' || inputs.mode == 'publish' || inputs.mode == 'sample'
         with:
           name: work
           path: work
@@ -165,7 +166,7 @@ jobs:
 
   render:
     needs: prepare
-    if: inputs.mode == 'unlisted' || inputs.mode == 'publish'
+    if: inputs.mode == 'unlisted' || inputs.mode == 'publish' || inputs.mode == 'sample'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
@@ -225,6 +226,11 @@ jobs:
         run: |
           python -m mahanavi.video.explainer_3d join work "data/generated/tech3d/$NAME.mp4"
           python -m mahanavi.video.explainer_3d review work "data/generated/tech3d/$NAME.mp4" /tmp/preview
+      - name: Make the copy to show (nothing is uploaded in this mode)
+        if: inputs.mode == 'sample'
+        env:
+          NAME: ${{ inputs.name }}
+        run: ffmpeg -y -v error -i "data/generated/tech3d/$NAME.mp4" -vf scale=1280:-2 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart /tmp/preview/show.mp4 && ls -l /tmp/preview
       - name: Publish the small review copy
         if: always()
         run: |
@@ -237,11 +243,13 @@ jobs:
           git push -f origin HEAD:video-preview
       - name: Restore persistent state from Google Drive
         id: pull
+        if: inputs.mode != 'sample'
         env:
           GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: python scripts/ci/drive_state_sync.py pull
       - name: Upload
+        if: inputs.mode != 'sample'
         env:
           NAME: ${{ inputs.name }}
           MODE: ${{ inputs.mode }}

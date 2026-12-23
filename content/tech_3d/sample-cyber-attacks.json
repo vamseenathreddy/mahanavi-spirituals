@@ -1,0 +1,1702 @@
+{
+ "format": 2,
+ "title": "24 Cyber Attacks Explained: How Each One Works, and How to Stay Safe",
+ "length": "short",
+ "headline": [
+  "24 attacks.",
+  "**One day.**"
+ ],
+ "kicker": "How each one works, and what helps",
+ "sub": "One day in the life of a tiny online shop, and 24 cyber attacks that could hit it, in realistic 3D, with a simple defence for each.",
+ "accent": "#5eead4",
+ "warm": "#ff8f8f",
+ "category": "Security",
+ "ask": "Which of the 24 have you seen yourself? Tell us in the comments.",
+ "tags": [
+  "cyber attacks explained",
+  "types of cyber attacks",
+  "cyber security",
+  "phishing",
+  "sql injection",
+  "ransomware",
+  "ddos",
+  "man in the middle",
+  "password security",
+  "social engineering",
+  "cyber security for beginners",
+  "online safety",
+  "3d explainer",
+  "reddy linux"
+ ],
+ "thumb": {
+  "scene": 21,
+  "beat": 1,
+  "at": 0.93,
+  "text": [
+   "**24** ATTACKS",
+   "SPOT THEM"
+  ],
+  "shot": {
+   "lat": 20,
+   "lon": 58,
+   "alt": 1.85,
+   "shift": [
+    0.2,
+    0
+   ]
+  }
+ },
+ "assets": {
+  "photos": {
+   "cafe": {
+    "commons": "File:Good Things Come to Those Who Hustle (Unsplash).jpg",
+    "author": "Hannah Wei"
+   },
+   "postcard": {
+    "commons": "File:Mayer Post Card Co. S469851 - Mabry Mill, Blue Ridge Parkway, Virginia back.jpg",
+    "author": "Mayer Post Card Co.",
+    "depth": false
+   },
+   "router": {
+    "commons": "File:Wireless Router (50841204223).jpg",
+    "author": "ajay_suresh"
+   },
+   "typing": {
+    "commons": "File:A hand rests on a laptop keyboard, pressing a key.jpg",
+    "author": "Shixart1985"
+   },
+   "headset": {
+    "commons": "File:Telephone Headset.jpg",
+    "author": "Panelxf"
+   },
+   "usb": {
+    "commons": "File:Usb flash drive on a laptop closeup.jpg",
+    "author": "Shixart1985"
+   },
+   "door": {
+    "commons": "File:HK SW Sheung Wan Des Voeux Road Central Infinitus Plaza office building entrance glass door March 2026 N13P.jpg",
+    "author": "Luksongm",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "pages": {
+   "sqli": {
+    "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+    "find": [
+     "A SQL injection attack consists of insertion"
+    ],
+    "show": "owasp.org: SQL Injection",
+    "close": [
+     "button:has-text('Accept')"
+    ]
+   },
+   "idor": {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+    "find": [
+     "Insecure Direct Object Reference (IDOR) is a vulnerability"
+    ],
+    "show": "cheatsheetseries.owasp.org"
+   },
+   "cisa": {
+    "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+    "find": [
+     "Maintain offline, encrypted backups of critical data"
+    ],
+    "show": "cisa.gov/stopransomware"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "Phishing, spear phishing and smishing",
+   "url": "https://en.wikipedia.org/wiki/Phishing"
+  },
+  {
+   "fact": "Evil twin: a fake access point that looks like a real one",
+   "url": "https://en.wikipedia.org/wiki/Evil_twin_(wireless_networks)"
+  },
+  {
+   "fact": "Public Wi-Fi: confirm the network name with staff; your mobile network is more secure",
+   "url": "https://cybersecurity.gov/sites/default/files/publications/Best%2520Practices%2520for%2520Using%2520Public%2520WiFi.pdf"
+  },
+  {
+   "fact": "Man in the middle: traffic is secretly relayed and can be changed; TLS authentication helps",
+   "url": "https://en.wikipedia.org/wiki/Man-in-the-middle_attack"
+  },
+  {
+   "fact": "Packet sniffing; encryption protects the content",
+   "url": "https://en.wikipedia.org/wiki/Packet_analyzer"
+  },
+  {
+   "fact": "ARP spoofing: a device impersonates another on the local network",
+   "url": "https://en.wikipedia.org/wiki/ARP_spoofing"
+  },
+  {
+   "fact": "DNS spoofing sends users to the wrong server; check the certificate",
+   "url": "https://en.wikipedia.org/wiki/DNS_spoofing"
+  },
+  {
+   "fact": "Brute force: trying many passwords until one works",
+   "url": "https://owasp.org/www-community/attacks/Brute_force_attack"
+  },
+  {
+   "fact": "Credential stuffing: leaked passwords tried on other sites",
+   "url": "https://owasp.org/www-community/attacks/Credential_stuffing"
+  },
+  {
+   "fact": "Password spraying: a few common passwords on many accounts",
+   "url": "https://owasp.org/www-community/attacks/Password_Spraying_Attack"
+  },
+  {
+   "fact": "SQL injection through input; use parameterized queries",
+   "url": "https://owasp.org/www-community/attacks/SQL_Injection"
+  },
+  {
+   "fact": "XSS: injected script runs in the visitor's browser; encode output",
+   "url": "https://owasp.org/www-community/attacks/xss/"
+  },
+  {
+   "fact": "Command injection; avoid building shell commands from input",
+   "url": "https://owasp.org/www-community/attacks/Command_Injection"
+  },
+  {
+   "fact": "Session hijacking with a stolen session; logging out helps",
+   "url": "https://en.wikipedia.org/wiki/Session_hijacking"
+  },
+  {
+   "fact": "CSRF; anti-forgery tokens",
+   "url": "https://owasp.org/www-community/attacks/csrf"
+  },
+  {
+   "fact": "IDOR; check access for every object",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
+  },
+  {
+   "fact": "Trojan horse: hidden payload inside a useful looking program",
+   "url": "https://en.wikipedia.org/wiki/Trojan_horse_(computing)"
+  },
+  {
+   "fact": "Keystroke logging",
+   "url": "https://en.wikipedia.org/wiki/Keystroke_logging"
+  },
+  {
+   "fact": "Ransomware; keep offline, encrypted backups",
+   "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+  },
+  {
+   "fact": "Pretexting, baiting and tailgating",
+   "url": "https://en.wikipedia.org/wiki/Social_engineering_(security)"
+  },
+  {
+   "fact": "Denial of service attacks",
+   "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+  },
+  {
+   "fact": "Traffic scrubbing filters against DDoS",
+   "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack_mitigation"
+  }
+ ],
+ "scenes": [
+  {
+   "set": "earth",
+   "data": {
+    "sun": [
+     10,
+     118
+    ],
+    "points": [
+     {
+      "id": "you",
+      "lat": 17.4,
+      "lon": 78.5
+     },
+     {
+      "id": "eu",
+      "lat": 50.1,
+      "lon": 8.7
+     },
+     {
+      "id": "us",
+      "lat": 38.9,
+      "lon": -77.0
+     },
+     {
+      "id": "sg",
+      "lat": 1.35,
+      "lon": 103.8
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Twenty four ways someone can attack you online. Here is each one, and what helps against it.",
+     "shot": {
+      "lat": 24,
+      "lon": 58,
+      "alt": 1.75,
+      "side": 1.15,
+      "dlat": -6
+     },
+     "do": []
+    },
+    {
+     "say": "Picture a tiny online candle shop. It is yours. Live one day with it.",
+     "shot": {
+      "fit": [
+       "you",
+       "eu"
+      ],
+      "pad": 0.55,
+      "side": 0.25
+     },
+     "do": [
+      {
+       "act": "pin",
+       "on": "you",
+       "label": "Your shop",
+       "sub": "candles, sold online",
+       "at": "candle shop"
+      },
+      {
+       "act": "arc",
+       "from": "eu",
+       "to": "you",
+       "at": "It is yours",
+       "dur": 1.3
+      },
+      {
+       "act": "arc",
+       "from": "sg",
+       "to": "you",
+       "at": "Live one day",
+       "dur": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "title": "One day,\n**24 attacks**",
+   "data": {
+    "layout": "tree",
+    "items": [
+     {
+      "id": "inbox",
+      "icon": "mail",
+      "title": "Inbox",
+      "sub": "3 attacks",
+      "level": 0
+     },
+     {
+      "id": "cafe",
+      "icon": "wifi",
+      "title": "Café",
+      "sub": "5 attacks",
+      "level": 0
+     },
+     {
+      "id": "pass",
+      "icon": "key-round",
+      "title": "Passwords",
+      "sub": "3 attacks",
+      "level": 0
+     },
+     {
+      "id": "site",
+      "icon": "globe",
+      "title": "Website",
+      "sub": "6 attacks",
+      "color": "#ffc36b",
+      "level": 1
+     },
+     {
+      "id": "pc",
+      "icon": "laptop",
+      "title": "Computer",
+      "sub": "3 attacks",
+      "color": "#ffc36b",
+      "level": 1
+     },
+     {
+      "id": "door",
+      "icon": "building-2",
+      "title": "Door",
+      "sub": "3 attacks",
+      "color": "#ffc36b",
+      "level": 1
+     },
+     {
+      "id": "sale",
+      "icon": "shopping-cart",
+      "title": "Sale day",
+      "sub": "1 attack",
+      "color": "#ffc36b",
+      "level": 1
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Seven stops: your inbox, a café, passwords, your website, your computer, your front door, and a big sale.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "inbox",
+       "at": "your inbox"
+      },
+      {
+       "act": "show",
+       "on": "cafe",
+       "at": "a café"
+      },
+      {
+       "act": "show",
+       "on": "pass",
+       "at": "passwords"
+      },
+      {
+       "act": "show",
+       "on": "site",
+       "at": "your website"
+      },
+      {
+       "act": "show",
+       "on": "pc",
+       "at": "your computer"
+      },
+      {
+       "act": "show",
+       "on": "door",
+       "at": "your front door"
+      },
+      {
+       "act": "show",
+       "on": "sale",
+       "at": "a big sale"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "title": "Your\n**inbox**",
+   "data": {
+    "device": "phone",
+    "url": "parcel-track.example/pay",
+    "text": "Pay a small fee to release your parcel. Enter your card number.",
+    "room": "apartment",
+    "title": "Parcel on hold"
+   },
+   "beats": [
+    {
+     "say": "An email says your parcel is stuck. The page looks real, but it is a copy. That is phishing. Check the web address.",
+     "shot": {
+      "view": "screen",
+      "v": 0.42,
+      "dist": 1.15,
+      "from": "wide",
+      "hold": 1.0,
+      "move": 2.2,
+      "shift": [
+       0.17,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "load",
+       "at": 0.1
+      },
+      {
+       "act": "key",
+       "text": "**1** Phishing\nStop: check the web address",
+       "at": "That is phishing",
+       "pos": "left"
+      }
+     ]
+    },
+    {
+     "say": "The next one knows your name and your wax order. That is spear phishing. If it wants money, call them first.",
+     "shot": {
+      "view": "device",
+      "shift": [
+       0.17,
+       0
+      ],
+      "angle": 18
+     },
+     "do": [
+      {
+       "act": "talk",
+       "on": "bar",
+       "who": "q",
+       "name": "Email",
+       "text": "Hi! About your **wax order**. Pay today.",
+       "tail": "right",
+       "dx": 300,
+       "dy": 60,
+       "at": "knows your name",
+       "until": "That is spear"
+      },
+      {
+       "act": "key",
+       "text": "**2** Spear phishing\nStop: call them, on a number you know",
+       "at": "That is spear",
+       "pos": "left"
+      }
+     ]
+    },
+    {
+     "say": "A text says your card is blocked. The same trick by message is smishing. Open your bank app yourself.",
+     "shot": {
+      "view": "device",
+      "shift": [
+       0.17,
+       0
+      ],
+      "angle": -14
+     },
+     "do": [
+      {
+       "act": "talk",
+       "on": "bar",
+       "who": "q",
+       "name": "Text message",
+       "text": "Your card is **blocked**. Tap here now.",
+       "tail": "right",
+       "dx": 300,
+       "dy": 60,
+       "at": "your card is blocked",
+       "until": "is smishing"
+      },
+      {
+       "act": "key",
+       "text": "**3** Smishing\nStop: open your bank app yourself",
+       "at": "is smishing",
+       "pos": "left"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "title": "At the\n**café**",
+   "data": {
+    "image": "cafe"
+   },
+   "beats": [
+    {
+     "say": "Lunch at a café. Your laptop finds two Wi-Fi networks with exactly the same name.",
+     "shot": {
+      "u": 0.45,
+      "v": 0.5,
+      "zoom": 1.12,
+      "slide": 0.6
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Two networks. **One name.**",
+       "at": "the same name"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "vs",
+    "items": [
+     {
+      "id": "a",
+      "icon": "wifi",
+      "title": "Cafe Free WiFi",
+      "sub": "Signal: strong"
+     },
+     {
+      "id": "b",
+      "icon": "wifi",
+      "title": "Cafe Free WiFi",
+      "sub": "Signal: strong"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Quick guess. Which one belongs to the café?",
+     "shot": {
+      "view": "front",
+      "dist": 1.05
+     },
+     "do": [
+      {
+       "act": "quiz",
+       "q": "Which one is the **café's** Wi-Fi?",
+       "options": [
+        "Left",
+        "Right",
+        "Can't tell"
+       ],
+       "answer": 2,
+       "reveal": "cannot tell",
+       "at": "Which one"
+      }
+     ],
+     "pause": 2.7
+    },
+    {
+     "say": "You cannot tell. One of them is a stranger's laptop, wearing the café's name.",
+     "shot": {
+      "view": "front",
+      "dist": 1.05,
+      "dolly": 0.02
+     },
+     "do": [
+      {
+       "act": "cross",
+       "on": "b",
+       "at": "stranger's laptop"
+      },
+      {
+       "act": "light",
+       "on": "b",
+       "at": "stranger's laptop"
+      }
+     ]
+    },
+    {
+     "say": "That is an evil twin. Ask the staff, or use your own mobile data.",
+     "shot": {
+      "view": "left"
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "Same name is **not**\nthe same network.",
+       "at": "That is an evil",
+       "until": "Ask the staff"
+      },
+      {
+       "act": "key",
+       "text": "**4** Evil twin\nStop: ask staff, or use mobile data",
+       "at": "Ask the staff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "row",
+    "links": [
+     [
+      "you",
+      "bad"
+     ],
+     [
+      "bad",
+      "web"
+     ]
+    ],
+    "items": [
+     {
+      "id": "you",
+      "icon": "laptop",
+      "title": "You",
+      "sub": "at the café"
+     },
+     {
+      "id": "bad",
+      "icon": "eye",
+      "title": "A stranger",
+      "sub": "in the middle",
+      "color": "#ff6b6b"
+     },
+     {
+      "id": "web",
+      "icon": "globe",
+      "title": "The website",
+      "sub": "you wanted"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Join the wrong one, and everything passes through the stranger, who can read or change it. Man in the middle.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "link",
+       "from": "you",
+       "to": "bad",
+       "at": "everything passes"
+      },
+      {
+       "act": "link",
+       "from": "bad",
+       "to": "web",
+       "at": "through the stranger"
+      },
+      {
+       "act": "light",
+       "on": "bad",
+       "at": "read or change"
+      },
+      {
+       "act": "key",
+       "text": "**5** Man in the middle\nStop: only encrypted (https) sites",
+       "at": "Man in the middle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "postcard"
+   },
+   "beats": [
+    {
+     "say": "Anything not encrypted is like a postcard. Reading it on the way is packet sniffing. Encryption seals the envelope.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.12,
+      "slide": 0.35
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "**6** Packet sniffing\nStop: encryption (the envelope)",
+       "at": "packet sniffing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "router"
+   },
+   "beats": [
+    {
+     "say": "A device can also claim, I am the router, and your laptop believes it. That is ARP spoofing. Encryption protects you again.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.55,
+      "zoom": 1.12,
+      "slide": 0.6
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "\"I am the **router**.\"",
+       "at": "I am the router",
+       "until": "That is ARP"
+      },
+      {
+       "act": "key",
+       "text": "**7** ARP spoofing\nStop: encryption protects you",
+       "at": "That is ARP"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "datacenter",
+   "data": {
+    "racks": [
+     {
+      "id": "you",
+      "label": "NAME LOOKUP",
+      "side": "l",
+      "slot": 2
+     },
+     {
+      "id": "real",
+      "label": "REAL SITE",
+      "side": "r",
+      "slot": 5,
+      "color": "#4dffa6"
+     },
+     {
+      "id": "fake",
+      "label": "COPY SITE",
+      "side": "r",
+      "slot": 8,
+      "color": "#ff6b6b"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Even a correct address can lie, if a forged lookup sends you to a copy. DNS spoofing. Never click past a certificate warning.",
+     "shot": {
+      "z": 0.4,
+      "walk": 1.5
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "you",
+       "at": "a correct address"
+      },
+      {
+       "act": "packet",
+       "from": "you",
+       "to": "fake",
+       "at": "sends you",
+       "dur": 1.7,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "light",
+       "on": "fake",
+       "at": "to a copy"
+      },
+      {
+       "act": "key",
+       "text": "**8** DNS spoofing\nStop: never skip certificate warnings",
+       "at": "DNS spoofing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "keys",
+   "title": "Your\n**passwords**",
+   "data": {
+    "items": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "caseText": "ONE  COMMON  PASSWORD"
+   },
+   "beats": [
+    {
+     "say": "Back home, a program tries every combination on your login. Brute force. A long passphrase and limited tries stop it.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "drop",
+       "at": "tries every",
+       "dur": 2.4
+      },
+      {
+       "act": "key",
+       "text": "**9** Brute force\nStop: long passphrase, limited tries",
+       "at": "Brute force"
+      }
+     ]
+    },
+    {
+     "say": "Another tries passwords leaked from other sites. Credential stuffing. Use a different password everywhere.",
+     "shot": {
+      "view": "left"
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "all",
+       "at": "leaked"
+      },
+      {
+       "act": "key",
+       "text": "**10** Credential stuffing\nStop: a new password everywhere",
+       "at": "Credential stuffing",
+       "pos": "top"
+      }
+     ]
+    },
+    {
+     "say": "A third tries one common password on thousands of accounts. Password spraying. Turn on two step sign in.",
+     "shot": {
+      "view": "low"
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "all",
+       "at": "one common password"
+      },
+      {
+       "act": "key",
+       "text": "**11** Password spraying\nStop: turn on two step sign in",
+       "at": "Password spraying"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "title": "Your\n**website**",
+   "data": {
+    "device": "monitor",
+    "page": "sqli",
+    "room": "studio"
+   },
+   "beats": [
+    {
+     "say": "Your search box talks to a database. Type database commands, and a careless site obeys. SQL injection. Treat input as data, never commands.",
+     "shot": {
+      "mark": 0,
+      "from": "wide",
+      "hold": 2.6,
+      "move": 2.4
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "at": "talks to a database",
+       "dur": 1.6
+      },
+      {
+       "act": "key",
+       "text": "**12** SQL injection\nStop: treat input as data only",
+       "at": "SQL injection"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "tree",
+    "links": [
+     [
+      "review",
+      "browser"
+     ],
+     [
+      "upload",
+      "server"
+     ]
+    ],
+    "items": [
+     {
+      "id": "review",
+      "icon": "message-circle",
+      "title": "A review",
+      "sub": "with a hidden script",
+      "color": "#ffc36b",
+      "level": 0
+     },
+     {
+      "id": "browser",
+      "icon": "globe",
+      "title": "Every visitor",
+      "sub": "their browser runs it",
+      "level": 0
+     },
+     {
+      "id": "upload",
+      "icon": "file-text",
+      "title": "Upload form",
+      "sub": "a name, plus extras",
+      "color": "#ffc36b",
+      "level": 1
+     },
+     {
+      "id": "server",
+      "icon": "server",
+      "title": "Your server",
+      "sub": "runs the extras",
+      "level": 1
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "A product review hides a script, and every visitor's browser runs it. That is XSS. Show input as text, never run it.",
+     "shot": {
+      "on": [
+       "review",
+       "browser"
+      ]
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "review",
+       "at": "A product review"
+      },
+      {
+       "act": "show",
+       "on": "browser",
+       "at": "every visitor"
+      },
+      {
+       "act": "link",
+       "from": "review",
+       "to": "browser",
+       "at": "runs it"
+      },
+      {
+       "act": "key",
+       "text": "**13** XSS\nStop: show input as text, never run it",
+       "at": "That is XSS"
+      }
+     ]
+    },
+    {
+     "say": "An upload form passes a file name to the server, and commands ride along. Command injection. Never build commands from input.",
+     "shot": {
+      "on": [
+       "upload",
+       "server"
+      ]
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "upload",
+       "at": "An upload form"
+      },
+      {
+       "act": "show",
+       "on": "server",
+       "at": "to the server"
+      },
+      {
+       "act": "link",
+       "from": "upload",
+       "to": "server",
+       "at": "ride along"
+      },
+      {
+       "act": "key",
+       "text": "**14** Command injection\nStop: never build commands from input",
+       "at": "Command injection"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "tree",
+    "links": [
+     [
+      "me",
+      "cookie"
+     ],
+     [
+      "cookie",
+      "thief"
+     ],
+     [
+      "bad",
+      "shop"
+     ]
+    ],
+    "items": [
+     {
+      "id": "me",
+      "icon": "user",
+      "title": "You",
+      "sub": "logged in",
+      "level": 0
+     },
+     {
+      "id": "cookie",
+      "icon": "cookie",
+      "title": "Your cookie",
+      "sub": "like a wristband",
+      "color": "#ffc36b",
+      "level": 0
+     },
+     {
+      "id": "thief",
+      "icon": "eye",
+      "title": "A thief",
+      "sub": "holds it now",
+      "color": "#ff6b6b",
+      "level": 0
+     },
+     {
+      "id": "bad",
+      "icon": "triangle-alert",
+      "title": "A bad page",
+      "sub": "open in a tab",
+      "color": "#ff6b6b",
+      "level": 1
+     },
+     {
+      "id": "shop",
+      "icon": "store",
+      "title": "Your shop",
+      "sub": "gets an order",
+      "level": 1
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Logging in gives your browser a cookie, like a wristband. Whoever steals it gets in as you. Session hijacking. Log out when done.",
+     "shot": {
+      "on": [
+       "me",
+       "cookie",
+       "thief"
+      ]
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "me",
+       "at": "Logging in"
+      },
+      {
+       "act": "show",
+       "on": "cookie",
+       "at": "a cookie"
+      },
+      {
+       "act": "link",
+       "from": "me",
+       "to": "cookie",
+       "at": "a cookie"
+      },
+      {
+       "act": "show",
+       "on": "thief",
+       "at": "Whoever steals"
+      },
+      {
+       "act": "link",
+       "from": "cookie",
+       "to": "thief",
+       "at": "gets in as you"
+      },
+      {
+       "act": "aha",
+       "text": "No password needed.\nJust your **cookie.**",
+       "at": "Whoever steals",
+       "until": "Session hijacking"
+      },
+      {
+       "act": "key",
+       "text": "**15** Session hijacking\nStop: log out when you finish",
+       "at": "Session hijacking"
+      }
+     ]
+    },
+    {
+     "say": "Or a bad page quietly sends an order to your shop, with your cookie. CSRF. Sites block it with secret tokens.",
+     "shot": {
+      "on": [
+       "bad",
+       "shop"
+      ]
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "bad",
+       "at": "a bad page"
+      },
+      {
+       "act": "show",
+       "on": "shop",
+       "at": "your shop"
+      },
+      {
+       "act": "link",
+       "from": "bad",
+       "to": "shop",
+       "at": "sends an order"
+      },
+      {
+       "act": "key",
+       "text": "**16** CSRF\nStop: sites use secret tokens",
+       "at": "CSRF"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "idor",
+    "room": "lobby"
+   },
+   "beats": [
+    {
+     "say": "Your order page ends in seven. Change it to eight and see a stranger's order. IDOR. Servers must check who owns what.",
+     "shot": {
+      "mark": 0,
+      "from": "wide",
+      "hold": 2.8,
+      "move": 2.4
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "order/**7**  →  order/**8**",
+       "at": "Change it to eight",
+       "until": "IDOR"
+      },
+      {
+       "act": "mark",
+       "n": 0,
+       "at": "IDOR",
+       "dur": 1.2
+      },
+      {
+       "act": "key",
+       "text": "**17** IDOR\nStop: servers check who owns what",
+       "at": "IDOR"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "title": "Your\n**computer**",
+   "data": {
+    "device": "laptop",
+    "url": "free-invoice-tool.example",
+    "text": "Download free. No sign up needed.",
+    "room": "city",
+    "title": "Free invoice maker"
+   },
+   "beats": [
+    {
+     "say": "A free invoice tool works, but something hides inside. A Trojan. Get software only from official sources.",
+     "shot": {
+      "view": "screen",
+      "from": "wide",
+      "hold": 1.0,
+      "move": 2.2,
+      "shift": [
+       0.17,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "load",
+       "at": 0.1
+      },
+      {
+       "act": "key",
+       "text": "**18** Trojan\nStop: official downloads only",
+       "at": "A Trojan",
+       "pos": "left"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "typing"
+   },
+   "beats": [
+    {
+     "say": "It may be a keylogger, noting every key you press. Keep updates and security software on.",
+     "shot": {
+      "u": 0.35,
+      "v": 0.45,
+      "zoom": 1.16,
+      "slide": 0.5
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "**19** Keylogger\nStop: update, use security software",
+       "at": "keylogger"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "cisa",
+    "room": "hall"
+   },
+   "beats": [
+    {
+     "say": "Then your files lock and a note asks for money. Ransomware. The US cyber agency says keep backups offline.",
+     "shot": {
+      "mark": 0,
+      "from": "wide",
+      "hold": 2.4,
+      "move": 2.4
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "at": "keep backups offline",
+       "dur": 1.4
+      },
+      {
+       "act": "key",
+       "text": "**20** Ransomware\nStop: keep a backup offline",
+       "at": "Ransomware"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "title": "At your\n**door**",
+   "data": {
+    "image": "headset"
+   },
+   "beats": [
+    {
+     "say": "A caller says, IT support, read me the code we just sent. A made up story, called pretexting. Hang up and call back.",
+     "shot": {
+      "u": 0.45,
+      "v": 0.45,
+      "zoom": 1.12,
+      "slide": 0.45
+     },
+     "do": [
+      {
+       "act": "talk",
+       "on": [
+        0.45,
+        0.45
+       ],
+       "who": "q",
+       "name": "Caller",
+       "text": "IT support here. **Read me the code.**",
+       "tail": "left",
+       "dx": 120,
+       "at": "IT support",
+       "until": "A made up"
+      },
+      {
+       "act": "key",
+       "text": "**21** Pretexting\nStop: hang up and call back",
+       "at": "pretexting"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "usb"
+   },
+   "beats": [
+    {
+     "say": "A memory stick marked salaries turns up. Curiosity is the bait. Baiting. Never plug in a found drive.",
+     "shot": {
+      "u": 0.45,
+      "v": 0.55,
+      "zoom": 1.18,
+      "slide": 0.5
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "**22** Baiting\nStop: never plug in a found drive",
+       "at": "Baiting"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "door"
+   },
+   "beats": [
+    {
+     "say": "Someone with full arms asks you to hold the door, and slips in. Tailgating. Ask who they came to see.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.55,
+      "zoom": 1.14,
+      "slide": 0.55
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "**23** Tailgating\nStop: ask who they came to see",
+       "at": "Tailgating"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "earth",
+   "title": "The sale\n**day**",
+   "data": {
+    "sun": [
+     10,
+     118
+    ],
+    "points": [
+     {
+      "id": "you",
+      "lat": 17.4,
+      "lon": 78.5
+     },
+     {
+      "id": "eu",
+      "lat": 50.1,
+      "lon": 8.7
+     },
+     {
+      "id": "us",
+      "lat": 38.9,
+      "lon": -77.0
+     },
+     {
+      "id": "sg",
+      "lat": 1.35,
+      "lon": 103.8
+     },
+     {
+      "id": "br",
+      "lat": -23.5,
+      "lon": -46.6
+     },
+     {
+      "id": "ru",
+      "lat": 55.7,
+      "lon": 37.6
+     },
+     {
+      "id": "au",
+      "lat": -33.9,
+      "lon": 151.2
+     },
+     {
+      "id": "za",
+      "lat": -26.2,
+      "lon": 28.0
+     },
+     {
+      "id": "jp",
+      "lat": 35.7,
+      "lon": 139.7
+     },
+     {
+      "id": "ca",
+      "lat": 45.4,
+      "lon": -75.7
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "At your big sale, millions of requests flood in from hijacked machines, and real customers cannot get in. DDoS.",
+     "shot": {
+      "lat": 20,
+      "lon": 62,
+      "alt": 2.3
+     },
+     "do": [
+      {
+       "act": "pin",
+       "on": "you",
+       "label": "Your shop",
+       "sub": "sale is on",
+       "at": "big sale"
+      },
+      {
+       "act": "arc",
+       "from": "eu",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 0.0,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "arc",
+       "from": "us",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 0.22,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "arc",
+       "from": "sg",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 0.44,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "arc",
+       "from": "br",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 0.66,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "arc",
+       "from": "ru",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 0.88,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "arc",
+       "from": "au",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 1.1,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "arc",
+       "from": "za",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 1.32,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "arc",
+       "from": "jp",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 1.54,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "arc",
+       "from": "ca",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 1.76,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "key",
+       "text": "**24** DDoS\nStop: a traffic filtering service",
+       "at": "DDoS"
+      }
+     ]
+    },
+    {
+     "say": "Blocking one machine is easy. Thousands are not. A filtering service scrubs out the bad traffic.",
+     "shot": {
+      "lat": 18,
+      "lon": 76,
+      "alt": 1.7
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "One machine is easy.\n**Thousands are not.**",
+       "at": "Blocking one"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "title": "Five\n**habits**",
+   "data": {
+    "layout": "tree",
+    "items": [
+     {
+      "id": "addr",
+      "icon": "search",
+      "title": "Check the address",
+      "color": "#4dffa6",
+      "level": 0
+     },
+     {
+      "id": "pw",
+      "icon": "key-round",
+      "title": "One per site",
+      "color": "#4dffa6",
+      "level": 0
+     },
+     {
+      "id": "two",
+      "icon": "shield-check",
+      "title": "Two step",
+      "color": "#4dffa6",
+      "level": 0
+     },
+     {
+      "id": "up",
+      "icon": "refresh-cw",
+      "title": "Update",
+      "color": "#4dffa6",
+      "level": 1
+     },
+     {
+      "id": "back",
+      "icon": "database",
+      "title": "Back up",
+      "color": "#4dffa6",
+      "level": 1
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Five habits stop many of these. Check the address. One password per site. Two step sign in. Update. Back up.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "addr",
+       "at": "Check the address"
+      },
+      {
+       "act": "tick",
+       "on": "addr",
+       "at": "Check the address",
+       "delay": 0.5
+      },
+      {
+       "act": "show",
+       "on": "pw",
+       "at": "One password"
+      },
+      {
+       "act": "tick",
+       "on": "pw",
+       "at": "One password",
+       "delay": 0.5
+      },
+      {
+       "act": "show",
+       "on": "two",
+       "at": "Two step"
+      },
+      {
+       "act": "tick",
+       "on": "two",
+       "at": "Two step",
+       "delay": 0.5
+      },
+      {
+       "act": "show",
+       "on": "up",
+       "at": "Update"
+      },
+      {
+       "act": "tick",
+       "on": "up",
+       "at": "Update",
+       "delay": 0.4
+      },
+      {
+       "act": "show",
+       "on": "back",
+       "at": "Back up"
+      },
+      {
+       "act": "tick",
+       "on": "back",
+       "at": "Back up",
+       "delay": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "earth",
+   "data": {
+    "sun": [
+     8,
+     150
+    ],
+    "points": []
+   },
+   "beats": [
+    {
+     "say": "Notice how many of these need you to hurry, or to trust. So slow down.",
+     "shot": {
+      "lat": 12,
+      "lon": 96,
+      "alt": 1.5,
+      "side": 0,
+      "dlat": -10
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "Slow down.\n**Check first.**",
+       "at": "So slow down",
+       "label": "REMEMBER THIS"
+      }
+     ]
+    },
+    {
+     "say": "Which of the twenty four have you met? Tell me in the comments, and subscribe to Reddy Linux.",
+     "shot": {
+      "lat": 10,
+      "lon": 84,
+      "alt": 2.0
+     },
+     "do": [
+      {
+       "act": "subscribe",
+       "at": "subscribe"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
