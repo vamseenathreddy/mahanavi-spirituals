@@ -26,13 +26,15 @@ import threading
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[3]
 DIR, WEB = ROOT / "content/tech_3d", ROOT / "web3d"
 W, H, FPS = 1920, 1080, 30
 VOICES = ("en-US-AndrewMultilingualNeural", "en-US-AndrewNeural", "en-US-BrianMultilingualNeural", "en-US-GuyNeural", "en-GB-RyanNeural")
 RATE = "-6%"      # a calm, clear pace
+# Names the voice gets wrong, with the spelling it is given instead. Text on screen keeps the real spelling.
+SAY_AS = {"Reddy": "Red-dee"}      # plain "Reddy" comes out as "ready" (owner, 23 Dec 2026)
 WPS = 2.75        # words a second at that pace (measured on 22 Dec 2026: 643 words, 259 s)
 SECONDS = {"short": (240, 300), "long": (480, 540)}
 AHAS = {"short": 3, "long": 5}
@@ -188,6 +190,26 @@ def _align(text: str, marks: list) -> list:
     return out
 
 
+def _spoken(text: str) -> tuple[str, Callable[[int], int]]:
+    """the text the voice is given (SAY_AS applied), and the way from a position in it back to the position in the script"""
+    out, spans, last = "", [], 0
+    for m in re.finditer("|".join(rf"\b{re.escape(n)}\b" for n in SAY_AS), text):
+        out += text[last:m.start()]
+        spans.append((len(out), len(out) + len(SAY_AS[m.group()]), m.start(), m.end()))
+        out, last = out + SAY_AS[m.group()], m.end()
+
+    def back(k: int) -> int:
+        shift = 0
+        for a, b, c, d in spans:      # a..b in the spoken text is c..d in the script
+            if k < a:
+                break
+            if k < b:
+                return c
+            shift = d - b
+        return k + shift
+    return out + text[last:], back
+
+
 def voice(g: dict, work: Path, fake: bool) -> dict:
     """adds start and end to every scene and beat, resolves the 'at' words, writes voice.wav"""
     import numpy as np
@@ -205,10 +227,11 @@ def voice(g: dict, work: Path, fake: bool) -> dict:
         spans.append(sp)
     v = g.get("voice", VOICES[0])
     marks: list = []
+    said = [_spoken(t) for t in texts]
     for name in [v] + [x for x in VOICES if x != v]:      # the whole video is spoken by ONE voice, never a mix
         try:
             with ThreadPoolExecutor(max_workers=3) as ex:
-                marks = list(ex.map(lambda i: _fake_tts(texts[i], work / f"v{i:02d}.wav") if fake else _tts(texts[i], name, work / f"v{i:02d}.wav"), range(len(texts))))  # noqa: B023
+                marks = list(ex.map(lambda i: _fake_tts(said[i][0], work / f"v{i:02d}.wav") if fake else _tts(said[i][0], name, work / f"v{i:02d}.wav"), range(len(texts))))  # noqa: B023
             print(f"voice: {'stand-in' if fake else name}, {sum(len(q) for q in marks)} words timed")
             break
         except RuntimeError as exc:
@@ -218,7 +241,7 @@ def voice(g: dict, work: Path, fake: bool) -> dict:
     out: dict = json.loads(json.dumps(g))
     T, parts = HEAD, [np.zeros(int(HEAD * SR), np.float32)]
     for i, s in enumerate(out["scenes"]):
-        x, al = read_wav(work / f"v{i:02d}.wav"), _align(texts[i], marks[i])
+        x, al = read_wav(work / f"v{i:02d}.wav"), [(said[i][1](k), p, q) for k, p, q in _align(said[i][0], marks[i])]
         if not al:
             raise RuntimeError(f"scene {i + 1}: no word timings")
         cuts = [max(0.0, al[0][1] - .06)]

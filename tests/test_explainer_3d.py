@@ -109,6 +109,15 @@ def test_every_scene_type_draws_a_picture(tmp_path):
     b.close()
 
 
+def test_the_voice_is_given_its_own_spelling_and_timings_stay_on_the_script():
+    script = "Subscribe to Reddy Linux. Reddy Linux again."
+    said, back = E._spoken(script)  # noqa: SLF001
+    assert said == "Subscribe to Red-dee Linux. Red-dee Linux again."
+    for word in ("Subscribe", "Linux", "again"):
+        assert back(said.rindex(word)) == script.rindex(word)
+    assert back(said.index("Red-dee")) == script.index("Reddy") and back(said.index("Red-dee") + 5) == script.index("Reddy")
+
+
 def test_offline_build_times_acts_to_words_and_renders(tmp_path):
     _browser_or_skip()
     js = E.make(SAMPLE, tmp_path / "w", fake=True)

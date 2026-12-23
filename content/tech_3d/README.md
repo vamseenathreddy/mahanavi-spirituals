@@ -4,6 +4,8 @@ One JSON file = one video, 1920x1080, English voice, original music. Files named
 ONE video a day (owner, 23 Dec 2026), 4 to 5 minutes. No 2D videos and no Shorts on this channel.
 Name it `YYYY-MM-DD.json`, with the date on which it goes public. Model to copy: `sample-dns.json`.
 Program: `src/mahanavi/video/explainer_3d.py`. Scenes: `web3d/src/sets/`. Workflow: `.github/workflows/post-tech-3d.yml`.
+Write names normally ("Reddy Linux"). Where the voice gets a name wrong, `SAY_AS` in the program gives the voice another spelling.
+`replaces` (optional): the id of a not yet public video that this one corrects; it becomes private with no publish time.
 
 ## What the owner wants (22 Dec 2026)
 "User should feel happy after knowing something, not just moving and shaking. Make it professionally rich every time. Use practical realistic images."

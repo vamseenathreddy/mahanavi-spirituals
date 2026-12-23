@@ -81,6 +81,18 @@ def _service(settings: Any) -> Any:
     return youtube
 
 
+def unschedule(youtube: Any, video_id: str) -> bool:
+    """a video that was replaced by a corrected one stays on the channel as private, with no publish time"""
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "license": "youtube", "embeddable": True, "publicStatsViewable": True}
+    for _ in range(4):
+        youtube.videos().update(part="status", body={"id": video_id, "status": status}).execute()
+        time.sleep(6)
+        now = youtube.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
+        if now["privacyStatus"] == "private" and not now.get("publishAt"):
+            return True
+    return False
+
+
 def release(settings: Any, g: dict, video_id: str, at: str | None) -> int:
     """approved sample: public now or at the given time, counted as posted, added to the playlist"""
     youtube = _service(settings)
@@ -142,8 +154,15 @@ def main(argv: list[str] | None = None) -> int:
         from googleapiclient.http import MediaFileUpload
 
         youtube = _service(settings)
+        old = g.get("replaces") if a.public else None      # id of a not yet public video that this one corrects
+        if old:
+            was = youtube.videos().list(part="status", id=old).execute().get("items", [])
+            if was and was[0]["status"]["privacyStatus"] == "public":
+                print(f"FAILED: {old} is already public, so it is not replaced", file=sys.stderr)
+                return 1
         if a.public:
-            post_ledger.check(tok, title, desc)
+            if not (old and post_ledger.load(tok).get(post_ledger.fingerprint(title, desc), {}).get("id") == old):
+                post_ledger.check(tok, title, desc)
             jitter.pause("tech 3d")
         status = visibility(a.public, g.get("publish_at"))
         if status.get("publishAt"):
@@ -154,6 +173,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Uploaded: https://www.youtube.com/watch?v={video_id}")
         if a.public:      # an unlisted sample may be made again, so only public videos count as posted
             post_ledger.record(tok, title, desc, video_id)
+        if old:
+            if unschedule(youtube, old):
+                print(f"Replaced: {old} is now private with no publish time")
+            else:
+                print(f"::error::{old} still has a publish time, it must be made private by hand", file=sys.stderr)
         try:
             youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
             print("Thumbnail: set")

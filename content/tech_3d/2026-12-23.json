@@ -1,0 +1,1109 @@
+{
+ "title": "Why the Internet Has Only 13 Root Names (and 2,000 Machines Behind Them)",
+ "publish_at": "2026-12-23T05:32:00Z",
+ "replaces": "9gJ7wd47U08",
+ "format": 2,
+ "length": "short",
+ "headline": [
+  "13 names.",
+  "**One internet.**"
+ ],
+ "kicker": "What really happens when you open a website",
+ "sub": "Follow one question from your phone to the top of the internet and back, in realistic 3D, and see it yourself in a terminal.",
+ "accent": "#62b0ff",
+ "warm": "#ffc36b",
+ "category": "Networking",
+ "ask": "What should we open up next? Tell us in the comments.",
+ "tags": [
+  "how dns works",
+  "dns explained",
+  "13 root servers",
+  "root name servers",
+  "how the internet works",
+  "domain name system",
+  "dig trace",
+  "anycast",
+  "dns lookup",
+  "networking explained",
+  "3d explainer",
+  "linux networking",
+  "reddy linux"
+ ],
+ "thumb": {
+  "scene": 11,
+  "beat": 1,
+  "at": 0.95,
+  "text": [
+   "WHY ONLY",
+   "**13?**"
+  ],
+  "shot": {
+   "lat": 30,
+   "lon": 42,
+   "alt": 1.62,
+   "shift": [
+    0.21,
+    0
+   ]
+  }
+ },
+ "assets": {
+  "photos": {
+   "sketch": {
+    "commons": "File:A sketch of the ARPANET in December 1969.png",
+    "author": "DARPA",
+    "depth": false
+   },
+   "map82": {
+    "commons": "File:ARPANET as of Jun 30, 1982 - BBN map - DSC00123.JPG",
+    "author": "BBN Technologies",
+    "depth": false
+   },
+   "hall": {
+    "commons": "File:NOIRLab HQ Server Racks (6V6A0395-CC).jpg",
+    "author": "NOIRLab/NSF/AURA/T. Slovinsky"
+   },
+   "fiber": {
+    "commons": "File:Fiber Optical Cable.jpg",
+    "author": "Bquast"
+   }
+  },
+  "pages": {
+   "nasa": {
+    "url": "https://www.nasa.gov/",
+    "device": "phone",
+    "wait": 4,
+    "close": [
+     "[aria-label*='close' i]",
+     "button:has-text('Close')"
+    ]
+   },
+   "rfc": {
+    "url": "https://www.rfc-editor.org/rfc/rfc1034.html",
+    "find": [
+     "proportional to the square of the number of hosts in the network"
+    ],
+    "show": "rfc-editor.org/rfc/rfc1034"
+   },
+   "roots": {
+    "url": "https://root-servers.org/",
+    "find": [
+     "/[0-9,]+ operational instances/",
+     "/12 independent root server operators/"
+    ],
+    "show": "root-servers.org"
+   }
+  },
+  "terminals": {
+   "trace": {
+    "run": "dig -4 @1.1.1.1 +trace +nodnssec nasa.gov",
+    "show": "dig +trace nasa.gov",
+    "keep": [
+     "^\\S.*\\sIN\\s"
+    ],
+    "few": {
+     "^gov\\.": 2,
+     "^nasa\\.gov\\..*NS": 2
+    },
+    "need": [
+     "root-servers.net",
+     "nasa.gov."
+    ],
+    "vars": {
+     "ip": "^nasa\\.gov\\..*IN\\s+A\\s+([0-9.]+)"
+    },
+    "sample": [
+     ".        518400  IN  NS  a.root-servers.net.",
+     ".        518400  IN  NS  b.root-servers.net.",
+     ".        518400  IN  NS  c.root-servers.net.",
+     ".        518400  IN  NS  d.root-servers.net.",
+     ".        518400  IN  NS  e.root-servers.net.",
+     ".        518400  IN  NS  f.root-servers.net.",
+     ".        518400  IN  NS  g.root-servers.net.",
+     ".        518400  IN  NS  h.root-servers.net.",
+     ".        518400  IN  NS  i.root-servers.net.",
+     ".        518400  IN  NS  j.root-servers.net.",
+     ".        518400  IN  NS  k.root-servers.net.",
+     ".        518400  IN  NS  l.root-servers.net.",
+     ".        518400  IN  NS  m.root-servers.net.",
+     "gov.     172800  IN  NS  a.ns.gov.",
+     "gov.     172800  IN  NS  b.ns.gov.",
+     "nasa.gov. 10800 IN  NS  a1-32.akam.net.",
+     "nasa.gov.   300 IN  A   192.0.2.10"
+    ]
+   }
+  },
+  "data": {
+   "inst": {
+    "source": "root-servers"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "Hand drawn sketch of the ARPANET, December 1969, 4 nodes (DARPA)",
+   "url": "https://commons.wikimedia.org/wiki/File:A_sketch_of_the_ARPANET_in_December_1969.png"
+  },
+  {
+   "fact": "Map of the ARPANET on 30 June 1982 (BBN)",
+   "url": "https://commons.wikimedia.org/wiki/File:ARPANET_as_of_Jun_30,_1982_-_BBN_map_-_DSC00123.JPG"
+  },
+  {
+   "fact": "HOSTS.TXT was one file copied by every host; the cost grew with the square of the number of hosts",
+   "url": "https://www.rfc-editor.org/rfc/rfc1034.txt"
+  },
+  {
+   "fact": "13 root identities, 12 operators, 2060 instances on 21 December 2026, with their locations",
+   "url": "https://root-servers.org/"
+  },
+  {
+   "fact": "The list of root names had to fit in a 512 byte UDP message",
+   "url": "https://www.icann.org/resources/pages/rssac-faq-2018-03-05-en"
+  },
+  {
+   "fact": "Only one of every 5,000 to 10,000 questions needs the root; most answers come from memory",
+   "url": "https://blog.apnic.net/2025/02/05/the-dns-root-server-system-gets-surprisingly-few-queries/"
+  },
+  {
+   "fact": "The root zone file is about 2 MB",
+   "url": "https://en.wikipedia.org/wiki/Root_name_server"
+  },
+  {
+   "fact": "DNS was created in 1983 by Paul Mockapetris",
+   "url": "https://en.wikipedia.org/wiki/Domain_Name_System"
+  },
+  {
+   "fact": "Anycast: one address shared by machines in many places, traffic goes to the nearest",
+   "url": "https://en.wikipedia.org/wiki/Anycast"
+  },
+  {
+   "fact": "dig +trace asks from the root downwards and prints every step",
+   "url": "https://kb.isc.org/aa-00208"
+  }
+ ],
+ "scenes": [
+  {
+   "set": "earth",
+   "data": {
+    "sun": [
+     10,
+     118
+    ],
+    "points": [
+     {
+      "id": "you",
+      "lat": 17.4,
+      "lon": 78.5
+     },
+     {
+      "id": "eu",
+      "lat": 50.1,
+      "lon": 8.7
+     },
+     {
+      "id": "us",
+      "lat": 38.9,
+      "lon": -77.0
+     },
+     {
+      "id": "sg",
+      "lat": 1.35,
+      "lon": 103.8
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "When you open a website, your phone asks a question that can travel around the planet. And at the very top, only thirteen names are waiting.",
+     "shot": {
+      "lat": 24,
+      "lon": 58,
+      "alt": 1.75,
+      "side": 1.15,
+      "dlat": -6
+     },
+     "do": []
+    },
+    {
+     "say": "Follow that question with me. From your hand, to the very top of the internet, and back.",
+     "shot": {
+      "fit": [
+       "you",
+       "eu"
+      ],
+      "pad": 0.55,
+      "side": 0.25
+     },
+     "do": [
+      {
+       "act": "pin",
+       "on": "you",
+       "label": "You",
+       "at": "From your hand"
+      },
+      {
+       "act": "arc",
+       "from": "you",
+       "to": "eu",
+       "at": "to the very top",
+       "dur": 1.5
+      },
+      {
+       "act": "pin",
+       "on": "eu",
+       "at": "top of the internet",
+       "delay": 0.5
+      },
+      {
+       "act": "arc",
+       "from": "eu",
+       "to": "you",
+       "at": "and back",
+       "dur": 1.2,
+       "color": "#4dffa6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "title": "One little\n**question**",
+   "data": {
+    "device": "phone",
+    "url": "nasa.gov",
+    "page": "nasa",
+    "room": "hall"
+   },
+   "beats": [
+    {
+     "say": "Say you want to visit NASA. You pick up your phone, you type nasa dot gov, and you tap go.",
+     "shot": {
+      "view": "screen",
+      "v": 0.44,
+      "dist": 1.1,
+      "from": "wide",
+      "hold": 1.5,
+      "move": 2.4
+     },
+     "do": [
+      {
+       "act": "type",
+       "text": "nasa.gov",
+       "at": "type nasa",
+       "dur": 1.5
+      },
+      {
+       "act": "go",
+       "at": "tap go",
+       "delay": 0.35
+      }
+     ]
+    },
+    {
+     "say": "Now your phone has a problem. Computers do not find each other by name. They use numbers, a bit like phone numbers.",
+     "shot": {
+      "view": "device",
+      "shift": [
+       0.2,
+       0
+      ],
+      "angle": 20
+     },
+     "do": [
+      {
+       "act": "talk",
+       "on": "bar",
+       "who": "q",
+       "name": "Your phone",
+       "text": "Where is **nasa.gov**?",
+       "tail": "right",
+       "dx": 300,
+       "dy": 60,
+       "at": "has a problem",
+       "hold": 0
+      },
+      {
+       "act": "key",
+       "text": "Computers use **numbers**",
+       "at": "They use numbers"
+      }
+     ]
+    },
+    {
+     "say": "Names are for people. Numbers are for machines. So something has to translate between the two.",
+     "shot": {
+      "view": "device",
+      "shift": [
+       0.2,
+       0
+      ],
+      "angle": 12
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "Names are for people.\n**Numbers are for machines.**",
+       "at": "Names are for people"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "title": "The first\n**address book**",
+   "data": {
+    "device": "paper",
+    "image": "sketch",
+    "room": "hall"
+   },
+   "beats": [
+    {
+     "say": "In 1969, the network that became the internet was just four places. You could draw it by hand, on a single page. This is that page.",
+     "shot": {
+      "view": "device",
+      "from": "wide",
+      "hold": 1.4,
+      "move": 2.6,
+      "shift": [
+       0.17,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "The whole network, **December 1969**",
+       "at": "on a single page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "map82"
+   },
+   "beats": [
+    {
+     "say": "By 1982, it looked like this. And still, every name was kept in one single text file, that every computer had to keep downloading.",
+     "shot": {
+      "u": 0.52,
+      "v": 0.5,
+      "zoom": 1.12,
+      "slide": 0.6
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "The network, **June 1982**",
+       "at": "it looked like this",
+       "until": "And still"
+      },
+      {
+       "act": "key",
+       "text": "One text file. **Everyone downloads it.**",
+       "at": "one single text file"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "rfc",
+    "room": "city"
+   },
+   "beats": [
+    {
+     "say": "It could not last. The document that defines today's system explains why. The traffic grew with the square of the number of computers.",
+     "shot": {
+      "mark": 0,
+      "from": "wide",
+      "hold": 1.5,
+      "move": 2.6
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "at": "grew with the square",
+       "dur": 1.8
+      }
+     ]
+    },
+    {
+     "say": "Ten times more computers meant a hundred times more copying.",
+     "shot": {
+      "mark": 0,
+      "zoom": 1.5
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "10x computers = **100x traffic**",
+       "at": "Ten times"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "title": "Nobody knows\n**everything**",
+   "data": {
+    "image": "hall"
+   },
+   "beats": [
+    {
+     "say": "So in 1983, a better idea was born, and today it runs on machines like these. Nobody has to know everything. Everyone just has to know who to ask next.",
+     "shot": {
+      "zoom": 1.12,
+      "slide": 0.9
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "Nobody knows everything.\n**Everyone knows who to ask.**",
+       "at": "Nobody has to know"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "datacenter",
+   "title": "Follow the\n**question**",
+   "data": {
+    "racks": [
+     {
+      "id": "res",
+      "label": "RESOLVER",
+      "side": "l",
+      "slot": 2
+     },
+     {
+      "id": "root",
+      "label": "ROOT",
+      "side": "r",
+      "slot": 6,
+      "color": "#ffc36b"
+     },
+     {
+      "id": "gov",
+      "label": ".GOV",
+      "side": "l",
+      "slot": 10,
+      "color": "#5eead4"
+     },
+     {
+      "id": "nasa",
+      "label": "NASA.GOV",
+      "side": "r",
+      "slot": 13,
+      "color": "#ff8f8f"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Your question first reaches a resolver, a helper that does the asking for you.",
+     "shot": {
+      "on": "res"
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "res",
+       "at": "resolver"
+      },
+      {
+       "act": "label",
+       "on": "res",
+       "label": "The resolver",
+       "sub": "asks on your behalf",
+       "at": "a helper"
+      }
+     ]
+    },
+    {
+     "say": "It starts at the top, with a root server. The root says: I do not know nasa dot gov. But I know who looks after dot gov.",
+     "shot": {
+      "on": "root"
+     },
+     "do": [
+      {
+       "act": "packet",
+       "from": "res",
+       "to": "root",
+       "at": "starts at the top",
+       "dur": 1.6
+      },
+      {
+       "act": "light",
+       "on": "root",
+       "at": "root server"
+      },
+      {
+       "act": "talk",
+       "on": "root",
+       "who": "a",
+       "name": "Root server",
+       "text": "I don't know nasa.gov. But I know who runs **.gov**.",
+       "at": "I do not know",
+       "dy": -30
+      }
+     ]
+    },
+    {
+     "say": "The dot gov server says: not me either. But I know who keeps the list for NASA. Ask there.",
+     "shot": {
+      "on": "gov"
+     },
+     "do": [
+      {
+       "act": "packet",
+       "from": "root",
+       "to": "gov",
+       "at": "The dot gov",
+       "dur": 1.4
+      },
+      {
+       "act": "light",
+       "on": "gov",
+       "at": "dot gov server"
+      },
+      {
+       "act": "talk",
+       "on": "gov",
+       "who": "a",
+       "name": ".gov server",
+       "text": "Not me either. But I know **who keeps NASA's list**. Ask there.",
+       "at": "not me either",
+       "dy": -30
+      }
+     ]
+    },
+    {
+     "say": "And there, finally, somebody knows. Here is the number.",
+     "shot": {
+      "on": "nasa"
+     },
+     "do": [
+      {
+       "act": "packet",
+       "from": "gov",
+       "to": "nasa",
+       "at": "And there",
+       "dur": 1.3
+      },
+      {
+       "act": "light",
+       "on": "nasa",
+       "at": "finally"
+      },
+      {
+       "act": "talk",
+       "on": "nasa",
+       "who": "y",
+       "name": "NASA's name server",
+       "text": "Yes. It is **{{ip}}**",
+       "at": "somebody knows",
+       "dy": -30
+      }
+     ],
+     "pause": 0.35
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "fiber"
+   },
+   "beats": [
+    {
+     "say": "And that number races home. For most of the way it is flashes of light, inside threads of glass about as thin as a hair. Sometimes under an ocean.",
+     "shot": {
+      "u": 0.6,
+      "v": 0.45,
+      "zoom": 1.12,
+      "slide": 0.7
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Your answer travels as **light**",
+       "at": "flashes of light"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "keys",
+   "title": "Why **13**?",
+   "data": {
+    "items": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L",
+     "M"
+    ],
+    "caseText": "ONE PACKET   =   512 BYTES"
+   },
+   "beats": [
+    {
+     "say": "Now look at the top again. The root answers to only thirteen names, the letters A to M.",
+     "shot": {
+      "view": "left"
+     },
+     "do": [
+      {
+       "act": "drop",
+       "at": "the top again",
+       "dur": 3.1
+      }
+     ]
+    },
+    {
+     "say": "Why thirteen? In the early days, the whole list had to fit inside one tiny packet of 512 bytes. Thirteen names fit.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "The list had to fit in **512 bytes**",
+       "at": "had to fit inside"
+      }
+     ]
+    },
+    {
+     "say": "And the complete list they look after is tiny. About two megabytes. That is smaller than many photos on your phone.",
+     "shot": {
+      "on": "G",
+      "dist": 8.5,
+      "angle": -34,
+      "up": 26,
+      "shift": [
+       0.17,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "num",
+       "value": 2,
+       "suffix": " MB",
+       "label": "the complete top list of the internet",
+       "at": "About two",
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "say": "Now, take a guess. How many computers do you think share those thirteen names?",
+     "shot": {
+      "view": "front",
+      "dist": 1.12
+     },
+     "do": [
+      {
+       "act": "quiz",
+       "q": "How many computers share the **13 names**?",
+       "options": [
+        "13",
+        "130",
+        "2,000+"
+       ],
+       "answer": 2,
+       "reveal": "more than two thousand",
+       "at": "How many computers"
+      }
+     ],
+     "pause": 2.7
+    },
+    {
+     "say": "The answer is, more than two thousand.",
+     "shot": {
+      "view": "front",
+      "dist": 1.12,
+      "dolly": 0.02
+     },
+     "do": [],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "roots",
+    "room": "hall"
+   },
+   "beats": [
+    {
+     "say": "Here is the proof, today's official count. All of them are run by just twelve independent organizations.",
+     "shot": {
+      "mark": [
+       0,
+       1
+      ],
+      "from": "wide",
+      "hold": 1.2,
+      "move": 2.4
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "at": "official count",
+       "dur": 1.0
+      },
+      {
+       "act": "mark",
+       "n": 1,
+       "at": "twelve independent",
+       "dur": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "earth",
+   "title": "13 names,\n**everywhere**",
+   "data": {
+    "sun": [
+     14,
+     -70
+    ],
+    "points": [
+     {
+      "id": "you",
+      "lat": 17.4,
+      "lon": 78.5
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Now look at the planet. Every light is a real place where the root answers. And they all share those same thirteen names.",
+     "shot": {
+      "lat": 26,
+      "lon": 22,
+      "alt": 1.95,
+      "side": 0.9
+     },
+     "do": [
+      {
+       "act": "dots",
+       "set": "inst",
+       "at": "Now look",
+       "dur": 3.6
+      }
+     ]
+    },
+    {
+     "say": "Think of a pizza chain with one phone number. You dial the same number in every city, and a shop near you picks up. The root works like that.",
+     "shot": {
+      "lat": 22,
+      "lon": 84,
+      "alt": 1.7,
+      "side": 0.7
+     },
+     "do": [
+      {
+       "act": "pin",
+       "on": "you",
+       "label": "Same number",
+       "sub": "a nearby shop answers",
+       "at": "You dial"
+      }
+     ]
+    },
+    {
+     "say": "Thirteen names. More than two thousand machines.",
+     "shot": {
+      "lat": 14,
+      "lon": 60,
+      "alt": 2.3
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "13 names.\n**2,000+ machines.**",
+       "at": "Thirteen names"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "datacenter",
+   "title": "The **shortcut**",
+   "data": {
+    "racks": [
+     {
+      "id": "res",
+      "label": "RESOLVER",
+      "side": "r",
+      "slot": 4
+     },
+     {
+      "id": "root",
+      "label": "ROOT",
+      "side": "l",
+      "slot": 10,
+      "color": "#ffc36b"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "And here is the best part. Most of the time, your question never travels that far. The resolver remembers what it just looked up, and answers at once.",
+     "shot": {
+      "on": "res"
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "res",
+       "at": "The resolver remembers"
+      },
+      {
+       "act": "talk",
+       "on": "res",
+       "who": "y",
+       "name": "Resolver",
+       "text": "I just looked that up. **Here you go.**",
+       "at": "answers at once",
+       "dy": -30,
+       "hold": 0
+      }
+     ]
+    },
+    {
+     "say": "Only about one question in five thousand, or even ten thousand, needs the root at all.",
+     "shot": {
+      "on": "res",
+      "dist": 2.6,
+      "angle": 52,
+      "shift": [
+       0.2,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "num",
+       "value": 5000,
+       "from": 5000,
+       "prefix": "1 in ",
+       "suffix": "+",
+       "label": "questions needs the root",
+       "at": "one question in five",
+       "width": 820
+      }
+     ]
+    },
+    {
+     "say": "It also explains a small mystery. When a website moves, you may still see the old one while your friend sees the new one. Somebody is still remembering.",
+     "shot": {
+      "z": -1.5,
+      "walk": 1.6
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "Old page, new page?\n**Someone still remembers.**",
+       "at": "Somebody is still"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "title": "See it\n**yourself**",
+   "data": {
+    "device": "laptop",
+    "terminal": {
+     "title": "reddy@linux: ~   (output shortened)",
+     "size": 37
+    },
+    "room": "city"
+   },
+   "beats": [
+    {
+     "say": "Want to watch it happen? Open a terminal and type: dig, plus trace, nasa dot gov.",
+     "shot": {
+      "view": "screen",
+      "u": 0.4,
+      "v": 0.26,
+      "zoom": 1.75,
+      "from": "wide",
+      "hold": 1.5,
+      "move": 2.4
+     },
+     "do": [
+      {
+       "act": "type",
+       "asset": "trace",
+       "at": "dig, plus",
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "say": "First the root, all thirteen names. Then dot gov. Then the servers that speak for NASA. And at the bottom, the number.",
+     "shot": {
+      "view": "screen",
+      "v": 0.5,
+      "zoom": 1.16
+     },
+     "do": [
+      {
+       "act": "out",
+       "asset": "trace",
+       "at": 0.1,
+       "every": 0.09
+      },
+      {
+       "act": "mark",
+       "find": "/^\\.\\s/",
+       "at": "First the root"
+      },
+      {
+       "act": "mark",
+       "find": "/^gov\\./",
+       "at": "Then dot gov"
+      },
+      {
+       "act": "mark",
+       "find": "/^nasa.*NS/",
+       "at": "Then the servers"
+      },
+      {
+       "act": "mark",
+       "find": "/\\sA\\s/",
+       "at": "the number",
+       "good": true
+      }
+     ]
+    },
+    {
+     "say": "That is the whole journey you just took, in one command.",
+     "shot": {
+      "view": "wide",
+      "shift": [
+       0.08,
+       -0.02
+      ],
+      "move": 2.6
+     },
+     "do": [
+      {
+       "act": "mark",
+       "find": "/\\sA\\s/",
+       "at": 0.05,
+       "good": true
+      },
+      {
+       "act": "key",
+       "text": "The whole journey, **one command**",
+       "at": "whole journey"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "phone",
+    "url": "nasa.gov",
+    "page": "nasa",
+    "room": "hall",
+    "waiting": true
+   },
+   "beats": [
+    {
+     "say": "On your phone, all of that is over before you even notice. The page simply opens.",
+     "shot": {
+      "view": "screen",
+      "v": 0.5,
+      "dist": 1.25,
+      "angle": -14
+     },
+     "do": [
+      {
+       "act": "load",
+       "at": "is over"
+      }
+     ],
+     "pause": 1.3
+    }
+   ]
+  },
+  {
+   "set": "earth",
+   "data": {
+    "sun": [
+     8,
+     150
+    ],
+    "points": []
+   },
+   "beats": [
+    {
+     "say": "So next time a page appears, remember. Nobody on the internet knows everything. They just know who to ask.",
+     "shot": {
+      "lat": 12,
+      "lon": 96,
+      "alt": 1.5,
+      "side": 0,
+      "dlat": -10
+     },
+     "do": [
+      {
+       "act": "aha",
+       "label": "REMEMBER THIS",
+       "text": "Nobody knows everything.\n**They know who to ask.**",
+       "at": "Nobody on the internet"
+      }
+     ]
+    },
+    {
+     "say": "If you learned something, subscribe to Reddy Linux. And tell me in the comments, what should we open up next?",
+     "shot": {
+      "lat": 10,
+      "lon": 84,
+      "alt": 2.0
+     },
+     "do": [
+      {
+       "act": "subscribe",
+       "at": "subscribe"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
