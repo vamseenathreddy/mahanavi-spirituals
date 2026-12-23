@@ -230,7 +230,7 @@ jobs:
         if: inputs.mode == 'sample'
         env:
           NAME: ${{ inputs.name }}
-        run: ffmpeg -y -v error -i "data/generated/tech3d/$NAME.mp4" -vf scale=1280:-2 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart /tmp/preview/show.mp4 && ls -l /tmp/preview
+        run: ffmpeg -y -v error -i "data/generated/tech3d/$NAME.mp4" -vf scale=1280:-2 -c:v libx264 -preset slow -crf 26 -maxrate 1500k -bufsize 3000k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart /tmp/preview/show.mp4 && ls -l /tmp/preview
       - name: Publish the small review copy
         if: always()
         run: |
