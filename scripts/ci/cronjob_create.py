@@ -125,6 +125,8 @@ TARGETS = [
     ("post-rashi-business.yml", "Mahanavi - 2027 Rashi Business Short (hourly 6:10-10:10 AM, 18-29 Dec)", [6, 7, 8, 9, 10], [10]),
     # Combined "Today's muhurtalu" Short (from 23 Dec 2026, replaces the three midnight Rahu / Shubh / Durm Shorts): the gate picks a random minute between 5:00 and 5:55.
     ("post-muhurta-today.yml", "Mahanavi - Today Muhurtalu Short (5-7:50 AM)", *_every_10(5, 0, 18)),
+    # Daily "నేటి రాశి ఫలాలు" Short: GitHub's own schedule never fired on the night of 22 to 23 Dec 2026 (no run at all), so the Short was missing at 7 AM. The gate picks a random minute between 4:00 and 4:55.
+    ("post-rashi-daily.yml", "Mahanavi - Daily Rashi Phalalu Short (3:30-5:50 AM)", *_every_10(3, 30, 14)),
 ]
 
 # ONLY_TARGETS="frag1,frag2" limits a run to matching workflows (cron-job.org caps API calls per day).
