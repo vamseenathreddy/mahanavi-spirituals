@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -156,14 +157,28 @@ def check(token: str, get=get) -> tuple[list[str], list[str]]:
     return report, problems
 
 
+# Sentences asking for likes, shares, comments or tags (Telugu or English): Meta's "engagement bait".
+BAIT = re.compile("(లైక్|షేర్|కామెంట్|ట్యాగ్)[\\s,\u200c]*(చేయ|చెయ|చేసి)|కామెంట్[\\s\u200c]*(లో|ల్లో|రూపంలో)"
+                  r"|\bcomment (your|below|if|with|yes)\b|\bin the comments\b|\bshare (this|it|with|now|to)\b"
+                  r"|\blike,? (and |& )?share\b|\btag (a|your|someone)\b|\blike this (video|reel|post)\b", re.I)
+
+
+def _no_bait(line: str) -> str | None:
+    """the line without its engagement-bait sentences; None when nothing is left"""
+    if not BAIT.search(line):
+        return line
+    kept = [s for s in re.split(r"(?<=[.!?🙏])\s+", line) if not BAIT.search(s)]
+    return " ".join(kept).rstrip() or None
+
+
 def social_caption(title: str, description: str, tags: tuple[str, ...] = HASHTAGS,
                    limit: int = CAPTION_LIMIT) -> str:
     """The YouTube title and description, fitted to Facebook and Instagram.
 
     Lines asking to subscribe or ring the bell and the trailing keyword list make
-    no sense there; a line asking to like, share,
-    comment and follow goes before the hashtags, at most five
-    hashtags stay, and whole lines are cut to fit.
+    no sense there, and sentences asking for likes, shares or comments are
+    engagement bait, so they go. A line asking to follow goes before the hashtags,
+    at most five hashtags stay, and whole lines are cut to fit.
     """
     lines = []
     for line in description.splitlines():
@@ -172,7 +187,9 @@ def social_caption(title: str, description: str, tags: tuple[str, ...] = HASHTAG
             continue
         if line.count(",") >= 4 and not line.rstrip().endswith((".", "?", "!", "🙏")):
             continue
-        lines.append(line.rstrip())
+        kept = _no_bait(line.rstrip())
+        if kept is not None:
+            lines.append(kept)
     body = "\n".join(lines).strip()
     while "\n\n\n" in body:
         body = body.replace("\n\n\n", "\n\n")

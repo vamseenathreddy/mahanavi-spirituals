@@ -3,15 +3,16 @@
 1. No words under their buttons. On a 1080 x 1920 card: above TOP are their header and
    the part the 4:5 feed crop cuts, below BOTTOM the name and caption, and from
    BUTTONS_TOP down the buttons run along the right side.
-2. Ask viewers to like, share, comment and follow, on the card and in the caption.
-   "Subscribe and bell" is YouTube's.
+2. Ask viewers to follow, nothing else, on the card and in the caption. Meta calls asking
+   for likes, shares or comments "engagement bait", which cannot earn. "Subscribe and
+   bell" is YouTube's.
 """
 from __future__ import annotations
 
 LEFT, TOP, RIGHT, BOTTOM = 34, 285, 1046, 1500
 BUTTONS_LEFT, BUTTONS_TOP = 950, 900
 SOLID = 200  # letters; panels and soft shadows are fainter
-ASK = "లైక్, షేర్, కామెంట్ చేసి ఫాలో అవ్వండి"  # "like, share, comment and follow"
+ASK = "మరిన్ని వీడియోల కోసం ఫాలో అవ్వండి"  # "follow for more videos"
 
 
 def covered(words) -> list[str]:

@@ -65,6 +65,9 @@ DESCRIPTION = """First line of the description.
 మీ రాశి ఫలితాల కోసం ఛానల్ సబ్\u200cస్క్రైబ్ చేసి, ఆల్ నోటిఫికేషన్స్ బెల్ ఐకాన్ నొక్కండి.
 
 A closing sentence.
+మీ జన్మ రాశి ఏదో కామెంట్ చేయండి.
+ఇంట్లో వాళ్లకు షేర్ చేయండి, లైక్ చేయండి.
+A general guide by Moon sign. Comment your rashi and share with your family.
 
 keyword one, keyword two, keyword three, keyword four, keyword five"""
 
@@ -74,8 +77,16 @@ def test_caption_drops_youtube_lines_and_keeps_few_hashtags():
     assert caption.startswith("Title\n\nFirst line")
     assert "బెల్" not in caption and "keyword one" not in caption
     assert "మేష రాశి" in caption and "A closing sentence." in caption
-    assert caption.split("\n")[-3].startswith(meta.ASK)  # the like/share/comment/follow line, above the hashtags
+    assert caption.split("\n")[-3].startswith(meta.ASK)  # ask to follow, just above the hashtags
     assert caption.split("\n")[-1] == "#a #b #c #d #e"
+
+
+def test_caption_has_no_engagement_bait():
+    caption = meta.social_caption("Title", DESCRIPTION)
+    assert not meta.BAIT.search(caption) and "Comment" not in caption
+    assert "A general guide by Moon sign." in caption  # the rest of that line stays
+    assert not meta.BAIT.search(meta.ASK)
+    assert not meta.BAIT.search("షేర్ మార్కెట్ లో జాగ్రత్త. Months like these are rare.")
 
 
 def test_caption_is_cut_at_a_line_to_fit():

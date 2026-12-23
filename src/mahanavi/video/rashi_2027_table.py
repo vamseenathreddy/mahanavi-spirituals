@@ -56,7 +56,7 @@ class Layout:
     word_size: int
     word_lines: tuple              # the two lines, measured from the middle of the box
     cta_y: int                     # the last line: top of it
-    cta: str                       # subscribe (YouTube) or like, share, comment, follow (Instagram, Facebook)
+    cta: str                       # subscribe (YouTube) or follow (Instagram, Facebook)
     cta_size: int
     cta_width: int
 
