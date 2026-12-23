@@ -1,10 +1,10 @@
-"""Render one Mahanavi Short and put it on the Facebook Page and Instagram (manual runs).
+"""Render one Mahanavi Short for Reels and put it on the Facebook Page and Instagram (manual runs).
 
     python scripts/ci/meta_post_short.py --short rashi-table-2027 --dry-run     render and print the caption, post nothing
     python scripts/ci/meta_post_short.py --short rashi-table-2027               post to both
 
-The Short is rendered by its own posting script in --dry-run mode, so YouTube is
-not touched.
+The video uses the card's Reels layout (nothing under Instagram's and Facebook's
+buttons or caption, nothing lost in the feed crop). YouTube is not touched.
 """
 from __future__ import annotations
 
@@ -16,12 +16,11 @@ import sys
 from channels.engine import meta
 from mahanavi.config import get_settings
 
-# name: (posting script, content module with build_seo(), video it renders, hashtags)
+# name: (content module with build_seo(), card module with render(out, reels=True), hashtags)
 SHORTS = {
     "rashi-table-2027": (
-        "mahanavi.scripts.post_rashi_2027_table_short",
         "mahanavi.content.rashi_2027_table",
-        "rashi_2027_table.mp4",
+        "mahanavi.video.rashi_2027_table",
         ("#RasiPhalalu2027", "#RasiPhalalu", "#Telugu", "#MahanaviSpirituals"),
     ),
 }
@@ -34,12 +33,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
 
-    script, content, filename, tags = SHORTS[a.short]
-    if importlib.import_module(script).main(["--dry-run"]):
-        return 1
+    content, card, tags = SHORTS[a.short]
     seo = importlib.import_module(content).build_seo()
     caption = meta.social_caption(seo.title, seo.description, tags=tags)
-    video = get_settings().output_dir / filename
+    video = get_settings().output_dir / f"{a.short}_reels.mp4"
+    importlib.import_module(card).render(video, reels=True)
+    print(f"Rendered {video} ({video.stat().st_size} bytes)")
     print(f"--- caption ({len(caption)} characters) ---\n{caption}\n--- end of caption ---")
     if a.dry_run:
         print("Dry run: nothing was posted.")

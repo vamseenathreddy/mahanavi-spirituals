@@ -10,6 +10,7 @@ import argparse
 import functools
 import math
 import random
+from dataclasses import dataclass
 from pathlib import Path
 
 import cv2
@@ -38,6 +39,28 @@ CTA = "సబ్\u200cస్క్రైబ్ చేసి బెల్ ఐక�
 DIYAS = ((236, 1806, 1.0), (548, 1852, 1.18), (846, 1800, 0.92))
 LANES = ((70, 0.00, 34), (318, 0.55, 26), (604, 0.21, 22), (866, 0.78, 30), (1018, 0.40, 36))    # x, start offset, petal width
 PER_LANE = 3
+
+
+@dataclass(frozen=True)
+class Layout:
+    """where the words sit, in card units (1080 x 1920)"""
+    head_small: tuple              # centre y, size
+    head: tuple                    # centre y, size, widest
+    bar: tuple                     # top and bottom of the column titles
+    col_size: tuple                # size of the three column titles: rashi, good, careful
+    row_y: int
+    row_h: int
+    month_cap: int                 # the largest month size allowed
+    word_box: tuple
+    word_size: int
+    word_lines: tuple              # the two lines, measured from the middle of the box
+    cta_y: int | None              # None: no "subscribe" line
+
+
+SHORTS = Layout((74, 70), (176, 100, CW - 70), (242, 320), (52, 56, 56), ROW_Y, ROW_H, 72, WORD_BOX, 56, (-37, 39), CTA_Y)
+# Instagram and Facebook Reels (owner 2026-12-23): no word under their buttons or caption (bottom 420, right 130 lower down),
+# nor in the part the Instagram feed (4:5) and profile grid (3:4) cut off. No "subscribe and bell" line: that is YouTube's.
+REELS = Layout((328, 60), (414, 90, 950), (474, 536), (44, 46, 46), 542, 69, 50, (130, 1374, 950, 1500), 44, (-27, 30), None)
 
 
 # ---------------------------------------------------------------- still background
@@ -151,9 +174,9 @@ def cell_text(months: list[str]) -> str:
     return ", ".join(SHORT_MONTH.get(m, m) for m in months)
 
 
-def columns(rows: list[dict]) -> dict:
+def columns(rows: list[dict], cap: int = SHORTS.month_cap) -> dict:
     """the largest month size at which the name column and the two month columns fit between NAME_X and RIGHT, and where each column sits"""
-    for size in range(72, 30, -1):
+    for size in range(cap, 30, -1):
         name = max(text_width(r["name"], size + 4) for r in rows)
         good = max(text_width(cell_text(r["good"]), size, 800) for r in rows)
         care = max(text_width(cell_text(r["care"]), size, 800) for r in rows)
@@ -173,42 +196,45 @@ def _petal_mark(d: ImageDraw.ImageDraw, x: float, y: float, s: float, fill) -> N
         d.polygon([(x, y), (mid[0] - side[0], mid[1] - side[1]), tip, (mid[0] + side[0], mid[1] + side[1])], fill=fill)
 
 
-def text_layer() -> Image.Image:
+def text_layer(lay: Layout = SHORTS) -> Image.Image:
     img = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
     ink = _Ink()
     rows = T.table()
-    col = columns(rows)
+    col = columns(rows, lay.month_cap)
+    top, bottom = lay.bar
+    bar_mid = (top + bottom) / 2
 
     # panels first
-    d.rounded_rectangle([40, 242, CW - 40, 320], radius=24, fill=(2, 16, 32, 140))
+    d.rounded_rectangle([40, top, CW - 40, bottom], radius=24, fill=(2, 16, 32, 140))
     for i in range(12):
-        y = ROW_Y + i * ROW_H
-        d.rounded_rectangle([40, y + 2, CW - 40, y + ROW_H - 4], radius=22, fill=(255, 250, 236, 32 if i % 2 == 0 else 15))
-        d.rounded_rectangle([40, y + 18, 47, y + ROW_H - 20], radius=3, fill=GOLD + (215,))
-    d.rounded_rectangle(list(WORD_BOX), radius=36, fill=(255, 212, 138, 34), outline=(255, 220, 150, 190), width=3)
+        y = lay.row_y + i * lay.row_h
+        d.rounded_rectangle([40, y + 2, CW - 40, y + lay.row_h - 4], radius=22, fill=(255, 250, 236, 32 if i % 2 == 0 else 15))
+        d.rounded_rectangle([40, y + 18, 47, y + lay.row_h - 20], radius=3, fill=GOLD + (215,))
+    d.rounded_rectangle(list(lay.word_box), radius=36, fill=(255, 212, 138, 34), outline=(255, 220, 150, 190), width=3)
 
-    ink.centre(CW / 2, 74, T.HEAD_SMALL, 70, GOLD, anchor="mm")
-    ink.centre(CW / 2, 176, T.HEAD, 100, IVORY, width=CW - 70, anchor="mm")
+    ink.centre(CW / 2, lay.head_small[0], T.HEAD_SMALL, lay.head_small[1], GOLD, anchor="mm")
+    ink.centre(CW / 2, lay.head[0], T.HEAD, lay.head[1], IVORY, width=lay.head[2], anchor="mm")
 
-    ink.add((NAME_X, 281), T.COL_RASHI, font(52, 900), SOFTBLUE, "lm")
-    ink.centre(col["good"], 281, T.COL_GOOD, 56, MINT, width=330, anchor="mm")
-    ink.centre(col["care"], 281, T.COL_CARE, 56, APRICOT, width=2 * (RIGHT + 10 - col["care"]), anchor="mm")
+    ink.add((NAME_X, bar_mid), T.COL_RASHI, font(lay.col_size[0], 900), SOFTBLUE, "lm")
+    ink.centre(col["good"], bar_mid, T.COL_GOOD, lay.col_size[1], MINT, width=330, anchor="mm")
+    ink.centre(col["care"], bar_mid, T.COL_CARE, lay.col_size[2], APRICOT, width=2 * (RIGHT + 10 - col["care"]), anchor="mm")
 
     for i, r in enumerate(rows):
-        mid = ROW_Y + i * ROW_H + ROW_H / 2 - 1
+        mid = lay.row_y + i * lay.row_h + lay.row_h / 2 - 1
         ink.add((NAME_X, mid), r["name"], font(col["size"] + 4, 900), IVORY, "lm")
         ink.add((col["good"], mid), cell_text(r["good"]), font(col["size"], 800), MINT, "mm")
         ink.add((col["care"], mid), cell_text(r["care"]), font(col["size"], 800), APRICOT, "mm")
 
-    x0, y0, x1, y1 = WORD_BOX
+    x0, y0, x1, y1 = lay.word_box
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    ink.centre(cx, cy - 37, T.WORD[0], 56, IVORY, width=x1 - x0 - 70, anchor="mm")
-    ink.centre(cx, cy + 39, T.WORD[1], 56, IVORY, width=x1 - x0 - 70, anchor="mm")
+    for line, dy in zip(T.WORD, lay.word_lines):
+        ink.centre(cx, cy + dy, line, lay.word_size, IVORY, width=x1 - x0 - 70, anchor="mm")
     for sx in (x0 + 74, x1 - 74):
         _petal_mark(d, sx, cy - 16, 17, (255, 168, 190, 235))
 
-    ink.centre(CW / 2, CTA_Y + 26, CTA, 50, GOLD, width=CW - 210, anchor="mm")
+    if lay.cta_y is not None:
+        ink.centre(CW / 2, lay.cta_y + 26, CTA, 50, GOLD, width=CW - 210, anchor="mm")
     ink.paint(img)
     return img
 
@@ -254,12 +280,13 @@ def _paste(arr: np.ndarray, sprite: np.ndarray, cx: float, cy: float, angle: flo
 class TableScene:
     """the interface rashi_business_anim.render/thumbnail expects: seconds, sfx, frame_arr(t), frame(t)"""
     sfx: list = []
+    layout = SHORTS
 
     def __init__(self, rashi: int = 0, theme: str | None = None, reverse: bool = False):
         self.seconds = SECONDS
         size = (A.W, A.H)
         self.bg = np.asarray(_background().resize(size, Image.LANCZOS).convert("RGB")).copy()
-        txt = np.asarray(text_layer().convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")).astype(np.float32)      # premultiplied resize: no fringes
+        txt = np.asarray(text_layer(self.layout).convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")).astype(np.float32)      # premultiplied resize: no fringes
         a = txt[..., 3:4] / 255.0
         self.prem = np.clip(txt[..., :3] * a, 0, 255).astype(np.uint8)
         self.keep = np.ascontiguousarray(np.repeat(np.clip(255.0 - txt[..., 3:4], 0, 255).astype(np.uint8), 3, axis=2))
@@ -311,8 +338,13 @@ def _flame(arr: np.ndarray, x: float, y: float, half_w: float, height: float, le
     cv2.fillPoly(arr, [np.round(np.array(pts) * 16).astype(np.int32)], colour, lineType=cv2.LINE_AA, shift=4)
 
 
-def render(out: Path, **kw) -> Path:
-    return A.render(0, out, cls=TableScene, **kw)
+class ReelScene(TableScene):
+    """the same card laid out for Instagram and Facebook"""
+    layout = REELS
+
+
+def render(out: Path, reels: bool = False, **kw) -> Path:
+    return A.render(0, out, cls=ReelScene if reels else TableScene, **kw)
 
 
 def thumbnail(out: Path, width: int = 1080) -> Path:

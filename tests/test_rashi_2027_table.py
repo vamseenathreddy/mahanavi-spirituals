@@ -151,3 +151,12 @@ def test_workflow_is_dispatch_only():
     d = yaml.safe_load(open(".github/workflows/post-rashi-2027-table.yml", encoding="utf-8"))
     assert set(d[True]["workflow_dispatch"]["inputs"]) == {"public", "at", "date", "dry_run", "sync", "check"}
     assert set(d[True]) == {"workflow_dispatch"}
+
+
+def test_reels_layout_keeps_words_clear_of_instagram_and_facebook_buttons():
+    import numpy as np
+
+    alpha = np.asarray(V.text_layer(V.REELS))[..., 3]
+    ys, xs = np.nonzero(alpha >= 200)                       # the letters; panels and shadows are fainter
+    assert ys.min() >= 285 and ys.max() <= 1500             # below the feed crop and header, above the caption
+    assert xs.min() >= 34 and xs[ys > 900].max() <= 950     # left of the buttons column
