@@ -7,15 +7,6 @@ Program: `src/mahanavi/video/explainer_3d.py`. Scenes: `web3d/src/sets/`. Workfl
 Write names normally ("Reddy Linux"). Where the voice gets a name wrong, `SAY_AS` in the program gives the voice another spelling.
 `replaces` (optional): the id of a not yet public video that this one corrects; it becomes private with no publish time.
 
-## Next video: 24 Dec 2026 (picked 23 Dec from the week's news; delete this section once 2026-12-24.json is on main)
-Topic: why your next phone or laptop costs more. AI data centres are buying up memory, so ordinary RAM got expensive. Follow ONE memory wafer in the factory: will it become AI memory or your phone's RAM?
-It is the turn of AI, graphics cards, chips or computers. If the owner names another topic, his wins.
-Leads seen on 23 Dec (read and check each page again, say from when a number is):
-- PC memory contract price hit a record 28 dollars in November 2026 (8Gb DDR4, eighth monthly rise): https://shattered.io/nand-contract-price-falls-8-percent-first-drop-23-months-pc-dram-record-dec-3/
-- TrendForce forecast: DRAM prices settle in the second half of 2027 and fall in 2028: https://www.tweaktown.com/news/114958/ram-prices-could-finally-start-falling-in-2028-according-to-a-new-forecast/index.html
-- Micron says its AI memory (HBM) is sold out for 2027 (secondhand here, confirm on Micron's own earnings release): https://www.vlsi.kr/en/trendforce-2027-memory-demand-cut-en/
-Backup topic: can an AI chip prove where it is? Congress passed a package with location tracking for exported AI chips on 21 Dec, not yet signed when read: https://www.nextgov.com/artificial-intelligence/2026/12/congress-passes-ai-chip-export-controls-package/417940/ Keep it about the technology, no country bashing.
-
 ## What the owner wants (22 Dec 2026)
 "User should feel happy after knowing something, not just moving and shaking. Make it professionally rich every time. Use practical realistic images."
 So: the viewer must LEARN something and enjoy it. Nothing moves without a reason. Real photos, real web pages, real terminal output.

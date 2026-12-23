@@ -1,5 +1,7 @@
 # Instructions of the daily scheduled task (copy, 23 Dec 2026)
 
+TURNED OFF on 23 Dec 2026 at the owner's request ("Stop 5:40 pushes"). Do not turn it on unless he asks.
+
 You make ONE 3D explainer video for every day on the Reddy Linux YouTube channel: realistic 3D scenes, real photos, real web pages and a natural English voice, 4 to 5 minutes long. It goes public at a random time, not the same time as on recent days. Nobody is watching this run.
 
 The owner approved the model video on 23 Dec 2026: "this is fine publish it tomorrow. going foward do same kind of videos daily on latest topics liek graphic cards and ai and other things". The same day he set the number: "do only one video per day that too 3d only stop 2d videos". Earlier he said: "I want only 3d with camera movements", "user should feel happy after knowing something, not just moving and shaking", "make it professionally rich every time", "video should be the best", "try to use practical realistic images". So: exactly ONE video a day on this channel. No Shorts (do not write content/tech_news cards, do not re-enable any paused Shorts; the tech Shorts stay paused in channels/tech_series.py). No 2D videos (do not write content/tech_videos files).
