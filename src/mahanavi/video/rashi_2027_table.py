@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from mahanavi.config import PROJECT_ROOT
+from channels.engine.reels import ASK
 from mahanavi.content import rashi_2027_table as T
 from mahanavi.video import rashi_business_anim as A
 from mahanavi.video.rashi_year_short import CH, CW
@@ -54,13 +55,17 @@ class Layout:
     word_box: tuple
     word_size: int
     word_lines: tuple              # the two lines, measured from the middle of the box
-    cta_y: int | None              # None: no "subscribe" line
+    cta_y: int                     # the last line: top of it
+    cta: str                       # subscribe (YouTube) or like, share, comment, follow (Instagram, Facebook)
+    cta_size: int
+    cta_width: int
 
 
-SHORTS = Layout((74, 70), (176, 100, CW - 70), (242, 320), (52, 56, 56), ROW_Y, ROW_H, 72, WORD_BOX, 56, (-37, 39), CTA_Y)
-# Instagram and Facebook Reels (owner 2026-12-23): no word under their buttons or caption (bottom 420, right 130 lower down),
-# nor in the part the Instagram feed (4:5) and profile grid (3:4) cut off. No "subscribe and bell" line: that is YouTube's.
-REELS = Layout((328, 60), (414, 90, 950), (474, 536), (44, 46, 46), 542, 69, 50, (130, 1374, 950, 1500), 44, (-27, 30), None)
+SHORTS = Layout((74, 70), (176, 100, CW - 70), (242, 320), (52, 56, 56), ROW_Y, ROW_H, 72, WORD_BOX, 56, (-37, 39),
+                CTA_Y, CTA, 50, CW - 210)
+# Instagram and Facebook Reels: inside channels.engine.reels' clear area, with their own last line
+REELS = Layout((322, 58), (404, 88, 950), (456, 516), (44, 46, 46), 522, 65, 48, (130, 1308, 950, 1420), 42, (-27, 27),
+               1438, ASK, 44, 820)
 
 
 # ---------------------------------------------------------------- still background
@@ -233,8 +238,7 @@ def text_layer(lay: Layout = SHORTS) -> Image.Image:
     for sx in (x0 + 74, x1 - 74):
         _petal_mark(d, sx, cy - 16, 17, (255, 168, 190, 235))
 
-    if lay.cta_y is not None:
-        ink.centre(CW / 2, lay.cta_y + 26, CTA, 50, GOLD, width=CW - 210, anchor="mm")
+    ink.centre(CW / 2, lay.cta_y + 26, lay.cta, lay.cta_size, GOLD, width=lay.cta_width, anchor="mm")
     ink.paint(img)
     return img
 
@@ -275,6 +279,11 @@ def _paste(arr: np.ndarray, sprite: np.ndarray, cx: float, cy: float, angle: flo
     a = part[..., 3:4] / 255.0 * opacity
     roi = arr[ay0:ay1, ax0:ax1].astype(np.float32)
     arr[ay0:ay1, ax0:ax1] = np.clip(roi * (1 - a) + part[..., :3] * a, 0, 255).astype(np.uint8)
+
+
+def reels_words() -> Image.Image:
+    """the words as laid out for Instagram and Facebook, for the check before posting"""
+    return text_layer(REELS)
 
 
 class TableScene:

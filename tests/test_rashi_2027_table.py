@@ -8,6 +8,7 @@ import pytest
 import yaml
 from PIL import Image, ImageDraw
 
+from channels.engine import reels
 from mahanavi.content import card_text
 from mahanavi.content import rashi_2027_table as T
 from mahanavi.content import rashi_topics as rt
@@ -154,9 +155,6 @@ def test_workflow_is_dispatch_only():
 
 
 def test_reels_layout_keeps_words_clear_of_instagram_and_facebook_buttons():
-    import numpy as np
-
-    alpha = np.asarray(V.text_layer(V.REELS))[..., 3]
-    ys, xs = np.nonzero(alpha >= 200)                       # the letters; panels and shadows are fainter
-    assert ys.min() >= 285 and ys.max() <= 1500             # below the feed crop and header, above the caption
-    assert xs.min() >= 34 and xs[ys > 900].max() <= 950     # left of the buttons column
+    assert reels.covered(V.reels_words()) == []
+    assert reels.covered(V.text_layer())  # the YouTube layout would be covered there
+    assert V.REELS.cta == reels.ASK and V.SHORTS.cta == V.CTA  # their ask there, subscribe on YouTube

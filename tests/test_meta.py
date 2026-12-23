@@ -74,13 +74,15 @@ def test_caption_drops_youtube_lines_and_keeps_few_hashtags():
     assert caption.startswith("Title\n\nFirst line")
     assert "బెల్" not in caption and "keyword one" not in caption
     assert "మేష రాశి" in caption and "A closing sentence." in caption
+    assert caption.split("\n")[-3].startswith(meta.ASK)  # the like/share/comment/follow line, above the hashtags
     assert caption.split("\n")[-1] == "#a #b #c #d #e"
 
 
 def test_caption_is_cut_at_a_line_to_fit():
     caption = meta.social_caption("Title", "\n".join(["x" * 100] * 40), limit=500)
     assert len(caption) <= 500
-    assert all(line in ("Title", "", "x" * 100, "#MahanaviSpirituals #Telugu") for line in caption.split("\n"))
+    wanted = ("Title", "", "x" * 100, f"{meta.ASK} \U0001F64F", "#MahanaviSpirituals #Telugu")
+    assert all(line in wanted for line in caption.split("\n"))
 
 
 def fake_call(log, ig_status=("IN_PROGRESS", "FINISHED"), seen=""):

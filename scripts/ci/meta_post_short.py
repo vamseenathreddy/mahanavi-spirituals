@@ -13,15 +13,15 @@ import importlib
 import os
 import sys
 
-from channels.engine import meta
+from channels.engine import meta, reels
 from mahanavi.config import get_settings
 
-# name: (content module with build_seo(), card module with render(out, reels=True), hashtags)
+# name: (content module with build_seo(), card module with reels_words() and render(out, reels=True), hashtags)
 SHORTS = {
     "rashi-table-2027": (
         "mahanavi.content.rashi_2027_table",
         "mahanavi.video.rashi_2027_table",
-        ("#RasiPhalalu2027", "#RasiPhalalu", "#Telugu", "#MahanaviSpirituals"),
+        ("#RasiPhalalu2027", "#RasiPhalalu", "#రాశిఫలాలు", "#Telugu", "#MahanaviSpirituals"),
     ),
 }
 
@@ -36,8 +36,13 @@ def main(argv: list[str] | None = None) -> int:
     content, card, tags = SHORTS[a.short]
     seo = importlib.import_module(content).build_seo()
     caption = meta.social_caption(seo.title, seo.description, tags=tags)
+    screen = importlib.import_module(card)
+    hidden = reels.covered(screen.reels_words())
+    if hidden:
+        print("::error::nothing posted, Instagram or Facebook would hide words: " + "; ".join(hidden))
+        return 1
     video = get_settings().output_dir / f"{a.short}_reels.mp4"
-    importlib.import_module(card).render(video, reels=True)
+    screen.render(video, reels=True)
     print(f"Rendered {video} ({video.stat().st_size} bytes)")
     print(f"--- caption ({len(caption)} characters) ---\n{caption}\n--- end of caption ---")
     if a.dry_run:

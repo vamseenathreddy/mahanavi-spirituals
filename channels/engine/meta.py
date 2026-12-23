@@ -22,6 +22,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from channels.engine.reels import ASK
+
 VERSION = "v25.0"
 GRAPH = f"https://graph.facebook.com/{VERSION}"
 RUPLOAD = "https://rupload.facebook.com"
@@ -159,7 +161,9 @@ def social_caption(title: str, description: str, tags: tuple[str, ...] = HASHTAG
     """The YouTube title and description, fitted to Facebook and Instagram.
 
     Lines asking to subscribe or ring the bell and the trailing keyword list make
-    no sense there; at most five hashtags stay, and whole lines are cut to fit.
+    no sense there; a line asking to like, share,
+    comment and follow goes before the hashtags, at most five
+    hashtags stay, and whole lines are cut to fit.
     """
     lines = []
     for line in description.splitlines():
@@ -174,10 +178,11 @@ def social_caption(title: str, description: str, tags: tuple[str, ...] = HASHTAG
         body = body.replace("\n\n\n", "\n\n")
     used = sum(word.startswith("#") for word in f"{title} {body}".split())
     extra = " ".join([t for t in tags if t not in body][: max(MAX_HASHTAGS - used, 0)])
-    room = limit - len(title) - len(extra) - 4
+    ask = "" if ASK in body else f"{ASK} \U0001F64F"
+    room = limit - len(title) - len(ask) - len(extra) - 6
     if len(body) > room:
         body = body[: body.rfind("\n", 0, room + 1)].rstrip()
-    return "\n\n".join(part for part in (title.strip(), body, extra) if part)
+    return "\n\n".join(part for part in (title.strip(), body, ask, extra) if part)
 
 
 def targets(token: str, get=get) -> dict:
