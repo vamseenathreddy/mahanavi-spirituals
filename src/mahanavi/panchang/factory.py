@@ -51,12 +51,15 @@ def get_panchang_provider(settings: Settings) -> PanchangProvider:
                 "MAHANAVI_PANCHANG_PROVIDER=prokerala requires "
                 "MAHANAVI_PROKERALA_CLIENT_ID and MAHANAVI_PROKERALA_CLIENT_SECRET."
             )
+        # One saved response per day, shared by both keys and by every Short built that day (all four muhurta Shorts).
+        response_cache_path = settings.output_dir.parent / "prokerala_days.json"
         primary = ProkeralaPanchangProvider(
             client_id=settings.prokerala_client_id,
             client_secret=settings.prokerala_client_secret,
             latitude=settings.panchang_latitude,
             longitude=settings.panchang_longitude,
             token_cache_path=settings.output_dir.parent / "prokerala_token.json",
+            response_cache_path=response_cache_path,
         )
         if settings.prokerala_client_id_2 and settings.prokerala_client_secret_2:
             secondary = ProkeralaPanchangProvider(
@@ -65,6 +68,7 @@ def get_panchang_provider(settings: Settings) -> PanchangProvider:
                 latitude=settings.panchang_latitude,
                 longitude=settings.panchang_longitude,
                 token_cache_path=settings.output_dir.parent / "prokerala_token_2.json",
+                response_cache_path=response_cache_path,
             )
 
             # Explicit request (2026-10-03): an FYI Telegram ping whenever

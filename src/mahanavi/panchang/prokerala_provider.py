@@ -51,6 +51,7 @@ what's expected here before trusting this for a real post.
 
 from __future__ import annotations
 
+import json
 import logging
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
@@ -91,8 +92,42 @@ _INAUSPICIOUS_MATCH = {
 }
 
 
+_SAVED_DAYS_KEPT = 7
+# A response is saved for reuse only when it has all of these, so that one incomplete answer is never repeated all day.
+_MUST_HAVE_TO_SAVE = ("rahu_kalam", "yamagandam", "gulika_kalam", "durmuhurtham")
+
+
+def _read_saved(path: Path | None) -> dict[str, Any]:
+    if path is None:
+        return {}
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def _save_response(path: Path | None, key: str, payload: Any) -> None:
+    if path is None:
+        return
+    saved = _read_saved(path)
+    saved[key] = payload
+    for old in sorted(saved)[:-_SAVED_DAYS_KEPT]:
+        del saved[old]
+    try:
+        text = json.dumps(saved, ensure_ascii=False)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    except (OSError, TypeError, ValueError) as exc:
+        logger.warning("Could not save the Prokerala response for reuse: %s", exc)
+
+
 class ProkeralaPanchangProvider(PanchangProvider):
-    """Fetches real Panchang data from Prokerala's official Astrology API."""
+    """Fetches real Panchang data from Prokerala's official Astrology API.
+
+    With `response_cache_path`, a day's response is kept in that file and reused, so every Short built for the same day
+    and place costs one API call in total (the file is synced through Drive between workflow runs).
+    """
 
     def __init__(
         self,
@@ -103,6 +138,7 @@ class ProkeralaPanchangProvider(PanchangProvider):
         ayanamsa: int = 1,  # Lahiri — the standard ayanamsa for Indian Panchang
         language: str = "en",  # English — half the credit cost of Telugu; we translate ourselves (see telugu_text.py)
         token_cache_path: Path | None = None,
+        response_cache_path: Path | None = None,
     ) -> None:
         if not client_id or not client_secret:
             raise PanchangFetchError(
@@ -125,8 +161,20 @@ class ProkeralaPanchangProvider(PanchangProvider):
         self._longitude = longitude
         self._ayanamsa = ayanamsa
         self._language = language
+        self._response_cache_path = response_cache_path
 
     def fetch(self, for_date: date) -> PanchangData:
+        key = f"{for_date.isoformat()}|{self._latitude},{self._longitude}|{self._ayanamsa}|{self._language}"
+        saved = _read_saved(self._response_cache_path).get(key)
+        if saved is not None:
+            try:
+                data = self._parse_payload(saved, for_date)
+            except (AttributeError, KeyError, IndexError, TypeError, ValueError) as exc:
+                logger.warning("Saved Prokerala response for %s is unusable (%s), calling the API again.", for_date, exc)
+            else:
+                print(f"Prokerala {for_date}: using the saved response, no API call.")
+                return data
+
         # Midday avoids ambiguity around how the API might interpret
         # "which day" a datetime near midnight belongs to.
         dt = datetime.combine(for_date, time(12, 0), tzinfo=_IST)
@@ -142,7 +190,7 @@ class ProkeralaPanchangProvider(PanchangProvider):
             raise PanchangFetchError(f"Prokerala API request failed for {for_date}: {exc}") from exc
 
         try:
-            return self._parse_payload(payload, for_date)
+            data = self._parse_payload(payload, for_date)
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise PanchangFetchError(
                 f"Unexpected Prokerala API response shape: {exc}. "
@@ -150,6 +198,10 @@ class ProkeralaPanchangProvider(PanchangProvider):
                 "against the parsing in ProkeralaPanchangProvider._parse_payload — "
                 "the response schema may differ from what's expected here."
             ) from exc
+        print(f"Prokerala {for_date}: called the API.")
+        if all(getattr(data, name) for name in _MUST_HAVE_TO_SAVE):
+            _save_response(self._response_cache_path, key, payload)
+        return data
 
     def _parse_payload(self, payload: dict[str, Any], for_date: date) -> PanchangData:
         # Confirmed via a real response: content is nested under "data".

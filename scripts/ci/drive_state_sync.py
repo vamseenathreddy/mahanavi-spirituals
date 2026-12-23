@@ -238,6 +238,8 @@ STATE_FILES = [
     "youtube_token_reddy_linux.json",     # Reddy Linux tech channel; MUST be pre-created (empty), then filled by upload-reddy-linux-token.yml
     "tech_state.json",                    # its posted state; MUST be pre-created containing {}
     "posted_ledger_reddy_linux.json",     # its duplicate ledger; MUST be pre-created containing {}
+    # The day's Prokerala response, so the four muhurta Shorts share one API call (pre-created in Drive 2026-12-23 containing {}).
+    "prokerala_days.json",
 ]
 
 
