@@ -25,10 +25,10 @@ PAGE_S, FADE_S = 7.0, 0.5
 PAGES = len(T.pages())
 SECONDS = PAGE_S * PAGES
 NAME_X, RIGHT = R.NAME_X, R.RIGHT
-ROW_Y, ROW_H = 350, 130
-ASK_Y, CTA_Y = 1556, 1614
+ROW_Y, ROW_H = 350, 128
+ASK_Y, CTA_Y = 1536, 1586
 DEITY_SIZE = 36
-NAME_DY, DEITY_DY = 44, 105                    # middle of the star's name and of its deity, from the top of the row
+NAME_DY, DEITY_DY = 44, 104                    # middle of the star's name and of its deity, from the top of the row
 LANES = ((96, 0.10, 30), (388, 0.62, 22), (700, 0.31, 24), (960, 0.84, 30))      # petals: x, start offset, width
 
 
