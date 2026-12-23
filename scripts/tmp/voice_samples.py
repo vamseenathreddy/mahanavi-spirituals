@@ -3,14 +3,14 @@ from pathlib import Path
 
 import edge_tts
 
-NAMES = {"A": "Red-dee", "B": "Red Dee", "C": "రెడ్డి", "now": "Reddy"}
+NAMES = {"A": "Red-dee", "B": "Red Dee", "C": "Red-di", "D": "Reddhi", "now": "Reddy"}
 
 
 async def main() -> None:
     Path("samples").mkdir(exist_ok=True)
     for label, name in NAMES.items():
         buf, marks = bytearray(), []
-        for _ in range(5):
+        for _ in range(8):
             try:
                 buf, marks = bytearray(), []
                 async for c in edge_tts.Communicate(f"If you learned something, subscribe to {name} Linux.", "en-US-AndrewMultilingualNeural", rate="-6%", boundary="WordBoundary").stream():

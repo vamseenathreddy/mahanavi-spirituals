@@ -9,8 +9,15 @@ ch = yt.channels().list(part="snippet,statistics,contentDetails", mine=True).exe
 st = ch["statistics"]
 print(f"STATS\tchannel\t{ch['snippet']['title']}\tsubscribers={st.get('subscriberCount')}\tviews={st.get('viewCount')}\tvideos={st.get('videoCount')}")
 uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-ids = [i["contentDetails"]["videoId"] for i in yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50).execute()["items"]]
-for v in yt.videos().list(part="snippet,statistics,contentDetails,status", id=",".join(ids)).execute()["items"]:
+ids, page = [], None
+while True:      # every video on the channel, not only the latest 50
+    got = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50, pageToken=page).execute()
+    ids += [i["contentDetails"]["videoId"] for i in got["items"]]
+    page = got.get("nextPageToken")
+    if not page:
+        break
+videos = [v for k in range(0, len(ids), 50) for v in yt.videos().list(part="snippet,statistics,contentDetails,status", id=",".join(ids[k:k + 50])).execute()["items"]]
+for v in videos:
     s = v["statistics"]
     print("STATS\t" + "\t".join([v["snippet"]["publishedAt"], v["contentDetails"]["duration"], v["status"]["privacyStatus"],
                                  f"views={s.get('viewCount', 0)}", f"likes={s.get('likeCount', 0)}", f"comments={s.get('commentCount', 0)}",

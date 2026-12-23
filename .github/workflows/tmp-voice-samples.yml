@@ -19,6 +19,6 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git checkout -q --orphan tmp-out
-          git rm -rfq . && mkdir samples && cp /tmp/samples/* samples/ && git add samples
+          git rm -rfq . && rm -rf samples && mkdir samples && cp /tmp/samples/* samples/ && git add samples
           git commit -qm "Voice samples"
           git push -f origin tmp-out:tmp/voice-samples-out
