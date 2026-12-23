@@ -1,13 +1,11 @@
 name: Mahanavi | Today Muhurtalu Short (5-6 AM IST)
 
-# Owner 2026-12-22: one "నేటి ముహూర్తాలు" Short (Rahu Kalam, Yamagandam, Gulika, Durmuhurtham, Varjyam, good times) replaces the three separate
-# Rahu Kalam / Shubha / Durmuhurtham Shorts from 23 Dec 2026. Public every morning at a random minute between 5:00 and 5:55 IST (channels/muhurta_today_gate.py).
+# Owner 2026-12-22: one "నేటి ముహూర్తాలు" Short (Rahu Kalam, Yamagandam, Gulika, Durmuhurtham, Varjyam, good times). Public every morning at a random
+# minute between 5:00 and 5:55 IST (channels/muhurta_today_gate.py).
+# Owner 2026-12-23 07:30 and 07:33 IST: the three separate Shorts (Rahu Kalam, Shubha Ghadiyalu, Durmuhurtham) post as usual again AND this Short stays,
+# with the same Prokerala timings as the three. RETIRED_FROM in scripts/ci/scheduler_gate.py is None, so all four run.
 # GitHub's own schedule pings every 10 minutes from 5:00 to 7:00 IST and cron-job.org pings every 10 minutes until 7:50 (scripts/ci/cronjob_create.py); the gate decides.
-# Posts PUBLIC by default. The old three Shorts are switched off by RETIRED_FROM in scripts/ci/scheduler_gate.py (set it to None to bring them back).
-# PAUSED 2026-12-23 07:30 IST: the owner wants all three Shorts (Rahu Kalam, Shubha Ghadiyalu, Durmuhurtham) to post as usual, so RETIRED_FROM is
-# None again and this workflow does not run (job `if: false`). The first post, 23 Dec, stays on the channel. To bring the combined Short back, delete
-# the `if: ${{ false }}` line below AND set RETIRED_FROM in scripts/ci/scheduler_gate.py to the first day without the three. The pings (GitHub schedule
-# and cron-job.org job 9140181) can stay; they end as skipped runs.
+# Posts PUBLIC by default.
 on:
   schedule:
     - cron: "30,40,50 23 * * *"
@@ -40,7 +38,6 @@ permissions:
 
 jobs:
   post-muhurta-today:
-    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

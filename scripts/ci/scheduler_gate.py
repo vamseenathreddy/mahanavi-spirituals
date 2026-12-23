@@ -83,8 +83,9 @@ def _decide(now: datetime, force_target: str) -> str:
         return force_target
 
     # Retire switch. On 2026-12-22 the owner asked for the three separate Shorts to be replaced from 23 Dec by ONE combined "నేటి ముహూర్తాలు"
-    # Short (post-muhurta-today.yml); on 2026-12-23 at 07:30 IST he asked for all three to post as usual again, so RETIRED_FROM is None and the
-    # combined workflow is paused. To retire the three again, set RETIRED_FROM to the first day without them (the pings then end as cheap no-ops).
+    # Short (post-muhurta-today.yml); on 2026-12-23 at 07:30 IST he asked for all three to post as usual again and at 07:33 for the combined Short
+    # to stay too (with the same Prokerala timings), so RETIRED_FROM is None and all four run. To retire the three again, set RETIRED_FROM to the
+    # first day without them (the pings then end as cheap no-ops).
     if RETIRED_FROM and now.date() >= RETIRED_FROM:
         return "none"
 
