@@ -168,3 +168,23 @@ def test_sangam_top_hi_seven_days_clean():
         title, desc, tags, title_en, desc_en = p.metadata("sangam_top_hi", d)
         assert len(title) <= 100 and len(title_en) <= 100 and "—" not in title + desc and "–" not in title + desc
         assert "http" not in desc
+
+
+def test_playlist_add_retries_a_just_created_playlist(monkeypatch, capsys):
+    from channels.beej import playlists as pl
+    from channels.engine import upload
+
+    calls = []
+
+    def flaky(youtube, video_id, playlist_id, present=None):
+        calls.append((video_id, playlist_id))
+        if len(calls) == 1:
+            raise RuntimeError("HttpError 404: the playlist cannot be found")
+        return True
+
+    monkeypatch.setattr(upload, "find_or_create_playlist", lambda *a, **k: "PLnew")
+    monkeypatch.setattr(pl, "add_once", flaky)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    pv.file_in_playlists(object(), "sangam_top_hi", "vid1", "hi")
+    assert calls == [("vid1", "PLnew"), ("vid1", "PLnew")]
+    assert "Playlist: added (PLnew)" in capsys.readouterr().out

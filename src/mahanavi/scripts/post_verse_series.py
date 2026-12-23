@@ -181,15 +181,50 @@ def metadata(key: str, day: int) -> tuple[str, str, list[str], str, str]:
     raise KeyError(key)
 
 
+def _youtube_for(settings, series: "vs.Series"):
+    """The YouTube service of the saved token, refused unless that token belongs to the series' own channel."""
+    from mahanavi.publishers.youtube_shorts_uploader import YouTubeShortsUploader
+
+    youtube = YouTubeShortsUploader(settings)._build_service()  # noqa: SLF001
+    got = youtube.channels().list(part="snippet", mine=True).execute()["items"][0]["snippet"]["title"]
+    if series.channel_word not in got.lower():
+        raise MahanaviError(f"NOT posting: the token acts as channel '{got}', expected the {series.channel_word} channel.")
+    return youtube, got
+
+
+def file_in_playlists(youtube, series: str, video_id: str, lang: str) -> None:
+    """Add an uploaded verse Short to its series playlist (and any extra ones). A playlist created a moment ago answers 404
+    for a few seconds, so the add is retried."""
+    from channels import extra_playlists
+    from channels.beej import playlists as pl
+    from channels.engine import upload
+
+    ptitle, pdesc = PLAYLISTS[series]
+    pid = upload.find_or_create_playlist(youtube, ptitle, pdesc, lang)
+    added = extra_playlists._retry404(lambda: pl.add_once(youtube, video_id, pid))  # noqa: SLF001
+    print(f"Playlist: {'added' if added else 'already listed'} ({pid})")
+    extra_playlists.add_video(youtube, series, video_id, lang)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--series", choices=sorted(vs.SERIES), required=True)
     ap.add_argument("--public", action="store_true", help="Upload public (default unlisted).")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--date", default="")
+    ap.add_argument("--add-only", default="", metavar="VIDEO_ID", help="Upload nothing; file this already uploaded video in the series playlist.")
     args = ap.parse_args(argv)
     s = vs.SERIES[args.series]
     settings = get_settings()
+    if args.add_only:
+        try:
+            youtube, got = _youtube_for(settings, s)
+            print(f"Channel: {got}")
+            file_in_playlists(youtube, args.series, args.add_only, s.lang)
+            return 0
+        except Exception as exc:  # noqa: BLE001
+            print(f"FAILED: {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 1
     today = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(vs.IST).date()
     day = vs.plan(args.series, today)
     if day is None:
@@ -209,12 +244,9 @@ def main(argv: list[str] | None = None) -> int:
 
         from googleapiclient.http import MediaFileUpload
 
-        from mahanavi.publishers.youtube_shorts_uploader import DEFAULT_CATEGORY_ID, YouTubeShortsUploader
+        from mahanavi.publishers.youtube_shorts_uploader import DEFAULT_CATEGORY_ID
 
-        youtube = YouTubeShortsUploader(settings)._build_service()  # noqa: SLF001
-        got = youtube.channels().list(part="snippet", mine=True).execute()["items"][0]["snippet"]["title"]
-        if s.channel_word not in got.lower():
-            raise MahanaviError(f"NOT posting: the token acts as channel '{got}', expected the {s.channel_word} channel.")
+        youtube, got = _youtube_for(settings, s)
         post_ledger.check(settings.youtube_token_file, title, desc)
         jitter.pause("verse short")
         body = {
@@ -231,15 +263,7 @@ def main(argv: list[str] | None = None) -> int:
         state_mod.mark_posted(state, today.isoformat(), f"{args.series}_{day + 1}", video_id, True, dt.datetime.now(vs.IST).isoformat())
         state_mod.save(state)
         try:
-            from channels.beej import playlists as pl
-            from channels.engine import upload
-
-            ptitle, pdesc = PLAYLISTS[args.series]
-            pid = upload.find_or_create_playlist(youtube, ptitle, pdesc, s.lang)
-            print(f"Playlist: {'added' if pl.add_once(youtube, video_id, pid) else 'already listed'}")
-            from channels import extra_playlists
-
-            extra_playlists.add_video(youtube, args.series, video_id, s.lang)
+            file_in_playlists(youtube, args.series, video_id, s.lang)
         except Exception as exc:  # noqa: BLE001  a playlist failure must never lose the upload
             print(f"WARNING: could not add to the playlist: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 0

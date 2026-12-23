@@ -1,0 +1,47 @@
+name: Tools | File a Verse Short in its playlist
+
+# One-off repair: adds an already uploaded verse-series Short to its series playlist (when the playlist step after an upload failed).
+# Uploads nothing. The token must belong to the series' own channel, otherwise the script refuses.
+on:
+  workflow_dispatch:
+    inputs:
+      series:
+        description: "Series key from channels/verse_series.py"
+        required: true
+      video_id:
+        description: "YouTube video id"
+        required: true
+      token_file:
+        description: "Saved token of the channel that owns the series"
+        required: false
+        default: youtube_token_mantra_sangam.json
+
+permissions:
+  contents: read
+
+jobs:
+  add:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+      - name: File the video in the playlist
+        env:
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/${{ inputs.token_file }}
+          SERIES: ${{ inputs.series }}
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: python3 -m mahanavi.scripts.post_verse_series --series "$SERIES" --add-only="$VIDEO_ID"
