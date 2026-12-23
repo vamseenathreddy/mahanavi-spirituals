@@ -1,7 +1,7 @@
 name: Channel B | Purana Story Short (5 PM IST)
 
 # Hindi Purana Story Short for Channel B (content from channels/mantra_sangam/data).
-# Posts UNLISTED by default until the channel owner approves. Needs data/youtube_token_mantra_sangam.json
+# Posts PUBLIC (unlisted only when a manual run unchecks public). Needs data/youtube_token_mantra_sangam.json
 # to act as the Channel B channel (the pipeline refuses to post to any other channel).
 on:
   workflow_dispatch:
@@ -22,7 +22,7 @@ on:
         description: "Force a specific content row id instead of the normal rotation. Leave blank for normal behavior."
         required: false
         default: ''
-  # Same IST windows as Channel A; several pings per window, the gate posts on the first one past the day's target minute.
+  # Same IST windows as Channel A; several pings per window; the last one before the day's random minute waits for it.
   schedule:
   - cron: "40 11 * * *"
   - cron: "55 11 * * *"
@@ -51,6 +51,11 @@ jobs:
 
       - name: Install minimal deps for state sync + gate
         run: pip install google-auth google-api-python-client
+
+      - name: Wait for today's random minute
+        env:
+          FORCE_POST: ${{ inputs.bypass_gate && 'true' || 'false' }}
+        run: TIMING_KIND=purana python -m channels.mantra_sangam.scripts.ci.gate_timings --wait
 
       - name: Restore persistent state from Google Drive
         env:
@@ -88,7 +93,7 @@ jobs:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: |
           ARGS=""
-          if [ "${{ inputs.public }}" = "true" ]; then
+          if [ "${{ inputs.public }}" != "false" ]; then
             ARGS="$ARGS --public"
           fi
           if [ -n "${{ inputs.force_row }}" ]; then

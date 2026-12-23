@@ -1,8 +1,8 @@
 name: Mantra Sangam | Top Search Mantra Short (8 AM IST)
 
 # Divine Mantra Sangam: one weekday mantra a day built from the channel's YouTube Top searches, 7 days from Wed 23 Dec 2026, random minute
-# between 08:00 and 08:55 IST. GitHub's own schedule pings every 10 minutes (02:30-03:20 UTC); the gate posts on the first ping after the day's
-# random target. State marker in beej_state_sangam.json under POST_SLOT=sangam_top. Series config: channels/verse_series.py (sangam_top_hi).
+# between 08:00 and 08:55 IST. GitHub's own schedule pings every 10 minutes (02:30-03:20 UTC); the last ping before the day's
+# random minute waits for it. State marker in beej_state_sangam.json under POST_SLOT=sangam_top. Series config: channels/verse_series.py (sangam_top_hi).
 on:
   workflow_dispatch:
     inputs:
@@ -46,6 +46,11 @@ jobs:
 
       - name: Install minimal deps for state sync + gate
         run: pip install google-auth google-api-python-client
+
+      - name: Wait for today's random minute
+        env:
+          FORCE_POST: ${{ inputs.bypass_gate && 'true' || 'false' }}
+        run: python -m channels.verse_series --series sangam_top_hi --wait
 
       - name: Restore persistent state from Google Drive
         env:

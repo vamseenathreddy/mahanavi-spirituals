@@ -45,6 +45,12 @@ jobs:
       - name: Install minimal deps for state sync + gate
         run: pip install google-auth google-api-python-client
 
+      - name: Wait for today's random minute
+        env:
+          BEEJ_CHANNEL: mantra_sangam
+          FORCE_POST: ${{ inputs.bypass_gate && 'true' || 'false' }}
+        run: python -m channels.beej.gate --wait
+
       - name: Restore persistent state from Google Drive
         env:
           GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}

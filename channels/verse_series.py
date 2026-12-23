@@ -97,9 +97,19 @@ def gate(key: str, now: dt.datetime) -> int:
     return 0
 
 
+def wait(key: str, now: dt.datetime) -> int:
+    """Sleep up to today's random minute (series days only, never on a forced run). Run before the state is pulled."""
+    if plan(key, now.astimezone(IST).date()) is None or os.environ.get("FORCE_POST") == "true":
+        return 0
+    start, minutes, _latest = SERIES[key].window
+    return gate_mod.wait(f"verse_{key}", now, start, minutes)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--series", choices=sorted(SERIES), required=True)
     ap.add_argument("--now", default="")
+    ap.add_argument("--wait", action="store_true")
     a = ap.parse_args()
-    sys.exit(gate(a.series, dt.datetime.fromisoformat(a.now).replace(tzinfo=IST) if a.now else dt.datetime.now(IST)))
+    now = dt.datetime.fromisoformat(a.now).replace(tzinfo=IST) if a.now else dt.datetime.now(IST)
+    sys.exit(wait(a.series, now) if a.wait else gate(a.series, now))
