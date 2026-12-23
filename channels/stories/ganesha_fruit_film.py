@@ -418,7 +418,7 @@ def add(track: np.ndarray, rate: int, when: float, sound: np.ndarray, level: flo
     track[start : start + len(piece)] += piece * (level / peak)
 
 
-def bed(n: int, rate: int, cuts: list[float]) -> np.ndarray:
+def bed(n: int, rate: int, cuts: list[float], turning: float | None = None) -> np.ndarray:
     """a quiet tanpura with a few bells and the sound of wings, all made here"""
     drone = np.zeros(n, np.float32)
     strings = (220.0, 293.66, 293.66, 146.83)  # pa, sa, sa, low sa
@@ -447,7 +447,7 @@ def bed(n: int, rate: int, cuts: list[float]) -> np.ndarray:
         rush *= (np.sin(np.pi * t / seconds) ** 2) * (0.65 + 0.35 * np.sin(2 * np.pi * 7 * t))
         add(track, rate, when, rush, 0.07)
     # one bell for each round, then the happy end
-    turning = min(3.5, cuts[6] - cuts[5] - 2.0)
+    turning = turning or min(3.5, cuts[6] - cuts[5] - 2.0)
     for k, f in enumerate((587.33, 739.99, 880.0), start=1):
         add(track, rate, cuts[5] + turning * k / 3, bell[f], 0.08)
     for k, f in enumerate((587.33, 739.99, 880.0, 1174.66)):
