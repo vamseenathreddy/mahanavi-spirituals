@@ -6,6 +6,7 @@ name: Reddy Linux | 3D Explainer Video
 # mode unlisted  full video, uploaded unlisted (a sample to look at)
 # mode sample    full video, nothing uploaded anywhere: a 720p copy goes to the video-preview branch to be shown to the owner
 # mode publish   full video, public at publish_at if the file has one, otherwise at once
+#                with from_run = the id of a "sample" run: that very file is uploaded, nothing is drawn again
 # mode release   an unlisted sample the owner approved goes public (video = its id, at = UTC time or empty for now)
 # Pushing new files to content/tech_3d on main starts one "publish" run per file (files named sample* are never posted by a push).
 on:
@@ -33,6 +34,10 @@ on:
         default: ""
       at:
         description: "mode release: UTC time like 2026-12-23T09:17:00Z, empty = now"
+        required: false
+        default: ""
+      from_run:
+        description: "mode publish: id of the sample run whose finished video is uploaded as it is"
         required: false
         default: ""
 
@@ -100,7 +105,7 @@ jobs:
           done
 
   prepare:
-    if: github.event_name == 'workflow_dispatch' && inputs.mode != 'release'
+    if: github.event_name == 'workflow_dispatch' && inputs.mode != 'release' && !(inputs.mode == 'publish' && inputs.from_run != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     outputs:
@@ -198,6 +203,7 @@ jobs:
 
   post:
     needs: [prepare, render]
+    if: ${{ !cancelled() && (needs.render.result == 'success' || (inputs.mode == 'publish' && inputs.from_run != '')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     concurrency:
@@ -212,15 +218,32 @@ jobs:
       - name: Install tools
         run: bash scripts/ci/setup_3d.sh -r requirements.txt google-auth google-api-python-client -e .
       - uses: actions/download-artifact@v4
+        if: inputs.from_run == ''
         with:
           name: work
           path: work
       - uses: actions/download-artifact@v4
+        if: inputs.from_run == ''
         with:
           pattern: part-*
           path: work
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: inputs.from_run != ''
+        with:
+          name: work
+          path: work
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: inputs.from_run != ''
+        with:
+          name: finished-video
+          path: data/generated/tech3d
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
       - name: Join the parts and check the finished video
+        if: inputs.from_run == ''
         env:
           NAME: ${{ inputs.name }}
         run: |
