@@ -1,0 +1,54 @@
+{
+  "title": "గణపతి తెలివి",
+  "note": "Sample only (2026-12-23). Owner proofreads the Telugu before anything is posted. 'say' is spoken; angle-bracket tags are sounds (breath, pause), not words.",
+  "scenes": [
+    {
+      "key": "fruit",
+      "style": "warm, slow bedtime storytelling, full of wonder",
+      "say": "<breath> ఒక రోజు కైలాసంలో... <short pause> శివపార్వతుల దగ్గర ఒక దివ్యమైన పండు ఉంది.",
+      "caption": "కైలాసంలో ఒక దివ్యఫలం"
+    },
+    {
+      "key": "claim",
+      "style": "playful and excited, like two children",
+      "say": "వినాయకుడు, కుమారస్వామి ఇద్దరూ... <short pause> ఆ పండు నాకే! అన్నారు.",
+      "caption": "ఆ పండు నాకే!"
+    },
+    {
+      "key": "test",
+      "style": "calm and wise, with a smile",
+      "say": "శివుడు <chuckle> నవ్వి, లోకాలన్నీ ముందుగా చుట్టి వచ్చినవారికే ఈ పండు! అన్నాడు.",
+      "caption": "లోకాలు చుట్టి రావాలి!"
+    },
+    {
+      "key": "peacock",
+      "style": "quick and thrilled",
+      "say": "<gasp> వెంటనే కుమారస్వామి నెమలి ఎక్కి, రివ్వున ఎగిరిపోయాడు!",
+      "caption": "రివ్వున ఎగిరిన నెమలి"
+    },
+    {
+      "key": "mouse",
+      "style": "hushed, curious, a little worried",
+      "say": "మరి వినాయకుడో? <sigh> ఆయన వాహనం... <short pause> చిట్టి ఎలుక!",
+      "caption": "వాహనం... చిట్టి ఎలుక!"
+    },
+    {
+      "key": "circle",
+      "style": "tender and devotional, slow, the last words very soft",
+      "say": "<breath> అప్పుడు ఆయన అమ్మానాన్నల చుట్టూ మూడుసార్లు తిరిగి, <short pause> మీరే నా లోకం, అన్నాడు.",
+      "caption": "మీరే నా లోకం"
+    },
+    {
+      "key": "win",
+      "style": "joyful and deeply moved",
+      "say": "ఆ మాటకు పార్వతమ్మ మనసు పొంగిపోయింది. <short pause> పండు వినాయకుడికే దక్కింది!",
+      "caption": "పండు వినాయకుడికే!"
+    },
+    {
+      "key": "moral",
+      "style": "calm, slow, warm ending",
+      "say": "<breath> తల్లిదండ్రులే... <short pause> మనకు లోకం.",
+      "caption": "తల్లిదండ్రులే మనకు లోకం"
+    }
+  ]
+}

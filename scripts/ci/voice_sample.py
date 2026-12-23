@@ -1,6 +1,8 @@
 """One spoken test clip from Google's Gemini text-to-speech, so the owner can judge a voice (2026-12-23).
 
     MAHANAVI_GEMINI_API_KEY=... python3 scripts/ci/voice_sample.py --voice Aoede
+    MAHANAVI_GEMINI_API_KEY=... python3 scripts/ci/voice_sample.py --voice Sulafat,Aoede \
+        --story channels/stories/ganesha_fruit.json
 
 Uses a free-tier key from Google AI Studio (no billing). The key travels in a header and is never
 printed, because this repository's logs are public. Nothing is posted anywhere.
@@ -15,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import wave
@@ -25,16 +28,27 @@ MODEL = "gemini-3.8-flash-tts"
 LINE = "ఒక రోజు శివుడు, పార్వతీదేవి కైలాసంలో కూర్చుని ఉన్నారు. అప్పుడు పార్వతి ఒక ప్రశ్న అడిగింది."
 
 
-def request_body(text: str, voice: str, style: str = "", model: str = MODEL) -> dict:
-    part: dict = {"type": "text", "text": text}
-    if style:
-        part["annotations"] = [{"type": "speech_metadata", "style": style}]
+def request_body(parts: list[tuple[str, str]], voice: str, model: str = MODEL) -> dict:
+    """parts are (words, speaking style); each becomes its own turn with its own feeling"""
+    content = []
+    for text, style in parts:
+        part: dict = {"type": "text", "text": text}
+        if style:
+            part["annotations"] = [{"type": "speech_metadata", "style": style}]
+        content.append(part)
     return {
         "model": model,
-        "input": [{"type": "user_input", "content": [part]}],
+        "input": [{"type": "user_input", "content": content}],
         "response_format": {"type": "audio"},
         "generation_config": {"speech_config": [{"voice": voice}]},
     }
+
+
+def story_parts(path: str) -> list[tuple[str, str]]:
+    """a story file's scenes, with a long pause between them so they can be told apart in the clip"""
+    scenes = json.loads(Path(path).read_text(encoding="utf-8"))["scenes"]
+    return [(scene["say"] + (" <long pause>" if i < len(scenes) - 1 else ""), scene.get("style", ""))
+            for i, scene in enumerate(scenes)]
 
 
 def audio_bytes(reply) -> bytes | None:
@@ -64,30 +78,35 @@ def as_wav(data: bytes) -> bytes:
     return buf.getvalue()
 
 
-def speak(key: str, text: str, voice: str, style: str = "", model: str = MODEL) -> bytes:
-    body = json.dumps(request_body(text, voice, style, model)).encode("utf-8")
+def speak(key: str, parts: list[tuple[str, str]], voice: str, model: str = MODEL, wait: int = 45) -> bytes:
+    body = json.dumps(request_body(parts, voice, model)).encode("utf-8")
     request = urllib.request.Request(URL, data=body,
                                      headers={"x-goog-api-key": key, "Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(request, timeout=120) as response:
-            reply = json.load(response)
-    except urllib.error.HTTPError as err:
+    for attempt in range(3):
         try:
-            message = json.load(err)["error"]["message"]
-        except (ValueError, KeyError, TypeError):
-            message = err.reason
-        raise SystemExit(f"Google refused the request: HTTP {err.code}: {message}") from None
+            with urllib.request.urlopen(request, timeout=180) as response:
+                reply = json.load(response)
+            break
+        except urllib.error.HTTPError as err:
+            try:
+                message = json.load(err)["error"]["message"]
+            except (ValueError, KeyError, TypeError):
+                message = err.reason
+            if err.code not in (429, 500, 503) or attempt == 2:
+                raise RuntimeError(f"Google refused the request: HTTP {err.code}: {message}") from None
+            time.sleep(wait)
     data = audio_bytes(reply)
     if not data:
-        raise SystemExit(f"No audio in the reply (fields: {sorted(reply)}).")
+        raise RuntimeError(f"No audio in the reply (fields: {sorted(reply)}).")
     return as_wav(data)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--voice", default="Aoede")
-    parser.add_argument("--style", default="", help="optional speaking style, in English")
+    parser.add_argument("--voice", default="Aoede", help="one name, or several separated by commas")
+    parser.add_argument("--style", default="", help="optional speaking style for --text, in English")
     parser.add_argument("--text", default="", help="empty uses the story line")
+    parser.add_argument("--story", default="", help="a channels/stories/*.json file, instead of --text")
     parser.add_argument("--out", default="out/voice_sample")
     args = parser.parse_args(argv)
 
@@ -96,17 +115,25 @@ def main(argv: list[str] | None = None) -> int:
         print("::warning::MAHANAVI_GEMINI_API_KEY is not set, so no clip was made.")
         return 0
 
-    voice = args.voice or "Aoede"
-    clip = speak(key, args.text or LINE, voice, args.style)
+    parts = story_parts(args.story) if args.story else [(args.text or LINE, args.style)]
+    voices = [v.strip() for v in args.voice.split(",") if v.strip()] or ["Aoede"]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    name = re.sub(r"[^A-Za-z0-9_-]", "", voice).lower() or "voice"
-    target = out / f"{name}.wav"
-    target.write_bytes(clip)
-    with wave.open(str(target)) as check:
-        seconds = check.getnframes() / check.getframerate()
-    print(f"{target}: {seconds:.1f} seconds, {len(clip)} bytes")
-    return 0
+    made = 0
+    for voice in voices:
+        try:
+            clip = speak(key, parts, voice)
+        except RuntimeError as err:
+            print(f"::warning::{voice}: {err}")
+            continue
+        name = re.sub(r"[^A-Za-z0-9_-]", "", voice).lower() or "voice"
+        target = out / f"{name}.wav"
+        target.write_bytes(clip)
+        with wave.open(str(target)) as check:
+            seconds = check.getnframes() / check.getframerate()
+        print(f"{target}: {seconds:.1f} seconds, {len(clip)} bytes")
+        made += 1
+    return 0 if made else 1
 
 
 if __name__ == "__main__":

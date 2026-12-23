@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       voice:
-        description: "Gemini voice name"
+        description: "Gemini voice name, or several separated by commas"
         required: false
         default: "Aoede"
         type: string
@@ -15,6 +15,11 @@ on:
         type: string
       text:
         description: "Text to speak (empty uses the story line)"
+        required: false
+        default: ""
+        type: string
+      story:
+        description: "Story file such as channels/stories/ganesha_fruit.json (instead of text)"
         required: false
         default: ""
         type: string
@@ -37,7 +42,8 @@ jobs:
           VOICE: ${{ inputs.voice }}
           STYLE: ${{ inputs.style }}
           TEXT: ${{ inputs.text }}
-        run: python3 scripts/ci/voice_sample.py --voice="$VOICE" --style="$STYLE" --text="$TEXT"
+          STORY: ${{ inputs.story }}
+        run: python3 scripts/ci/voice_sample.py --voice="$VOICE" --style="$STYLE" --text="$TEXT" --story="$STORY"
       - name: Put the clip on the voice-samples branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
