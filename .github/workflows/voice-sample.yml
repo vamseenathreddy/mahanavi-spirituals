@@ -1,0 +1,53 @@
+name: Mahanavi | Voice sample (manual, makes a test clip, nothing is posted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "Gemini voice name"
+        required: false
+        default: "Aoede"
+        type: string
+      style:
+        description: "Optional speaking style, in English"
+        required: false
+        default: ""
+        type: string
+      text:
+        description: "Text to speak (empty uses the story line)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Make the clip
+        env:
+          MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
+          VOICE: ${{ inputs.voice }}
+          STYLE: ${{ inputs.style }}
+          TEXT: ${{ inputs.text }}
+        run: python3 scripts/ci/voice_sample.py --voice="$VOICE" --style="$STYLE" --text="$TEXT"
+      - name: Put the clip on the voice-samples branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          [ -d out/voice_sample ] || exit 0
+          D=$(mktemp -d)
+          cp out/voice_sample/*.wav "$D/"
+          cd "$D"
+          git init -q -b voice-samples
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A; git commit -qm "voice sample"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" voice-samples
