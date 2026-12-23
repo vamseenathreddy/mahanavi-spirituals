@@ -345,7 +345,8 @@
     {
      "say": "Seven stops: your inbox, a café, passwords, your website, your computer, your front door, and a big sale.",
      "shot": {
-      "view": "front"
+      "view": "front",
+      "dist": 0.95
      },
      "do": [
       {
@@ -395,6 +396,12 @@
     "url": "parcel-track.example/pay",
     "text": "Pay a small fee to release your parcel. Enter your card number.",
     "room": "apartment",
+    "exposure": 0.92,
+    "fields": [
+     "Card number",
+     "Expiry and CVV"
+    ],
+    "button": "Pay now",
     "title": "Parcel on hold"
    },
    "beats": [
@@ -419,7 +426,7 @@
       },
       {
        "act": "key",
-       "text": "**1** Phishing\nStop: check the web address",
+       "text": "**1** Phishing\nStop: check the address",
        "at": "That is phishing",
        "pos": "left"
       }
@@ -700,7 +707,7 @@
      "say": "A device can also claim, I am the router, and your laptop believes it. That is ARP spoofing. Encryption protects you again.",
      "shot": {
       "u": 0.5,
-      "v": 0.55,
+      "v": 0.6,
       "zoom": 1.12,
       "slide": 0.6
      },
@@ -750,8 +757,13 @@
     {
      "say": "Even a correct address can lie, if a forged lookup sends you to a copy. DNS spoofing. Never click past a certificate warning.",
      "shot": {
-      "z": 0.4,
-      "walk": 1.5
+      "on": "fake",
+      "dist": 2.9,
+      "angle": 52,
+      "shift": [
+       0.08,
+       0
+      ]
      },
      "do": [
       {
@@ -770,6 +782,13 @@
       {
        "act": "light",
        "on": "fake",
+       "at": "to a copy"
+      },
+      {
+       "act": "label",
+       "on": "fake",
+       "label": "The copy site",
+       "sub": "looks like the real one",
        "at": "to a copy"
       },
       {
@@ -817,7 +836,9 @@
     {
      "say": "Another tries passwords leaked from other sites. Credential stuffing. Use a different password everywhere.",
      "shot": {
-      "view": "left"
+      "view": "front",
+      "angle": -26,
+      "up": 30
      },
      "do": [
       {
@@ -828,15 +849,16 @@
       {
        "act": "key",
        "text": "**10** Credential stuffing\nStop: a new password everywhere",
-       "at": "Credential stuffing",
-       "pos": "top"
+       "at": "Credential stuffing"
       }
      ]
     },
     {
      "say": "A third tries one common password on thousands of accounts. Password spraying. Turn on two step sign in.",
      "shot": {
-      "view": "low"
+      "view": "front",
+      "angle": 14,
+      "up": 44
      },
      "do": [
       {
@@ -866,6 +888,11 @@
      "say": "Your search box talks to a database. Type database commands, and a careless site obeys. SQL injection. Treat input as data, never commands.",
      "shot": {
       "mark": 0,
+      "zoom": 1.9,
+      "shift": [
+       0.22,
+       0
+      ],
       "from": "wide",
       "hold": 2.6,
       "move": 2.4
@@ -879,8 +906,9 @@
       },
       {
        "act": "key",
-       "text": "**12** SQL injection\nStop: treat input as data only",
-       "at": "SQL injection"
+       "text": "**12** SQL injection\nStop: treat input as data",
+       "at": "SQL injection",
+       "pos": "left"
       }
      ]
     }
@@ -969,9 +997,11 @@
     {
      "say": "An upload form passes a file name to the server, and commands ride along. Command injection. Never build commands from input.",
      "shot": {
-      "on": [
-       "upload",
-       "server"
+      "view": "front",
+      "dist": 1.12,
+      "shift": [
+       0,
+       0.12
       ]
      },
      "do": [
@@ -1113,9 +1143,11 @@
     {
      "say": "Or a bad page quietly sends an order to your shop, with your cookie. CSRF. Sites block it with secret tokens.",
      "shot": {
-      "on": [
-       "bad",
-       "shop"
+      "view": "front",
+      "dist": 1.12,
+      "shift": [
+       0,
+       0.12
       ]
      },
      "do": [
@@ -1156,6 +1188,11 @@
      "say": "Your order page ends in seven. Change it to eight and see a stranger's order. IDOR. Servers must check who owns what.",
      "shot": {
       "mark": 0,
+      "zoom": 1.4,
+      "shift": [
+       0.24,
+       0
+      ],
       "from": "wide",
       "hold": 2.8,
       "move": 2.4
@@ -1165,7 +1202,8 @@
        "act": "key",
        "text": "order/**7**  →  order/**8**",
        "at": "Change it to eight",
-       "until": "IDOR"
+       "until": "IDOR",
+       "pos": "left"
       },
       {
        "act": "mark",
@@ -1176,7 +1214,8 @@
       {
        "act": "key",
        "text": "**17** IDOR\nStop: servers check who owns what",
-       "at": "IDOR"
+       "at": "IDOR",
+       "pos": "left"
       }
      ]
     }
@@ -1190,6 +1229,9 @@
     "url": "free-invoice-tool.example",
     "text": "Download free. No sign up needed.",
     "room": "city",
+    "exposure": 0.95,
+    "button": "Download free",
+    "color": "#2f7cf6",
     "title": "Free invoice maker"
    },
    "beats": [
@@ -1212,7 +1254,7 @@
       },
       {
        "act": "key",
-       "text": "**18** Trojan\nStop: official downloads only",
+       "text": "**18** Trojan\nStop: official sources",
        "at": "A Trojan",
        "pos": "left"
       }
@@ -1256,6 +1298,11 @@
      "say": "Then your files lock and a note asks for money. Ransomware. The US cyber agency says keep backups offline.",
      "shot": {
       "mark": 0,
+      "zoom": 1.5,
+      "shift": [
+       0.24,
+       0
+      ],
       "from": "wide",
       "hold": 2.4,
       "move": 2.4
@@ -1270,7 +1317,8 @@
       {
        "act": "key",
        "text": "**20** Ransomware\nStop: keep a backup offline",
-       "at": "Ransomware"
+       "at": "Ransomware",
+       "pos": "left"
       }
      ]
     }
@@ -1418,9 +1466,29 @@
       "lon": 139.7
      },
      {
-      "id": "ca",
-      "lat": 45.4,
-      "lon": -75.7
+      "id": "ae",
+      "lat": 25.2,
+      "lon": 55.3
+     },
+     {
+      "id": "cn",
+      "lat": 31.2,
+      "lon": 121.5
+     },
+     {
+      "id": "id",
+      "lat": -6.2,
+      "lon": 106.8
+     },
+     {
+      "id": "uk",
+      "lat": 51.5,
+      "lon": -0.1
+     },
+     {
+      "id": "ke",
+      "lat": -1.3,
+      "lon": 36.8
      }
     ]
    },
@@ -1451,7 +1519,7 @@
       },
       {
        "act": "arc",
-       "from": "us",
+       "from": "ae",
        "to": "you",
        "at": "millions of requests",
        "delay": 0.22,
@@ -1469,7 +1537,7 @@
       },
       {
        "act": "arc",
-       "from": "br",
+       "from": "uk",
        "to": "you",
        "at": "millions of requests",
        "delay": 0.66,
@@ -1514,10 +1582,28 @@
       },
       {
        "act": "arc",
-       "from": "ca",
+       "from": "ke",
        "to": "you",
        "at": "millions of requests",
        "delay": 1.76,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "arc",
+       "from": "cn",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 1.98,
+       "dur": 1.1,
+       "color": "#ff6b6b"
+      },
+      {
+       "act": "arc",
+       "from": "id",
+       "to": "you",
+       "at": "millions of requests",
+       "delay": 2.2,
        "dur": 1.1,
        "color": "#ff6b6b"
       },
