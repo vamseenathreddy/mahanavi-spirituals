@@ -201,8 +201,24 @@ def test_post_slot_gives_second_daily_post_its_own_marker(monkeypatch):
     assert gate.decide("chan_b", now, state, *args)[0] is False
 
 
+class TestThreeShortsPostAsUsualAgain:
+    """Owner 2026-12-23 07:30 IST: after one morning without them, all three (Rahu Kalam, Shubha Ghadiyalu, Durmuhurtham) post as usual."""
+
+    def test_the_midnight_window_posts_on_and_after_23_dec_2026(self, isolated_data_dir: Path) -> None:
+        for d in ((2026, 12, 24), (2026, 12, 31), (2027, 1, 5)):
+            assert scheduler_gate._decide(_ist(*d, 0, 10), "") == "rahu_kalam"
+
+    def test_missed_ones_are_retried_in_the_morning(self, isolated_data_dir: Path) -> None:
+        assert scheduler_gate._decide(_ist(2026, 12, 24, 7, 30), "") == "rahu_kalam"
+
+    def test_a_posted_marker_still_stops_a_second_post(self, isolated_data_dir: Path) -> None:
+        for which in ("rahu_kalam", "shubha_ghadiyalu", "durmuhurtham"):
+            (isolated_data_dir / f"last_run_date_{which}.txt").write_text("2026-12-24")
+        assert scheduler_gate._decide(_ist(2026, 12, 24, 7, 30), "") == "none"
+
+
 class TestRetiredFromDecember2026:
-    """Owner 2026-12-22: the three separate Rahu / Shubh / Durm Shorts stop on Wed 23 Dec 2026 (one combined muhurta Short replaces them)."""
+    """The retire switch (used 2026-12-22, then switched off again): from the given date nothing is due unless forced."""
 
     @pytest.fixture(autouse=True)
     def _retire_date(self, monkeypatch: pytest.MonkeyPatch) -> None:

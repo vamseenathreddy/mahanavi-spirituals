@@ -67,7 +67,7 @@ IST = ZoneInfo("Asia/Kolkata")
 DATA_DIR = Path("data")
 WINDOW_START = dt_time(0, 0)  # 12:00 AM IST -- never fire before this
 CATCHUP_END = dt_time(9, 0)  # missed Shorts are retried until 9:00 AM IST
-RETIRED_FROM = date(2026, 12, 23)  # see _decide: the three timing Shorts stop here
+RETIRED_FROM: date | None = None  # see _decide: None = the three timing Shorts post as usual (it was date(2026, 12, 23) for one morning)
 WINDOW_END = dt_time(3, 0)  # 3:00 AM IST -- exclusive upper bound (extended for the 3rd Short, Durmuhurtham)
 
 
@@ -82,9 +82,9 @@ def _decide(now: datetime, force_target: str) -> str:
     if force_target in ("rahu_kalam", "shubha_ghadiyalu", "durmuhurtham", "both"):
         return force_target
 
-    # RETIRED 2026-12-22 (owner: "all muhurta Shorts into one ... start from tomorrow onwards"): from 23 Dec the three separate
-    # 5-second Shorts are replaced by ONE combined "నేటి ముహూర్తాలు" Short (post-muhurta-today.yml). The workflow and the cron-job.org
-    # pings stay in place (cheap no-ops); to bring the three Shorts back, set RETIRED_FROM to None.
+    # Retire switch. On 2026-12-22 the owner asked for the three separate Shorts to be replaced from 23 Dec by ONE combined "నేటి ముహూర్తాలు"
+    # Short (post-muhurta-today.yml); on 2026-12-23 at 07:30 IST he asked for all three to post as usual again, so RETIRED_FROM is None and the
+    # combined workflow is paused. To retire the three again, set RETIRED_FROM to the first day without them (the pings then end as cheap no-ops).
     if RETIRED_FROM and now.date() >= RETIRED_FROM:
         return "none"
 
