@@ -1,0 +1,22 @@
+name: Meta | check the Facebook and Instagram key (read-only)
+
+# Owner 2026-12-23: Shorts will also go to the Mahanavi Spirituals Facebook Page and
+# Instagram. Dispatch only and posts nothing. The logs are public, so only names and
+# permission names are printed, never a token.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  meta-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the key
+        env:
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+        run: python3 -m channels.engine.meta check
