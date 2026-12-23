@@ -1,3 +1,5 @@
+RETIRED 23 Dec 2026: the owner wants 3D videos only (content/tech_3d). Do not add new files here.
+
 One JSON file per date (YYYY-MM-DD.json) = one Reddy Linux explainer video, posted by .github/workflows/post-tech-explainer.yml.
 No voice, so the text on screen must carry the story. Aim for 10 to 16 slides (4 to 6 minutes).
 

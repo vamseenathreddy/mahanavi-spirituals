@@ -14,6 +14,9 @@ from channels.engine import state as state_mod
 
 IST = ZoneInfo("Asia/Kolkata")
 START = dt.date(2026, 11, 30)
+# Off since 23 Dec 2026. Owner: "do only one video per day that too 3d only stop 2d videos". The one daily video is the
+# 3D explainer (content/tech_3d). Set False only if the owner asks for these Shorts again.
+PAUSED = True
 WINDOWS = {"am": (dt.time(9, 0), 50, dt.time(9, 55)), "pm": (dt.time(18, 30), 50, dt.time(19, 25))}
 SLOTS = {"am": 0, "pm": 1}
 
@@ -38,7 +41,9 @@ def gate(slot: str, now: dt.datetime) -> int:
     total = bank_size()
     d = now.astimezone(IST).date()
     idx = card_index(d, slot, total)
-    if idx is None:
+    if PAUSED:
+        post, msg, iso = False, "DECISION: skip, Reddy Linux Shorts are paused by the owner (23 Dec 2026)", d.isoformat()
+    elif idx is None:
         post, msg, iso = False, f"DECISION: skip, no tech card for {d} {slot} (starts {START}, {total} cards)", d.isoformat()
     else:
         os.environ["POST_SLOT"] = f"tech_{slot}"

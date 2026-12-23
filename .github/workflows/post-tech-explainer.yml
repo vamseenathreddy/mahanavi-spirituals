@@ -1,10 +1,8 @@
 name: Reddy Linux | Daily Explainer Video
 
-# Posts the explainer video described in content/tech_videos/YYYY-MM-DD.json. Run by hand, or by pushing that file to main.
+# Posts the explainer video described in content/tech_videos/YYYY-MM-DD.json. Run by hand only.
+# Retired on 23 Dec 2026 (owner: 3D videos only, stop 2D videos): pushing a file to main no longer posts it.
 on:
-  push:
-    branches: [main]
-    paths: ['content/tech_videos/*.json']
   workflow_dispatch:
     inputs:
       date:
