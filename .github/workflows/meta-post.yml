@@ -1,0 +1,83 @@
+name: Meta | post one Short to Facebook and Instagram (manual)
+
+# Owner 2026-12-23: Mahanavi Shorts will also go to the Facebook Page and Instagram.
+# Dispatch only, for samples he has approved. Renders the Short (YouTube is not touched)
+# and sends the file to Meta. Dry run is the default: it posts nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      short:
+        description: "Which Short to render."
+        required: true
+        type: choice
+        options:
+          - rashi-table-2027
+      to:
+        description: "Where to post it."
+        required: true
+        type: choice
+        default: both
+        options:
+          - both
+          - facebook
+          - instagram
+      dry_run:
+        description: "Only render and show the caption. Untick to post."
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: meta-post
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  meta-post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install ffmpeg
+        run: bash scripts/ci/apt_install.sh ffmpeg
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Render and post
+        env:
+          PYTHONPATH: src:.
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+          SHORT: ${{ inputs.short }}
+          TO: ${{ inputs.to }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS="--short $SHORT --to $TO"
+          if [ "$DRY_RUN" != "false" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 scripts/ci/meta_post_short.py $ARGS
+
+      - name: Keep the rendered video with the run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-short
+          path: data/generated/*.mp4
+          if-no-files-found: ignore
+          retention-days: 3

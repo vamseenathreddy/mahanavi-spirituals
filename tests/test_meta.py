@@ -57,3 +57,99 @@ def test_cli_without_the_secret(monkeypatch, capsys):
     monkeypatch.delenv(meta.TOKEN_ENV, raising=False)
     assert meta.main(["check"]) == 2
     assert "not set" in capsys.readouterr().out
+
+
+DESCRIPTION = """First line of the description.
+
+మేష రాశి: శుభం జూలై, ఆగస్టు | జాగ్రత్త ఏప్రిల్, డిసెంబర్
+మీ రాశి ఫలితాల కోసం ఛానల్ సబ్\u200cస్క్రైబ్ చేసి, ఆల్ నోటిఫికేషన్స్ బెల్ ఐకాన్ నొక్కండి.
+
+A closing sentence.
+
+keyword one, keyword two, keyword three, keyword four, keyword five"""
+
+
+def test_caption_drops_youtube_lines_and_keeps_few_hashtags():
+    caption = meta.social_caption("Title", DESCRIPTION, tags=("#a", "#b", "#c", "#d", "#e", "#f", "#g"))
+    assert caption.startswith("Title\n\nFirst line")
+    assert "బెల్" not in caption and "keyword one" not in caption
+    assert "మేష రాశి" in caption and "A closing sentence." in caption
+    assert caption.split("\n")[-1] == "#a #b #c #d #e"
+
+
+def test_caption_is_cut_at_a_line_to_fit():
+    caption = meta.social_caption("Title", "\n".join(["x" * 100] * 40), limit=500)
+    assert len(caption) <= 500
+    assert all(line in ("Title", "", "x" * 100, "#MahanaviSpirituals #Telugu") for line in caption.split("\n"))
+
+
+def fake_call(log, ig_status=("IN_PROGRESS", "FINISHED"), seen=""):
+    statuses = list(ig_status)
+
+    def call(method, url, token, params=None, body=None, headers=None, timeout=60):
+        log.append((method, url, params or {}, headers or {}, token))
+        if url.startswith(meta.RUPLOAD):
+            return {"success": True}
+        if url.endswith("/video_reels"):
+            if method == "GET":
+                return {"data": [{"description": seen}]}
+            if params["upload_phase"] == "start":
+                return {"video_id": "v1", "upload_url": meta.RUPLOAD + "/video-upload/v25.0/v1"}
+            return {"success": True}
+        if url.endswith("/v1"):
+            return {"status": {"video_status": "ready"}}
+        if url.endswith("/22/media"):
+            return {"data": [{"caption": seen}]} if method == "GET" else {"id": "c1"}
+        if url.endswith("/c1"):
+            return {"status_code": statuses.pop(0)}
+        if url.endswith("/media_publish"):
+            return {"id": "m1"}
+        if url.endswith("/m1"):
+            return {"permalink": "https://www.instagram.com/reel/abc/"}
+        raise AssertionError(url)
+
+    return call
+
+
+def run_post(tmp_path, **kwargs):
+    video = tmp_path / "a.mp4"
+    video.write_bytes(b"12345")
+    log, said = [], []
+    failed = meta.post(video, "Title\n\nBody", KEY, get=fake_get(), call=fake_call(log, **kwargs),
+                       say=said.append, sleep=lambda s: None)
+    return failed, log, "\n".join(said)
+
+
+def test_post_sends_the_file_to_both(tmp_path):
+    failed, log, said = run_post(tmp_path)
+    assert failed == 0
+    assert "facebook: posted https://www.facebook.com/reel/v1" in said
+    assert "instagram: posted https://www.instagram.com/reel/abc/" in said
+    uploads = [entry for entry in log if entry[1].startswith(meta.RUPLOAD)]
+    assert [u[3]["file_size"] for u in uploads] == ["5", "5"]
+    assert all(u[3]["Authorization"] == f"OAuth {POSTING}" for u in uploads)
+    assert any(e[2].get("video_state") == "PUBLISHED" for e in log)
+    assert KEY not in said and POSTING not in said
+
+
+def test_an_already_posted_title_is_not_sent_again(tmp_path):
+    failed, log, said = run_post(tmp_path, seen="Title\n\nold body")
+    assert failed == 0 and said.count("already posted") == 2
+    assert not [entry for entry in log if entry[0] == "POST"]
+
+
+def test_instagram_failing_does_not_stop_facebook(tmp_path):
+    failed, _, said = run_post(tmp_path, ig_status=("ERROR",))
+    assert failed == 1
+    assert "facebook: posted" in said and "instagram failed" in said
+
+
+def test_the_token_is_never_sent_to_another_host(tmp_path):
+    video = tmp_path / "a.mp4"
+    video.write_bytes(b"1")
+    try:
+        meta._send_file("https://example.com/upload", video, POSTING, call=None)
+    except meta.MetaError as err:
+        assert "unexpected upload address" in str(err)
+    else:
+        raise AssertionError("it was sent")

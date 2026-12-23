@@ -6,19 +6,29 @@ permission names only, never a token, a URL or a whole response. Tokens travel
 in the Authorization header. The one call that has to carry the key in its URL
 (debug_token) reports only the result.
 
-Standard library only, so a workflow can run it without installing anything.
+Reels are sent straight from the rendered file (Meta's resumable upload), so
+nothing has to be hosted anywhere. Standard library only, so a workflow can run
+the check without installing anything.
 """
 from __future__ import annotations
 
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-GRAPH = "https://graph.facebook.com/v25.0"
+VERSION = "v25.0"
+GRAPH = f"https://graph.facebook.com/{VERSION}"
+RUPLOAD = "https://rupload.facebook.com"
+CAPTION_LIMIT = 2200  # Instagram's limit; Facebook takes more
+MAX_HASHTAGS = 5
+HASHTAGS = ("#MahanaviSpirituals", "#Telugu")
+POLLS, POLL_SECONDS = 20, 15  # five minutes for Meta to process a video
 TOKEN_ENV = "META_SYSTEM_TOKEN"
 PAGE_NAME = "Mahanavi Spirituals"
 NEEDED = (
@@ -142,6 +152,149 @@ def check(token: str, get=get) -> tuple[list[str], list[str]]:
     except MetaError as err:
         problems.append(f"Instagram publishing check failed: {err}")
     return report, problems
+
+
+def social_caption(title: str, description: str, tags: tuple[str, ...] = HASHTAGS,
+                   limit: int = CAPTION_LIMIT) -> str:
+    """The YouTube title and description, fitted to Facebook and Instagram.
+
+    Lines asking to subscribe or ring the bell and the trailing keyword list make
+    no sense there; at most five hashtags stay, and whole lines are cut to fit.
+    """
+    lines = []
+    for line in description.splitlines():
+        low = line.lower()
+        if "subscribe" in low or "bell icon" in low or "సబ్\u200cస్క్రైబ్" in line or "బెల్ ఐకాన్" in line:
+            continue
+        if line.count(",") >= 4 and not line.rstrip().endswith((".", "?", "!", "🙏")):
+            continue
+        lines.append(line.rstrip())
+    body = "\n".join(lines).strip()
+    while "\n\n\n" in body:
+        body = body.replace("\n\n\n", "\n\n")
+    used = sum(word.startswith("#") for word in f"{title} {body}".split())
+    extra = " ".join([t for t in tags if t not in body][: max(MAX_HASHTAGS - used, 0)])
+    room = limit - len(title) - len(extra) - 4
+    if len(body) > room:
+        body = body[: body.rfind("\n", 0, room + 1)].rstrip()
+    return "\n\n".join(part for part in (title.strip(), body, extra) if part)
+
+
+def targets(token: str, get=get) -> dict:
+    """The Page, its posting token and the linked Instagram account."""
+    pages = get("me/accounts", token, fields=PAGE_FIELDS).get("data") or []
+    page = next((p for p in pages if p.get("name") == PAGE_NAME), None)
+    if page is None:
+        raise MetaError(f"the key cannot see the Page '{PAGE_NAME}'")
+    return {"page": page["id"], "token": page_token(page["id"], token, get),
+            "instagram": (page.get("instagram_business_account") or {}).get("id", "")}
+
+
+def on_facebook(page_id: str, posting: str, title: str, call=call) -> bool:
+    rows = call("GET", f"{GRAPH}/{page_id}/video_reels", posting,
+                {"fields": "description", "limit": "25"}).get("data") or []
+    return any((row.get("description") or "").split("\n")[0].strip() == title for row in rows)
+
+
+def on_instagram(ig_id: str, posting: str, title: str, call=call) -> bool:
+    rows = call("GET", f"{GRAPH}/{ig_id}/media", posting,
+                {"fields": "caption", "limit": "25"}).get("data") or []
+    return any((row.get("caption") or "").split("\n")[0].strip() == title for row in rows)
+
+
+def _send_file(url: str, video: Path, posting: str, call=call) -> None:
+    if not url.startswith(RUPLOAD + "/"):
+        raise MetaError("unexpected upload address")  # the token only goes to Meta
+    data = video.read_bytes()
+    answer = call("POST", url, posting, body=data, timeout=600,
+                  headers={"Authorization": f"OAuth {posting}", "offset": "0", "file_size": str(len(data))})
+    if not answer.get("success"):
+        raise MetaError("the video was not accepted")
+
+
+def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=call, sleep=time.sleep) -> str:
+    """Publish a Page Reel; returns its link."""
+    edge = f"{GRAPH}/{page_id}/video_reels"
+    start = call("POST", edge, posting, {"upload_phase": "start"})
+    video_id = start.get("video_id")
+    if not video_id:
+        raise MetaError("Facebook did not open an upload")
+    _send_file(start.get("upload_url", ""), video, posting, call)
+    call("POST", edge, posting, {"upload_phase": "finish", "video_id": video_id,
+                                 "video_state": "PUBLISHED", "description": caption})
+    link = f"https://www.facebook.com/reel/{video_id}"
+    for _ in range(POLLS):
+        status = call("GET", f"{GRAPH}/{video_id}", posting, {"fields": "status"}).get("status") or {}
+        phases = [status.get(k) or {} for k in ("processing_phase", "publishing_phase")]
+        if status.get("video_status") == "error" or any(p.get("status") == "error" for p in phases):
+            raise MetaError("Facebook could not process the video")
+        if status.get("video_status") == "ready" or phases[1].get("status") == "complete":
+            return link
+        sleep(POLL_SECONDS)
+    return f"{link} (still processing)"
+
+
+def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=call, sleep=time.sleep) -> str:
+    """Publish an Instagram Reel; returns its link."""
+    made = call("POST", f"{GRAPH}/{ig_id}/media", posting,
+                {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true"})
+    container = made.get("id")
+    if not container:
+        raise MetaError("Instagram did not open an upload")
+    _send_file(f"{RUPLOAD}/ig-api-upload/{VERSION}/{container}", video, posting, call)
+    for _ in range(POLLS):
+        status = call("GET", f"{GRAPH}/{container}", posting, {"fields": "status_code,status"})
+        if status.get("status_code") == "FINISHED":
+            break
+        if status.get("status_code") in ("ERROR", "EXPIRED"):
+            raise MetaError(f"Instagram could not process the video: {status.get('status', '')}")
+        sleep(POLL_SECONDS)
+    else:
+        raise MetaError("Instagram was still processing the video after five minutes")
+    media = call("POST", f"{GRAPH}/{ig_id}/media_publish", posting, {"creation_id": container}).get("id")
+    if not media:
+        raise MetaError("Instagram did not publish the Reel")
+    try:
+        return call("GET", f"{GRAPH}/{media}", posting, {"fields": "permalink"}).get("permalink") or media
+    except MetaError:
+        return media  # it is published; only the link could not be read
+
+
+def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook", "instagram"),
+         say=print, get=get, call=call, sleep=time.sleep) -> int:
+    """Put one video on the Page and on Instagram. Returns how many of them failed.
+
+    One failing does not stop the other, and a Reel whose first line is already
+    among the newest posts is left alone, so a re-run cannot post it twice.
+    """
+    if not video.is_file() or video.stat().st_size == 0:
+        say(f"::warning::no video at {video}")
+        return len(to)
+    title = caption.split("\n")[0].strip()
+    try:
+        where = targets(token, get)
+    except MetaError as err:
+        say(f"::warning::Facebook and Instagram skipped: {err}")
+        return len(to)
+    plan = {"facebook": (where["page"], on_facebook, facebook_reel),
+            "instagram": (where["instagram"], on_instagram, instagram_reel)}
+    failed = 0
+    for name in to:
+        ident, seen, publish = plan[name]
+        try:
+            if not ident:
+                raise MetaError("no account is linked")
+            try:
+                if seen(ident, where["token"], title, call):
+                    say(f"{name}: already posted, skipped")
+                    continue
+            except MetaError as err:
+                say(f"{name}: could not read the newest posts ({err}); posting anyway")
+            say(f"{name}: posted {publish(video, caption, ident, where['token'], call, sleep)}")
+        except MetaError as err:
+            failed += 1
+            say(f"::warning::{name} failed: {err}")
+    return failed
 
 
 def main(argv: list[str] | None = None) -> int:
