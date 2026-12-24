@@ -1,0 +1,98 @@
+name: Channel A | January 2027 holidays Short (YouTube, Facebook, Instagram)
+
+# Owner 2026-12-24: one holiday and leave-plan Short for January 2027, posted to YouTube, the Facebook Page and
+# Instagram. Dispatch only. It posts the exact file he saw, kept on the holiday-media branch.
+on:
+  workflow_dispatch:
+    inputs:
+      to:
+        description: "Where to post."
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - youtube
+          - meta
+      dry_run:
+        description: "Only show the title, description and caption. Untick to post."
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: post-holiday-2027-01
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post-holiday:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Take the approved video
+        run: |
+          git fetch --quiet --depth=1 origin holiday-media
+          mkdir -p data/generated
+          git show FETCH_HEAD:holiday.mp4 > data/generated/holiday_2027_01.mp4
+          git show FETCH_HEAD:thumb.jpg > data/generated/holiday_2027_01.jpg
+          sha256sum data/generated/holiday_2027_01.mp4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install minimal deps for state sync
+        run: pip install google-auth google-api-python-client
+
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Post
+        env:
+          PYTHONPATH: src:.
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token.json
+          MAHANAVI_TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MAHANAVI_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+          TO: ${{ inputs.to }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS="--video data/generated/holiday_2027_01.mp4 --thumb data/generated/holiday_2027_01.jpg --to $TO"
+          if [ "$DRY_RUN" != "false" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 -m channels.holiday_post $ARGS
+
+      - name: Push state to Drive
+        if: always() && inputs.dry_run == false
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/ci/notify_failure.py "Channel A | January 2027 holidays Short"
