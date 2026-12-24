@@ -73,6 +73,8 @@ def youtube(spec: dict, video: Path, thumb: Path) -> bool:
             print(f"playlist: {'added' if uploader.add_to_playlist(res.video_id, pid) else 'not added'}")
         except Exception as exc:  # noqa: BLE001  the Short is already up
             print(f"Note: playlist skipped ({type(exc).__name__}).")
+    if spec.get("comment"):  # a first comment from the channel, to start the talk
+        print(f"comment: {'posted' if uploader.post_comment(res.video_id, spec['comment']) else 'not posted'}")
     try:
         from mahanavi.notifications.telegram_alert import send_telegram_alert
 
@@ -97,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.dry_run:
         print(f"--- YouTube title ---\n{seo.title}\n--- YouTube description ---\n{seo.full_caption()}\n"
               f"--- Facebook and Instagram caption ({len(caption)}) ---\n{caption}\n"
+              f"--- YouTube first comment ---\n{spec.get('comment') or '(none)'}\n"
               f"Meta AI label: {'on' if ai else 'off'}. Missing files: {', '.join(missing) or 'none'}.\n"
               "Dry run: nothing was posted.")
         return 0

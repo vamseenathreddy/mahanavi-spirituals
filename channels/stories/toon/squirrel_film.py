@@ -5,6 +5,9 @@ character. A sample for the owner to judge: nothing here posts anything.
   python3 -m channels.stories.toon.squirrel_film --voices DIR --stills DIR [--at 1,2]
 
 --voices holds one wav per Gemini voice, as the voice-sample workflow makes them (--voice cast).
+
+With --outro squirrel.wav (the story's "youtube_outro" line) it makes the YouTube version: no "follow" line,
+and the squirrel asks viewers to like and subscribe at the end.
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
+from PIL import Image, ImageDraw
 
 from channels.engine import reels
 from channels.stories import narration
@@ -40,6 +44,7 @@ from channels.stories.toon.film import (
     squeak,
     timed,
 )
+from mahanavi.video.rashi_2027_table import font
 
 STORY = Path(__file__).parents[1] / "squirrel_rama.json"
 SAY_Y, TITLE_Y = 1330, 420
@@ -133,8 +138,47 @@ def rama_hands(at, yaw: float, kneel: float = 0.0) -> np.ndarray:
               at[2] + math.cos(yaw) * z - math.sin(yaw) * x)
 
 
+def subscribe_button() -> Image.Image:
+    """a red pill with the word, drawn at twice the size for clean edges"""
+    s, w, h, m = 2, 620, 164, 30
+    image = Image.new("RGBA", ((w + 2 * m) * s, (h + 2 * m) * s))
+    d = ImageDraw.Draw(image)
+    d.rounded_rectangle([(m + 6) * s, (m + 10) * s, (m + w + 6) * s, (m + h + 10) * s], radius=h * s // 2, fill=(0, 0, 0, 90))
+    d.rounded_rectangle([m * s, m * s, (m + w) * s, (m + h) * s], radius=h * s // 2, fill=(218, 30, 24, 255),
+                        outline=(255, 255, 255, 255), width=6 * s)
+    d.text(((m + 260) * s, (m + h / 2 + 2) * s), "SUBSCRIBE", font=font(66 * s, 900), fill=(255, 255, 255, 255), anchor="mm")
+    return image
+
+
+def bell_icon() -> Image.Image:
+    """a white bell, hung from the middle of its top edge"""
+    s = 2
+    image = Image.new("RGBA", (120 * s, 120 * s))
+    d = ImageDraw.Draw(image)
+    white = (255, 255, 255, 255)
+    d.ellipse([53 * s, 10 * s, 67 * s, 24 * s], fill=white)
+    d.pieslice([31 * s, 18 * s, 89 * s, 86 * s], 180, 360, fill=white)
+    d.polygon([(31 * s, 51 * s), (89 * s, 51 * s), (92 * s, 74 * s), (102 * s, 88 * s), (18 * s, 88 * s), (28 * s, 74 * s)],
+              fill=white)
+    d.ellipse([49 * s, 91 * s, 71 * s, 108 * s], fill=white)
+    return image
+
+
+def stamp(frame: np.ndarray, patch: Image.Image, cx: float, cy: float, scale: float) -> None:
+    """lay a picture drawn at twice its size over a frame, centred at (cx, cy)"""
+    if scale <= 0.02:
+        return
+    w, h = max(2, int(patch.width * scale / 2)), max(2, int(patch.height * scale / 2))
+    rgba = np.asarray(patch.resize((w, h), Image.LANCZOS), dtype=np.float32)
+    x0, y0 = int(cx - w / 2), int(cy - h / 2)
+    a = rgba[..., 3:] / 255.0
+    under = frame[y0: y0 + h, x0: x0 + w].astype(np.float32)
+    frame[y0: y0 + h, x0: x0 + w] = (under * (1 - a) + rgba[..., 2::-1] * a).astype(np.uint8)
+
+
 class SquirrelFilm(Film):
-    def __init__(self, voice: np.ndarray, rate: int, starts: list[float], ss: float = 1.5):
+    def __init__(self, voice: np.ndarray, rate: int, starts: list[float], ss: float = 1.5,
+                 outro: np.ndarray | None = None):
         self.voice, self.rate = voice, rate
         self.length = len(voice) / rate
         self.cuts = [0.0] + [s - 0.2 for s in starts[1:]] + [self.length]
@@ -158,6 +202,33 @@ class SquirrelFilm(Film):
         self.ask = lettering(reels.ASK, 1460, 54, YELLOW)
         self.sparkle = np.random.default_rng(5).uniform(0, 1, (9, 3))
         self.stripes_at = 0.0
+        self.outro = outro is not None
+        if outro is not None:
+            self.add_outro(outro)
+
+    def add_outro(self, clip: np.ndarray) -> None:
+        """the YouTube ending: the squirrel asks for a like and a subscribe (clip is at the voice's rate)"""
+        line = json.loads(STORY.read_text(encoding="utf-8"))["youtube_outro"]
+        rate = self.rate
+        a, b = narration.scene_spans(clip, rate, [line["say"]])[0]
+        piece = clip[max(0, int((a - 0.06) * rate)): int((b + 0.12) * rate)]
+        pace = len(narration.words_only(line["say"])) / (b - a)
+        piece = levelled(stretched(piece, rate, max(SLOWEST, min(1.0, PACE / pace))), rate)
+        start = self.length + 0.35
+        quiet = [np.zeros(int(s * rate), np.float32) for s in (0.35, 1.5)]
+        self.voice = np.concatenate([self.voice, quiet[0], piece, quiet[1]]).astype(np.float32)
+        self.length = len(self.voice) / rate
+        self.cuts.append(self.length)
+        self.SHOTS = (*self.SHOTS, "outro")
+        self.ask = None  # "follow" is for Facebook and Instagram
+        mine = phrase_captions(self.voice, rate, start, start + len(piece) / rate, line["phrases"], False)
+        self.said.append(mine)
+        self.spoken.append((start, start + len(piece) / rate))
+        for i, (s, e, text) in enumerate(mine):
+            last = i == len(mine) - 1
+            colour = YELLOW if "సబ్" in text else SPEAKER["answer"]
+            self.words.append((s, self.length if last else e, lettering(text, SAY_Y, 108 if "సబ్" in text else 96, colour)))
+        self.button, self.bell = subscribe_button(), bell_icon()
 
     def heard(self, k: int, word: str, fallback: float) -> float:
         """seconds into shot k at which a word is said"""
@@ -444,6 +515,40 @@ class SquirrelFilm(Film):
             shot.add(cast.petals(u * 0.45, centre=(0, 0.2, -0.4), n=70))
         return shot
 
+    def button_times(self) -> tuple[float, float]:
+        """seconds into the last shot at which the button appears and the bell rings"""
+        pop = self.heard(9, "లైక్", 0.5) - 0.15
+        return pop, max(pop + 0.45, self.heard(9, "సబ్", 0.65))
+
+    def shot_outro(self, t, u, d) -> Shot:
+        k = ease(u / 1.3)
+        hero = v3(0.20, 0, 0.80)
+        shot = Shot(mix((0.0, 2.20, 5.90), (0.20, 0.92, 3.70), k), mix((0.14, 0.12, -1.3), (0.20, 0.58, 0.8), k),
+                    41 - k, focus=(0, 0.2, -0.2), reach=5.0)
+        shot.look = shore.DUSK
+        perch = Soup()
+        perch.add(rock((0, 0.07, 0), (0.27, 0.15, 0.24), np.random.default_rng(77), rough=0.14, levels=1),
+                  rgb(178, 158, 138), 4)
+        shot.add(put(perch, hero))
+        about = ease((u - 0.15) / 0.6)  # it hops round to face us
+        hop = math.sin(math.pi * about) * 0.16
+        talking = 0.35 < u < d - 1.4
+        shot.add(put(ramayana.squirrel(t, stripes=1.0, turn=2.15 * (1 - about), mouth=self.mouth(t) if talking else 0.0,
+                                       wave=1.0 if u > 0.8 else 0.0, look_up=0.10 * about, tilt=0.07 * math.sin(u * 2.4),
+                                       shut=(u % 2.4) > 2.28, tail="side"),
+                     hero + v3(0, 0.205 + hop, 0), mix(math.pi + 0.28, math.tau - 0.12, about), GROUND * 1.1))
+        shot.add(put(ramayana.rama(t, "bless", nod=0.06), mix((-0.55, 0, -0.35), (-0.36, 0, -0.45), k), 0.32, 1.02))
+        calm = 1 - clamp(u / 1.6)
+        for i, (spot, yaw, kind) in enumerate((((0.85, 0, -0.45), -0.45, 0), ((1.35, 0, -1.25), -0.6, 1),
+                                               ((0.20, 0.19, -3.0), 0.0, 2), ((0.95, 0.19, -5.2), -0.1, 3),
+                                               ((-1.45, 0, -1.2), 0.5, 2))):
+            jump = abs(math.sin((u * 6.5) + i * 1.7)) * 0.10 * calm
+            shot.add(put(ramayana.monkey(t + i, kind, "cheer", mouth=0.6 * calm), v3(*spot) + v3(0, jump, 0), yaw, 0.95))
+        shot.add(shore.bridge(56))
+        since = self.cuts[9] - self.cuts[8] - self.heard(8, "జై", 0.85) + u
+        shot.add(cast.petals(since + 1.2, centre=(0, 0, 0.2), n=190))
+        return shot
+
     SHOTS = ("hook", "bridge", "work", "mock", "answer", "lift", "rama", "stripes", "moral")
 
     def frame(self, t: float) -> np.ndarray:
@@ -461,8 +566,17 @@ class SquirrelFilm(Film):
         if k == 0:
             self.title.over(image, ease(t / 0.25) * ease((d - t) / 0.3))
         hail = self.cuts[8] + self.heard(8, "జై", 0.85)
-        if k == 8 and t > hail + 0.9:
+        if k == 8 and self.ask and t > hail + 0.9:
             self.ask.over(image, ease((t - hail - 0.9) / 0.3))
+        if k == 9:
+            pop, ring = self.button_times()
+            if u > pop:
+                grow = ease((u - pop) / 0.3)
+                size = grow * (1 + 0.18 * math.sin(math.pi * clamp((u - pop - 0.1) / 0.35)) + 0.025 * math.sin((u - pop) * 7))
+                stamp(image, self.button, 540, 500, size)
+                swing = 22 * math.sin((u - ring) * 24) * max(0.0, 1 - (u - ring) / 1.3) if u > ring else 0.0
+                bell = self.bell.rotate(swing, resample=Image.BICUBIC, center=(self.bell.width / 2, 16))
+                stamp(image, bell, 540 + 222 * size, 500, size * 0.95)
         return image
 
 
@@ -546,6 +660,12 @@ def soundtrack(film: SquirrelFilm) -> np.ndarray:
     for i, f in enumerate((587.33, 739.99, 880.0, 1174.66)):
         add(track, rate, hail + 0.75 + 0.14 * i, bell[f], 0.075)
     add(track, rate, hail + 0.85, conch(rate), 0.075)
+    if film.outro:  # the button pops up, then the bell rings twice
+        pop, ring = film.button_times()
+        add(track, rate, cuts[9] + pop, tone(rate, 0.25, [(620.0, 1.0), (930.0, 0.5)], 16, 0.004), 0.10)
+        ding = tone(rate, 1.4, [(1318.5, 1.0), (1318.5 * 2.76, 0.4)], 3.2, 0.003)
+        for again in (0.0, 0.17):
+            add(track, rate, cuts[9] + ring + again, ding, 0.085)
     fade = int(0.9 * rate)
     track[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
     return track
@@ -562,10 +682,16 @@ def main() -> int:
     ap.add_argument("--stills", type=Path)
     ap.add_argument("--at", default="", help="comma list of times for --stills")
     ap.add_argument("--ss", type=float, default=1.5)
+    ap.add_argument("--outro", type=Path, help="the squirrel's line: makes the YouTube version")
     args = ap.parse_args()
     scenes = json.loads(STORY.read_text(encoding="utf-8"))["scenes"]
     voice, rate, starts = voice_track(args.voices, scenes)
-    film = SquirrelFilm(voice, rate, starts, args.ss)
+    outro = None
+    if args.outro:
+        outro, outro_rate = narration.read(str(args.outro))
+        if outro_rate != rate:
+            raise SystemExit(f"{args.outro} is {outro_rate} Hz, the story voices are {rate} Hz")
+    film = SquirrelFilm(voice, rate, starts, args.ss, outro)
 
     if args.stills:
         args.stills.mkdir(parents=True, exist_ok=True)
@@ -596,7 +722,7 @@ def main() -> int:
     write_wav(work / "sound.wav", soundtrack(film), rate)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(work / "list.txt"),
                     "-i", str(work / "sound.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "128k",
+                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false", "-ar", "48000", "-c:a", "aac", "-b:a", "128k",
                     "-movflags", "+faststart", "-shortest", str(args.out)], check=True)
     print(f"{args.out}: {frames[-1]} frames, {film.length:.1f} s")
     return 0

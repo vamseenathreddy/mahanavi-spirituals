@@ -104,5 +104,16 @@
         "జై శ్రీరామ్!"
       ]
     }
-  ]
+  ],
+  "youtube_outro": {
+    "voice": "Puck",
+    "style": "A cheerful little squirrel talking warmly to friends, playful, clear and unhurried",
+    "say": "కథ నచ్చిందా? మీ ఉడుతా సాయంగా... లైక్ చేసి, సబ్‌స్క్రైబ్ చేయండి!",
+    "phrases": [
+      "కథ నచ్చిందా?",
+      "మీ ఉడుతా సాయంగా...",
+      "లైక్ చేసి,",
+      "సబ్‌స్క్రైబ్ చేయండి!"
+    ]
+  }
 }
