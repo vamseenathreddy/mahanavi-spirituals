@@ -56,9 +56,12 @@ def story_parts(path: str) -> list[tuple[str, str]]:
 
 
 def cast_parts(path: str) -> dict[str, list[tuple[str, str]]]:
-    """for a story whose scenes name their own voice: each voice's scenes, in story order"""
+    """for a story whose scenes name their own voice: each voice's scenes, in story order. Scenes with a
+    "take" are read in one request per take, so a long story is split reliably; its clip is <voice>_<take>"""
     scenes = json.loads(Path(path).read_text(encoding="utf-8"))["scenes"]
-    return {voice: joined([s for s in scenes if s["voice"] == voice]) for voice in dict.fromkeys(s["voice"] for s in scenes)}
+    keys = dict.fromkeys((s["voice"], s.get("take", "")) for s in scenes)
+    return {f"{voice}_{take}" if take else voice: joined([s for s in scenes if (s["voice"], s.get("take", "")) == (voice, take)])
+            for voice, take in keys}
 
 
 def audio_bytes(reply) -> bytes | None:
@@ -127,20 +130,23 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.story and args.voice.split(":")[0] == "cast":  # one clip per character voice; "cast:Puck" for one of them
         wanted = [v.strip() for v in args.voice.partition(":")[2].split(",") if v.strip()]
-        jobs = [(voice, parts) for voice, parts in cast_parts(args.story).items() if not wanted or voice in wanted]
+        jobs = [(name, parts) for name, parts in cast_parts(args.story).items()
+                if not wanted or name in wanted or name.split("_")[0] in wanted]
     else:
         parts = story_parts(args.story) if args.story else [(args.text or LINE, args.style)]
         jobs = [(v.strip(), parts) for v in args.voice.split(",") if v.strip()] or [("Aoede", parts)]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     made = 0
-    for voice, parts in jobs:
+    for n, (label, parts) in enumerate(jobs):
+        if n and len(jobs) > 2:
+            time.sleep(21)  # the free tier allows only a few requests a minute
         try:
-            clip = speak(key, parts, voice)
+            clip = speak(key, parts, label.split("_")[0])
         except RuntimeError as err:
-            print(f"::warning::{voice}: {err}")
+            print(f"::warning::{label}: {err}")
             continue
-        name = re.sub(r"[^A-Za-z0-9_-]", "", voice).lower() or "voice"
+        name = re.sub(r"[^A-Za-z0-9_-]", "", label).lower() or "voice"
         target = out / f"{name}.wav"
         target.write_bytes(clip)
         with wave.open(str(target)) as check:

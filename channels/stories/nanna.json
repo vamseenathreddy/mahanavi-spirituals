@@ -1,160 +1,316 @@
 {
-  "title": "నాన్న చెప్పిన అబద్ధం",
-  "note": "Sample only (2026-12-24). Nanna works a software job (owner's change). The grown daughter tells it (Aoede); her child self (Leda) and Nanna (Charon) speak their own lines. Owner proofreads the Telugu before anything is posted.",
-  "scenes": [
-    {
-      "key": "hook",
-      "voice": "Aoede",
-      "style": "a grown daughter remembering her father, tender and quiet, unhurried",
-      "say": "<breath> మా నాన్న... రోజూ ఒక అబద్ధం చెప్పేవారు.",
-      "phrases": [
-        "మా నాన్న...",
-        "రోజూ ఒక అబద్ధం చెప్పేవారు."
-      ]
-    },
-    {
-      "key": "morning",
-      "voice": "Aoede",
-      "style": "fond, gentle storytelling",
-      "say": "నేను లేవకముందే... ట్రాఫిక్ దాటుకుంటూ ఆఫీసుకి వెళ్ళిపోయేవారు.",
-      "phrases": [
-        "నేను లేవకముందే...",
-        "ట్రాఫిక్ దాటుకుంటూ",
-        "ఆఫీసుకి వెళ్ళిపోయేవారు."
-      ]
-    },
-    {
-      "key": "office",
-      "voice": "Aoede",
-      "style": "with gentle concern",
-      "say": "అక్కడ మీటింగ్‌లు, డెడ్‌లైన్లు... భోజనం చేయడానికి కూడా టైమ్ ఉండేది కాదు.",
-      "phrases": [
-        "అక్కడ మీటింగ్‌లు, డెడ్‌లైన్లు...",
-        "భోజనం చేయడానికి కూడా",
-        "టైమ్ ఉండేది కాదు."
-      ]
-    },
-    {
-      "key": "pain",
-      "voice": "Aoede",
-      "style": "soft, full of worry and feeling",
-      "say": "కళ్ళు మండేవి... నడుము నొప్పి పెట్టేది... అయినా, పని ఆపేవారు కాదు.",
-      "phrases": [
-        "కళ్ళు మండేవి...",
-        "నడుము నొప్పి పెట్టేది...",
-        "అయినా, పని ఆపేవారు కాదు."
-      ]
-    },
-    {
-      "key": "calls",
-      "voice": "Aoede",
-      "style": "quiet, late at night",
-      "say": "ఇంటికి వచ్చాక కూడా... అర్ధరాత్రి దాకా అమెరికా కాల్స్.",
-      "phrases": [
-        "ఇంటికి వచ్చాక కూడా...",
-        "అర్ధరాత్రి దాకా",
-        "అమెరికా కాల్స్."
-      ]
-    },
-    {
-      "key": "ask",
-      "voice": "Leda",
-      "style": "a little girl of six, sleepy, soft and innocent",
-      "say": "నాన్నా... నువ్వు ఇంకా పడుకోవా?",
-      "phrases": [
-        "నాన్నా...",
-        "నువ్వు ఇంకా పడుకోవా?"
-      ]
-    },
-    {
-      "key": "lie",
-      "voice": "Charon",
-      "style": "a tired young father, gentle and warm, smiling so she will not worry",
-      "say": "నాకేం అలసట లేదమ్మా... నువ్వు హాయిగా పడుకో.",
-      "phrases": [
-        "నాకేం అలసట లేదమ్మా...",
-        "నువ్వు హాయిగా పడుకో."
-      ]
-    },
-    {
-      "key": "truth",
-      "voice": "Aoede",
-      "style": "voice soft with emotion, slow, the secret told at last",
-      "say": "<breath> అదే... ఆ అబద్ధం. నన్ను నిద్రపుచ్చి... ఎర్రబడ్డ కళ్ళతో మళ్ళీ పని మొదలుపెట్టేవారు.",
-      "phrases": [
-        "అదే... ఆ అబద్ధం.",
-        "నన్ను నిద్రపుచ్చి...",
-        "ఎర్రబడ్డ కళ్ళతో",
-        "మళ్ళీ పని మొదలుపెట్టేవారు."
-      ]
-    },
-    {
-      "key": "function",
-      "voice": "Aoede",
-      "style": "remembering with emotion, then bright with joy",
-      "say": "నా స్కూల్ ఫంక్షన్ రోజు కూడా ఆఫీసులో పని... అయినా, చివరి నిమిషంలో పరుగెత్తుకుంటూ వచ్చేవారు.",
-      "phrases": [
-        "నా స్కూల్ ఫంక్షన్ రోజు కూడా",
-        "ఆఫీసులో పని...",
-        "అయినా, చివరి నిమిషంలో",
-        "పరుగెత్తుకుంటూ వచ్చేవారు."
-      ]
-    },
-    {
-      "key": "health",
-      "voice": "Aoede",
-      "style": "full of respect and feeling",
-      "say": "తలనొప్పికి ఒక మాత్ర వేసుకుని... నా ఫీజులు, మన ఇల్లు... అన్నీ ఒక్కరే మోశారు.",
-      "phrases": [
-        "తలనొప్పికి ఒక మాత్ర వేసుకుని...",
-        "నా ఫీజులు, మన ఇల్లు...",
-        "అన్నీ ఒక్కరే మోశారు."
-      ]
-    },
-    {
-      "key": "degree",
-      "voice": "Aoede",
-      "style": "proud and emotional, rising with joy",
-      "say": "ఆ రాత్రుల కష్టమే... ఈరోజు నా డిగ్రీ. అందరూ చప్పట్లు కొడుతుంటే... నాన్న మాత్రం కళ్ళు తుడుచుకున్నారు.",
-      "phrases": [
-        "ఆ రాత్రుల కష్టమే...",
-        "ఈరోజు నా డిగ్రీ.",
-        "అందరూ చప్పట్లు కొడుతుంటే...",
-        "నాన్న మాత్రం కళ్ళు తుడుచుకున్నారు."
-      ]
-    },
-    {
-      "key": "turn",
-      "voice": "Aoede",
-      "style": "speaking with love, a catch in the voice, then firm and warm",
-      "say": "నాకు ఉద్యోగం వచ్చిన రోజు... ఆయన లాప్‌టాప్ మూసేసి చెప్పాను. నాన్నా... ఇక నా వంతు.",
-      "phrases": [
-        "నాకు ఉద్యోగం వచ్చిన రోజు...",
-        "ఆయన లాప్‌టాప్ మూసేసి చెప్పాను.",
-        "నాన్నా...",
-        "ఇక నా వంతు."
-      ]
-    },
-    {
-      "key": "why",
-      "voice": "Charon",
-      "style": "an older father, voice trembling with happy tears, very soft",
-      "say": "నువ్వు బాగుంటే... నాకు అంతే చాలమ్మా.",
-      "phrases": [
-        "నువ్వు బాగుంటే...",
-        "నాకు అంతే చాలమ్మా."
-      ]
-    },
-    {
-      "key": "moral",
-      "voice": "Aoede",
-      "style": "slow, wise and warm, the last lines of a story",
-      "say": "నాన్న ప్రేమ మాటల్లో కనిపించదు... అర్ధరాత్రి వెలిగే ఆ లాప్‌టాప్ వెలుగులో కనిపిస్తుంది.",
-      "phrases": [
-        "నాన్న ప్రేమ మాటల్లో కనిపించదు...",
-        "అర్ధరాత్రి వెలిగే",
-        "ఆ లాప్‌టాప్ వెలుగులో కనిపిస్తుంది."
-      ]
-    }
-  ]
+ "title": "నాన్న చెప్పిన అబద్ధం",
+ "note": "The owner's emotional Nanna story (2026-12-24). Every scene in order. Voices: Aoede the grown daughter, Leda the little girl, Charon Nanna. 'take' groups the lines into separate voice requests. Sample only until he approves.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "a",
+   "style": "soft and intimate, remembering with tears held back, very slow",
+   "say": "<breath> మా నాన్న... <short pause> రోజూ ఒక అబద్ధం చెప్పేవారు.",
+   "phrases": [
+    "మా నాన్న...",
+    "రోజూ ఒక అబద్ధం చెప్పేవారు."
+   ]
+  },
+  {
+   "key": "morning",
+   "voice": "Aoede",
+   "take": "a",
+   "style": "tender and slow, a fond memory that aches",
+   "say": "నేను లేవకముందే... ట్రాఫిక్ దాటుకుంటూ ఆఫీసుకి వెళ్ళిపోయేవారు.",
+   "phrases": [
+    "నేను లేవకముందే...",
+    "ట్రాఫిక్ దాటుకుంటూ",
+    "ఆఫీసుకి వెళ్ళిపోయేవారు."
+   ]
+  },
+  {
+   "key": "office",
+   "voice": "Aoede",
+   "take": "a",
+   "style": "slow and worried, heavy-hearted",
+   "say": "అక్కడ మీటింగ్‌లు, డెడ్‌లైన్లు... భోజనం చేయడానికి కూడా టైమ్ ఉండేది కాదు.",
+   "phrases": [
+    "అక్కడ మీటింగ్‌లు, డెడ్‌లైన్లు...",
+    "భోజనం చేయడానికి కూడా",
+    "టైమ్ ఉండేది కాదు."
+   ]
+  },
+  {
+   "key": "pain",
+   "voice": "Aoede",
+   "take": "a",
+   "style": "voice aching with worry, slow, on the edge of tears",
+   "say": "కళ్ళు మండేవి... నడుము నొప్పి పెట్టేది... అయినా, పని ఆపేవారు కాదు.",
+   "phrases": [
+    "కళ్ళు మండేవి...",
+    "నడుము నొప్పి పెట్టేది...",
+    "అయినా, పని ఆపేవారు కాదు."
+   ]
+  },
+  {
+   "key": "calls",
+   "voice": "Aoede",
+   "take": "a",
+   "style": "hushed, late at night, sad and slow",
+   "say": "ఇంటికి వచ్చాక కూడా... అర్ధరాత్రి దాకా అమెరికా కాల్స్.",
+   "phrases": [
+    "ఇంటికి వచ్చాక కూడా...",
+    "అర్ధరాత్రి దాకా",
+    "అమెరికా కాల్స్."
+   ]
+  },
+  {
+   "key": "ask",
+   "voice": "Leda",
+   "take": "a",
+   "style": "a sleepy little girl, tiny soft worried voice",
+   "say": "నాన్నా... నువ్వు ఇంకా పడుకోవా?",
+   "phrases": [
+    "నాన్నా...",
+    "నువ్వు ఇంకా పడుకోవా?"
+   ]
+  },
+  {
+   "key": "lie",
+   "voice": "Charon",
+   "take": "a",
+   "style": "exhausted but smiling to hide it, gentle and slow",
+   "say": "<sigh> నాకేం అలసట లేదమ్మా... నువ్వు హాయిగా పడుకో.",
+   "phrases": [
+    "నాకేం అలసట లేదమ్మా...",
+    "నువ్వు హాయిగా పడుకో."
+   ]
+  },
+  {
+   "key": "truth",
+   "voice": "Aoede",
+   "take": "b",
+   "style": "choked with emotion, slow, a secret finally told",
+   "say": "<breath> అదే... ఆ అబద్ధం. నన్ను నిద్రపుచ్చి... ఎర్రబడ్డ కళ్ళతో మళ్ళీ పని మొదలుపెట్టేవారు.",
+   "phrases": [
+    "అదే... ఆ అబద్ధం.",
+    "నన్ను నిద్రపుచ్చి...",
+    "ఎర్రబడ్డ కళ్ళతో",
+    "మళ్ళీ పని మొదలుపెట్టేవారు."
+   ]
+  },
+  {
+   "key": "lunch",
+   "voice": "Aoede",
+   "take": "b",
+   "style": "voice breaking, slow, holding back a sob",
+   "say": "ఒక రాత్రి ఆయన లంచ్ బాక్స్ తెరిచాను... <short pause> అన్నం అలాగే ఉంది. <short pause> కానీ నా చాక్లెట్ మాత్రం... మర్చిపోలేదు.",
+   "phrases": [
+    "ఒక రాత్రి ఆయన లంచ్ బాక్స్ తెరిచాను...",
+    "అన్నం అలాగే ఉంది.",
+    "కానీ నా చాక్లెట్ మాత్రం...",
+    "మర్చిపోలేదు."
+   ]
+  },
+  {
+   "key": "function",
+   "voice": "Aoede",
+   "take": "b",
+   "style": "moved, remembering, a smile through tears",
+   "say": "నా స్కూల్ ఫంక్షన్ రోజు కూడా ఆఫీసులో పని... అయినా, చివరి నిమిషంలో పరుగెత్తుకుంటూ వచ్చేవారు.",
+   "phrases": [
+    "నా స్కూల్ ఫంక్షన్ రోజు కూడా",
+    "ఆఫీసులో పని...",
+    "అయినా, చివరి నిమిషంలో",
+    "పరుగెత్తుకుంటూ వచ్చేవారు."
+   ]
+  },
+  {
+   "key": "health",
+   "voice": "Aoede",
+   "take": "b",
+   "style": "deep gratitude, trembling voice, slow",
+   "say": "తలనొప్పికి ఒక మాత్ర వేసుకుని... నా ఫీజులు, మన ఇల్లు... అన్నీ ఒక్కరే మోశారు.",
+   "phrases": [
+    "తలనొప్పికి ఒక మాత్ర వేసుకుని...",
+    "నా ఫీజులు, మన ఇల్లు...",
+    "అన్నీ ఒక్కరే మోశారు."
+   ]
+  },
+  {
+   "key": "degree",
+   "voice": "Aoede",
+   "take": "b",
+   "style": "proud and crying with happiness",
+   "say": "ఆ రాత్రుల కష్టమే... ఈరోజు నా డిగ్రీ. అందరూ చప్పట్లు కొడుతుంటే... నాన్న మాత్రం కళ్ళు తుడుచుకున్నారు.",
+   "phrases": [
+    "ఆ రాత్రుల కష్టమే...",
+    "ఈరోజు నా డిగ్రీ.",
+    "అందరూ చప్పట్లు కొడుతుంటే...",
+    "నాన్న మాత్రం కళ్ళు తుడుచుకున్నారు."
+   ]
+  },
+  {
+   "key": "turn",
+   "voice": "Aoede",
+   "take": "c",
+   "style": "crying softly, then firm and loving",
+   "say": "నాకు ఉద్యోగం వచ్చిన రోజు... ఆయన లాప్‌టాప్ మూసేసి చెప్పాను. నాన్నా... ఇక నా వంతు.",
+   "phrases": [
+    "నాకు ఉద్యోగం వచ్చిన రోజు...",
+    "ఆయన లాప్‌టాప్ మూసేసి చెప్పాను.",
+    "నాన్నా...",
+    "ఇక నా వంతు."
+   ]
+  },
+  {
+   "key": "why",
+   "voice": "Charon",
+   "take": "a",
+   "style": "an old father crying happily, voice trembling, very slow",
+   "say": "<sob> నువ్వు బాగుంటే... నాకు అంతే చాలమ్మా.",
+   "phrases": [
+    "నువ్వు బాగుంటే...",
+    "నాకు అంతే చాలమ్మా."
+   ]
+  },
+  {
+   "key": "wedding",
+   "voice": "Aoede",
+   "take": "c",
+   "style": "remembering the send-off, voice catching with tears, slow",
+   "say": "ఆ తర్వాత నా పెళ్ళి... కానీ అప్పగింతలప్పుడు, నా అడుగు ముందుకు పడలేదు.",
+   "phrases": [
+    "ఆ తర్వాత నా పెళ్ళి...",
+    "కానీ అప్పగింతలప్పుడు,",
+    "నా అడుగు ముందుకు పడలేదు."
+   ]
+  },
+  {
+   "key": "plea",
+   "voice": "Aoede",
+   "take": "c",
+   "style": "a bride sobbing, voice breaking, pleading",
+   "say": "<sob> నాన్నా... పెళ్ళైనా సరే... <short pause> నిన్ను వదిలి వెళ్ళాలని అనిపించట్లేదు.",
+   "phrases": [
+    "నాన్నా...",
+    "పెళ్ళైనా సరే...",
+    "నిన్ను వదిలి వెళ్ళాలని అనిపించట్లేదు."
+   ]
+  },
+  {
+   "key": "brave",
+   "voice": "Charon",
+   "take": "a",
+   "style": "a father holding back sobs, forcing a smile, voice trembling",
+   "say": "నాకేం బాధ లేదమ్మా... నువ్వు నవ్వుతూ వెళ్ళు.",
+   "phrases": [
+    "నాకేం బాధ లేదమ్మా...",
+    "నువ్వు నవ్వుతూ వెళ్ళు."
+   ]
+  },
+  {
+   "key": "alone",
+   "voice": "Aoede",
+   "take": "c",
+   "style": "almost whispering through tears, very slow, heartbroken",
+   "say": "<breath> అది... ఆయన చెప్పిన ఇంకో అబద్ధం. <short pause> నేను వెళ్ళాక... నా చిన్నప్పటి బొమ్మని పట్టుకుని ఏడ్చారు.",
+   "phrases": [
+    "అది... ఆయన చెప్పిన ఇంకో అబద్ధం.",
+    "నేను వెళ్ళాక...",
+    "నా చిన్నప్పటి బొమ్మని పట్టుకుని ఏడ్చారు."
+   ]
+  },
+  {
+   "key": "call",
+   "voice": "Aoede",
+   "take": "d",
+   "style": "soft and tender, missing him, slow",
+   "say": "పెళ్ళయ్యాక కూడా... రోజూ రాత్రి ఫోన్ చేసి అడుగుతాను. <short pause> నాన్నా... తిన్నావా?",
+   "phrases": [
+    "పెళ్ళయ్యాక కూడా...",
+    "రోజూ రాత్రి ఫోన్ చేసి అడుగుతాను.",
+    "నాన్నా...",
+    "తిన్నావా?"
+   ]
+  },
+  {
+   "key": "answer",
+   "voice": "Charon",
+   "take": "b",
+   "style": "a lonely old father pretending to be cheerful, slow, voice a little weak",
+   "say": "<sigh> ఆ... ఇప్పుడే తిన్నానమ్మా. <short pause> కడుపు నిండిపోయింది.",
+   "phrases": [
+    "ఆ... ఇప్పుడే తిన్నానమ్మా.",
+    "కడుపు నిండిపోయింది."
+   ]
+  },
+  {
+   "key": "door",
+   "voice": "Aoede",
+   "take": "d",
+   "style": "whispering, shocked and in tears, very slow",
+   "say": "కానీ ఆ రాత్రి... నేను చెప్పకుండా ఇంటికి వచ్చాను. <long pause> పళ్ళెంలో అన్నం... అలాగే ఉంది.",
+   "phrases": [
+    "కానీ ఆ రాత్రి...",
+    "నేను చెప్పకుండా ఇంటికి వచ్చాను.",
+    "పళ్ళెంలో అన్నం...",
+    "అలాగే ఉంది."
+   ]
+  },
+  {
+   "key": "seen",
+   "voice": "Charon",
+   "take": "b",
+   "style": "stunned and overwhelmed, voice cracking with love",
+   "say": "<gasp> బంగారు తల్లీ... నువ్వెప్పుడొచ్చావమ్మా?",
+   "phrases": [
+    "బంగారు తల్లీ...",
+    "నువ్వెప్పుడొచ్చావమ్మా?"
+   ]
+  },
+  {
+   "key": "feed",
+   "voice": "Aoede",
+   "take": "d",
+   "style": "crying and smiling, very gentle and loving, slow",
+   "say": "చిన్నప్పుడు నువ్వు నాకు తినిపించావు నాన్నా... <short pause> ఈ రోజు నేను తినిపిస్తాను.",
+   "phrases": [
+    "చిన్నప్పుడు నువ్వు నాకు తినిపించావు నాన్నా...",
+    "ఈ రోజు",
+    "నేను తినిపిస్తాను."
+   ]
+  },
+  {
+   "key": "full",
+   "voice": "Charon",
+   "take": "b",
+   "style": "sobbing softly with joy, broken voice, very slow",
+   "say": "<sob> ఇన్నాళ్ళకి... <short pause> నిజంగా కడుపు నిండిందమ్మా.",
+   "phrases": [
+    "ఇన్నాళ్ళకి...",
+    "నిజంగా కడుపు నిండిందమ్మా."
+   ]
+  },
+  {
+   "key": "moral",
+   "voice": "Aoede",
+   "take": "d",
+   "style": "calm and deep, full of love, slow",
+   "say": "నాన్న ప్రేమ మాటల్లో కనిపించదు... అందుకే పెళ్ళయినా, కూతురి మనసు నాన్న దగ్గరే ఉంటుంది.",
+   "phrases": [
+    "నాన్న ప్రేమ మాటల్లో కనిపించదు...",
+    "అందుకే పెళ్ళయినా,",
+    "కూతురి మనసు నాన్న దగ్గరే ఉంటుంది."
+   ]
+  },
+  {
+   "key": "final",
+   "voice": "Aoede",
+   "take": "d",
+   "style": "quiet, proud and certain, a tearful smile",
+   "say": "అబద్ధం చెప్పినా సరే... నాన్నెప్పుడూ తప్పు చెయ్యడు.",
+   "phrases": [
+    "అబద్ధం చెప్పినా సరే...",
+    "నాన్నెప్పుడూ తప్పు చెయ్యడు."
+   ]
+  }
+ ]
 }
