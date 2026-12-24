@@ -370,6 +370,8 @@ class Renderer:
         if still is not None:
             key = (*np.round(focus, 4).tolist(), round(reach, 4), *np.round(sun, 4).tolist())
             if key not in self.still_maps:
+                if len(self.still_maps) >= 4:  # a moving camera makes a new one every frame, 16 MB each
+                    del self.still_maps[next(iter(self.still_maps))]
                 self.lib.shadow_map(len(still[3]), _ptr(still[0]), _ptr(still[4]), _ptr(lm), _ptr(self.smap), size)
                 self.still_maps[key] = self.smap.copy()
             np.copyto(self.smap, self.still_maps[key])

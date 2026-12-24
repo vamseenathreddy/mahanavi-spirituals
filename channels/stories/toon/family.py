@@ -7,8 +7,41 @@ import math
 
 import numpy as np
 
-from channels.stories.toon.cast import BROWN, CLOTH, FLAT, HAIR, INK, MAROON, PINK, RED, WHITE, about, face, hand, surface
-from channels.stories.toon.engine import F32, Soup, ball, bead, bezier, box, capsule, frustum, lathe, place, rgb, rx, ry, rz, torus, tube, unit, v3
+from channels.stories.toon.cast import (
+    BROWN,
+    CLOTH,
+    FLAT,
+    HAIR,
+    INK,
+    MAROON,
+    PINK,
+    RED,
+    WHITE,
+    about,
+    face,
+    hand,
+    surface,
+)
+from channels.stories.toon.engine import (
+    F32,
+    Soup,
+    ball,
+    bead,
+    bezier,
+    box,
+    capsule,
+    frustum,
+    lathe,
+    place,
+    rgb,
+    rx,
+    ry,
+    rz,
+    torus,
+    tube,
+    unit,
+    v3,
+)
 
 SKIN, SKIN_OLD, SKIN_GIRL = rgb(198, 134, 92), rgb(186, 128, 92), rgb(230, 170, 124)
 SHIRT, SHIRT_BEST = rgb(96, 140, 176), rgb(238, 228, 208)
@@ -69,11 +102,7 @@ def _features(h: Soup, centre, radii, *, spread, ey, size, mouth_y, mouth_w, smi
             h.add(ball(surface(centre, radii, sx * spread * 1.55, ey - size * 1.9, -0.006), (size * 0.62, size * 0.38, 0.008)),
                   rgb(236, 112, 108))
         if tears > 0:
-            fall = (t * 0.55 + 0.45 * (sx > 0)) % 1.0
-            h.add(ball(surface(centre, radii, x + sx * size * 0.45, ey - size * 1.05, 0.016),
-                       (size * 0.34 * tears, size * 0.26 * tears, 0.006)), TEAR, FLAT)
-            h.add(ball(surface(centre, radii, x + sx * size * 0.6, ey - size * 1.6 - 0.065 * fall, 0.012),
-                       (size * 0.22 * tears, size * 0.34 * tears, 0.006)), TEAR, FLAT)
+            _tear_track(h, centre, radii, x, sx, ey, size, mouth_y, tears, t, skin)
     h.add(ball(surface(centre, radii, 0, ey - size * 1.55, -0.002), (size * 0.55, size * 0.68, size * 0.62)), skin * 0.9)
     if open_ > 0.08:
         inside = surface(centre, radii, 0, mouth_y, -0.004)
@@ -82,9 +111,28 @@ def _features(h: Soup, centre, radii, *, spread, ey, size, mouth_y, mouth_w, smi
             h.add(box(inside + v3(0, mouth_w * 0.36 * open_, 0.010), (mouth_w * 0.82, mouth_w * 0.16, 0.004)), WHITE, FLAT)
     else:
         curve = smile - 1.2 * sad
-        pts = [surface(centre, radii, mouth_w * a, mouth_y + mouth_w * 0.55 * curve * (a * a - 0.4), 0.008)
+        shake = mouth_w * 0.075 * tears if sad > 0.3 and tears > 0.5 else 0.0  # lips that will not stay still
+        pts = [surface(centre, radii, mouth_w * a, mouth_y + mouth_w * 0.55 * curve * (a * a - 0.4) + shake * math.sin(t * 23 + a * 7), 0.008)
                for a in (-1, -0.5, 0, 0.5, 1)]
         h.add(tube(pts, mouth_w * 0.12, sides=6), MAROON, FLAT)
+
+
+def _tear_track(h: Soup, centre, radii, x: float, sx: int, ey: float, size: float, mouth_y: float, tears: float, t: float, skin) -> None:
+    """tears that well under the eye, then roll down the cheek leaving it wet"""
+    def on_cheek(k: float, out: float = 0.010):
+        return surface(centre, radii, x + sx * size * (0.35 + 0.55 * math.sin(k * 2.2)), ey - size * 1.0 + (mouth_y - ey + size * 0.4) * k, out)
+
+    wet = skin * 0.45 + TEAR * 0.55
+    h.add(bead(surface(centre, radii, x - sx * size * 0.30, ey - size * 0.42, size * 0.012 + 0.030), size * 0.13 * tears), WHITE, FLAT)
+    h.add(ball(surface(centre, radii, x + sx * size * 0.30, ey - size * 0.98, 0.016), (size * 0.42 * tears, size * 0.24 * tears, 0.006)),
+          TEAR, FLAT)
+    fall = ((t * 0.36 + (0.47 if sx > 0 else 0.0)) % 1.0) ** 1.5
+    if tears > 0.3:
+        trail = [on_cheek(fall * i / 7, 0.007) for i in range(8)]
+        if fall > 0.04:
+            h.add(tube(trail, size * 0.085 * tears, sides=6), wet, FLAT)
+        h.add(ball(on_cheek(fall, 0.013), (size * 0.25 * tears, size * 0.36 * tears, 0.008)), TEAR, FLAT)
+        h.add(bead(on_cheek(fall, 0.022), size * 0.075 * tears), WHITE, FLAT)
 
 
 def _turn_head(h: Soup, pivot_y: float, turn: float, nod: float, tilt: float) -> Soup:
@@ -188,6 +236,7 @@ ARMS = {  # elbow, wrist for the +x arm; mirrored for the other
     "bless": ((0.300, 1.175, 0.190), (0.228, 1.432, 0.308)),
     "cradle": ((0.255, 0.880, 0.110), (0.082, 0.905, 0.262)),
     "phone": ((0.285, 1.030, 0.140), (0.180, 1.290, 0.075)),
+    "feed": ((0.235, 0.975, 0.230), (0.110, 1.030, 0.400)),
     "lap": ((0.270, 0.905, 0.085), (0.130, 0.770, 0.270)),
     "pocket": ((0.280, 0.900, -0.030), (0.155, 0.745, 0.075)),
     "clap": ((0.260, 0.930, 0.140), (0.045, 1.030, 0.300)),
@@ -437,6 +486,7 @@ CHILD_ARMS = {
     "down": ((0.165, 0.535, 0.012), (0.182, 0.420, 0.040)),
     "lap": ((0.165, 0.540, 0.060), (0.090, 0.450, 0.170)),
     "eat": ((0.170, 0.560, 0.090), (0.045, 0.745, 0.165)),
+    "desk": ((0.185, 0.650, 0.160), (0.110, 0.775, 0.290)),
     "up": ((0.235, 0.660, 0.030), (0.300, 0.840, 0.050)),
     "hold": ((0.170, 0.545, 0.085), (0.060, 0.555, 0.200)),
     "straps": ((0.190, 0.560, 0.045), (0.085, 0.610, 0.120)),
@@ -446,7 +496,7 @@ CHILD_ARMS = {
 }
 
 
-def _child_head(t, *, mouth, smile, sad, closed) -> Soup:
+def _child_head(t, *, mouth, smile, sad, closed, tears=0.0) -> Soup:
     h = Soup()
     centre, radii = v3(0, 0.872, 0.012), (0.152, 0.150, 0.142)
     h.add(ball(centre, radii, detail=(34, 24)), SKIN_GIRL)
@@ -466,7 +516,7 @@ def _child_head(t, *, mouth, smile, sad, closed) -> Soup:
             h.add(ball(where + v3(sx * 0.022, 0.014, 0.018), (big, big * 0.7, big * 0.6), rz(0.6 * sx), detail=(10, 8)), RIBBON)
             h.add(ball(where + v3(-sx * 0.004, 0.028, 0.022), (big, big * 0.7, big * 0.6), rz(-0.5 * sx), detail=(10, 8)), RIBBON)
     _features(h, centre, radii, spread=0.058, ey=0.874, size=0.030, mouth_y=0.783, mouth_w=0.033, smile=smile, sad=sad,
-              open_=mouth * 0.7, closed=closed, t=t, skin=SKIN_GIRL, blush=1.0)
+              open_=mouth * 0.7, closed=closed, t=t, skin=SKIN_GIRL, blush=1.0, tears=tears)
     h.add(bead(surface(centre, radii, 0, 0.962, 0.006), 0.0095), RED, FLAT)
     return h
 
@@ -492,7 +542,8 @@ def child_asleep(t: float, at) -> Soup:
 
 
 def child(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, mouth=0.0, smile=0.8, sad=0.0,
-          closed=False, nod=0.0, turn=0.0, tilt=0.0, shoes=True, bag=False, outfit="school") -> Soup:
+          closed=False, nod=0.0, turn=0.0, tilt=0.0, shoes=True, bag=False, outfit="school", tears=0.0, left_at=None,
+          right_at=None) -> Soup:
     """about 1.0 tall: a six year old in her school dress, hair in two plaits with red ribbons.
     legs "stand", "sit" (cross-legged) or "lie" is done by the scene"""
     s = Soup()
@@ -555,6 +606,9 @@ def child(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         elbow, wrist = v3(sx * elbow[0], elbow[1], elbow[2]), v3(sx * wrist[0], wrist[1], wrist[2])
         if pose == "eat":
             wrist = wrist + v3(0, 0.030 * max(0.0, math.sin(t * 5.5)), 0)
+        at = left_at if sx < 0 else right_at
+        if at is not None:
+            wrist = np.asarray(at, F32)
         shoulder = v3(sx * 0.118, 0.660, 0)
         mid = shoulder + (elbow - shoulder) * 0.62
         u.add(capsule(shoulder, mid, 0.044, 0.038, sides=10), blouse, CLOTH)
@@ -565,7 +619,7 @@ def child(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
                 u.add(torus(wrist - d * k, 0.025, 0.0052, _axis_frame(d), n=18, k=5), colour)
         hand(u, wrist, unit(wrist - elbow), SKIN_GIRL, 0.030)
 
-    h = _child_head(t, mouth=mouth, smile=smile, sad=sad, closed=closed)
+    h = _child_head(t, mouth=mouth, smile=smile, sad=sad, closed=closed, tears=tears)
     u.extend(_turn_head(h, 0.74, turn, nod, tilt))
     if legs == "sit":
         _shift(u, (0, -0.296, -0.008))
@@ -584,6 +638,7 @@ WOMAN_ARMS = {
     "lap": ((0.210, 0.860, 0.070), (0.080, 0.770, 0.240)),
     "chest": ((0.200, 0.890, 0.120), (0.025, 0.960, 0.205)),
     "phone": ((0.235, 0.985, 0.150), (0.168, 1.232, 0.078)),
+    "feed": ((0.215, 0.975, 0.170), (0.110, 1.060, 0.330)),
 }
 
 
