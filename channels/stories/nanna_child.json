@@ -1,0 +1,310 @@
+{
+ "title": "అమ్మ లేని ఇంట్లో నాన్న",
+ "note": "The owner's Nanna story told only by the little daughter (2026-12-24, 20:58 request): motherless home, what nobody notices, his health, death from work pressure, and his ending lines. 'take' groups lines into voice requests. Sample only until he approves.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Leda",
+   "take": "a",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; tender and proud, with a small wobble in the voice",
+   "say": "<breath> అమ్మ లేదని... నాకు ఒక్కరోజు కూడా అనిపించలేదు. <short pause> ఎందుకంటే... మా నాన్నే నాకు అమ్మ.",
+   "phrases": [
+    "అమ్మ లేదని...",
+    "నాకు ఒక్కరోజు కూడా",
+    "అనిపించలేదు.",
+    "ఎందుకంటే...",
+    "మా నాన్నే నాకు అమ్మ."
+   ]
+  },
+  {
+   "key": "amma",
+   "voice": "Leda",
+   "take": "a",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; quiet and simple, a child repeating what she was told",
+   "say": "నేను చిన్న పాపగా ఉన్నప్పుడే... <short pause> అమ్మ దేవుడి దగ్గరికి వెళ్ళిపోయిందట.",
+   "phrases": [
+    "నేను చిన్న పాపగా",
+    "ఉన్నప్పుడే...",
+    "అమ్మ దేవుడి దగ్గరికి",
+    "వెళ్ళిపోయిందట."
+   ]
+  },
+  {
+   "key": "braid",
+   "voice": "Leda",
+   "take": "a",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; warm, remembering with a smile, a tiny giggle at the end",
+   "say": "పొద్దున్నే లేచి వంట చేసేవాడు. <short pause> నా కోసం... జడ వేయడం కూడా నేర్చుకున్నాడు. <short pause> మొదట్లో... వంకరగా వచ్చేది.",
+   "phrases": [
+    "పొద్దున్నే లేచి",
+    "వంట చేసేవాడు.",
+    "నా కోసం...",
+    "జడ వేయడం కూడా",
+    "నేర్చుకున్నాడు.",
+    "మొదట్లో...",
+    "వంకరగా వచ్చేది."
+   ]
+  },
+  {
+   "key": "note",
+   "voice": "Leda",
+   "take": "a",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; happy and proud",
+   "say": "నా లంచ్ బాక్స్‌లో రోజూ ఒక చీటీ పెట్టేవాడు... <short pause> బాగా తిను, బంగారం అని.",
+   "phrases": [
+    "నా లంచ్ బాక్స్‌లో",
+    "రోజూ ఒక చీటీ",
+    "పెట్టేవాడు...",
+    "బాగా తిను, బంగారం అని."
+   ]
+  },
+  {
+   "key": "ptm",
+   "voice": "Leda",
+   "take": "a",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; proud and gentle",
+   "say": "స్కూల్‌లో అందరికీ అమ్మలు వచ్చేవాళ్ళు. నాకు... మా నాన్న. <short pause> ఆంటీలందరి మధ్యలో ఒక్కడే... నవ్వుతూ కూర్చునేవాడు.",
+   "phrases": [
+    "స్కూల్‌లో అందరికీ",
+    "అమ్మలు వచ్చేవాళ్ళు.",
+    "నాకు...",
+    "మా నాన్న.",
+    "ఆంటీలందరి మధ్యలో",
+    "ఒక్కడే...",
+    "నవ్వుతూ కూర్చునేవాడు."
+   ]
+  },
+  {
+   "key": "curry",
+   "voice": "Leda",
+   "take": "a",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; hushed, like telling a secret nobody knows",
+   "say": "<breath> ఎవరూ చూడనివి... నేను చూశాను. <short pause> కూరలో ముక్కలన్నీ నాకే వేసి... తను పులుసుతోనే తినేవాడు.",
+   "phrases": [
+    "ఎవరూ చూడనివి...",
+    "నేను చూశాను.",
+    "కూరలో ముక్కలన్నీ",
+    "నాకే వేసి...",
+    "తను పులుసుతోనే",
+    "తినేవాడు."
+   ]
+  },
+  {
+   "key": "frock",
+   "voice": "Leda",
+   "take": "b",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; gentle and a little sad",
+   "say": "నాకు కొత్త గౌను కొనేవాడు. <short pause> తన చొక్కా మాత్రం... కాలర్ చిరిగిపోయింది.",
+   "phrases": [
+    "నాకు కొత్త గౌను",
+    "కొనేవాడు.",
+    "తన చొక్కా మాత్రం...",
+    "కాలర్ చిరిగిపోయింది."
+   ]
+  },
+  {
+   "key": "office",
+   "voice": "Leda",
+   "take": "b",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; worried and quiet",
+   "say": "ఆఫీసు ఫోన్ పెట్టేశాక... తల పట్టుకుని కూర్చునేవాడు. <short pause> నన్ను చూడగానే... మళ్ళీ నవ్వేసేవాడు.",
+   "phrases": [
+    "ఆఫీసు ఫోన్ పెట్టేశాక...",
+    "తల పట్టుకుని",
+    "కూర్చునేవాడు.",
+    "నన్ను చూడగానే...",
+    "మళ్ళీ నవ్వేసేవాడు."
+   ]
+  },
+  {
+   "key": "photo",
+   "voice": "Leda",
+   "take": "b",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; whispering, close to tears, very slow",
+   "say": "<breath> రాత్రి నేను పడుకున్నాననుకుని... అమ్మ ఫోటో చూస్తూ ఏడ్చేవాడు. <short pause> నేను పడుకోలేదు నాన్నా... కళ్ళు మూసుకున్నట్టు నటించాను.",
+   "phrases": [
+    "రాత్రి నేను",
+    "పడుకున్నాననుకుని...",
+    "అమ్మ ఫోటో చూస్తూ",
+    "ఏడ్చేవాడు.",
+    "నేను పడుకోలేదు నాన్నా...",
+    "కళ్ళు మూసుకున్నట్టు",
+    "నటించాను."
+   ]
+  },
+  {
+   "key": "chest",
+   "voice": "Leda",
+   "take": "b",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; worried",
+   "say": "ఆరోగ్యం గురించి... అస్సలు పట్టించుకునేవాడు కాదు. <short pause> గుండెల్లో నొప్పి వస్తే... గ్యాస్‌లేమ్మా అనేవాడు.",
+   "phrases": [
+    "ఆరోగ్యం గురించి...",
+    "అస్సలు పట్టించుకునేవాడు",
+    "కాదు.",
+    "గుండెల్లో నొప్పి వస్తే...",
+    "గ్యాస్‌లేమ్మా అనేవాడు."
+   ]
+  },
+  {
+   "key": "fever",
+   "voice": "Leda",
+   "take": "b",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; tender",
+   "say": "నాకు చిన్న జ్వరం వస్తే... రాత్రంతా మేలుకునేవాడు. <short pause> తన మందులు మాత్రం... రేపు తెచ్చుకుంటాలే.",
+   "phrases": [
+    "నాకు చిన్న జ్వరం వస్తే...",
+    "రాత్రంతా మేలుకునేవాడు.",
+    "తన మందులు మాత్రం...",
+    "రేపు తెచ్చుకుంటాలే."
+   ]
+  },
+  {
+   "key": "rare",
+   "voice": "Leda",
+   "take": "b",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; full of love, slow and heartfelt",
+   "say": "<sigh> ఇంత కష్టపడే మనిషిని... <short pause> నా జీవితంలో చూడలేనేమో.",
+   "phrases": [
+    "ఇంత కష్టపడే",
+    "మనిషిని...",
+    "నా జీవితంలో",
+    "చూడలేనేమో."
+   ]
+  },
+  {
+   "key": "fall",
+   "voice": "Leda",
+   "take": "c",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; frightened, breathless",
+   "say": "<gasp> ఒక రాత్రి ఆఫీసు ఫోన్ మాట్లాడుతూ... <short pause> నాన్న ఒక్కసారిగా పడిపోయాడు.",
+   "phrases": [
+    "ఒక రాత్రి",
+    "ఆఫీసు ఫోన్ మాట్లాడుతూ...",
+    "నాన్న ఒక్కసారిగా",
+    "పడిపోయాడు."
+   ]
+  },
+  {
+   "key": "ward",
+   "voice": "Leda",
+   "take": "c",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; crying softly",
+   "say": "<sob> ఆసుపత్రిలో నా చెయ్యి పట్టుకుని... <short pause> నాకేం కాలేదమ్మా, రేపే ఇంటికి వస్తా అన్నాడు.",
+   "phrases": [
+    "ఆసుపత్రిలో",
+    "నా చెయ్యి పట్టుకుని...",
+    "నాకేం కాలేదమ్మా,",
+    "రేపే ఇంటికి వస్తా",
+    "అన్నాడు."
+   ]
+  },
+  {
+   "key": "repu",
+   "voice": "Leda",
+   "take": "c",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; crying, the voice breaking on every word, very slow",
+   "say": "<sob> రేపు వస్తా అమ్మా అన్నాడు కదా... <short pause> ఆ రేపన్నదే... ఎప్పటికీ రాలేదు.",
+   "phrases": [
+    "రేపు వస్తా అమ్మా",
+    "అన్నాడు కదా...",
+    "ఆ రేపన్నదే...",
+    "ఎప్పటికీ రాలేదు."
+   ]
+  },
+  {
+   "key": "doctor",
+   "voice": "Leda",
+   "take": "c",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; confused and tearful, a child who does not fully understand",
+   "say": "టెన్షన్ ఎక్కువై... నాన్న గుండె ఆగిపోయిందని... <short pause> డాక్టర్ అంకుల్ చెప్పారు.",
+   "phrases": [
+    "టెన్షన్ ఎక్కువై...",
+    "నాన్న గుండె",
+    "ఆగిపోయిందని...",
+    "డాక్టర్ అంకుల్ చెప్పారు."
+   ]
+  },
+  {
+   "key": "last",
+   "voice": "Leda",
+   "take": "c",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; sobbing quietly, then reading the note very slowly",
+   "say": "<sob> నాన్న మందులు... అలాగే ఉన్నాయి. <short pause> నా బాక్స్‌లో మాత్రం... ఆఖరి చీటీ. <short pause> బాగా తిను, బంగారం.",
+   "phrases": [
+    "నాన్న మందులు...",
+    "అలాగే ఉన్నాయి.",
+    "నా బాక్స్‌లో మాత్రం...",
+    "ఆఖరి చీటీ.",
+    "బాగా తిను, బంగారం."
+   ]
+  },
+  {
+   "key": "wrong",
+   "voice": "Leda",
+   "take": "c",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; firm at first, then breaking",
+   "say": "నాన్న ఎప్పుడూ తప్పు చెయ్యడు... <short pause> ఒక్క తప్పు తప్ప. <short pause> తన గురించి తను... పట్టించుకోలేదు.",
+   "phrases": [
+    "నాన్న ఎప్పుడూ",
+    "తప్పు చెయ్యడు...",
+    "ఒక్క తప్పు తప్ప.",
+    "తన గురించి తను...",
+    "పట్టించుకోలేదు."
+   ]
+  },
+  {
+   "key": "door",
+   "voice": "Leda",
+   "take": "d",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; waiting by the door, hopeful and broken",
+   "say": "<sob> ఇప్పటికీ రోజూ సాయంత్రం తలుపు దగ్గర కూర్చుంటా... <short pause> ఆ రేపు ఇవాళ వస్తుందేమోనని.",
+   "phrases": [
+    "ఇప్పటికీ రోజూ సాయంత్రం",
+    "తలుపు దగ్గర కూర్చుంటా...",
+    "ఆ రేపు ఇవాళ",
+    "వస్తుందేమోనని."
+   ]
+  },
+  {
+   "key": "who",
+   "voice": "Leda",
+   "take": "d",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; sobbing hard, gasping between words",
+   "say": "<sob> ఇప్పుడు నాకు జడ ఎవరు వేస్తారు నాన్నా? <short pause> నేను ఎవరికి చెప్పుకోగలను? <sob> నాకు నాన్న... మళ్ళీ కావాలి.",
+   "phrases": [
+    "ఇప్పుడు నాకు జడ",
+    "ఎవరు వేస్తారు నాన్నా?",
+    "నేను ఎవరికి",
+    "చెప్పుకోగలను?",
+    "నాకు నాన్న...",
+    "మళ్ళీ కావాలి."
+   ]
+  },
+  {
+   "key": "sorry",
+   "voice": "Leda",
+   "take": "d",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; crying, barely able to speak, very slow",
+   "say": "<sob> క్షమించు నాన్నా... <short pause> అమ్మ లేని లోటు... నేను పూడ్చలేకపోయాను.",
+   "phrases": [
+    "క్షమించు నాన్నా...",
+    "అమ్మ లేని లోటు...",
+    "నేను పూడ్చలేకపోయాను."
+   ]
+  },
+  {
+   "key": "again",
+   "voice": "Leda",
+   "take": "d",
+   "style": "a little girl of about seven, soft small voice, innocent, unhurried; through tears, then soft and loving like a mother soothing a baby, very slow",
+   "say": "<sob> మళ్ళీ నా కడుపున పుట్టు నాన్నా... <short pause> అమ్మనై... నిన్ను చూసుకుంటాను.",
+   "phrases": [
+    "మళ్ళీ నా కడుపున",
+    "పుట్టు నాన్నా...",
+    "అమ్మనై...",
+    "నిన్ను చూసుకుంటాను."
+   ]
+  }
+ ]
+}
