@@ -1,0 +1,41 @@
+{
+  "title": "మేష రాశి 2027",
+  "note": "Sample only (2026-12-24). Owner proofreads the Telugu before anything is posted. 'say' is spoken; angle-bracket tags are sounds, not words. Planet dates: IST, Lahiri, Swiss Ephemeris. Months match the posted 2027 Mesha year card.",
+  "scenes": [
+    {
+      "key": "hook",
+      "style": "warm, confident Telugu astrologer speaking to one person, with a smile, unhurried",
+      "say": "మేష రాశి వారూ, వినండి! రెండు వేల ఇరవై ఏడులో మీకు మంచి రోజులు వస్తున్నాయి."
+    },
+    {
+      "key": "who",
+      "style": "friendly and clear",
+      "say": "అశ్విని, భరణి, కృత్తిక మొదటి పాదంలో పుట్టినవారిది మేష రాశి."
+    },
+    {
+      "key": "sky",
+      "style": "calm, explaining, with a little wonder",
+      "say": "జూన్ మూడున శని మీ రాశిలోకి వస్తాడు. జూన్ ఇరవై ఆరున గురువు మీ ఐదో ఇంట్లోకి వస్తాడు. అదే మీ గురుబలం."
+    },
+    {
+      "key": "lucky",
+      "style": "happy and hopeful, a little brighter",
+      "say": "<breath> జూలై నుంచి నవంబర్ వరకు అదృష్టం మీ వైపే. చదువుకునేవారికి, ఉద్యోగం కోసం చూసేవారికి, పెళ్లి సంబంధాలు చూసేవారికి, సంతానం కోరుకునేవారికి బాగా కలిసొస్తుంది."
+    },
+    {
+      "key": "careful",
+      "style": "gentle and caring, slightly slower",
+      "say": "ఇక జాగ్రత్త. ఏలినాటి శని నడుస్తోంది. అప్పుల విషయంలో తొందరపడకండి. ఆరోగ్యాన్ని నిర్లక్ష్యం చేయకండి. కోపంలో మాట జారకండి. మార్చి, ఏప్రిల్, మే, డిసెంబర్ నెలల్లో ఓపిక పట్టండి."
+    },
+    {
+      "key": "remedy",
+      "style": "soft and devotional",
+      "say": "మంగళవారం హనుమాన్ చాలీసా చదవండి. శనివారం నువ్వుల నూనెతో దీపం పెట్టండి. ఓం హనుమతే నమః."
+    },
+    {
+      "key": "close",
+      "style": "warm blessing, smiling",
+      "say": "ధైర్యంగా ముందుకు వెళ్లండి. శుభం!"
+    }
+  ]
+}
