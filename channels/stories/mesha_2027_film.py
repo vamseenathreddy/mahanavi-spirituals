@@ -1,6 +1,7 @@
 """A voiced 2027 rashi Short, Mesha sample (2026-12-24). Draws the film; nothing here posts.
 
     PYTHONPATH=src:. python3 -m channels.stories.mesha_2027_film --audio voice.wav --cues cues.json --out film.mp4
+    ... --ask subscribe                  (YouTube; the default asks to follow, for Instagram and Facebook)
     ... --stills DIR --at 1,8,15        (frames to look at instead of a video)
 
 cues.json holds "total", the second each scene starts ("starts") and the second each phrase is spoken.
@@ -261,6 +262,36 @@ class _Raw(Sprite):
         self.rgb, self.a, self.words, self.ink = rgb, alpha, False, (0, 0, 0, 0)
 
 
+def subscribe_button() -> Sprite:
+    """a red pill with a white bell, for the YouTube end card"""
+    w, h = 690, 96
+    s, c = canvas(w + 24, h + 24)
+    rounded(c, 12, 18, w, h, h / 2)
+    c.set_source_rgba(0, 0, 0, 0.45)
+    c.fill()
+    g = cairo.LinearGradient(0, 12, 0, 12 + h)
+    g.add_color_stop_rgb(0, 0.96, 0.18, 0.12)
+    g.add_color_stop_rgb(1, 0.72, 0.04, 0.04)
+    rounded(c, 12, 12, w, h, h / 2)
+    c.set_source(g)
+    c.fill_preserve()
+    c.set_source_rgba(1, 0.90, 0.66, 0.95)
+    c.set_line_width(4)
+    c.stroke()
+    x, y = 90, 12 + h / 2
+    c.set_source_rgb(1, 1, 1)
+    c.move_to(x - 28, y + 17)
+    c.curve_to(x - 14, y + 7, x - 24, y - 30, x, y - 30)
+    c.curve_to(x + 24, y - 30, x + 14, y + 7, x + 28, y + 17)
+    c.close_path()
+    c.fill()
+    c.arc(x, y - 32, 5.5, 0, 2 * math.pi)
+    c.fill()
+    c.arc(x, y + 22, 8.5, 0, math.pi)
+    c.fill()
+    return Sprite.of(s)
+
+
 def glow(radius: int, colour) -> Sprite:
     y, x = np.mgrid[-radius:radius + 1, -radius:radius + 1]
     d = np.sqrt(x * x + y * y) / radius
@@ -459,8 +490,8 @@ def zodiac() -> np.ndarray:
 
 
 class Film:
-    def __init__(self, cues: dict):
-        self.cue = cues
+    def __init__(self, cues: dict, ask: str = "follow"):
+        self.cue, self.ask = cues, ask
         self.total = float(cues["total"])
         s = cues["starts"]
         self.edges = [0.0] + [x - 0.12 for x in s[1:]] + [self.total]
@@ -540,6 +571,9 @@ class Film:
         self.brave = words("ధైర్యంగా ముందుకు వెళ్లండి", 70, CREAM, 820)
         self.follow = words(reels.ASK, 46, CREAM, 790)
         self.plate = panel(820, 96, (0.16, 0.04, 0.06, 0.92), 40, 3)
+        self.more = words("మరిన్ని రాశి ఫలితాల కోసం", 52, CREAM, 790)
+        self.button = subscribe_button()
+        self.press = plain("సబ్\u200cస్క్రైబ్ చేయండి", 52, (255, 255, 255), 500)
 
     def _tile(self, name: str, state: str) -> tuple[Sprite, Sprite]:
         fill = {"off": (0.20, 0.07, 0.10, 0.85), "luck": (0.98, 0.74, 0.16, 1.0), "care": (0.86, 0.29, 0.10, 1.0)}[state]
@@ -677,17 +711,25 @@ class Film:
         begin = self.edges[6]
         seen = ease((t - begin) / 0.35)
         self.hero_small.put(f, 540, 656, (t - begin) / (self.total - begin), seen)
-        s, o = pop(t, shubham, 0.55)
-        f.put(self.shubham, 540, 1078, s if o else 1.0, o)
-        p = ease((t - brave + 0.1) / 0.4)
-        f.put(self.brave, 540, 1262, 1.0, p)
-        p = ease((t - brave - 0.5) / 0.4)
-        f.put(self.plate, 540, 1412, 1.0, p)
-        f.put(self.follow, 540, 1412, 1.0, p)
         for x, speed, phase, turn, size in self.petals:
             y = -40 + ((phase * 900 + speed * (t - begin) * 2.1) % (H + 60))
             if t - begin > 0.2:
                 f.put(self.petal[int((turn + t * 2.2) * 3) % len(self.petal)], x + 26 * math.sin(t * 1.6 + turn), y, size, 0.92 * seen)
+        high = self.ask == "subscribe"  # YouTube gets a line and a button, so the blessing sits a little higher
+        s, o = pop(t, shubham, 0.55)
+        f.put(self.shubham, 540, 1052 if high else 1078, s if o else 1.0, o)
+        p = ease((t - brave + 0.1) / 0.4)
+        f.put(self.brave, 540, 1228 if high else 1262, 1.0, p)
+        if high:
+            p = ease((t - brave - 0.15) / 0.35)
+            beat = 1 + 0.035 * math.sin((t - brave) * 7)
+            f.put(self.more, 540, 1330, 1.0, p)
+            f.put(self.button, 540, 1436, beat, p)
+            f.put(self.press, 588, 1438, beat, p)
+        else:
+            p = ease((t - brave - 0.5) / 0.4)
+            f.put(self.plate, 540, 1412, 1.0, p)
+            f.put(self.follow, 540, 1412, 1.0, p)
 
     def draw(self, t: float) -> Frame:
         f = Frame(self.base)
@@ -767,10 +809,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cues", required=True)
     ap.add_argument("--out")
     ap.add_argument("--stills")
+    ap.add_argument("--ask", default="follow", choices=("follow", "subscribe"))
     ap.add_argument("--at", default="1,8,18,31,46,54,58")
     args = ap.parse_args(argv)
     cues = json.loads(Path(args.cues).read_text(encoding="utf-8"))
-    film = Film(cues)
+    film = Film(cues, args.ask)
     if args.stills:
         d = Path(args.stills)
         d.mkdir(parents=True, exist_ok=True)
