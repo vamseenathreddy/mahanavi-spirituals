@@ -58,7 +58,7 @@ def face(s: Soup, head, radii, spread, y, size, *, closed=False, kajal=False, mo
     for sx in (-1, 1):
         x = sx * spread
         p = surface(head, radii, x, y)
-        if closed:
+        if closed and not (closed == "peek" and sx > 0):  # "peek": one eye open, pretending to sleep
             pts = [surface(head, radii, x + size * 1.2 * a, y - size * 0.45 * (1 - a * a), 0.01) for a in (-1, -0.5, 0, 0.5, 1)]
             s.add(tube(pts, size * 0.2, sides=6), INK, FLAT)
         else:

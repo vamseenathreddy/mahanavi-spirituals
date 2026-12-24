@@ -123,8 +123,9 @@ def chocolate(at, yaw: float = 0.0, tilt: float = 0.0) -> Soup:
     return s.moved(place(at, yaw, roll=tilt))
 
 
-def doorway_set() -> Soup:
-    """the front door seen from inside the room at night, open, with the porch light behind whoever stands there"""
+def doorway_set(sky: np.ndarray | None = None) -> Soup:
+    """the front door seen from inside the room at night (or under `sky`), open, with the porch light behind
+    whoever stands there"""
     s = Soup()
     s.add(box((0, -0.050, 0.6), (8.0, 0.10, 6.0)), rgb(150, 104, 70), 5)
     for z in np.arange(-2.2, 3.4, 0.30):
@@ -145,10 +146,19 @@ def doorway_set() -> Soup:
     door.add(ball((0.34, 1.08, -0.19), (0.030, 0.030, 0.024)), rgb(230, 190, 80))
     s.extend(door.moved(turn))
     # outside: the night, a porch lamp, a low wall and a few stars
-    s.add(box((0, 1.6, -2.6), (7.0, 3.6, 0.05)), rgb(40, 52, 104), FLAT)
+    s.add(box((0, 1.6, -2.6), (7.0, 3.6, 0.05)), rgb(40, 52, 104) if sky is None else sky, FLAT)
     s.add(box((0, 0.42, -2.0), (5.0, 0.84, 0.12)), rgb(92, 82, 104), 5)
-    for x, y in ((-0.45, 2.02), (-0.18, 1.72), (0.36, 1.92), (0.52, 1.55), (-0.52, 1.36), (0.14, 2.12)):
-        s.add(bead(v3(x, y, -2.55), 0.011), rgb(236, 240, 255), FLAT)
+    if sky is None:
+        for x, y in ((-0.45, 2.02), (-0.18, 1.72), (0.36, 1.92), (0.52, 1.55), (-0.52, 1.36), (0.14, 2.12)):
+            s.add(bead(v3(x, y, -2.55), 0.011), rgb(236, 240, 255), FLAT)
+    else:  # evening: the sun going down behind the houses across the lane
+        for y, high, colour in ((1.02, 0.34, rgb(255, 196, 120)), (1.36, 0.34, rgb(250, 164, 104)), (2.06, 0.50, rgb(170, 100, 130))):
+            s.add(box((0, y, -2.56), (7.0, high, 0.02)), colour, FLAT)
+        s.add(ball((0.20, 1.16, -2.52), (0.150, 0.150, 0.01)), rgb(255, 226, 140), FLAT)
+        for x, w, h_ in ((-0.62, 0.44, 1.10), (-0.20, 0.30, 0.90), (0.56, 0.40, 1.02), (0.98, 0.36, 1.24)):
+            s.add(box((x, h_ / 2, -2.34), (w, h_, 0.10)), rgb(94, 60, 92), FLAT)
+            s.add(box((x, h_ + 0.035, -2.34), (w + 0.07, 0.07, 0.12)), rgb(70, 42, 72), FLAT)
+            s.add(box((x - w * 0.20, h_ - 0.24, -2.285), (0.075, 0.090, 0.01)), rgb(255, 214, 120), FLAT)
     s.add(ball((0.40, 2.02, -0.55), (0.060, 0.072, 0.060)), rgb(255, 226, 150), FLAT)
     s.add(frustum((0.40, 2.09, -0.55), (0.40, 2.12, -0.55), 0.070, 0.030), WOOD_DARK)
     # mango leaves and marigolds over the door
@@ -274,8 +284,9 @@ MARIGOLD, JASMINE, ROSE = rgb(250, 160, 30), rgb(250, 250, 240), rgb(222, 50, 86
 BRASS = rgb(214, 168, 66)
 
 
-def memorial_set() -> Soup:
-    """his photograph with its garland, on a table with a white cloth, against a warm dim wall"""
+def memorial_set(picture: Soup | None = None, forehead: float = 1.470) -> Soup:
+    """a photograph with its garland (his, unless `picture` gives another head and shoulders whose forehead
+    is at y `forehead`), on a table with a white cloth, against a warm dim wall"""
     s = Soup()
     s.add(box((0, -0.050, 0.4), (8.0, 0.10, 6.0)), rgb(120, 82, 60), 5)
     wall = rgb(150, 106, 96)
@@ -291,13 +302,13 @@ def memorial_set() -> Soup:
     s.add(box((fx, fy, fz - 0.018), (0.455, 0.595, 0.006)), rgb(158, 192, 226), FLAT)
     s.add(box((fx, fy + 0.150, fz - 0.014), (0.455, 0.296, 0.003)), rgb(182, 212, 240), FLAT)
     # him, pressed flat into the picture
-    picture = family.bust()
+    picture = family.bust() if picture is None else picture
     k, flat = 0.86, 0.16
     m = np.eye(4, dtype=F32)
     m[:3, :3] = np.diag([k, k, flat * k])
     m[:3, 3] = v3(fx, fy - 0.2975 - 0.900 * k, fz + 0.030)
     s.extend(picture.moved(m))
-    head_y = fy - 0.2975 + (1.470 - 0.900) * k
+    head_y = fy - 0.2975 + (forehead - 0.900) * k
     s.add(ball((fx, head_y, fz + 0.062), (0.0095, 0.0130, 0.004)), rgb(226, 70, 40), FLAT)  # the kumkum on the glass
     s.add(ball((fx, head_y + 0.020, fz + 0.062), (0.0150, 0.0060, 0.004)), rgb(248, 214, 110), FLAT)
     # the garland, hanging round the frame and never across his face
