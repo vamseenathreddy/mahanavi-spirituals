@@ -1,0 +1,44 @@
+name: Tools | Add a video to a playlist
+
+# One-off repair for when the playlist step after an upload failed. Uploads nothing and adds the video only once.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "YouTube video id"
+        required: true
+      playlist:
+        description: "Playlist title on that channel"
+        required: true
+      token_file:
+        description: "Saved token of the channel"
+        required: false
+        default: youtube_token.json
+
+permissions:
+  contents: read
+
+jobs:
+  add:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - run: |
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+      - name: Add to the playlist
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+          PLAYLIST: ${{ inputs.playlist }}
+          TOKEN_FILE: ${{ inputs.token_file }}
+        run: PYTHONPATH=src:. python scripts/ci/add_to_playlist.py "$VIDEO_ID" "$PLAYLIST" "$TOKEN_FILE"
