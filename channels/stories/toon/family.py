@@ -25,6 +25,12 @@ GOLDLINE = rgb(250, 200, 70)
 SLIPPER_OLD, STRAP_OLD = rgb(128, 138, 150), rgb(52, 76, 128)
 SLIPPER_NEW, STRAP_NEW = rgb(150, 92, 52), rgb(98, 54, 30)
 SHOE, TEAR = rgb(32, 26, 30), rgb(170, 222, 252)
+SILK, DHOTI = rgb(246, 232, 200), rgb(246, 244, 236)
+SILK_GROOM, MAROON_SILK = rgb(250, 208, 128), rgb(164, 28, 52)
+SAREE_BRIDE, BLOUSE_BRIDE = rgb(204, 24, 58), rgb(146, 16, 56)
+SAREE_MARRIED, BLOUSE_MARRIED = rgb(22, 128, 120), rgb(204, 58, 96)
+GOLD, PEARL, JASMINE, KUMKUM = rgb(246, 192, 56), rgb(250, 246, 232), rgb(250, 250, 242), rgb(214, 28, 36)
+TOWELS = {"shoulder": (TOWEL, TOWEL_EDGE), "kanduva": (rgb(250, 242, 218), GOLD), "maroon": (MAROON_SILK, GOLD)}
 
 
 def knee_of(hip, foot, thigh: float, shin: float, forward=(0.0, 0.0, 1.0)) -> np.ndarray:
@@ -141,6 +147,30 @@ def shoe(at) -> Soup:
     return s
 
 
+# ---------------------------------------------------------------- what is worn at a wedding
+def bashingam(h: Soup, centre, radii, y: float) -> None:
+    """the Telugu wedding ornament tied across the forehead of bride and groom"""
+    pts = [surface(centre, radii, x, y - 0.6 * x * x, 0.014) for x in np.linspace(-0.082, 0.082, 9)]
+    h.add(tube(pts, 0.0062, sides=6), GOLD, FLAT)
+    for i, p in enumerate(pts[1:-1]):
+        h.add(bead(p + v3(0, -0.010, 0.004), 0.0062), PEARL if i % 2 else KUMKUM, FLAT)
+    h.add(ball(surface(centre, radii, 0, y - 0.030, 0.016), (0.012, 0.017, 0.006)), GOLD, FLAT)
+
+
+def garland(s: Soup, neck_y: float, low_y: float, front, wide: float = 0.078) -> None:
+    """the wedding garland of jasmine and roses, hanging from the neck to the waist"""
+    path = []
+    for u in np.linspace(0, 1, 30):
+        a = math.pi * u
+        x = wide * math.cos(a) * (1 + 0.55 * math.sin(a))
+        y = neck_y - (neck_y - low_y) * math.sin(a) ** 0.8
+        path.append(v3(x, y, max(front(y), 0.05) + 0.026 - 0.030 * abs(math.cos(a)) ** 3))
+    colours = (JASMINE, JASMINE, rgb(236, 62, 96), JASMINE, JASMINE, rgb(250, 168, 40))
+    for i, p in enumerate(path):
+        s.add(ball(p, (0.022, 0.022, 0.020), detail=(8, 6)), colours[i % len(colours)])
+    s.add(ball((path[15] + path[14]) / 2 + v3(0, -0.035, 0.004), (0.034, 0.042, 0.028), detail=(10, 8)), rgb(236, 62, 96))
+
+
 # ---------------------------------------------------------------- Nanna
 ARMS = {  # elbow, wrist for the +x arm; mirrored for the other
     "down": ((0.255, 0.885, 0.015), (0.262, 0.700, 0.060)),
@@ -155,6 +185,9 @@ ARMS = {  # elbow, wrist for the +x arm; mirrored for the other
     "hug": ((0.335, 0.985, 0.155), (0.085, 1.000, 0.365)),
     "chest": ((0.245, 0.945, 0.140), (0.030, 1.000, 0.230)),
     "give": ((0.245, 0.915, 0.135), (0.150, 0.925, 0.370)),
+    "bless": ((0.300, 1.175, 0.190), (0.228, 1.432, 0.308)),
+    "cradle": ((0.255, 0.880, 0.110), (0.082, 0.905, 0.262)),
+    "phone": ((0.285, 1.030, 0.140), (0.180, 1.290, 0.075)),
     "lap": ((0.270, 0.905, 0.085), (0.130, 0.770, 0.270)),
     "pocket": ((0.280, 0.900, -0.030), (0.155, 0.745, 0.075)),
     "clap": ((0.260, 0.930, 0.140), (0.045, 1.030, 0.300)),
@@ -166,9 +199,10 @@ ARMS = {  # elbow, wrist for the +x arm; mirrored for the other
 }
 
 
-def _nanna_head(t, *, old, mouth, smile, sad, closed, tears, glasses=None, headset=False, helmet=False, tired=0.0) -> Soup:
+def _nanna_head(t, *, old, mouth, smile, sad, closed, tears, glasses=None, headset=False, helmet=False, tired=0.0,
+                mustache=True, skin=None, wedding=False) -> Soup:
     h = Soup()
-    skin = SKIN_OLD if old else SKIN
+    skin = skin if skin is not None else SKIN_OLD if old else SKIN
     centre, radii = v3(0, 1.385, 0.012), (0.150, 0.170, 0.148)
     h.add(ball(centre, radii, detail=(36, 26)), skin)
     for sx in (-1, 1):
@@ -185,8 +219,11 @@ def _nanna_head(t, *, old, mouth, smile, sad, closed, tears, glasses=None, heads
                    np.linspace(0.038, 0.020, 14), sides=10), hair, oid=cap)
     _features(h, centre, radii, spread=0.057, ey=1.402, size=0.026, mouth_y=1.300, mouth_w=0.046, smile=smile, sad=sad,
               open_=mouth, closed=closed, tears=tears, t=t, skin=skin, brow=GREY * 0.8 if old else HAIR)
-    pts = [surface(centre, radii, 0.064 * a, 1.329 - 0.018 * a * a, 0.014) for a in (-1, -0.55, 0, 0.55, 1)]
-    h.add(tube(pts, [0.006, 0.0125, 0.0110, 0.0125, 0.006], sides=8), hair)
+    if mustache:
+        pts = [surface(centre, radii, 0.064 * a, 1.329 - 0.018 * a * a, 0.014) for a in (-1, -0.55, 0, 0.55, 1)]
+        h.add(tube(pts, [0.006, 0.0125, 0.0110, 0.0125, 0.006], sides=8), hair)
+    if wedding:
+        bashingam(h, centre, radii, 1.487)
     if tired > 0:  # dark under the eyes, heavy lids
         for sx in (-1, 1):
             h.add(ball(surface(centre, radii, sx * 0.057, 1.367, -0.004), (0.029, 0.009 * tired + 0.001, 0.008)),
@@ -233,7 +270,7 @@ def _nanna_head(t, *, old, mouth, smile, sad, closed, tears, glasses=None, heads
 def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, pedal=0.0, mouth=0.0, smile=0.6, sad=0.0,
           closed=False, tears=0.0, old=False, slippers="torn", towel="shoulder", nod=0.0, turn=0.0, tilt=0.0, lean=0.0,
           wet=0.0, best=False, left_at=None, right_at=None, outfit="village", glasses=None, headset=False, helmet=False,
-          bag=False, tired=0.0) -> Soup:
+          bag=False, tired=0.0, wreath=False) -> Soup:
     """about 1.6 tall. legs "stand" (walks when walk runs), "ride" (on the bicycle), "sit" (cross-legged on
     the floor) or "step" (sitting on a step, feet down in front). left is the arm at -x, right the arm at +x.
     slippers "torn", "new", "formal" (office shoes) or None (bare feet). legs "scooter" sits on the scooter.
@@ -246,6 +283,12 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         shirt, trousers, towel = (SHIRT_BEST if best else SHIRT_OFFICE), TROUSERS_OFFICE, None
     elif outfit == "tee":
         shirt, trousers, towel = TEE, TRACK, None
+    elif outfit == "wedding":  # her father, in silk
+        shirt, trousers, towel = SILK, DHOTI, "kanduva"
+    elif outfit == "groom":
+        shirt, trousers, towel = SILK_GROOM, DHOTI, "maroon"
+        skin = rgb(214, 152, 108)
+    silk = outfit in ("wedding", "groom")
     feet, hips, shoes_on = [], [], slippers
     for sx in (-1, 1):
         if legs == "ride":
@@ -286,6 +329,11 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         elif shoes_on:
             s.extend(slipper(ankle + v3(0, -0.098, 0.046), new=shoes_on == "new", broken=shoes_on == "torn" and sx > 0))
     s.add(ball((hips[0] + hips[1]) / 2 + v3(0, 0.002, 0), (0.158, 0.092, 0.122)), trousers, CLOTH)
+    if silk and legs == "stand":  # the dhoti, with its gold border
+        s.add(lathe([(0.176, 0.200), (0.170, 0.420), (0.160, 0.600), (0.152, 0.760)], scale=(1, 1, 0.74), smooth=True, sides=32),
+              DHOTI, CLOTH)
+        for y in (0.222, 0.262):
+            s.add(torus((0, y, 0), 0.176 - (y - 0.2) * 0.03, 0.009, squash=(1, 0.74), n=44, k=5), GOLD)
 
     u = Soup()  # everything above the hips, built standing
     profile = [(0.150, 0.730), (0.153, 0.840), (0.176, 0.960), (0.200, 1.070), (0.178, 1.140), (0.070, 1.185)]
@@ -296,6 +344,10 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
 
     if outfit == "tee":
         u.add(torus((0, 1.182, 0.004), 0.064, 0.012, rx(0.30), n=30, k=6), shirt * 0.82)
+    elif silk:
+        u.add(torus((0, 1.182, 0.004), 0.062, 0.011, rx(0.30), n=30, k=6), GOLD)
+        for y in (1.085, 0.995, 0.905):
+            u.add(bead(v3(0, y, front(y) + 0.004), 0.0095), GOLD)
     else:
         u.add(torus((0, 0.742, 0), 0.152, 0.017, squash=(1, 0.76)), BELT if outfit == "village" else rgb(30, 24, 26))
         for y in (1.085, 0.995, 0.905, 0.815):
@@ -324,11 +376,14 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         u.add(box((-0.095, 0.860, front(0.86) - 0.010), (0.062, 0.056, 0.012), ry(-0.6) @ rz(0.2)), rgb(146, 122, 92) * (1 - 0.2 * wet),
               CLOTH)
     u.add(frustum((0, 1.170, 0), (0, 1.245, 0), 0.056, 0.054), skin)
-    if towel == "shoulder":
+    if towel in TOWELS:
+        cloth_, edge = TOWELS[towel]
         path = bezier((-0.140, 0.860, 0.145), (-0.185, 1.200, 0.150), (-0.175, 1.220, -0.150), (-0.150, 0.900, -0.150), 22)
-        u.add(tube(path, 0.060, sides=12, flat_axis=(0, 0, 1), flat=0.22), TOWEL, CLOTH)
+        u.add(tube(path, 0.060, sides=12, flat_axis=(0, 0, 1), flat=0.22), cloth_, CLOTH)
         for i in (2, 19):
-            u.add(tube(path[i - 1: i + 2], 0.062, sides=12, flat_axis=(0, 0, 1), flat=0.26), TOWEL_EDGE, CLOTH)
+            u.add(tube(path[i - 1: i + 2], 0.062, sides=12, flat_axis=(0, 0, 1), flat=0.26), edge, CLOTH)
+    if wreath:
+        garland(u, 1.190, 0.800, front)
 
     wrists = {}
     for sx, pose, at in ((-1, left, left_at), (1, right, right_at)):
@@ -339,11 +394,11 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         shoulder = v3(sx * 0.196, 1.092, 0)
         if pose == "wave":
             wrist = wrist + v3(0.055 * math.sin(t * 8), 0.012 * math.sin(t * 16), 0)
-        _limb(u, shoulder, elbow, wrist, 0.056, shirt, shirt if outfit == "office" else skin,
-              cuff=None if outfit == "office" else shirt * 0.9)
-        if outfit == "office":
+        long_ = outfit == "office" or silk
+        _limb(u, shoulder, elbow, wrist, 0.056, shirt, shirt if long_ else skin, cuff=None if long_ else shirt * 0.9)
+        if long_:
             d = unit(wrist - elbow)
-            u.add(torus(wrist - d * 0.020, 0.040, 0.011, _axis_frame(d), n=20, k=6), shirt * 0.86)
+            u.add(torus(wrist - d * 0.020, 0.040, 0.011, _axis_frame(d), n=20, k=6), GOLD if silk else shirt * 0.86)
         hand(u, wrist, unit(wrist - elbow), skin, 0.044)
         wrists[sx] = wrist
     if towel == "hand":
@@ -351,8 +406,10 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         u.add(tube(bezier(w + v3(-0.04, 0.02, 0.03), w + v3(0.02, 0.03, 0.06), w + v3(0.03, -0.08, 0.05), w + v3(0.02, -0.22, 0.02), 10),
                    np.linspace(0.042, 0.062, 10), sides=8, flat_axis=(0, 0, 1), flat=0.3), TOWEL, CLOTH)
 
+    groom = outfit == "groom"
     head = _nanna_head(t, old=old, mouth=mouth, smile=smile, sad=sad, closed=closed, tears=tears, glasses=glasses,
-                       headset=headset, helmet=helmet, tired=tired)
+                       headset=headset, helmet=helmet, tired=tired, mustache=not groom, skin=skin if groom else None,
+                       wedding=groom)
     u.extend(_turn_head(head, 1.22, turn, nod, tilt))
 
     if legs == "ride":
@@ -526,16 +583,20 @@ WOMAN_ARMS = {
     "hug": ((0.300, 1.000, 0.180), (0.110, 1.040, 0.400)),
     "lap": ((0.210, 0.860, 0.070), (0.080, 0.770, 0.240)),
     "chest": ((0.200, 0.890, 0.120), (0.025, 0.960, 0.205)),
+    "phone": ((0.235, 0.985, 0.150), (0.168, 1.232, 0.078)),
 }
 
 
 def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, mouth=0.0, smile=0.8, sad=0.0,
           closed=False, tears=0.0, nod=0.0, turn=0.0, tilt=0.0, lean=0.0, gown=False, left_at=None, right_at=None,
-          lanyard=False) -> Soup:
+          lanyard=False, outfit="kurta", wreath=False, toe=0.0) -> Soup:
     """about 1.55 tall: the grown daughter in a kurta, or in her graduation gown and cap.
-    legs "stand", "step" (sitting on a step) or "kneel" (one knee down)"""
+    legs "stand", "step" (sitting on a step) or "kneel" (one knee down).
+    outfit "bride" (red silk saree and her wedding jewels) or "married" (a saree, mangalsutra and sindoor)"""
     s = Soup()
-    cloth = GOWN if gown else KURTA
+    saree = outfit in ("bride", "married")
+    cloth = GOWN if gown else SAREE_BRIDE if outfit == "bride" else SAREE_MARRIED if outfit == "married" else KURTA
+    blouse = BLOUSE_BRIDE if outfit == "bride" else BLOUSE_MARRIED
     for sx in (-1, 1):
         if legs == "step":
             hip, knee, ankle = v3(sx * 0.075, 0.450, -0.040), v3(sx * 0.095, 0.470, 0.270), v3(sx * 0.095, 0.095, 0.305)
@@ -547,13 +608,33 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         else:
             stride = math.sin(walk + (0 if sx > 0 else math.pi)) if walk else 0.0
             lift, ahead = max(0.0, stride) * 0.06, stride * 0.130
+            if sx > 0 and toe:  # one foot lifts to go forward
+                lift, ahead = lift + toe * 0.085, ahead + toe * 0.180
             hip, knee, ankle = v3(sx * 0.072, 0.700, 0), v3(sx * 0.080, 0.400 + lift * 0.6, 0.015 + ahead * 0.55), v3(sx * 0.082, 0.095 + lift, ahead)
-        _limb(s, hip, knee, ankle, 0.064, LEGGINGS, LEGGINGS)
+        _limb(s, hip, knee, ankle, 0.064, cloth if saree else LEGGINGS, cloth if saree else LEGGINGS)
         foot = s.add(ball(ankle + v3(0, -0.048, 0.040), (0.038, 0.026, 0.078), detail=(14, 10)), SKIN_GIRL)
-        s.add(ball(ankle + v3(0, -0.080, 0.042), (0.048, 0.014, 0.098), detail=(16, 8)), rgb(170, 96, 56))
-        s.add(tube([ankle + v3(-0.042, -0.058, 0.070), ankle + v3(0, -0.018, 0.078), ankle + v3(0.042, -0.058, 0.070)], 0.008, sides=6),
-              rgb(236, 180, 60), oid=foot)
-        s.add(torus(ankle + v3(0, -0.012, 0), 0.040, 0.006, n=16, k=5), rgb(220, 224, 232))
+        if saree:  # bare feet, edged with red paarani, silver anklets and toe rings
+            s.add(ball(ankle + v3(0, -0.064, 0.042), (0.042, 0.014, 0.084), detail=(16, 8)), rgb(212, 34, 44), oid=foot)
+            for k in (-1, 0, 1):
+                s.add(bead(ankle + v3(k * 0.017, -0.052, 0.112), 0.012), SKIN_GIRL, oid=foot)
+                s.add(bead(ankle + v3(k * 0.017, -0.050, 0.121), 0.0052), KUMKUM, FLAT)
+            s.add(torus(ankle + v3(0, -0.010, 0.004), 0.042, 0.009, n=20, k=5), rgb(226, 230, 238))
+            for a in np.linspace(-1.2, 1.2, 7):
+                s.add(bead(ankle + v3(0.046 * math.sin(a), -0.022, 0.004 + 0.046 * math.cos(a)), 0.0072), rgb(226, 230, 238))
+        else:
+            s.add(ball(ankle + v3(0, -0.080, 0.042), (0.048, 0.014, 0.098), detail=(16, 8)), rgb(170, 96, 56))
+            s.add(tube([ankle + v3(-0.042, -0.058, 0.070), ankle + v3(0, -0.018, 0.078), ankle + v3(0.042, -0.058, 0.070)], 0.008,
+                       sides=6), rgb(236, 180, 60), oid=foot)
+            s.add(torus(ankle + v3(0, -0.012, 0), 0.040, 0.006, n=16, k=5), rgb(220, 224, 232))
+    if saree and legs == "stand":  # the saree falls to the ankles, pleated in front
+        s.add(lathe([(0.182, 0.108), (0.166, 0.200), (0.140, 0.420), (0.130, 0.600), (0.126, 0.760)], scale=(1, 1, 0.74),
+                    smooth=True, sides=36), cloth, CLOTH)
+        for y, r, k in ((0.116, 0.182, 0.010), (0.160, 0.173, 0.006)):
+            s.add(torus((0, y, 0), r, k, squash=(1, 0.74), n=48, k=5), GOLD)
+        for i in range(-3, 4):
+            x = i * 0.022
+            s.add(tube([v3(x * 0.7, 0.720, 0.094), v3(x, 0.420, 0.104), v3(x * 1.5, 0.185, 0.126)], 0.0042, sides=4),
+                  cloth * 0.72, FLAT)
     if legs in ("step", "kneel"):
         seat = 0.450 if legs == "step" else 0.400
         s.add(ball((0, seat + 0.010, -0.030), (0.150, 0.092, 0.130)), cloth, CLOTH)
@@ -567,10 +648,12 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
     else:
         profile = [(0.205, 0.500), (0.170, 0.620), (0.126, 0.780), (0.122, 0.860), (0.150, 0.970), (0.158, 1.050), (0.125, 1.105),
                    (0.050, 1.140)]
+    if saree:
+        profile = [(0.126, 0.740), (0.120, 0.800), (0.122, 0.860), (0.150, 0.970), (0.156, 1.050), (0.124, 1.105), (0.050, 1.140)]
     if legs != "stand":
         profile = [p for p in profile if p[1] >= 0.74]
         profile = [(0.150, 0.690), *profile]
-    u.add(lathe(profile, scale=(1, 1, 0.72), smooth=True, sides=32), cloth, CLOTH)
+    u.add(lathe(profile, scale=(1, 1, 0.72), smooth=True, sides=32), blouse if saree else cloth, CLOTH)
 
     def front(y: float) -> float:
         return float(np.interp(y, [p[1] for p in profile], [p[0] for p in profile])) * 0.72
@@ -581,6 +664,27 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         for sx in (-1, 1):
             u.add(tube(bezier((sx * 0.050, 1.148, 0.040), (sx * 0.075, 1.060, front(1.06) + 0.02), (sx * 0.070, 0.920, front(0.92) + 0.02),
                               (sx * 0.060, 0.760, front(0.76) + 0.022), 14), 0.032, sides=8, flat_axis=(0, 0, 1), flat=0.25), STOLE, CLOTH)
+    elif saree:
+        drape = bezier((-0.100, 0.760, front(0.76) + 0.004), (-0.040, 0.900, front(0.90) + 0.040), (0.090, 1.040, front(1.04) + 0.030),
+                       (0.124, 1.112, 0.016), 18)
+        fall = bezier((0.124, 1.112, 0.016), (0.150, 1.130, -0.090), (0.120, 0.920, -0.150), (0.100, 0.640, -0.140), 18)
+        for path, wide in ((drape, 0.062), (fall, 0.070)):
+            u.add(tube(path, wide, sides=12, flat_axis=(0, 0, 1), flat=0.20), cloth, CLOTH)
+        u.add(tube([p + v3(-0.040, 0.030, 0.014) for p in drape], 0.0070, sides=5), GOLD)
+        u.add(tube([p + v3(0.040, -0.030, 0.012) for p in drape], 0.0050, sides=5), GOLD)
+        u.add(torus((0, 0.752, 0), 0.127, 0.015 if outfit == "bride" else 0.006, squash=(1, 0.72), n=40, k=6), GOLD)  # waist belt
+        chain = [(0.050, 0.022, 1.085)] if outfit == "married" else [(0.048, 0.010, 1.100), (0.070, 0.0, 1.000), (0.090, 0.0, 0.900)]
+        for spread, _, low in chain:
+            path = bezier((-spread * 0.85, 1.140, 0.040), (-spread * 0.9, low, front(low) + 0.034), (spread * 0.9, low, front(low) + 0.034),
+                          (spread * 0.85, 1.140, 0.040), 20)
+            if outfit == "married":  # the mangalsutra: black beads and gold
+                for i, p in enumerate(path):
+                    u.add(bead(p, 0.0078), GOLD if i % 4 == 0 else rgb(26, 22, 24), FLAT)
+                for dx in (-0.016, 0.016):
+                    u.add(ball((dx, float(path[10][1]) - 0.012, float(path[10][2]) + 0.004), (0.015, 0.017, 0.007)), GOLD)
+            else:
+                u.add(tube(path, 0.0065, sides=6), GOLD)
+                u.add(ball((0, float(path[10][1]) - 0.010, float(path[10][2]) + 0.006), (0.020, 0.024, 0.008)), GOLD)
     else:
         for sx in (-1, 1):
             u.add(tube(bezier((sx * 0.040, 1.130, -0.070), (sx * 0.160, 1.170, 0.010), (sx * 0.120, 0.990, front(0.99) + 0.030),
@@ -608,7 +712,9 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
             u.add(capsule(wrist - unit(wrist - elbow) * 0.07, wrist, 0.026, 0.024, sides=10), SKIN_GIRL)
         else:
             mid = shoulder + (elbow - shoulder) * 0.75
-            u.add(capsule(shoulder, mid, 0.045, 0.039, sides=10), KURTA, CLOTH)
+            u.add(capsule(shoulder, mid, 0.045, 0.039, sides=10), blouse if saree else KURTA, CLOTH)
+            if saree:
+                u.add(torus(mid, 0.040, 0.008, _axis_frame(elbow - shoulder), n=18, k=5), GOLD)
             _limb(u, mid, elbow, wrist, 0.033, SKIN_GIRL, SKIN_GIRL)
             d = unit(wrist - elbow)
             for k, colour in ((0.035, rgb(230, 40, 60)), (0.052, rgb(250, 196, 60)), (0.069, rgb(40, 150, 90))):
@@ -631,8 +737,17 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         h.add(ball(p, (0.052 - 0.0030 * i, 0.048 - 0.0022 * i, 0.048 - 0.0026 * i), detail=(12, 9)), HAIR)
     h.add(ball(braid[-1] + v3(0.004, -0.030, 0.004), (0.022, 0.016, 0.018), detail=(10, 8)), RIBBON)
     _features(h, centre, radii, spread=0.052, ey=1.344, size=0.025, mouth_y=1.262, mouth_w=0.034, smile=smile, sad=sad,
-              open_=mouth, closed=closed, kajal=True, tears=tears, t=t, skin=SKIN_GIRL, blush=0.6)
+              open_=mouth, closed=closed, kajal=True, tears=tears, t=t, skin=SKIN_GIRL, blush=0.9 if saree else 0.6)
     h.add(bead(surface(centre, radii, 0, 1.412, 0.006), 0.0085), RED, FLAT)
+    if saree:  # jasmine threaded along the plait
+        for i, p in enumerate(braid[:8]):
+            for dx, dz in ((-0.045, -0.012), (0.045, -0.012), (0.0, -0.046)):
+                h.add(ball(p + v3(dx * (1 - i * 0.06), 0.012 * (i % 2), dz * (1 - i * 0.05)), (0.013, 0.013, 0.013), detail=(7, 5)),
+                      JASMINE)
+        h.add(tube([surface(centre, radii, 0, y, 0.022) for y in (1.452, 1.480, 1.500)], 0.0042, sides=4), KUMKUM, FLAT)
+    if outfit == "bride":
+        bashingam(h, centre, radii, 1.452)
+        h.add(torus(surface(centre, radii, -0.020, 1.310, 0.020), 0.0085, 0.0022, rx(math.pi / 2), n=16, k=4), GOLD, FLAT)
     if gown:
         h.add(lathe([(0.138, 1.428), (0.130, 1.478), (0.105, 1.510)], sides=22), GOWN, CLOTH)
         h.add(box((0, 1.522, -0.012), (0.300, 0.020, 0.300), ry(0.55) @ rx(-0.10)), GOWN, CLOTH)
@@ -642,6 +757,8 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
                    0.0055, sides=6), STOLE)
         h.add(frustum((0.155 + swing, 1.395, 0.072), (0.155 + swing, 1.338, 0.072), 0.008, 0.022, sides=10), STOLE)
     u.extend(_turn_head(h, 1.18, turn, nod, tilt))
+    if wreath:
+        garland(u, 1.140, 0.800, front)
     if legs == "step":
         if lean:
             u = _moved(u, about((0, 0.70, 0), rx(lean)))

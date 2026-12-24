@@ -1,0 +1,9 @@
+{
+  "title": "నాన్న చెప్పిన అబద్ధం (ముగింపు)",
+  "note": "The closing line the owner asked for on 2026-12-24: నాన్నెప్పుడూ తప్పు చెయ్యడు. Recorded on its own (--voices/end) and played after the moral in nanna_wedding.json. Sample only.",
+  "scenes": [
+    {"key": "final", "voice": "Aoede", "style": "slow, warm and proud, quietly certain: the very last line of the story",
+     "say": "అబద్ధం చెప్పినా సరే... నాన్నెప్పుడూ తప్పు చెయ్యడు.",
+     "phrases": ["అబద్ధం చెప్పినా సరే...", "నాన్నెప్పుడూ తప్పు చెయ్యడు."]}
+  ]
+}
