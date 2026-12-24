@@ -4,7 +4,21 @@ name: Meta | check the Facebook and Instagram key (read-only)
 # Instagram. Dispatch only and posts nothing. The logs are public, so only names and
 # permission names are printed, never a token.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "check the key, or list the newest Reels"
+        required: false
+        type: choice
+        default: check
+        options:
+          - check
+          - recent
+      video:
+        description: "Facebook video id to look at (recent only)."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -19,4 +33,6 @@ jobs:
       - name: Check the key
         env:
           META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
-        run: python3 -m channels.engine.meta check
+          WHAT: ${{ inputs.what || 'check' }}
+          VIDEO: ${{ inputs.video }}
+        run: python3 -m channels.engine.meta "$WHAT" $VIDEO

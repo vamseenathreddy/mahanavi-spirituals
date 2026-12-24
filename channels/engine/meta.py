@@ -229,6 +229,32 @@ def on_instagram(ig_id: str, posting: str, title: str, call=call) -> bool:
     return any((row.get("caption") or "").split("\n")[0].strip() == title for row in rows)
 
 
+def recent(token: str, look: str = "", get=get, limit: int = 6) -> list[str]:
+    """The newest Reels on the Page and on Instagram (first caption line and link), read only.
+    look: a Facebook video id whose state should be shown too."""
+    where = targets(token, get)
+    out: list[str] = []
+    for name, ident, edge, field in (("facebook", where["page"], "video_reels", "description"),
+                                     ("instagram", where["instagram"], "media", "caption")):
+        try:
+            rows = get(f"{ident}/{edge}", where["token"], limit=limit,
+                       fields=f"id,{field}" + (",permalink" if name == "instagram" else "")).get("data") or []
+        except MetaError as err:
+            out.append(f"{name}: not readable ({err})")
+            continue
+        for row in rows:
+            link = row.get("permalink") or f"https://www.facebook.com/reel/{row.get('id')}"
+            out.append(f"{name}: {link} | {(row.get(field) or '').split(chr(10))[0][:80]}")
+        out.append(f"{name}: {len(rows)} listed")
+    if look.isdigit():
+        try:
+            state = get(look, where["token"], fields="status,published,permalink_url")
+            out.append(f"video {look}: {json.dumps(state.get('status'))[:400]} published={state.get('published')}")
+        except MetaError as err:
+            out.append(f"video {look}: {err}")
+    return out
+
+
 def _send_file(url: str, video: Path, posting: str, call=call) -> None:
     if not url.startswith(RUPLOAD + "/"):
         raise MetaError("unexpected upload address")  # the token only goes to Meta
@@ -329,14 +355,17 @@ def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    if argv != ["check"]:
-        print("usage: python -m channels.engine.meta check")
+    if not argv or argv[0] not in ("check", "recent"):
+        print("usage: python -m channels.engine.meta check | recent [facebook video id]")
         return 2
     token = os.environ.get(TOKEN_ENV, "").strip()
     if not token:
         print(f"{TOKEN_ENV} is not set")
         return 2
     try:
+        if argv[0] == "recent":
+            print("\n".join(recent(token, argv[1] if len(argv) > 1 else "")))
+            return 0
         report, problems = check(token)
     except MetaError as err:
         print(f"META CHECK: FAILED ({err})")
