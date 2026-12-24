@@ -78,9 +78,10 @@ def scenes_in_order() -> list[dict]:
     return [have[key] for key in ORDER]
 
 
-def new_pieces(folder: Path, rate_wanted: int) -> dict[str, np.ndarray]:
-    """the new recordings cut into their lines, slowed like the long film's quicker takes"""
-    scenes, pieces = story(), {}
+def new_pieces(folder: Path, rate_wanted: int, lines: list[dict] | None = None, keep: float | None = None) -> dict[str, np.ndarray]:
+    """the new recordings cut into their lines, slowed like the long film's quicker takes; a pause is left
+    at most `keep` seconds long"""
+    scenes, pieces = lines or story(), {}
     for take in dict.fromkeys(s["take"] for s in scenes):
         clip, rate = narration.read(str(folder / f"aoede_{take}.wav"))
         if rate != rate_wanted:
@@ -95,7 +96,7 @@ def new_pieces(folder: Path, rate_wanted: int) -> dict[str, np.ndarray]:
             before = b
             piece = clip[max(0, int((a - 0.06) * rate)): int((b + 0.15) * rate)]
             piece = levelled(stretched(piece, rate, max(0.80, min(1.0, nf.PACE / pace))), rate)
-            piece = narration.shorten_silence(piece, rate, keep=0.8 if take == "i" else 0.6).copy()
+            piece = narration.shorten_silence(piece, rate, keep=keep or (0.8 if take == "i" else 0.6)).copy()
             fade = int(0.02 * rate)
             piece[:fade] *= np.linspace(0, 1, fade)
             piece[-fade:] *= np.linspace(1, 0, fade)
@@ -163,11 +164,11 @@ class GrownFilm(cf.ChildFilm):
         self.school = nf.bubble("Parents' Meeting", (66, 133, 244, 255), 56)
         self.paper_tag = nf.bubble("Health Report", (234, 67, 53, 255), 56)
 
-    def captions(self, voice, rate, starts, ends) -> None:
+    def captions(self, voice, rate, starts, ends, scenes: list[dict] | None = None, new: set[str] | None = None) -> None:
         """the words on screen: new lines marked like the daughter's film, the others like the long film"""
-        new = {s["key"] for s in story()}
+        new = new or {s["key"] for s in story()}
         self.words, self.said = [], []
-        for scene, a, b in zip(scenes_in_order(), starts, ends, strict=True):
+        for scene, a, b in zip(scenes or scenes_in_order(), starts, ends, strict=True):
             key = scene["key"]
             mine = phrase_captions(voice, rate, a, b, scene["phrases"], scene["say"].startswith("<"))
             self.said.append(mine)

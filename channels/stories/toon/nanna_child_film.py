@@ -176,8 +176,8 @@ def little_flame(at, t: float) -> Soup:
 LAMPS_AT = ((-0.30, 0.806, -0.30), (0.30, 0.806, -0.30))
 
 
-def shrine_both() -> Soup:
-    """both of them now, side by side, each with a garland and a lamp"""
+def shrine_both(his: Soup | None = None) -> Soup:
+    """both of them now, side by side, each with a garland and a lamp; `his` gives another photograph of him"""
     s = Soup()
     s.add(box((0, -0.050, 0.4), (8.0, 0.10, 6.0)), rgb(120, 82, 60), 5)
     s.add(box((0, 1.75, -0.86), (7.4, 3.6, 0.1)), rgb(150, 106, 96), 5)
@@ -186,7 +186,7 @@ def shrine_both() -> Soup:
     s.add(box((0, 0.550, -0.233), (1.32, 0.390, 0.012)), rgb(244, 238, 224), 10)
     for y, high in ((0.395, 0.030), (0.440, 0.008)):
         s.add(box((0, y, -0.224), (1.32, high, 0.004)), BRASS, 1)
-    for x, picture in ((-0.285, family.amma_bust()), (0.285, family.bust(young=True))):
+    for x, picture in ((-0.285, family.amma_bust()), (0.285, his or family.bust(young=True))):
         s.extend(photo_frame(picture, (x, 1.075, -0.62), 0.78))
         s.extend(hung_garland((x, 1.075, -0.60), 0.78))
     for x, _, z in LAMPS_AT:
