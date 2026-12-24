@@ -3,6 +3,7 @@
     MAHANAVI_GEMINI_API_KEY=... python3 scripts/ci/voice_sample.py --voice Aoede
     MAHANAVI_GEMINI_API_KEY=... python3 scripts/ci/voice_sample.py --voice Sulafat,Aoede \
         --story channels/stories/ganesha_fruit.json
+    MAHANAVI_GEMINI_API_KEY=... python3 scripts/ci/voice_sample.py --voice cast --story channels/stories/squirrel_rama.json
 
 Uses a free-tier key from Google AI Studio (no billing). The key travels in a header and is never
 printed, because this repository's logs are public. Nothing is posted anywhere.
@@ -44,11 +45,20 @@ def request_body(parts: list[tuple[str, str]], voice: str, model: str = MODEL) -
     }
 
 
-def story_parts(path: str) -> list[tuple[str, str]]:
-    """a story file's scenes, with a long pause between them so they can be told apart in the clip"""
-    scenes = json.loads(Path(path).read_text(encoding="utf-8"))["scenes"]
+def joined(scenes: list[dict]) -> list[tuple[str, str]]:
+    """scenes as parts, with a long pause between them so they can be told apart in the clip"""
     return [(scene["say"] + (" <long pause>" if i < len(scenes) - 1 else ""), scene.get("style", ""))
             for i, scene in enumerate(scenes)]
+
+
+def story_parts(path: str) -> list[tuple[str, str]]:
+    return joined(json.loads(Path(path).read_text(encoding="utf-8"))["scenes"])
+
+
+def cast_parts(path: str) -> dict[str, list[tuple[str, str]]]:
+    """for a story whose scenes name their own voice: each voice's scenes, in story order"""
+    scenes = json.loads(Path(path).read_text(encoding="utf-8"))["scenes"]
+    return {voice: joined([s for s in scenes if s["voice"] == voice]) for voice in dict.fromkeys(s["voice"] for s in scenes)}
 
 
 def audio_bytes(reply) -> bytes | None:
@@ -115,12 +125,16 @@ def main(argv: list[str] | None = None) -> int:
         print("::warning::MAHANAVI_GEMINI_API_KEY is not set, so no clip was made.")
         return 0
 
-    parts = story_parts(args.story) if args.story else [(args.text or LINE, args.style)]
-    voices = [v.strip() for v in args.voice.split(",") if v.strip()] or ["Aoede"]
+    if args.story and args.voice.split(":")[0] == "cast":  # one clip per character voice; "cast:Puck" for one of them
+        wanted = [v.strip() for v in args.voice.partition(":")[2].split(",") if v.strip()]
+        jobs = [(voice, parts) for voice, parts in cast_parts(args.story).items() if not wanted or voice in wanted]
+    else:
+        parts = story_parts(args.story) if args.story else [(args.text or LINE, args.style)]
+        jobs = [(v.strip(), parts) for v in args.voice.split(",") if v.strip()] or [("Aoede", parts)]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     made = 0
-    for voice in voices:
+    for voice, parts in jobs:
         try:
             clip = speak(key, parts, voice)
         except RuntimeError as err:
@@ -133,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
             seconds = check.getnframes() / check.getframerate()
         print(f"{target}: {seconds:.1f} seconds, {len(clip)} bytes")
         made += 1
-    return 0 if made else 1
+    return 0 if made else 1  # what was made is kept even if one voice failed
 
 
 if __name__ == "__main__":
