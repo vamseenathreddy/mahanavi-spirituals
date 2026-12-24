@@ -1,0 +1,228 @@
+{
+ "title": "అమ్మ లేని ఇంట్లో నాన్న",
+ "note": "The new lines of the grown daughter's version (2026-12-24, 22:26: no child voice; she grows up and marries, as in the earlier long film). Her other lines and Nanna's come from nanna.json's takes. Sample only.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "g",
+   "style": "a grown woman remembering her father: soft and intimate, warm, with tears held back, very slow",
+   "say": "<breath> అమ్మ లేదని... <short pause> నాకు ఒక్కరోజు కూడా అనిపించలేదు. <short pause> ఎందుకంటే... మా నాన్నే నాకు అమ్మ.",
+   "phrases": [
+    "అమ్మ లేదని...",
+    "నాకు ఒక్కరోజు కూడా",
+    "అనిపించలేదు.",
+    "ఎందుకంటే...",
+    "మా నాన్నే నాకు అమ్మ."
+   ]
+  },
+  {
+   "key": "amma",
+   "voice": "Aoede",
+   "take": "g",
+   "style": "a grown woman remembering her father: soft and intimate, warm, with tears held back, very slow",
+   "say": "నేను చిన్న పాపగా ఉన్నప్పుడే... <short pause> అమ్మ దేవుడి దగ్గరికి వెళ్ళిపోయింది.",
+   "phrases": [
+    "నేను చిన్న పాపగా",
+    "ఉన్నప్పుడే...",
+    "అమ్మ దేవుడి దగ్గరికి",
+    "వెళ్ళిపోయింది."
+   ]
+  },
+  {
+   "key": "braid",
+   "voice": "Aoede",
+   "take": "g",
+   "style": "a grown woman remembering her father: soft and intimate, warm, with tears held back, very slow",
+   "say": "పొద్దున్నే లేచి వంట చేసేవారు. <short pause> నా కోసం... జడ వేయడం కూడా నేర్చుకున్నారు. <short pause> మొదట్లో... వంకరగా వచ్చేది.",
+   "phrases": [
+    "పొద్దున్నే లేచి",
+    "వంట చేసేవారు.",
+    "నా కోసం...",
+    "జడ వేయడం కూడా",
+    "నేర్చుకున్నారు.",
+    "మొదట్లో...",
+    "వంకరగా వచ్చేది."
+   ]
+  },
+  {
+   "key": "note",
+   "voice": "Aoede",
+   "take": "g",
+   "style": "a grown woman remembering her father: soft and intimate, warm, with tears held back, very slow",
+   "say": "నా లంచ్ బాక్స్‌లో రోజూ ఒక చీటీ పెట్టేవారు... <short pause> బాగా తిను, బంగారం అని.",
+   "phrases": [
+    "నా లంచ్ బాక్స్‌లో",
+    "రోజూ ఒక చీటీ",
+    "పెట్టేవారు...",
+    "బాగా తిను, బంగారం అని."
+   ]
+  },
+  {
+   "key": "curry",
+   "voice": "Aoede",
+   "take": "g",
+   "style": "a grown woman remembering her father: hushed, like telling what nobody noticed, moved, slow",
+   "say": "<breath> ఎవరూ చూడనివి... నేను చూశాను. <short pause> కూరలో ముక్కలన్నీ నాకే వేసి... తను పులుసుతోనే తినేవారు.",
+   "phrases": [
+    "ఎవరూ చూడనివి...",
+    "నేను చూశాను.",
+    "కూరలో ముక్కలన్నీ",
+    "నాకే వేసి...",
+    "తను పులుసుతోనే",
+    "తినేవారు."
+   ]
+  },
+  {
+   "key": "frock",
+   "voice": "Aoede",
+   "take": "g",
+   "style": "a grown woman remembering her father: hushed, like telling what nobody noticed, moved, slow",
+   "say": "నాకు కొత్త గౌను కొనేవారు. <short pause> తన చొక్కా మాత్రం... కాలర్ చిరిగిపోయింది.",
+   "phrases": [
+    "నాకు కొత్త గౌను",
+    "కొనేవారు.",
+    "తన చొక్కా మాత్రం...",
+    "కాలర్ చిరిగిపోయింది."
+   ]
+  },
+  {
+   "key": "ptm",
+   "voice": "Aoede",
+   "take": "h",
+   "style": "a grown woman remembering her father: soft and intimate, warm, with tears held back, very slow",
+   "say": "స్కూల్‌లో అందరికీ అమ్మలు వచ్చేవాళ్ళు. నాకు... మా నాన్న. <short pause> ఆంటీలందరి మధ్యలో ఒక్కరే... నవ్వుతూ కూర్చునేవారు.",
+   "phrases": [
+    "స్కూల్‌లో అందరికీ",
+    "అమ్మలు వచ్చేవాళ్ళు.",
+    "నాకు...",
+    "మా నాన్న.",
+    "ఆంటీలందరి మధ్యలో",
+    "ఒక్కరే...",
+    "నవ్వుతూ కూర్చునేవారు."
+   ]
+  },
+  {
+   "key": "photo",
+   "voice": "Aoede",
+   "take": "h",
+   "style": "a grown woman remembering her father: voice aching with worry and love, on the edge of tears, slow",
+   "say": "<breath> రాత్రి నేను పడుకున్నాననుకుని... అమ్మ ఫోటో చూస్తూ ఏడ్చేవారు. <short pause> నేను పడుకోలేదు నాన్నా... కళ్ళు మూసుకున్నట్టు నటించాను.",
+   "phrases": [
+    "రాత్రి నేను",
+    "పడుకున్నాననుకుని...",
+    "అమ్మ ఫోటో చూస్తూ",
+    "ఏడ్చేవారు.",
+    "నేను పడుకోలేదు నాన్నా...",
+    "కళ్ళు మూసుకున్నట్టు",
+    "నటించాను."
+   ]
+  },
+  {
+   "key": "chest",
+   "voice": "Aoede",
+   "take": "h",
+   "style": "a grown woman remembering her father: voice aching with worry and love, on the edge of tears, slow",
+   "say": "ఆరోగ్యం గురించి... అస్సలు పట్టించుకునేవారు కాదు. <short pause> గుండెల్లో నొప్పి వస్తే... గ్యాస్‌లేమ్మా అనేవారు.",
+   "phrases": [
+    "ఆరోగ్యం గురించి...",
+    "అస్సలు పట్టించుకునేవారు",
+    "కాదు.",
+    "గుండెల్లో నొప్పి వస్తే...",
+    "గ్యాస్‌లేమ్మా అనేవారు."
+   ]
+  },
+  {
+   "key": "fall",
+   "voice": "Aoede",
+   "take": "h",
+   "style": "a grown woman remembering her father: voice aching with worry and love, on the edge of tears, slow",
+   "say": "<gasp> ఒక రాత్రి ఆఫీసు ఫోన్ మాట్లాడుతూ... <short pause> నాన్న ఒక్కసారిగా పడిపోయారు.",
+   "phrases": [
+    "ఒక రాత్రి",
+    "ఆఫీసు ఫోన్ మాట్లాడుతూ...",
+    "నాన్న ఒక్కసారిగా",
+    "పడిపోయారు."
+   ]
+  },
+  {
+   "key": "repu",
+   "voice": "Aoede",
+   "take": "i",
+   "style": "breaking down completely, sobbing, the voice cracking on every word, very slow",
+   "say": "<sob> రేపు వస్తా అమ్మా అన్నాడు కదా... <short pause> ఆ రేపన్నదే... ఎప్పటికీ రాలేదు.",
+   "phrases": [
+    "రేపు వస్తా అమ్మా",
+    "అన్నాడు కదా...",
+    "ఆ రేపన్నదే...",
+    "ఎప్పటికీ రాలేదు."
+   ]
+  },
+  {
+   "key": "doctor",
+   "voice": "Aoede",
+   "take": "i",
+   "style": "crying, the voice trembling badly, speaking through tears, very slow",
+   "say": "టెన్షన్ ఎక్కువై... నాన్న గుండె ఆగిపోయిందని... <short pause> డాక్టర్ చెప్పారు.",
+   "phrases": [
+    "టెన్షన్ ఎక్కువై...",
+    "నాన్న గుండె",
+    "ఆగిపోయిందని...",
+    "డాక్టర్ చెప్పారు."
+   ]
+  },
+  {
+   "key": "last",
+   "voice": "Aoede",
+   "take": "i",
+   "style": "crying, the voice trembling badly, speaking through tears, very slow",
+   "say": "<sob> నాన్న మందులు... అలాగే ఉన్నాయి. <short pause> పక్కనే... ఒక చీటీ. <short pause> బాగా తిను, బంగారం.",
+   "phrases": [
+    "నాన్న మందులు...",
+    "అలాగే ఉన్నాయి.",
+    "పక్కనే...",
+    "ఒక చీటీ.",
+    "బాగా తిను, బంగారం."
+   ]
+  },
+  {
+   "key": "wrong",
+   "voice": "Aoede",
+   "take": "i",
+   "style": "crying, the voice trembling badly, speaking through tears, very slow",
+   "say": "నాన్న ఎప్పుడూ తప్పు చెయ్యడు... <short pause> ఒక్క తప్పు తప్ప. <short pause> తన గురించి తను... పట్టించుకోలేదు.",
+   "phrases": [
+    "నాన్న ఎప్పుడూ",
+    "తప్పు చెయ్యడు...",
+    "ఒక్క తప్పు తప్ప.",
+    "తన గురించి తను...",
+    "పట్టించుకోలేదు."
+   ]
+  },
+  {
+   "key": "sorry",
+   "voice": "Aoede",
+   "take": "i",
+   "style": "breaking down completely, sobbing, the voice cracking on every word, very slow",
+   "say": "<sob> క్షమించు నాన్నా... <short pause> అమ్మ లేని లోటు... నేను పూడ్చలేకపోయాను.",
+   "phrases": [
+    "క్షమించు నాన్నా...",
+    "అమ్మ లేని లోటు...",
+    "నేను పూడ్చలేకపోయాను."
+   ]
+  },
+  {
+   "key": "again",
+   "voice": "Aoede",
+   "take": "i",
+   "style": "breaking down completely, sobbing, the voice cracking on every word, very slow",
+   "say": "<sob> మళ్ళీ నా కడుపున పుట్టు నాన్నా... <short pause> అమ్మనై... నిన్ను చూసుకుంటాను.",
+   "phrases": [
+    "మళ్ళీ నా కడుపున",
+    "పుట్టు నాన్నా...",
+    "అమ్మనై...",
+    "నిన్ను చూసుకుంటాను."
+   ]
+  }
+ ]
+}
