@@ -211,6 +211,8 @@ static inline float pattern(int mat, const float *p)
     case 9:  s = vnoise(p[0] * 2.2f, p[1] * 2.2f, p[2] * 2.2f);
              return (s > 0.6f ? 0.93f : 1.02f) * (vnoise(p[0] * 21, p[1] * 21, p[2] * 21) > 0.76f ? 0.88f : 1.0f);
     case 10: return 0.96f + 0.08f * vnoise(p[0] * 30, p[1] * 30, p[2] * 30);
+    case 11: s = vnoise(p[0] * 3.1f, p[1] * 3.1f, p[2] * 3.1f);   /* beach sand */
+             return (s > 0.58f ? 0.955f : 1.02f) * (vnoise(p[0] * 34, p[1] * 34, p[2] * 34) > 0.74f ? 0.90f : 1.0f);
     default: return 1.0f;
     }
 }
