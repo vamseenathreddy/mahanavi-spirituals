@@ -1,0 +1,24 @@
+{
+  "title": "అమ్మ లేని ఇంట్లో నాన్న",
+  "note": "The new opening of the three minute cut (2026-12-25, 00:36: cut to 3 minutes; the start dragged and did not pull the viewer in). The rest of the film's lines come from nanna.json and nanna_grown.json. The last line is for the YouTube copy only. Sample only.",
+  "scenes": [
+    {"key": "ate", "voice": "Aoede", "take": "j", "style": "a grown woman speaking straight to the listener about fathers: warm, intimate and gripping, a real question that waits for an answer, natural pace",
+     "say": "మీ నాన్న... ఇవాళ తిన్నారా? <short pause> మీకు తెలుసా?",
+     "phrases": ["మీ నాన్న...", "ఇవాళ తిన్నారా?", "మీకు తెలుసా?"]},
+    {"key": "asked", "voice": "Aoede", "take": "j", "style": "a grown woman speaking straight to the listener about fathers: warm, intimate and gripping, a real question that waits for an answer, natural pace",
+     "say": "అడిగితే... 'తిన్నానమ్మా' అనే అంటారు. <short pause> కానీ... నిజంగా తిన్నారా?",
+     "phrases": ["అడిగితే...", "'తిన్నానమ్మా' అనే", "అంటారు.", "కానీ...", "నిజంగా తిన్నారా?"]},
+    {"key": "notice", "voice": "Aoede", "take": "j", "style": "a grown woman speaking straight to the listener about fathers: warm, intimate and gripping, a real question that waits for an answer, natural pace",
+     "say": "ఆయన చొక్కా కాలర్... ఆయన ఎర్రబడ్డ కళ్ళు... <short pause> ఎప్పుడైనా గమనించారా?",
+     "phrases": ["ఆయన చొక్కా కాలర్...", "ఆయన ఎర్రబడ్డ కళ్ళు...", "ఎప్పుడైనా", "గమనించారా?"]},
+    {"key": "until", "voice": "Aoede", "take": "j", "style": "a grown woman, hushed, holding something back, suspense, close to tears, natural pace",
+     "say": "నేనూ గమనించలేదు... <short pause> చెప్పకుండా ఇంటికి వెళ్ళిన ఆ రాత్రి దాకా.",
+     "phrases": ["నేనూ గమనించలేదు...", "చెప్పకుండా ఇంటికి", "వెళ్ళిన ఆ రాత్రి దాకా."]},
+    {"key": "lastlie", "voice": "Aoede", "take": "j", "style": "a grown woman, hushed, holding something back, suspense, close to tears, natural pace",
+     "say": "ఆ తర్వాత ఆయన చెప్పిన చివరి అబద్ధం... <short pause> ఇప్పటికీ నా చెవుల్లో మోగుతూనే ఉంది.",
+     "phrases": ["ఆ తర్వాత ఆయన చెప్పిన", "చివరి అబద్ధం...", "ఇప్పటికీ నా చెవుల్లో", "మోగుతూనే ఉంది."]},
+    {"key": "subscribe", "voice": "Aoede", "take": "j", "style": "a warm, friendly invitation, natural pace",
+     "say": "ఇలాంటి కథల కోసం... సబ్‌స్క్రైబ్ చేయండి.",
+     "phrases": ["ఇలాంటి కథల కోసం...", "సబ్‌స్క్రైబ్ చేయండి."]}
+  ]
+}
