@@ -124,12 +124,12 @@ def fake_call(log, ig_status=("IN_PROGRESS", "FINISHED"), seen=""):
     return call
 
 
-def run_post(tmp_path, ai=False, **kwargs):
+def run_post(tmp_path, ai=False, url="", **kwargs):
     video = tmp_path / "a.mp4"
     video.write_bytes(b"12345")
     log, said = [], []
     failed = meta.post(video, "Title\n\nBody", KEY, get=fake_get(), call=fake_call(log, **kwargs),
-                       say=said.append, sleep=lambda s: None, ai=ai)
+                       say=said.append, sleep=lambda s: None, ai=ai, url=url)
     return failed, log, "\n".join(said)
 
 
@@ -199,4 +199,13 @@ def test_a_status_that_cannot_be_read_yet_is_not_a_failure(tmp_path):
 
     link = meta.facebook_reel(video, "Title", "11", POSTING, call=call, sleep=lambda s: None)
     assert link == "https://www.facebook.com/reel/v1" and len(reads) == 2
+
+
+def test_instagram_fetches_the_file_itself_when_uploads_are_refused(tmp_path):
+    public = "https://cdn.example/v.mp4"
+    failed, log, said = run_post(tmp_path, url=public, ig_status=("ERROR",) * meta.TRIES + ("FINISHED",))
+    assert failed == 0 and "instagram: posted" in said
+    made = [e[2] for e in log if e[1].endswith("/22/media") and e[0] == "POST"]
+    assert [m.get("video_url") for m in made] == [None] * meta.TRIES + [public]
+    assert "upload_type" not in made[-1] and len([e for e in log if e[1].endswith("/media_publish")]) == 1
 

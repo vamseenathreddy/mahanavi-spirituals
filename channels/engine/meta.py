@@ -293,15 +293,16 @@ def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=ca
     return f"{link} (still processing)"
 
 
-def _ready_container(video: Path, caption: str, ig_id: str, posting: str, call, sleep, ai: bool) -> str:
-    """An Instagram container with the video uploaded and processed."""
+def _ready_container(video: Path, caption: str, ig_id: str, posting: str, call, sleep, ai: bool, url: str) -> str:
+    """An Instagram container with the video processed: uploaded from the file, or fetched from url."""
+    source = {"video_url": url} if url else {"upload_type": "resumable"}
     made = call("POST", f"{GRAPH}/{ig_id}/media", posting,
-                {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true",
-                 **_label(ai)})
+                {"media_type": "REELS", "caption": caption, "share_to_feed": "true", **source, **_label(ai)})
     container = made.get("id")
     if not container:
         raise MetaError("Instagram did not open an upload")
-    _send_file(f"{RUPLOAD}/ig-api-upload/{VERSION}/{container}", video, posting, call)
+    if not url:
+        _send_file(f"{RUPLOAD}/ig-api-upload/{VERSION}/{container}", video, posting, call)
     for _ in range(POLLS):
         status = call("GET", f"{GRAPH}/{container}", posting, {"fields": "status_code,status"})
         if status.get("status_code") == "FINISHED":
@@ -313,18 +314,20 @@ def _ready_container(video: Path, caption: str, ig_id: str, posting: str, call, 
 
 
 def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=call, sleep=time.sleep,
-                   ai: bool = False) -> str:
+                   ai: bool = False, url: str = "") -> str:
     """Publish an Instagram Reel; returns its link. ai: put Meta's "AI info" label on it.
 
     Instagram's upload server now and then refuses a good file, so everything before publishing is tried up to
-    three times, each with a new container. Publishing itself is done once, so nothing can go up twice.
+    three times, each with a new container, and then once more with Instagram fetching the file from url (a
+    public address of the same video), when one is given. Publishing itself is done once: nothing goes up twice.
     """
-    for attempt in range(1, TRIES + 1):
+    ways = [""] * TRIES + ([url] if url else [])
+    for attempt, way in enumerate(ways, 1):
         try:
-            container = _ready_container(video, caption, ig_id, posting, call, sleep, ai)
+            container = _ready_container(video, caption, ig_id, posting, call, sleep, ai, way)
             break
         except MetaError:
-            if attempt == TRIES:
+            if attempt == len(ways):
                 raise
             sleep(RETRY_SECONDS * attempt)
     media = call("POST", f"{GRAPH}/{ig_id}/media_publish", posting, {"creation_id": container}).get("id")
@@ -337,7 +340,7 @@ def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=cal
 
 
 def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook", "instagram"),
-         say=print, get=get, call=call, sleep=time.sleep, ai: bool = False) -> int:
+         say=print, get=get, call=call, sleep=time.sleep, ai: bool = False, url: str = "") -> int:
     """Put one video on the Page and on Instagram. Returns how many of them failed.
 
     One failing does not stop the other, and a Reel whose first line is already
@@ -366,7 +369,8 @@ def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook
                     continue
             except MetaError as err:
                 say(f"{name}: could not read the newest posts ({err}); posting anyway")
-            say(f"{name}: posted {publish(video, caption, ident, where['token'], call, sleep, ai)}")
+            extra = {"url": url} if url and name == "instagram" else {}
+            say(f"{name}: posted {publish(video, caption, ident, where['token'], call, sleep, ai, **extra)}")
         except MetaError as err:
             failed += 1
             say(f"::warning::{name} failed: {err}")

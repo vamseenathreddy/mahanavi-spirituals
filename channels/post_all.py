@@ -87,6 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--spec", required=True, type=Path)
     ap.add_argument("--dir", required=True, type=Path)
     ap.add_argument("--to", default="all", choices=("all", "youtube", "meta"))
+    ap.add_argument("--meta-url", default="", help="public address of meta.mp4, for Instagram if the upload is refused")
     ap.add_argument("--dry-run", action="store_true", help="print what would be posted, post nothing")
     a = ap.parse_args(argv)
 
@@ -114,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
         if not token:
             print(f"::error::{meta.TOKEN_ENV} is not set")
             ok = False
-        elif meta.post(a.dir / META_FILE, caption, token, ai=ai):
+        elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url):
             ok = False
     return 0 if ok else 1
 

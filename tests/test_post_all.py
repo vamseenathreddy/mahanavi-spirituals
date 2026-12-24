@@ -32,7 +32,7 @@ def test_dry_run_posts_nothing(tmp_path, capsys, monkeypatch):
 def test_meta_gets_the_label_and_its_own_file(tmp_path, monkeypatch):
     sent = []
     monkeypatch.setenv(meta.TOKEN_ENV, "k")
-    monkeypatch.setattr(meta, "post", lambda video, caption, token, ai=False: sent.append((video.name, ai)) or 0)
+    monkeypatch.setattr(meta, "post", lambda video, caption, token, ai=False, url="": sent.append((video.name, ai)) or 0)
     (tmp_path / "meta.mp4").write_bytes(b"1")
     assert post_all.main(["--spec", str(SPEC), "--dir", str(tmp_path), "--to", "meta"]) == 0
     assert sent == [("meta.mp4", True)]

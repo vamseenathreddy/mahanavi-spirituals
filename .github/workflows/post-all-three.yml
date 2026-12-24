@@ -51,6 +51,7 @@ jobs:
           mkdir -p data/generated/post
           for f in youtube.mp4 meta.mp4 thumb.jpg; do git show "FETCH_HEAD:$f" > "data/generated/post/$f"; done
           sha256sum data/generated/post/*
+          echo "META_URL=https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$(git rev-parse FETCH_HEAD)/meta.mp4" >> "$GITHUB_ENV"
 
       - uses: actions/setup-python@v5
         with:
@@ -89,7 +90,7 @@ jobs:
           TO: ${{ inputs.to }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          ARGS=(--spec "$SPEC" --dir data/generated/post --to "$TO")
+          ARGS=(--spec "$SPEC" --dir data/generated/post --to "$TO" --meta-url "$META_URL")
           if [ "$DRY_RUN" != "false" ]; then ARGS+=(--dry-run); fi
           python3 -m channels.post_all "${ARGS[@]}"
 
