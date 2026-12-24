@@ -32,6 +32,7 @@ CAPTION_LIMIT = 2200  # Instagram's limit; Facebook takes more
 MAX_HASHTAGS = 5
 HASHTAGS = ("#MahanaviSpirituals", "#Telugu")
 POLLS, POLL_SECONDS = 20, 15  # five minutes for Meta to process a video
+TRIES, RETRY_SECONDS = 3, 30  # Instagram uploads: tries, and the wait after a failed one
 TOKEN_ENV = "META_SYSTEM_TOKEN"
 PAGE_NAME = "Mahanavi Spirituals"
 NEEDED = (
@@ -278,7 +279,11 @@ def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=ca
                                  "video_state": "PUBLISHED", "description": caption, **_label(ai)})
     link = f"https://www.facebook.com/reel/{video_id}"
     for _ in range(POLLS):
-        status = call("GET", f"{GRAPH}/{video_id}", posting, {"fields": "status"}).get("status") or {}
+        try:
+            status = call("GET", f"{GRAPH}/{video_id}", posting, {"fields": "status"}).get("status") or {}
+        except MetaError:  # a new video is not always readable at once; it is already sent
+            sleep(POLL_SECONDS)
+            continue
         phases = [status.get(k) or {} for k in ("processing_phase", "publishing_phase")]
         if status.get("video_status") == "error" or any(p.get("status") == "error" for p in phases):
             raise MetaError("Facebook could not process the video")
@@ -288,9 +293,8 @@ def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=ca
     return f"{link} (still processing)"
 
 
-def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=call, sleep=time.sleep,
-                   ai: bool = False) -> str:
-    """Publish an Instagram Reel; returns its link. ai: put Meta's "AI info" label on it."""
+def _ready_container(video: Path, caption: str, ig_id: str, posting: str, call, sleep, ai: bool) -> str:
+    """An Instagram container with the video uploaded and processed."""
     made = call("POST", f"{GRAPH}/{ig_id}/media", posting,
                 {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true",
                  **_label(ai)})
@@ -301,12 +305,28 @@ def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=cal
     for _ in range(POLLS):
         status = call("GET", f"{GRAPH}/{container}", posting, {"fields": "status_code,status"})
         if status.get("status_code") == "FINISHED":
-            break
+            return container
         if status.get("status_code") in ("ERROR", "EXPIRED"):
             raise MetaError(f"Instagram could not process the video: {status.get('status', '')}")
         sleep(POLL_SECONDS)
-    else:
-        raise MetaError("Instagram was still processing the video after five minutes")
+    raise MetaError("Instagram was still processing the video after five minutes")
+
+
+def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=call, sleep=time.sleep,
+                   ai: bool = False) -> str:
+    """Publish an Instagram Reel; returns its link. ai: put Meta's "AI info" label on it.
+
+    Instagram's upload server now and then refuses a good file, so everything before publishing is tried up to
+    three times, each with a new container. Publishing itself is done once, so nothing can go up twice.
+    """
+    for attempt in range(1, TRIES + 1):
+        try:
+            container = _ready_container(video, caption, ig_id, posting, call, sleep, ai)
+            break
+        except MetaError:
+            if attempt == TRIES:
+                raise
+            sleep(RETRY_SECONDS * attempt)
     media = call("POST", f"{GRAPH}/{ig_id}/media_publish", posting, {"creation_id": container}).get("id")
     if not media:
         raise MetaError("Instagram did not publish the Reel")

@@ -830,7 +830,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"sound: {soundtrack(Path(args.audio), cues, audio, work):.1f} LUFS")
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                "-i", str(audio), "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "6M", "-bufsize", "12M",
-               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", args.out]
+               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest", "-movflags", "+faststart", args.out]
         enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         hidden: dict[str, float] = {}
         for i in range(n):

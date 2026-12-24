@@ -152,7 +152,7 @@ def test_an_already_posted_title_is_not_sent_again(tmp_path):
 
 
 def test_instagram_failing_does_not_stop_facebook(tmp_path):
-    failed, _, said = run_post(tmp_path, ig_status=("ERROR",))
+    failed, _, said = run_post(tmp_path, ig_status=("ERROR",) * meta.TRIES)
     assert failed == 1
     assert "facebook: posted" in said and "instagram failed" in said
 
@@ -175,3 +175,28 @@ def test_the_ai_label_is_sent_only_when_asked(tmp_path):
     carried = [e for e in labelled if e[2].get("is_ai_generated") == "true"]
     assert [e[1].rsplit("/", 1)[-1] for e in carried] == ["video_reels", "media"]
     assert carried[0][2]["upload_phase"] == "finish"
+
+
+def test_instagram_gets_a_new_container_when_an_upload_fails(tmp_path):
+    failed, log, said = run_post(tmp_path, ig_status=("ERROR", "FINISHED"))
+    assert failed == 0 and "instagram: posted" in said
+    assert len([e for e in log if e[1].endswith("/22/media") and e[0] == "POST"]) == 2
+    assert len([e for e in log if e[1].endswith("/media_publish")]) == 1
+
+
+def test_a_status_that_cannot_be_read_yet_is_not_a_failure(tmp_path):
+    video = tmp_path / "a.mp4"
+    video.write_bytes(b"1")
+    log, reads = [], []
+    inner = fake_call(log)
+
+    def call(method, url, token, *a, **k):
+        if url.endswith("/v1") and method == "GET":
+            reads.append(url)
+            if len(reads) == 1:
+                raise meta.MetaError("HTTP 400 100: Unsupported get request")
+        return inner(method, url, token, *a, **k)
+
+    link = meta.facebook_reel(video, "Title", "11", POSTING, call=call, sleep=lambda s: None)
+    assert link == "https://www.facebook.com/reel/v1" and len(reads) == 2
+
