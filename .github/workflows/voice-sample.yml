@@ -23,6 +23,11 @@ on:
         required: false
         default: ""
         type: string
+      model:
+        description: "Speech model (empty uses gemini-3.8-flash-tts)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -43,7 +48,8 @@ jobs:
           STYLE: ${{ inputs.style }}
           TEXT: ${{ inputs.text }}
           STORY: ${{ inputs.story }}
-        run: python3 scripts/ci/voice_sample.py --voice="$VOICE" --style="$STYLE" --text="$TEXT" --story="$STORY"
+          MODEL: ${{ inputs.model }}
+        run: python3 scripts/ci/voice_sample.py --voice="$VOICE" --style="$STYLE" --text="$TEXT" --story="$STORY" --model="$MODEL"
       - name: Put the clip on the voice-samples branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

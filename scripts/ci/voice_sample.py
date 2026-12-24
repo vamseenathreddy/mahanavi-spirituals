@@ -120,6 +120,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--style", default="", help="optional speaking style for --text, in English")
     parser.add_argument("--text", default="", help="empty uses the story line")
     parser.add_argument("--story", default="", help="a channels/stories/*.json file, instead of --text")
+    parser.add_argument("--model", default="", help="empty uses gemini-3.8-flash-tts; each model has its own free daily quota")
     parser.add_argument("--out", default="out/voice_sample")
     args = parser.parse_args(argv)
 
@@ -142,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
         if n and len(jobs) > 2:
             time.sleep(21)  # the free tier allows only a few requests a minute
         try:
-            clip = speak(key, parts, label.split("_")[0])
+            clip = speak(key, parts, label.split("_")[0], args.model or MODEL)
         except RuntimeError as err:
             print(f"::warning::{label}: {err}")
             continue

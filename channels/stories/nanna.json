@@ -135,6 +135,17 @@
    ]
   },
   {
+   "key": "rare",
+   "voice": "Aoede",
+   "take": "d",
+   "style": "slow and deeply moved, voice trembling with admiration and tears",
+   "say": "ఇంత కష్టపడే ఒక మనిషిని... <short pause> నా జీవితంలో చూడలేనేమో.",
+   "phrases": [
+    "ఇంత కష్టపడే ఒక మనిషిని...",
+    "నా జీవితంలో చూడలేనేమో."
+   ]
+  },
+  {
    "key": "degree",
    "voice": "Aoede",
    "take": "b",
