@@ -409,7 +409,8 @@ def squeak(rate: int) -> np.ndarray:
 
 def soundtrack(voice: np.ndarray, rate: int, cuts: list[float], cue: dict) -> np.ndarray:
     track = voice + bed(len(voice), rate, cuts, cue[5])
-    at = int(min(cuts[4] + cue[4] + 0.9, cuts[5] - 0.2) * rate)
+    said = speech_runs(voice, rate, cuts[4] + 0.2, cuts[5])[-1][1]  # "little mouse" ends here
+    at = int(min(said + 0.05, cuts[5] - 0.35) * rate)
     piece = squeak(rate)[: len(track) - at]
     track[at: at + len(piece)] += piece * 0.05
     return track
@@ -418,11 +419,12 @@ def soundtrack(voice: np.ndarray, rate: int, cuts: list[float], cue: dict) -> np
 def encode(film: Film, first: int, last: int, path: Path) -> None:
     tmp = path.with_name("part_" + path.name)
     ffmpeg = subprocess.Popen(
-        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
-         "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", str(tmp)],
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+         "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "9M", "-bufsize", "18M",
+         "-pix_fmt", "yuv420p", str(tmp)],
         stdin=subprocess.PIPE)
     for i in range(first, last):
-        ffmpeg.stdin.write(film.frame(min(i / FPS, film.length - 1e-3)).data)
+        ffmpeg.stdin.write(cv2.cvtColor(film.frame(min(i / FPS, film.length - 1e-3)), cv2.COLOR_BGR2RGB).data)
     ffmpeg.stdin.close()
     if ffmpeg.wait():
         raise SystemExit("ffmpeg failed")
@@ -470,8 +472,9 @@ def main() -> int:
     (work / "list.txt").write_text("".join(f"file '{p.name}'\n" for p in parts))
     write_wav(work / "sound.wav", soundtrack(voice, rate, film.cuts, film.cue), rate)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(work / "list.txt"),
-                    "-i", str(work / "sound.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
-                    "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(args.out)], check=True)
+                    "-i", str(work / "sound.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-af", "alimiter=limit=0.84:level=false", "-c:a", "aac", "-b:a", "160k",
+                    "-movflags", "+faststart", "-shortest", str(args.out)], check=True)
     print(f"{args.out}: {frames[-1]} frames, {film.length:.1f} s")
     return 0
 
