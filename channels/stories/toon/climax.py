@@ -1,5 +1,6 @@
 """Things for the Nanna film's last act: the plate he never touched, the lunch box she opened as a child,
-the chocolate he did not forget, the doorway she stood in, and rain on the window."""
+the chocolate he did not forget, the doorway she stood in, rain on the window, the hospital bed, and the
+table where his photograph stands."""
 
 from __future__ import annotations
 
@@ -7,12 +8,14 @@ import math
 
 import numpy as np
 
+from channels.stories.toon import family, office
 from channels.stories.toon.cast import CLOTH, FLAT, SNOW, about
 from channels.stories.toon.engine import (
     F32,
     Soup,
     ball,
     bead,
+    bezier,
     box,
     capsule,
     frustum,
@@ -180,6 +183,174 @@ def rain(t: float, x0: float = 0.13, x1: float = 1.11, y0: float = 1.17, y1: flo
         x, phase, speed = rng.uniform(x0, x1), rng.uniform(0, 1), rng.uniform(0.9, 1.4)
         y = y1 - ((t * speed + phase) % 1.0) * (y1 - y0)
         s.add(tube([v3(x, y, z), v3(x - 0.012, min(y + 0.085, y1), z)], 0.0030, sides=4), colour, FLAT)
+    return s
+
+
+def stool(at, high: float = 0.43) -> Soup:
+    """a small wooden stool, its seat at y `high`"""
+    s = Soup()
+    x, _, z = at
+    s.add(box((x, high - 0.022, z), (0.30, 0.044, 0.28)), WOOD, 2)
+    for dx in (-0.12, 0.12):
+        for dz in (-0.11, 0.11):
+            s.add(box((x + dx, (high - 0.044) / 2, z + dz), (0.040, high - 0.044, 0.040)), WOOD_DARK, 2)
+    return s
+
+
+# ---------------------------------------------------------------- the hospital
+MATTRESS = 0.60  # the top of it
+MONITOR = (0.52, 1.50, -1.72)
+
+
+def ward_set() -> Soup:
+    """one bed in a quiet ward at night, lengthways towards the camera, its head by the back wall"""
+    s = Soup()
+    s.add(box((0, -0.050, 0.4), (8.0, 0.10, 6.0)), rgb(176, 184, 196), 5)
+    for z in np.arange(-2.0, 3.4, 0.36):
+        s.add(box((0, 0.002, z), (8.0, 0.002, 0.006)), rgb(146, 156, 170), FLAT)
+    wall = rgb(196, 214, 210)
+    s.add(box((0, 1.75, -2.10), (7.4, 3.6, 0.1)), wall, 5)
+    s.add(box((0, 0.96, -2.04), (7.4, 0.10, 0.02)), rgb(120, 170, 170))  # the band along the wall
+    for x in (-3.3, 3.3):
+        s.add(box((x, 1.75, 0.8), (0.1, 3.6, 6.0)), wall * 0.93, 5)
+    s.extend(office.night_window(-0.78, 1.62, -2.044, 0.70, 0.72, seed=17))
+    metal, linen = rgb(188, 196, 210), rgb(244, 244, 240)
+    s.add(box((0, 0.440, -0.72), (0.98, 0.090, 1.96)), metal)
+    for x in (-0.44, 0.44):
+        for z in (-1.62, 0.18):
+            s.add(frustum((x, 0.0, z), (x, 0.42, z), 0.028, 0.028, sides=10), metal * 0.9)
+    s.add(box((0, MATTRESS - 0.055, -0.72), (0.92, 0.110, 1.92)), linen, CLOTH)
+    s.add(box((0, 0.93, -1.72), (0.98, 0.62, 0.050)), rgb(150, 170, 196), 5)  # the headboard
+    s.add(box((0, 0.81, -1.23), (0.86, 0.80, 0.090), rx(-0.8)), linen * 0.97, CLOTH)  # the raised backrest
+    s.add(ball((0, 1.075, -1.455), (0.290, 0.120, 0.110), rx(-0.8)), linen, CLOTH)  # the pillow
+    cover, fold = rgb(150, 176, 206), rgb(236, 238, 244)
+    s.add(box((0, 0.668, -0.40), (0.900, 0.140, 1.120)), cover, CLOTH)
+    s.add(capsule((-0.385, 0.690, -0.40), (-0.385, 0.690, 0.130), 0.078, sides=12), cover, CLOTH)
+    s.add(capsule((0.385, 0.690, -0.40), (0.385, 0.690, 0.130), 0.078, sides=12), cover, CLOTH)
+    s.add(capsule((-0.400, 0.700, -0.955), (0.400, 0.700, -0.955), 0.058, sides=12), fold, CLOTH)  # the turned-down sheet
+    s.add(box((0, 0.70, 0.27), (0.98, 0.34, 0.040)), metal)  # the foot of the bed
+    for x in (-0.485, 0.485):  # side rails, lowered
+        s.add(tube([v3(x, 0.56, -1.30), v3(x, 0.56, -0.95)], 0.016, sides=8), metal)
+    # the drip
+    s.add(frustum((-0.30, 0.0, -1.66), (-0.30, 1.80, -1.66), 0.014, 0.014, sides=8), metal)
+    s.add(tube([v3(-0.36, 1.80, -1.66), v3(-0.24, 1.80, -1.66)], 0.009, sides=6), metal)
+    s.add(box((-0.245, 1.635, -1.655), (0.100, 0.190, 0.040)), rgb(196, 226, 246))
+    s.add(box((-0.245, 1.600, -1.632), (0.080, 0.100, 0.006)), rgb(140, 196, 236), FLAT)
+    s.add(tube(bezier((-0.245, 1.54, -1.65), (-0.27, 1.02, -1.55), (-0.42, 0.86, -1.08), (-0.265, 0.805, -0.800), 26), 0.0042,
+               sides=5), rgb(226, 238, 250), FLAT)
+    # the monitor on its arm
+    mx, my, mz = MONITOR
+    s.add(frustum((mx, 0.0, mz - 0.06), (mx, my - 0.14, mz - 0.06), 0.022, 0.022, sides=8), metal)
+    s.add(box((mx, my, mz), (0.420, 0.300, 0.080)), rgb(214, 218, 228))
+    s.add(box((mx, my + 0.012, mz + 0.042), (0.360, 0.220, 0.006)), rgb(12, 30, 34), FLAT)
+    for i in range(3):
+        s.add(bead(v3(mx - 0.13 + 0.05 * i, my - 0.122, mz + 0.043), 0.012), (rgb(90, 220, 130), rgb(250, 190, 60), rgb(240, 90, 90))[i], FLAT)
+    # his glasses and a tumbler on the little table
+    s.add(box((-0.66, 0.60, -1.10), (0.28, 0.040, 0.28)), rgb(214, 196, 170), 2)
+    s.add(frustum((-0.66, 0.0, -1.10), (-0.66, 0.58, -1.10), 0.030, 0.030, sides=8), metal * 0.9)
+    s.extend(spectacles((-0.64, 0.646, -1.06), 0.4))
+    s.extend(stool((0.60, 0, -1.14)))
+    return s
+
+
+def heartbeat(phase: float, high: float) -> Soup:
+    """the line on the monitor, moving; high 1 for a strong beat down to 0 for none"""
+    s = Soup()
+    mx, my, mz = MONITOR
+    pts = []
+    for x in np.linspace(-0.165, 0.165, 120):
+        p = (x * 5.6 - phase) % 1.0
+        y = (0.085 * np.exp(-((p - 0.50) / 0.028) ** 2) - 0.035 * np.exp(-((p - 0.57) / 0.028) ** 2)
+             + 0.018 * np.exp(-((p - 0.30) / 0.05) ** 2))
+        pts.append(v3(mx + x, my - 0.005 + y * high, mz + 0.050))
+    s.add(tube(pts, 0.0045, sides=5), rgb(96, 240, 140), FLAT)
+    return s
+
+
+# ---------------------------------------------------------------- the table with his photograph
+TABLE = 0.74
+FRAME = (0.0, 1.14, -0.62)  # the middle of the photograph
+MARIGOLD, JASMINE, ROSE = rgb(250, 160, 30), rgb(250, 250, 240), rgb(222, 50, 86)
+BRASS = rgb(214, 168, 66)
+
+
+def memorial_set() -> Soup:
+    """his photograph with its garland, on a table with a white cloth, against a warm dim wall"""
+    s = Soup()
+    s.add(box((0, -0.050, 0.4), (8.0, 0.10, 6.0)), rgb(120, 82, 60), 5)
+    wall = rgb(150, 106, 96)
+    s.add(box((0, 1.75, -0.86), (7.4, 3.6, 0.1)), wall, 5)
+    s.add(box((0, TABLE - 0.025, -0.50), (1.16, 0.050, 0.52)), WOOD_DARK, 2)
+    s.add(box((0, TABLE + 0.004, -0.50), (1.18, 0.010, 0.54)), rgb(244, 238, 224), CLOTH)
+    s.add(box((0, TABLE - 0.19, -0.233), (1.18, 0.390, 0.012)), rgb(244, 238, 224), CLOTH)
+    for y, high in ((TABLE - 0.345, 0.030), (TABLE - 0.300, 0.008)):
+        s.add(box((0, y, -0.224), (1.18, high, 0.004)), BRASS, FLAT)
+    fx, fy, fz = FRAME
+    s.add(box((fx, fy, fz - 0.050), (0.560, 0.700, 0.040)), rgb(120, 76, 40), 2)
+    s.add(box((fx, fy, fz - 0.030), (0.510, 0.650, 0.020)), BRASS)
+    s.add(box((fx, fy, fz - 0.018), (0.455, 0.595, 0.006)), rgb(158, 192, 226), FLAT)
+    s.add(box((fx, fy + 0.150, fz - 0.014), (0.455, 0.296, 0.003)), rgb(182, 212, 240), FLAT)
+    # him, pressed flat into the picture
+    picture = family.bust()
+    k, flat = 0.86, 0.16
+    m = np.eye(4, dtype=F32)
+    m[:3, :3] = np.diag([k, k, flat * k])
+    m[:3, 3] = v3(fx, fy - 0.2975 - 0.900 * k, fz + 0.030)
+    s.extend(picture.moved(m))
+    head_y = fy - 0.2975 + (1.470 - 0.900) * k
+    s.add(ball((fx, head_y, fz + 0.062), (0.0095, 0.0130, 0.004)), rgb(226, 70, 40), FLAT)  # the kumkum on the glass
+    s.add(ball((fx, head_y + 0.020, fz + 0.062), (0.0150, 0.0060, 0.004)), rgb(248, 214, 110), FLAT)
+    # the garland, hanging round the frame and never across his face
+    path = bezier((-0.262, fy + 0.335, fz + 0.030), (-0.345, fy - 0.10, fz + 0.080), (-0.210, fy - 0.360, fz + 0.110),
+                  (0.0, fy - 0.352, fz + 0.110), 17)
+    for sx in (1, -1):
+        for i, p in enumerate(path[:: 1 if sx > 0 else -1]):
+            at = v3(sx * p[0], p[1], p[2])
+            colour = (MARIGOLD, MARIGOLD, JASMINE, MARIGOLD, ROSE)[i % 5]
+            s.add(ball(at, (0.030, 0.030, 0.026), detail=(10, 8)), colour)
+            s.add(ball(at + v3(0, 0.004, 0.022), (0.013, 0.013, 0.008), detail=(7, 5)), colour * 0.86)
+    for i in range(4):  # the tassel at the bottom
+        s.add(ball((0.0, fy - 0.392 - 0.030 * i, fz + 0.112), (0.026 - 0.004 * i,) * 3, detail=(10, 8)), (ROSE, JASMINE)[i % 2])
+    # the lamp, the incense and fallen petals
+    lx, lz = -0.02, -0.30
+    s.add(lathe([(0.0, 0.0), (0.050, 0.002), (0.030, 0.012), (0.020, 0.030), (0.064, 0.048), (0.070, 0.062), (0.056, 0.060),
+                 (0.0, 0.050)], (lx, TABLE + 0.008, lz), sides=30), BRASS)
+    s.add(capsule((lx, TABLE + 0.060, lz), (lx, TABLE + 0.082, lz), 0.006, sides=6), rgb(240, 232, 210))
+    holder = v3(0.300, TABLE + 0.010, -0.36)
+    s.add(lathe([(0.0, 0.0), (0.040, 0.002), (0.030, 0.020), (0.0, 0.022)], holder, sides=18), BRASS)
+    for lean in (-0.028, 0.004, 0.030):
+        s.add(tube([holder + v3(0, 0.018, 0), holder + v3(lean, 0.205, -0.006)], 0.0028, sides=4), rgb(96, 62, 44), FLAT)
+        s.add(bead(holder + v3(lean, 0.208, -0.006), 0.0052), rgb(255, 120, 40), FLAT)
+    rng = np.random.default_rng(41)
+    for i in range(34):
+        x, z = rng.uniform(-0.52, 0.52), rng.uniform(-0.42, -0.25)
+        if abs(x - lx) < 0.085 or abs(x - holder[0]) < 0.055:
+            continue
+        s.add(ball((x, TABLE + 0.015, z), (0.020, 0.005, 0.013), ry(rng.uniform(0, 3.1)), detail=(8, 5)),
+              (MARIGOLD, ROSE, JASMINE)[i % 3])
+    return s
+
+
+def flame(t: float) -> tuple[Soup, np.ndarray]:
+    """the lamp's flame, never quite still, and the point it lights from"""
+    s = Soup()
+    flick = math.sin(t * 13.0) * 0.5 + math.sin(t * 7.3 + 1.1) * 0.5
+    at = v3(-0.02 + 0.0035 * math.sin(t * 9.1), TABLE + 0.122, -0.30)
+    s.add(ball(at, (0.019, 0.044 + 0.006 * flick, 0.019)), rgb(255, 168, 40), FLAT)
+    s.add(ball(at + v3(0, -0.012, 0.012), (0.010, 0.022 + 0.003 * flick, 0.010)), rgb(255, 244, 180), FLAT)
+    return s, at
+
+
+def falling(u: float, n: int = 26) -> Soup:
+    """a few flower petals drifting down past the photograph"""
+    s = Soup()
+    rng = np.random.default_rng(23)
+    for i in range(n):
+        x, z, phase = rng.uniform(-0.48, 0.48), rng.uniform(-0.44, -0.16), rng.uniform(0, 6.3)
+        y = 1.70 - ((u * rng.uniform(0.10, 0.17) + rng.uniform(0, 1)) % 1.0) * 0.95
+        at = v3(x + 0.030 * math.sin(u * 1.6 + phase), y, z)
+        turn = ry(phase + u * 1.3) @ rz(0.8 * math.sin(u * 2.0 + phase))
+        s.add(ball(at, (0.017, 0.0045, 0.011), turn, detail=(8, 4)), (MARIGOLD, ROSE, JASMINE)[i % 3])
     return s
 
 

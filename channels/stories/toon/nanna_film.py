@@ -1,6 +1,7 @@
 """Nanna, his software job and the one lie he told every day, as a 3D cartoon told by his daughter, from
-her childhood nights to her send-off and the night she comes home and feeds him: twenty-seven short scenes
-cut to the narration. A sample for the owner to judge: nothing here posts anything.
+her childhood nights to her send-off, the night she comes home and feeds him, the hospital, and the
+nights after he is gone: thirty-two short scenes cut to the narration. A sample for the owner to judge:
+nothing here posts anything.
 
   python3 -m channels.stories.toon.nanna_film --voices DIR --out film.mp4
   python3 -m channels.stories.toon.nanna_film --voices DIR --stills DIR [--at 1,2]
@@ -71,13 +72,16 @@ from mahanavi.video.rashi_2027_table import font
 STORY = Path(__file__).parents[1] / "nanna.json"
 # silence held before a scene starts to speak, so that the feeling before it can land
 HOLDS = {"lunch": 0.25, "rare": 0.25, "wedding": 0.2, "plea": 0.2, "alone": 0.4, "call": 0.3, "answer": 0.35, "door": 0.6,
-         "seen": 0.3, "feed": 0.4, "full": 0.6, "moral": 0.45, "final": 0.3}
-SLOW_TAKES = {("Aoede", "d"), ("Charon", "b")}  # read by the lighter voice model, which talks faster
+         "seen": 0.3, "feed": 0.4, "full": 0.6, "meal": 1.1, "bed": 0.9, "gone": 1.5, "final": 0.6, "phone": 1.2, "cry": 2.0,
+         "want": 0.9}
+# read by the lighter voice model, which talks faster
+SLOW_TAKES = {("Aoede", "d"), ("Aoede", "e"), ("Aoede", "f"), ("Charon", "b"), ("Charon", "c")}
+ENDING_TAKES = {("Aoede", "e"), ("Aoede", "f"), ("Charon", "c")}
 SAY_Y = 1330
 WHITE, YELLOW = (255, 255, 255, 255), (255, 214, 46, 255)
 PINK, BLUE = (255, 176, 214, 255), (156, 232, 255, 255)  # her words to him, and his
 SPEAKER = {"ask": PINK, "lie": BLUE, "why": BLUE, "plea": PINK, "brave": BLUE, "answer": BLUE, "seen": BLUE, "feed": PINK,
-           "full": BLUE}
+           "full": BLUE, "bed": BLUE, "phone": PINK, "cry": PINK, "want": PINK}
 KEY_WORDS = ("అబద్ధం", "అలసట", "డెడ్‌లైన్లు", "లాప్‌టాప్", "డిగ్రీ", "వంతు", "ప్రేమ", "కళ్ళు", "ఒక్కరే", "అప్పగింతల", "దగ్గరే",
              "నాన్నెప్పుడూ", "తప్పు", "తిన్నావా", "అలాగే", "నిండిందమ్మా", "బంగారు", "మర్చిపోలేదు", "తినిపిస్తాను", "కష్టపడే",
              "చూడలేనేమో")
@@ -110,6 +114,12 @@ DUSK = {"top": rgb(112, 122, 190), "low": rgb(255, 178, 136), "fog": rgb(236, 18
         "to_sun": unit(v3(-0.45, 0.50, 0.74))}
 WARM = {"sun": v3(0.34, 0.28, 0.21), "sky_light": v3(0.62, 0.56, 0.60), "ground_light": v3(0.50, 0.42, 0.36),
         "to_sun": unit(v3(-0.30, 0.60, 0.74)), "fog_most": 0.0}
+WARD = {"sun": v3(0.26, 0.26, 0.29), "sky_light": v3(0.62, 0.66, 0.76), "ground_light": v3(0.48, 0.46, 0.50),
+        "to_sun": unit(v3(-0.30, 0.66, 0.69)), "fog_most": 0.0}
+LAMPLIT = {"sun": v3(0.36, 0.28, 0.19), "sky_light": v3(0.58, 0.50, 0.52), "ground_light": v3(0.46, 0.36, 0.30),
+           "to_sun": unit(v3(-0.25, 0.55, 0.80)), "fog_most": 0.0}
+CAPTION_Y = {"bed": 1415, "gone": 1398, "final": 1398}  # lower: under their hands, and under the lamp
+HEAVY = {"meal": ("చివరి",), "gone": ("ఎప్పటికీ", "రాలేదు"), "want": ("కావాలి",)}  # the words that hurt, in the ending
 
 
 def scene_spans(x: np.ndarray, rate: int, says: list[str]) -> list[tuple[float, float]]:
@@ -146,8 +156,25 @@ def scene_spans(x: np.ndarray, rate: int, says: list[str]) -> list[tuple[float, 
     return list(zip([first] + [inner[i][1] for i in path], [inner[i][0] for i in path] + [end], strict=True))
 
 
-def story() -> list[dict]:
-    return json.loads(STORY.read_text(encoding="utf-8"))["scenes"]
+def sobs_move_on(x: np.ndarray, rate: int, spans: list, says: list[str]) -> list:
+    """a short, faint sound after a long pause at the end of a line is the sob that opens the next one"""
+    pauses, out = narration.quiet_runs(x, rate, -38, 0.3), list(spans)
+    for i in range(1, len(says)):
+        a, b = out[i - 1]
+        inner = [(p, q) for p, q in pauses if p > a and q < b]
+        if not says[i].startswith("<") or not inner:
+            continue
+        p, q = inner[-1]
+        tail, body = x[int(q * rate): int(b * rate)], x[int(a * rate): int(p * rate)]
+        if q - p >= 1.0 and b - q < 1.0 and np.abs(tail).max() < 0.35 * np.abs(body).max():
+            out[i - 1], out[i] = (a, p), (q, out[i][1])
+    return out
+
+
+def story(everything: bool = False) -> list[dict]:
+    """the film's scenes; everything also gives the unused lines, which still sit in a recorded take"""
+    scenes = json.loads(STORY.read_text(encoding="utf-8"))["scenes"]
+    return [s for s in scenes if everything or not s.get("unused")]
 
 
 def lead_in(x: np.ndarray, rate: int, after: float, a: float) -> float:
@@ -162,20 +189,22 @@ def lead_in(x: np.ndarray, rate: int, after: float, a: float) -> float:
 def voice_track(folder: Path) -> tuple[np.ndarray, int, list[float], list[float], list[float]]:
     """each recording cut into its own scenes, then the story's scenes in order with room to feel them;
     returns the sound, its rate, and for every scene the second its picture starts, its words start and end"""
-    scenes, rate = story(), 0
+    scenes, recorded, rate = story(), story(everything=True), 0
     pieces: dict[str, np.ndarray] = {}
     for voice, take in dict.fromkeys((s["voice"], s["take"]) for s in scenes):
         clip, rate = narration.read(str(folder / f"{voice.lower()}_{take}.wav"))
-        mine = [s for s in scenes if (s["voice"], s["take"]) == (voice, take)]
+        mine = [s for s in recorded if (s["voice"], s["take"]) == (voice, take)]
         before, slowest = 0.0, 0.80 if (voice, take) in SLOW_TAKES else SLOWEST
-        for scene, (a, b) in zip(mine, scene_spans(clip, rate, [s["say"] for s in mine]), strict=True):
+        says = [s["say"] for s in mine]
+        for scene, (a, b) in zip(mine, sobs_move_on(clip, rate, scene_spans(clip, rate, says), says), strict=True):
             pace = len(narration.words_only(scene["say"])) / (b - a)
             if scene["say"].startswith("<"):
                 a = lead_in(clip, rate, before, a)
             before = b
             piece = clip[max(0, int((a - 0.06) * rate)): int((b + 0.15) * rate)]
             piece = levelled(stretched(piece, rate, max(slowest, min(1.0, PACE / pace))), rate)
-            piece = narration.shorten_silence(piece, rate, keep=0.65).copy()  # long pauses stay, dead air does not
+            keep = 0.95 if (voice, take) in ENDING_TAKES else 0.65  # at the end the pauses are where she cries
+            piece = narration.shorten_silence(piece, rate, keep=keep).copy()  # long pauses stay, dead air does not
             fade = int(0.02 * rate)
             piece[:fade] *= np.linspace(0, 1, fade)
             piece[-fade:] *= np.linspace(1, 0, fade)
@@ -189,7 +218,7 @@ def voice_track(folder: Path) -> tuple[np.ndarray, int, list[float], list[float]
         starts.append(at)
         at += len(pieces[scene["key"]]) / rate
         ends.append(at)
-    joined.append(np.zeros(int(2.6 * rate), np.float32))
+    joined.append(np.zeros(int(4.8 * rate), np.float32))  # her father's photo and the lamp, without words
     return np.concatenate(joined).astype(np.float32), rate, cuts, starts, ends
 
 
@@ -292,6 +321,28 @@ def pop(age: float) -> float:
     return 1.14 * ease(age / 0.22) - 0.14 * ease((age - 0.22) / 0.16)
 
 
+def smoke(image: np.ndarray, vp, point, t: float, seed: int) -> None:
+    """a thin thread of incense smoke, swaying as it climbs and fading away"""
+    x, y, dist = project(vp, point)
+    if dist <= 0:
+        return
+    x0, x1, y0, y1 = max(0, int(x) - 110), min(W, int(x) + 110), max(0, int(y) - 420), min(H, int(y) + 4)
+    if x1 - x0 < 20 or y1 - y0 < 20:
+        return
+    mask = np.zeros((y1 - y0, x1 - x0), np.uint8)
+    last = None
+    for i in range(101):
+        rise = i * 4.0
+        sway = math.sin(rise * 0.030 - t * 2.1 + seed * 2.3) * (2 + rise * 0.085) + math.sin(rise * 0.011 - t * 0.9 + seed) * rise * 0.05
+        here = (int((x + sway - x0) * 8), int((y - rise - y0) * 8))
+        if last is not None:
+            cv2.line(mask, last, here, int(150 * (1 - i / 101) ** 1.3 * min(1.0, i / 8)), 3 + i // 22, cv2.LINE_AA, shift=3)
+        last = here
+    mask = cv2.GaussianBlur(mask, (0, 0), 2.4).astype(np.float32)[..., None] / 255
+    part = image[y0:y1, x0:x1].astype(np.float32)
+    image[y0:y1, x0:x1] = (part + (np.float32((226, 228, 232)) - part) * mask).astype(np.uint8)
+
+
 def pain_marks(image: np.ndarray, vp, point, t: float, strength: float) -> None:
     x, y, dist = project(vp, point)
     if dist <= 0 or strength <= 0:
@@ -327,7 +378,8 @@ NOTIFICATIONS = (("Meeting 10:00", (66, 133, 244, 255), -250, -330), ("Deadline:
 # ---------------------------------------------------------------- the film
 class NannaFilm(Film):
     SHOTS = ("hook", "morning", "office", "pain", "calls", "ask", "lie", "truth", "lunch", "function", "health", "rare", "degree",
-             "turn", "why", "wedding", "plea", "brave", "alone", "call", "answer", "door", "seen", "feed", "full", "moral", "final")
+             "turn", "why", "wedding", "plea", "brave", "alone", "call", "answer", "door", "seen", "feed", "full", "meal", "bed",
+             "gone", "final", "phone", "cry", "want")
 
     def __init__(self, voice: np.ndarray, rate: int, cuts: list[float], starts: list[float], ends: list[float], ss: float = 1.5):
         self.voice, self.rate = voice, rate
@@ -336,9 +388,10 @@ class NannaFilm(Film):
         self.renderer = Renderer(ss=ss)
         builders = {"flat": office.flat_set, "office": office.office_set, "road": office.traffic_set,
                     "stage": homes.stage_set, "hall": homes.hall_set, "mandapam": wedding.mandapam_set,
-                    "home": lambda: homes.home_set(lit=True), "herhome": wedding.her_home_set, "doorway": climax.doorway_set}
+                    "home": lambda: homes.home_set(lit=True), "herhome": wedding.her_home_set, "doorway": climax.doorway_set,
+                    "ward": climax.ward_set, "memorial": climax.memorial_set}
         self.sets = {name: build().arrays() for name, build in builders.items()}
-        self.current = None
+        self.ends = ends  # when each scene's words stop
         self.scenes = story()
         if [s["key"] for s in self.scenes] != list(self.SHOTS):
             raise SystemExit("the story's scenes and the shots do not match")
@@ -347,15 +400,17 @@ class NannaFilm(Film):
             mine = phrase_captions(voice, rate, a, b, scene["phrases"], scene["say"].startswith("<"))
             self.said.append(mine)
             for s, e, text in mine:
-                key = any(word in text for word in KEY_WORDS)
+                heavy = any(word in text for word in HEAVY.get(scene["key"], ()))
+                key = heavy or any(word in text for word in KEY_WORDS)
                 colour = SPEAKER.get(scene["key"], YELLOW if key else WHITE)
                 if scene["key"] == "call" and ("నాన్నా" in text or "తిన్నావా" in text):
                     colour = PINK
                 big = ("తప్పు", "అలాగే", "నిండిందమ్మా", "తిన్నావా", "చూడలేనేమో")
-                size = (124 if any(w in text for w in big) else 112 if "అబద్ధం" in text or "అలసట లేద" in text else 104 if key else 96)
-                self.words.append((s, min(e, b + 0.3), lettering(text, SAY_Y, size, colour)))
+                size = (124 if heavy or any(w in text for w in big) else 112 if "అబద్ధం" in text or "అలసట లేద" in text
+                        else 104 if key else 96)
+                self.words.append((s, min(e, b + 0.3), lettering(text, CAPTION_Y.get(scene["key"], SAY_Y), size, colour)))
         last_s, _, last = self.words[-1]
-        self.words[-1] = (last_s, self.length, last)  # the last words stay to the end
+        self.words[-1] = (last_s, ends[-1] + 1.2, last)  # her last words stay a little, then only his picture
         self.title = (lettering("నాన్న చెప్పిన", 410, 100, WHITE), lettering("అబద్ధం", 560, 176, YELLOW))
         self.ask = lettering(reels.ASK, 1458, 60, YELLOW)
         yy, xx = np.mgrid[0:H, 0:W].astype(F32)
@@ -370,6 +425,7 @@ class NannaFilm(Film):
         self.call_note = bubble("US client call", (52, 168, 83, 255), 48)
         self.time_note = bubble("రాత్రి 1:00", (66, 133, 244, 255), 48)
         self.ring_note = bubble("Calling నాన్న...", (52, 168, 83, 255), 56)
+        self.her_note = bubble("బంగారు తల్లి calling...", (52, 168, 83, 255), 56)
         self.sparkle = np.random.default_rng(5).uniform(0, 1, (9, 3))
 
     def heard(self, k: int | str, word: str, fallback: float) -> float:
@@ -395,6 +451,7 @@ class NannaFilm(Film):
         shot = Shot(eye, target, fov, focus=target if focus is None else focus, reach=reach)
         shot.place, shot.look = place_name, look
         shot.lamps, shot.dark, shot.suns, shot.stamps, shot.pain, shot.grade = [], 0.0, [], [], None, ""
+        shot.smoke, shot.under = [], None
         return shot
 
     # ------------------------------------------------ pieces used by several scenes
@@ -1142,64 +1199,195 @@ class NannaFilm(Film):
         shot.dark = 0.18
         return shot
 
-    def shot_moral(self, t, u, d) -> Shot:
-        now_at = self.heard("moral", "అందుకే", 0.32) - 0.12
-        if u < now_at:  # all those nights
-            k = ease(u / now_at)
-            shot = self.shot("flat", NIGHT, mix((0.14, 1.36, 0.92), (-0.34, 1.52, 1.45), k),
-                             mix((0.0, 1.08, -0.47), (0.10, 1.00, -0.65), k), 40, focus=(0.1, 0.8, -0.6), reach=2.6)
-            shot.add(self.at_desk(t, tired=0.85, smile=0.45, sad=0.25, nod=0.06, closed=(u % 3.0) > 2.86))
-            shot.add(put(office.laptop(), LAPTOP), office.mug((0.37, DESK, -0.02)), self.sleeping(t),
-                     office.clock((-0.14, 1.88, -2.02), 1.0 + 0.25 * u / now_at, 0.14))
-            shot.lamps = [self.screen(1.0), ((0.50, 1.05, -1.45), 0.50, 0.30, False)]
-            shot.dark = 0.40
-            return shot
-        v = u - now_at  # she is home again, beside him
-        k = ease(v / max(1.0, d - now_at - 1.2))
-        shot = self.shot("flat", WARM, mix((0.66, 1.39, 0.62), (0.40, 1.54, 1.42), k), mix((0.99, 1.02, -1.10), (0.93, 0.94, -1.10), k),
-                         38, focus=(0.98, 1.05, -1.08), reach=1.6)
-        shot.add(put(family.nanna(t, "lap", "lap", legs="step", old=True, outfit="tee", slippers=None, glasses=True, smile=1.0,
-                                  sad=0.10, tears=0.8, tilt=-0.13, turn=0.20, nod=0.05, closed=(v % 3.4) > 2.5), (0.84, 0, -1.10), 0.10))
-        her, yaw = v3(1.175, 0, -1.08), -0.18
-        shot.add(put(family.woman(t, "lap", "lap", legs="step", outfit="married", smile=0.95, sad=0.05, tears=0.6, tilt=0.33,
-                                  turn=-0.12, closed=v > 1.4), her, yaw))
-        bear = her + ry(yaw) @ v3(0.0, 0.50, 0.215)
-        shot.add(office.teddy(tuple(bear), yaw))
-        shot.add(cast.petals(v * 0.35 + 0.6, centre=(0.98, 0, -1.1), n=46))
-        shot.lamps = [((0.70, 1.45, -0.45), 0.80, 0.55, False)]
-        shot.dark = 0.16
+    # ------------------------------------------------ the ending: he is gone
+    def span(self, name: str) -> float:
+        k = self.SHOTS.index(name)
+        return self.cuts[k + 1] - self.cuts[k]
+
+    def held(self, name: str) -> Shot:
+        """the last picture of an earlier scene, standing still"""
+        k = self.SHOTS.index(name)
+        d = self.span(name)
+        return getattr(self, "shot_" + name)(self.cuts[k + 1] - 0.05, d - 0.05, d)
+
+    @staticmethod
+    def through(shot: Shot, before: Shot, share: float) -> Shot:
+        """`shot` coming up through the picture before it"""
+        if share < 0.999:
+            shot.under = (before, share)
         return shot
+
+    def shot_meal(self, t, u, d) -> Shot:
+        golden = self.held("full")  # their last meal together turns into a memory
+        golden.grade = "memory"
+        golden = self.through(golden, self.held("full"), ease(u / 1.2))
+        gone = self.heard("meal", "చివరి", 0.65) - 0.9
+        if u <= gone:
+            return golden
+        k = ease((u - gone) / max(1.0, d - gone))
+        shot = self.shot("flat", NIGHT, mix((-0.56, 1.54, 1.60), (-0.42, 1.44, 1.32), k), (0.26, 0.74, -0.22), 44,
+                         focus=(0.3, 0.9, -0.2), reach=1.6)
+        her, yaw, lean = v3(0.66, 0.0, -0.28), -1.05, 0.20
+        sits = Placed(her, yaw, lean, shift=(0.0, -0.240, -0.040))
+        shot.add(put(family.woman(t, "lap", "lap", legs="step", outfit="plain", lean=lean, smile=0.0, sad=1.0, tears=1.0, nod=0.30,
+                                  tilt=0.07, turn=0.16, closed=(u % 3.2) > 2.85, right_at=sits.local((0.355, DESK + 0.035, 0.055)),
+                                  right_elbow=sits.local((0.525, DESK + 0.030, -0.030))), her, yaw))
+        shot.add(climax.stool(tuple(her)), climax.thali((0.05, DESK + 0.001, 0.055)), office.spectacles((0.25, DESK + 0.012, 0.22), -0.45))
+        shot.add(climax.rain(t))
+        shot.lamps = [((0.14, 1.32, 0.22), 0.55, 0.60, False), ((0.62, 1.62, -1.9), 0.55, 0.30, True)]
+        shot.dark = 0.40
+        return self.through(shot, golden, ease((u - gone) / 1.6))
+
+    def shot_bed(self, t, u, d) -> Shot:
+        k = ease(u / d)
+        sure = self.heard("bed", "రేపే", 0.35) - 0.15
+        dont = self.heard("bed", "నువ్వు", 0.72) - 0.35  # "you... don't cry": his hand finds her cheek
+        lift = ease((u - dont) / 1.1)
+        shot = self.shot("ward", WARD, mix((0.70, 1.58, 0.84), (0.56, 1.46, 0.36), k), mix((0.30, 0.98, -1.06), (0.30, 1.00, -1.08), k),
+                         44, focus=(0.22, 1.0, -1.05), reach=1.7)
+        him_at, her_at, her_yaw, lean = v3(0.0, 0.52, -0.835), v3(0.72, 0.0, -1.14), -1.15, 0.45
+        him = Placed(him_at, 0.0, -0.80, pivot=0.72, shift=(0.0, -0.560, -0.015))
+        hers = Placed(her_at, her_yaw, lean, shift=(0.0, -0.240, -0.040))
+        her_turn, her_nod = 0.22, 0.06 - 0.04 * lift
+        cheek = hers.head((0.062, 1.285, 0.128), 1.18, turn=her_turn, nod=her_nod)
+        elbow = mix(v3(0.305, 0.800, -0.985), v3(0.390, 0.880, -1.010), lift)
+        reach = toward(elbow, cheek, 0.050)[0]
+        wrist = mix(v3(0.250, 0.800, -0.790), reach, lift)
+        away = self.heard("bed", "నువ్వు", 0.72) + 2.0  # and his eyes close
+        shot.add(put(family.nanna(t, "down", "down", legs="sit", lean=-0.80, old=True, outfit="gown", slippers=None, glasses=False,
+                                  tired=1.0, mouth=self.mouth(t), smile=0.45 + 0.45 * ease((u - sure) / 0.8), sad=0.20,
+                                  tears=0.8 * ease((u - dont) / 1.4), turn=0.20 + 0.22 * ease((u - 0.4) / 1.2), tilt=-0.05, nod=0.08,
+                                  closed=u < 0.55 or (u % 2.9) > 2.62 or u > min(away, d - 0.75),
+                                  left_at=him.local((-0.250, 0.800, -0.790)), left_elbow=him.local((-0.305, 0.800, -0.985)),
+                                  right_at=him.local(wrist), right_elbow=him.local(elbow)), him_at))
+        near = mix(v3(0.292, 0.822, -0.765), wrist + v3(0.055, -0.035, 0.055), lift)  # both her hands round his
+        far = mix(v3(0.285, 0.820, -0.842), wrist + v3(0.060, -0.040, -0.020), lift)
+        shot.add(put(family.woman(t, "lap", "lap", legs="step", outfit="married", lean=lean, smile=0.12, sad=0.9, tears=1.0,
+                                  turn=her_turn, nod=her_nod, tilt=-0.16 * lift, closed=(u % 3.1) > 2.9 or u > d - 1.2,
+                                  left_at=hers.local(far), right_at=hers.local(near),
+                                  left_elbow=hers.local(mix(v3(0.500, 0.790, -1.000), v3(0.500, 0.830, -1.010), lift)),
+                                  right_elbow=hers.local(mix(v3(0.505, 0.790, -0.800), v3(0.490, 0.830, -0.850), lift))), her_at, her_yaw))
+        fading = ease((u - dont - 0.8) / max(0.8, d - dont - 1.2))
+        shot.add(climax.heartbeat(t * 0.9, 1.0 - 0.88 * fading))
+        shot.lamps = [((0.18, 1.42, -0.70), 0.70, 0.55, False), ((0.52, 1.50, -1.70), 0.36, 0.40, True)]
+        shot.dark = 0.30 + 0.10 * fading
+        return shot
+
+    def memorial(self, t, eye, target) -> Shot:
+        """his photograph, the flowers round it, and the lamp that stays lit"""
+        shot = self.shot("memorial", LAMPLIT, eye, target, 46, focus=(0.0, 1.02, -0.55), reach=1.2)
+        fire, at = climax.flame(t)
+        shot.add(fire)
+        flick = 0.05 * math.sin(t * 13.0) + 0.04 * math.sin(t * 7.3 + 1.1)
+        shot.suns.append((tuple(at + v3(0, 0, 0.03)), 170, (50, 140, 245), 0.50 + flick))
+        shot.lamps = [((float(at[0]), 1.00, -0.24), 0.46, 0.65 + flick, False), ((0.0, 1.34, -0.46), 0.52, 0.45, False)]
+        shot.dark = 0.36
+        shot.smoke = [(0.272, 0.958, -0.366), (0.330, 0.958, -0.366)]
+        return shot
+
+    def shot_gone(self, t, u, d) -> Shot:
+        k = ease(u / d)
+        shot = self.memorial(t, mix((0.0, 1.26, 1.45), (0.0, 1.25, 1.20), k), (0.0, 0.84, -0.62))
+        return self.through(shot, self.held("bed"), ease((u - 0.10) / 1.6))
 
     def shot_final(self, t, u, d) -> Shot:
-        sure = self.heard("final", "నాన్నెప్పుడూ", 0.45) - 0.20  # from looking at him to looking at us
-        k = ease(u / max(1.0, d - 1.3))
-        shot = self.shot("flat", WARM, mix((0.40, 1.54, 1.42), (0.80, 1.34, 0.56), k), mix((0.93, 0.94, -1.10), (1.00, 1.06, -1.09), k),
-                         38, focus=(1.0, 1.1, -1.08), reach=1.5)
-        up, round_ = ease(u / 0.7), ease((u - sure) / 0.7)  # she lifts her head from his shoulder, then both face us
-        shot.add(put(family.nanna(t, "lap", "lap", legs="step", old=True, outfit="tee", slippers=None, glasses=True, smile=1.0,
-                                  sad=0.05, tears=0.6, tilt=mix(-0.13, -0.08, round_), turn=mix(mix(0.20, 0.28, up), -0.10, round_),
-                                  nod=mix(0.05, 0.08, up) * (1 - round_), closed=(u % 2.7) > 2.55), (0.84, 0, -1.10), 0.10))
-        her, yaw = v3(1.175, 0, -1.08), -0.18
-        shot.add(put(family.woman(t, "lap", "lap", legs="step", outfit="married", smile=1.0, sad=0.0, tears=0.5,
-                                  tilt=mix(mix(0.33, 0.02, up), 0.24, round_), turn=mix(mix(-0.12, -0.28, up), -0.08, round_),
-                                  nod=-0.10 * up * (1 - round_), mouth=self.mouth(t), closed=u < 0.2 or (u % 3.1) > 2.95), her, yaw))
-        bear = her + ry(yaw) @ v3(0.0, 0.50, 0.215)
-        shot.add(office.teddy(tuple(bear), yaw))
-        moral = self.SHOTS.index("moral")
-        before = self.cuts[moral + 1] - self.cuts[moral] - (self.heard("moral", "అందుకే", 0.32) - 0.12)  # the petals carry on falling
-        shot.add(cast.petals((u + before) * 0.35 + 0.6, centre=(0.98, 0, -1.1), n=46))
-        shot.lamps = [((0.70, 1.45, -0.45), 0.80, 0.55, False)]
-        shot.dark = 0.16
+        k = ease(u / d)
+        shot = self.memorial(t, mix((0.0, 1.25, 1.20), (0.0, 1.24, 1.00), k), mix((0.0, 0.84, -0.62), (0.0, 0.88, -0.62), k))
+        shot.add(climax.falling(u))
         return shot
 
+    def his_phone(self, t, u, d) -> Shot:
+        """on the desk, by the empty chair: it rings and rings"""
+        k = ease(u / max(0.8, d))
+        shot = self.shot("flat", NIGHT, mix((0.24, 1.54, 0.78), (0.18, 1.40, 0.56), k), (0.02, 0.73, 0.02), 40,
+                         focus=(0.03, 0.76, 0.06), reach=1.0)
+        ringing = (u % 1.25) < 0.72
+        shake = 0.0042 * math.sin(t * 72) if ringing else 0.0
+        at = v3(0.03 + shake, DESK + 0.009, 0.075)
+        phone = wedding.phone(at, 0.0, 0.22 + shake * 6)
+        turn = rz(0.22 + shake * 6)
+        for dx, colour in ((-0.012, rgb(40, 190, 90)), (0.012, rgb(232, 66, 60))):
+            phone.add(ball(at + turn @ v3(dx, -0.028, 0.010), (0.0075, 0.0075, 0.002)), colour, 1)
+        phone.add(ball(at + turn @ v3(0, 0.016, 0.010), (0.013, 0.013, 0.002)), rgb(250, 170, 190), 1)
+        shot.add(phone.moved(cast.about(tuple(at), rx(-math.pi / 2))))
+        shot.add(office.spectacles((-0.13, DESK + 0.012, 0.02), 0.5), office.mug((0.20, DESK, -0.11)))
+        shot.suns.append((tuple(at + v3(0, 0.02, 0)), 190, (240, 190, 130), 0.34 if ringing else 0.22))
+        if u > 0.25:
+            shot.stamps.append((self.her_note, 540, 560 + (5 * math.sin(t * 40) if ringing else 0), pop(u - 0.25), 1.0))
+        shot.lamps = [((0.03, 0.95, 0.12), 0.34, 0.75, True), ((0.0, 1.10, -0.45), 0.50, 0.28, False)]
+        shot.dark = 0.52
+        return shot
+
+    def shot_phone(self, t, u, d) -> Shot:
+        rings = self.heard("phone", "నీ నంబర్", 0.25) + 1.1  # her call goes through: his desk
+        asks = self.heard("phone", "తిన్నావా", 0.72) - 0.20  # back to her, for the question nobody answers
+        if rings <= u < asks:
+            return self.his_phone(t, u - rings, asks - rings)
+        close = u >= asks
+        k = ease((u - asks) / max(0.8, d - asks)) if close else ease(u / rings)
+        eye = mix((0.42, 1.24, 0.60), (0.36, 1.20, 0.44), k) if close else mix((0.55, 1.46, 1.50), (0.40, 1.36, 1.10), k)
+        shot = self.shot("herhome", NIGHT, eye, (0.06, 1.07, -0.44) if close else (0.05, 1.03, -0.45), 35,
+                         focus=(0.06, 1.1, -0.45), reach=1.8)
+        her, yaw = v3(0.05, 0, -0.45), -0.08
+        shot.add(put(family.woman(t, "lap", "phone", legs="step", outfit="plain", smile=0.0, sad=1.0, tears=1.0, mouth=self.mouth(t),
+                                  closed=(u % 2.7) > 2.4 or (close and u > d - 0.7), turn=0.16, tilt=-0.11, nod=0.14), her, yaw))
+        shot.add(wedding.phone(her + ry(yaw) @ v3(0.163, 1.040, 0.048), -1.15, 0.22))
+        shot.add(climax.rain(t, -1.02, -0.22, 1.17, 2.02))
+        shot.grade = "cold"
+        if not close and u > 0.6:
+            shot.stamps.append((self.ring_note, 540, 430 + 6 * math.sin(t * 2.4), pop(u - 0.6), 1.0))
+        shot.lamps = [((1.16, 1.45, -1.5), 0.7, 0.45, False), ((0.24, 1.22, -0.1), 0.45, 0.45, False)]
+        shot.dark = 0.34
+        return shot
+
+    def on_her_knees(self, t, u, lifted: float, mouth: float) -> list[Soup]:
+        """her on the floor by his desk, holding the teddy he used to hold; lifted 0 bowed to 1 asking"""
+        sob = max(0.0, math.sin(t * 2.3)) ** 3 * math.sin(t * 19.0)
+        at, yaw, lean = v3(0.24, 0.0, 0.62), -0.12, 0.10 - 0.08 * lifted + 0.030 * sob
+        body = Placed(at, yaw, 0.20 + lean, shift=(0.0, -0.300, -0.030))
+        her = put(family.woman(t, "hug", "hug", legs="kneel", outfit="plain", lean=lean, smile=0.0, sad=1.0, tears=1.0,
+                               nod=mix(0.34, -0.08, lifted) + 0.02 * sob, tilt=0.10 - 0.05 * lifted + 0.020 * sob, turn=0.06,
+                               mouth=mouth, closed=lifted < 0.35 or (u % 2.2) > 1.95,
+                               left_at=(-0.055, 0.905, 0.232), right_at=(0.055, 0.885, 0.240), left_elbow=(-0.205, 0.860, 0.100),
+                               right_elbow=(0.205, 0.860, 0.100)), at, yaw)
+        return [her, office.teddy(tuple(body.world((0.0, 0.820, 0.200))), yaw)]
+
+    def shot_cry(self, t, u, d) -> Shot:
+        k = ease(u / d)
+        asks = self.heard("cry", "ఎవరికి", 0.55) - 0.35
+        shot = self.shot("flat", NIGHT, mix((0.44, 1.14, 2.20), (0.36, 1.09, 1.82), k), (0.23, 0.86, 0.66), 40,
+                         focus=(0.24, 0.9, 0.7), reach=1.4)
+        shot.add(*self.on_her_knees(t, u, ease((u - asks) / 0.8), self.mouth(t)))
+        shot.add(climax.rain(t))
+        shot.lamps = [((0.05, 1.45, 1.15), 0.55, 0.60, False), ((0.62, 1.62, -1.9), 0.55, 0.40, True)]
+        shot.dark = 0.44
+        return shot
+
+    def shot_want(self, t, u, d) -> Shot:
+        once = self.heard("want", "ఒక్కసారి", 0.35) - 0.30
+        over = self.ends[self.SHOTS.index("want")] - self.cuts[self.SHOTS.index("want")] + 0.30  # her words are done
+        if u < once + 1.3:
+            k = ease(u / (once + 1.3))
+            near = self.shot("flat", NIGHT, mix((0.40, 1.12, 1.82), (0.33, 1.10, 1.56), k), (0.232, 0.975, 0.70), 36,
+                             focus=(0.24, 1.0, 0.72), reach=1.0)
+            near.add(*self.on_her_knees(t, u + 1.0, 1.0, self.mouth(t)))
+            near.add(climax.rain(t))
+            near.lamps = [((0.05, 1.40, 1.10), 0.50, 0.62, False), ((0.62, 1.62, -1.9), 0.55, 0.40, True)]
+            near.dark = 0.44
+            if u <= once:
+                return near
+            return self.through(self.fed_then(t, u - once, over - once + 1.4), near, ease((u - once) / 1.3))
+        golden = self.fed_then(t, u - once, over - once + 1.4)  # his hand, her mouthful: the one time she asks for
+        if u <= over:
+            return golden
+        k = ease((u - over) / max(1.0, d - over))
+        shot = self.memorial(t, mix((0.0, 1.26, 1.36), (0.0, 1.25, 1.08), k), (0.0, 0.85, -0.62))
+        shot.add(climax.falling(u - over))
+        return self.through(shot, golden, ease((u - over) / 1.6))
+
     # ------------------------------------------------ one frame
-    def frame(self, t: float) -> np.ndarray:
-        k = max(i for i in range(len(self.SHOTS)) if t >= self.cuts[i] - 1e-6)
-        u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
-        shot = getattr(self, "shot_" + self.SHOTS[k])(t, u, d)
-        if shot.place != self.current:  # shadows kept for one set must not fall on another
-            self.renderer.still_maps.clear()
-            self.current = shot.place
+    def picture(self, shot: Shot, t: float) -> np.ndarray:
+        """a shot drawn and lit, mixed over the one before it while it dissolves in"""
         vp = camera(shot.eye, shot.target, shot.fov)
         batches = [s.arrays() for s in shot.soups if s.items]
         image = self.renderer.render(batches, vp, shot.eye, shot.focus, shot.reach, shot.look, still=self.sets[shot.place])
@@ -1219,8 +1407,19 @@ class NannaFilm(Film):
         cv2.multiply(image, self.vignette, dst=image, scale=1 / 128)
         if shot.pain:
             pain_marks(image, vp, shot.pain[0], t, shot.pain[1])
+        for i, point in enumerate(shot.smoke):
+            smoke(image, vp, point, t, i)
         for sprite, cx, cy, scale, alpha in shot.stamps:
             stamp(image, sprite, cx, cy, scale, alpha)
+        if shot.under is not None:
+            before, share = shot.under
+            image = cv2.addWeighted(image, share, self.picture(before, t), 1 - share, 0)
+        return image
+
+    def frame(self, t: float) -> np.ndarray:
+        k = max(i for i in range(len(self.SHOTS)) if t >= self.cuts[i] - 1e-6)
+        u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
+        image = self.picture(getattr(self, "shot_" + self.SHOTS[k])(t, u, d), t)
         if k == 0:
             strength = ease((2.15 - t) / 0.35)  # gone before the camera pulls back
             for line in self.title:
@@ -1323,13 +1522,17 @@ def effects(film: NannaFilm, voice: np.ndarray, rate: int) -> np.ndarray:
     home_at = at("alone", "నేను", 0.48) - 0.12
     speak_at = at("call", "నాన్నా", 0.68) - 0.12
     plate_at = at("door", "పళ్ళెంలో", 0.58) - 0.20
-    home_again = at("moral", "అందుకే", 0.32) - 0.12
+    alone_at = at("meal", "చివరి", 0.65) - 0.9  # she is at his place without him
+    dont = at("bed", "నువ్వు", 0.72) - 0.35
+    rings = at("phone", "నీ నంబర్", 0.25) + 1.1
+    asks = at("phone", "తిన్నావా", 0.72) - 0.20
     rng = np.random.default_rng(3)
     t = np.arange(n) / rate
 
     nights = sum(window(n, rate, a, b) for a, b in ((0.0, end("hook")), (cut("calls"), cut("function")),
                                                     (cut("health"), cut("degree")), (home_at, cut("call")),
-                                                    (cut("answer"), cut("door")), (cut("seen"), cut("moral"))))  # crickets far off
+                                                    (cut("answer"), cut("door")), (cut("seen"), cut("meal")),
+                                                    (alone_at, cut("bed"))))  # crickets far off
     chirp = np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 31 * t) > 0.2) * (np.sin(2 * np.pi * 1.7 * t) > -0.2)
     track += (chirp * nights * 10 ** (-56 / 20)).astype(np.float32)
 
@@ -1357,7 +1560,7 @@ def effects(film: NannaFilm, voice: np.ndarray, rate: int) -> np.ndarray:
     for a, b, level, seed in ((0.0, 2.0, 0.026, 1), (2.95, cut("morning"), 0.026, 2), (cut("office"), cut("pain"), 0.036, 3),
                               (again, cut("calls"), 0.036, 4), (cut("calls"), cut("ask"), 0.022, 5),
                               (desk_at + 1.1, cut("lunch"), 0.026, 6), (cut("rare") + 2.6, cut("degree"), 0.016, 7),
-                              (cut("turn"), close_at, 0.022, 8), (cut("moral"), home_again, 0.018, 9)):
+                              (cut("turn"), close_at, 0.022, 8)):
         typing_clicks(track, rate, a, b, level, seed)
     add(track, rate, back, tone(rate, 0.9, [(98.0, 1.0), (147.0, 0.5)], 4.0, 0.02), 0.075)  # the ache
 
@@ -1408,7 +1611,9 @@ def effects(film: NannaFilm, voice: np.ndarray, rate: int) -> np.ndarray:
         add(track, rate, speak_at - 0.50 + 0.12 * i, tone(rate, 0.25, [(f, 1.0)], 7.0, 0.005), 0.026)
 
     wet = window(n, rate, cut("answer"), end("door"), 0.6) * 1.0 + window(n, rate, cut("seen"), end("seen"), 0.4) * 0.6
-    wet += window(n, rate, home_at, cut("call"), 0.8) * 0.5 + window(n, rate, cut("feed") + 2.0, cut("moral"), 0.8) * 0.35
+    wet += window(n, rate, home_at, cut("call"), 0.8) * 0.5 + window(n, rate, cut("feed") + 2.0, cut("meal"), 0.8) * 0.35
+    wet += window(n, rate, alone_at, cut("bed"), 0.8) * 0.45 + window(n, rate, cut("phone"), rings, 0.4) * 0.6
+    wet += window(n, rate, asks, end("phone"), 0.4) * 0.6 + window(n, rate, cut("cry"), at("want", "ఒక్కసారి", 0.35), 0.8) * 0.7
     patter = noise_band(n, rate, 2600, 2200, 71) * (0.75 + 0.25 * noise_band(n, rate, 6, 5, 72))
     track += (patter * wet * 10 ** (-47 / 20)).astype(np.float32)  # rain
     clock = tone(rate, 0.07, [(1700.0, 1.0), (2900.0, 0.6)], 75, 0.001)
@@ -1426,7 +1631,38 @@ def effects(film: NannaFilm, voice: np.ndarray, rate: int) -> np.ndarray:
     for when in (at("feed", "ఈ రోజు", 0.55) - 0.05, cut("feed") + 0.15):
         add(track, rate, when, clink, 0.022)
 
-    add(track, rate, home_again, chime[1046.5], 0.030)
+    # his last meal: the clock, each tick slower
+    when, gap = alone_at + 0.3, 1.0
+    while when < end("meal") - 0.2:
+        add(track, rate, when, clock, 0.026)
+        when, gap = when + gap, gap * 1.22
+    # the hospital: a hum, and the beat on the screen growing faint (never a long tone)
+    ward = window(n, rate, cut("bed"), end("bed"), 0.8)
+    track += (noise_band(n, rate, 300, 220, 81) * ward * 10 ** (-52 / 20)).astype(np.float32)
+    beep = tone(rate, 0.12, [(988.0, 1.0), (1976.0, 0.18)], 14, 0.004)
+    when = cut("bed") + 0.35
+    while when < end("bed") - 0.5:
+        weak = ease((when - dont - 0.8) / max(0.8, end("bed") - dont - 1.2))
+        add(track, rate, when, beep, 0.030 * (1 - 0.85 * weak))
+        when += 1 / 0.9
+    bell = tone(rate, 3.4, [(233.0, 1.0), (466.5, 0.55), (587.0, 0.30), (932.0, 0.16), (1318.0, 0.08)], 1.1, 0.006)
+    add(track, rate, cut("gone") + 1.0, bell, 0.060)  # one stroke of a temple bell
+    # every night: it rings for her, and on his empty desk it buzzes and buzzes
+    for when in (cut("phone") + 0.45, cut("phone") + 1.05, cut("phone") + 2.95, cut("phone") + 3.55, asks + 0.35, asks + 0.95):
+        add(track, rate, when, ring, 0.020)
+    hum = np.arange(int(0.72 * rate)) / rate
+    buzz = (np.sign(np.sin(2 * np.pi * 155 * hum)) * 0.35 + np.sin(2 * np.pi * 310 * hum) * 0.3)
+    buzz = (buzz * np.clip(hum / 0.03, 0, 1) * np.clip((0.72 - hum) / 0.05, 0, 1)).astype(np.float32)
+    tune = [tone(rate, 0.30, [(f, 1.0), (f * 2, 0.25)], 8.0, 0.004) for f in (1318.5, 1568.0, 1975.5)]
+    start = rings
+    while start < asks - 0.3:
+        add(track, rate, start, buzz, 0.060)
+        for i, note in enumerate(tune):
+            add(track, rate, start + 0.16 * i, note, 0.022)
+        start += 1.25
+    drop = tone(rate, 0.22, [(425.0, 1.0)], 3.0, 0.004)
+    for i in range(3):  # nobody answered
+        add(track, rate, end("phone") - 1.15 + 0.34 * i, drop, 0.020)
     sure = at("final", "తప్పు", 0.62) - 0.05
     for i, f in enumerate((783.99, 1046.5, 1318.5)):  # and the last word lands
         add(track, rate, sure + 0.10 * i, chime[f], 0.030)
@@ -1443,6 +1679,8 @@ def soundtrack(film: NannaFilm) -> tuple[np.ndarray, int]:
         k = film.SHOTS.index(name)
         if word is None:
             return film.cuts[k], film.cuts[k + 1]
+        if word == "$end":
+            return film.ends[k]
         return film.cuts[k] + film.heard(k, word, part)
 
     music = nanna_music.score(at, n / rate)[:n]
@@ -1470,7 +1708,7 @@ def main() -> int:
     ap.add_argument("--voices", type=Path, required=True)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--work", type=Path, help="folder that keeps one file per shot")
-    ap.add_argument("--only", default="", help="comma list of shot numbers (0-26) to render again")
+    ap.add_argument("--only", default="", help="comma list of shot numbers (0-31) to render again")
     ap.add_argument("--shots", default="", help="render only these shot files into --work, and stop")
     ap.add_argument("--stills", type=Path)
     ap.add_argument("--at", default="", help="comma list of times for --stills")

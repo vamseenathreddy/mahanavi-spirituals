@@ -179,14 +179,15 @@ class Band:
 
 
 def score(at, end: float) -> np.ndarray:
-    """at(name) gives (start, end) of a scene, at(name, word, part) the second a word is said in it"""
+    """at(name) gives (start, end) of a scene, at(name, word, part) the second a word is said in it and
+    at(name, "$end") the second its words are over"""
     band = Band()
     hook, morning, pain, calls = at("hook"), at("morning"), at("pain"), at("calls")
     ask, lie, truth, lunch = at("ask"), at("lie"), at("truth"), at("lunch")
     function, health, rare, degree, turn, why = at("function"), at("health"), at("rare"), at("degree"), at("turn"), at("why")
     wedding, plea, brave, alone = at("wedding"), at("plea"), at("brave"), at("alone")
-    call, answer, door, seen, feed, full, moral, final = (at("call"), at("answer"), at("door"), at("seen"), at("feed"), at("full"),
-                                                          at("moral"), at("final"))
+    call, answer, door, seen, feed, full = at("call"), at("answer"), at("door"), at("seen"), at("feed"), at("full")
+    meal, bed, gone, final, phone, cry, want = (at("meal"), at("bed"), at("gone"), at("final"), at("phone"), at("cry"), at("want"))
     # her father, remembered
     band.pad(hook[0], hook[1] + 0.3, ("Dm",), vel=54, loud=((0, 30), (0.5, 78), (1, 70)))
     band.line(PIANO, hook[0] + 0.1, hook[1], (("A4", 1), ("D5", 1), ("F5", 1.5), ("E5", 0.5), ("D5", 2)), vel=62, beat=0.6)
@@ -282,18 +283,55 @@ def score(at, end: float) -> np.ndarray:
     band.arpeggio(today, full[0], ("Dm", "F", "Gm", "A"), step=0.33, vel=56, ch=HARP)
     # he is full at last: the minor opens into the major
     band.roll(full[0] + 0.1, "D", vel=82, gap=0.09)
-    band.pad(full[0], moral[0], ("G", "D"), vel=68, loud=((0, 106), (0.6, 116), (1, 88)))
-    band.line(VIOLIN, full[0], moral[0], (("E5", 2), ("F#5", 2), ("D5", 6)), vel=92, loud=((0, 100), (0.5, 120), (1, 84)))
-    band.line(CELLO, full[0], moral[0], (("G2", 4), ("D3", 6)), vel=80)
-    # what the story means, and the last word
-    band.arpeggio(moral[0], final[0], ("D", "Bm", "G", "A"), step=0.44, vel=52)
-    band.line(FLUTE, moral[0] + 0.3, final[0], HOME, vel=74)
-    band.pad(moral[0], final[0], ("D", "Bm", "G", "A"), vel=50)
+    band.pad(full[0], meal[0], ("G", "D"), vel=68, loud=((0, 106), (0.6, 116), (1, 76)))
+    band.line(VIOLIN, full[0], meal[0], (("E5", 2), ("F#5", 2), ("D5", 6)), vel=92, loud=((0, 100), (0.5, 120), (1, 70)))
+    band.line(CELLO, full[0], meal[0], (("G2", 4), ("D3", 6)), vel=80)
+    # their last meal: the warmth drains away to a few piano notes
+    final_meal = at("meal", "చివరి", 0.65)
+    band.pad(meal[0], meal[1], ("Bb", "Dm"), vel=42, loud=((0, 68), (0.5, 56), (1, 50)))
+    for i, name in enumerate(("F5", "E5", "D5")):
+        band.note(PIANO, meal[0] + 0.5 + 1.2 * i, 2.4, key(name), 58)
+    band.note(PIANO, final_meal - 0.05, 3.0, key("D3"), 68)
+    band.line(CELLO, final_meal, meal[1], (("A3", 2), ("F3", 2), ("D3", 4)), vel=72, loud=((0, 60), (0.5, 96), (1, 68)))
+    # the hospital: hushed, his promise under a soft flute
+    band.arpeggio(bed[0] + 0.4, bed[1] - 0.8, ("Dm", "Bb", "F", "C"), step=0.74, vel=48)
+    band.pad(bed[0], bed[1], ("Dm", "Bb", "F", "A"), vel=46, loud=((0, 56), (0.7, 86), (1, 40)))
+    band.line(FLUTE, at("bed", "రేపే", 0.35), bed[1] - 0.4, (("A4", 1), ("B4", 1), ("D5", 2), ("E5", 1), ("D5", 4)), vel=60,
+              loud=((0, 60), (0.6, 88), (1, 34)))
+    # that tomorrow never came: one violin over a low note
+    band.roll(gone[0] + 0.3, "Dm", vel=54, gap=0.14)
+    band.pad(gone[0], gone[1], ("Gm", "Dm"), vel=46, loud=((0, 30), (0.6, 92), (1, 60)))
+    band.line(VIOLIN, gone[0] + 0.6, gone[1], LONGING[:5], vel=86, loud=((0, 50), (0.6, 114), (1, 74)))
+    band.line(CELLO, at("gone", "ఎప్పటికీ", 0.6), gone[1], (("D3", 4),), vel=70, loud=((0, 70), (0.4, 100), (1, 50)))
+    # Nanna never does wrong: the major returns, gently
     last = at("final", "తప్పు", 0.62)
-    band.pad(final[0], end, ("G", "A"), vel=56, each=max(1.0, last - final[0]))
-    band.line(VIOLIN, final[0] + 0.1, last, (("B4", 1), ("D5", 1), ("E5", 2)), vel=80)
-    band.roll(last - 0.05, "D", vel=80, gap=0.10, octaves=3)
-    band.line(VIOLIN, last, end - 0.4, (("F#5", 4),), vel=86, loud=((0, 100), (0.5, 108), (1, 40)))
-    for name in CHORDS["D"]:
-        band.note(STRINGS, last, end - last - 0.3, key(name), 62)
+    band.pad(final[0], final[1], ("G", "D"), vel=52, each=max(1.0, last - final[0]))
+    band.line(FLUTE, final[0] + 0.1, last, (("B4", 1), ("D5", 1), ("E5", 2)), vel=72)
+    band.roll(last - 0.05, "D", vel=68, gap=0.10, octaves=3)
+    band.line(VIOLIN, last, final[1], (("F#5", 4),), vel=78, loud=((0, 94), (1, 48)))
+    # every night she still rings him: her music box, in the minor now
+    asks = at("phone", "తిన్నావా", 0.72) - 0.2
+    band.line(BOX, phone[0] + 0.3, at("phone", "నీ నంబర్", 0.25) + 1.1,
+              (("F5", 1), ("A5", 1), ("B5", 1), ("A5", 1), ("F5", 1), ("E5", 1), ("D5", 2)), vel=70, beat=0.52)
+    band.pad(phone[0], asks, ("Dm", "Gm", "Dm"), vel=40, loud=((0, 40), (0.5, 70), (1, 40)))
+    band.arpeggio(asks, phone[1] - 0.4, ("Dm",), step=0.8, vel=40)
+    band.line(CELLO, asks, phone[1], (("D3", 2), ("E3", 1), ("F3", 1), ("E3", 4)), vel=70)
+    # no one left to tell: the longing tune in full, crying with her
+    span = cry[1] - cry[0]
+    band.pad(cry[0], cry[1], ("Dm", "Bb", "Gm", "A"), vel=62, loud=((0, 56), (0.6, 100), (1, 90)))
+    band.line(VIOLIN, cry[0] + 0.1, cry[1], LONGING, vel=96, beat=(span - 0.1) / 16, loud=((0, 78), (0.6, 120), (1, 100)))
+    band.line(CELLO, cry[0], cry[1], (("D3", 4), ("Bb2", 4), ("G2", 4), ("A2", 4)), vel=78, beat=span / 16)
+    # "I want my Nanna": it rises as far as it goes, then the memory, then only his lamp
+    once, after = at("want", "ఒక్కసారి", 0.35) - 0.3, at("want", "$end") + 0.3
+    band.roll(want[0] + 0.05, "Dm", vel=72)
+    band.pad(want[0], once, ("Dm", "Gm", "A"), vel=70, loud=((0, 86), (0.7, 116), (1, 96)))
+    band.line(VIOLIN, want[0] + 0.1, once, RISING, vel=98, loud=((0, 96), (0.65, 124), (1, 100)))
+    band.line(FLUTE, want[0] + 0.1, once, RISING, vel=52)
+    band.roll(once, "Bb", vel=76)
+    band.pad(once, after, ("Bb", "F", "Gm", "A"), vel=68, loud=((0, 80), (0.6, 110), (1, 84)))
+    band.line(VIOLIN, once, after, HEART[:7], vel=92, loud=((0, 90), (0.55, 118), (1, 80)))
+    band.arpeggio(once, after, ("Bb", "F", "Gm", "A"), step=0.36, vel=52, ch=HARP)
+    band.line(BOX, after + 0.3, end - 1.6, CHILDHOOD, vel=72, beat=0.46)
+    band.pad(after, end, ("G", "D"), vel=48, loud=((0, 82), (0.6, 74), (1, 34)))
+    band.roll(end - 1.7, "D", vel=64, gap=0.14)
     return band.play(end)

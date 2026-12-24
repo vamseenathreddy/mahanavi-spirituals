@@ -58,6 +58,8 @@ GOLDLINE = rgb(250, 200, 70)
 SLIPPER_OLD, STRAP_OLD = rgb(128, 138, 150), rgb(52, 76, 128)
 SLIPPER_NEW, STRAP_NEW = rgb(150, 92, 52), rgb(98, 54, 30)
 SHOE, TEAR = rgb(32, 26, 30), rgb(170, 222, 252)
+HOSPITAL = rgb(176, 206, 222)  # the gown they give him
+SAREE_PLAIN, BLOUSE_PLAIN, TRIM_PLAIN = rgb(226, 218, 204), rgb(132, 122, 138), rgb(146, 142, 150)  # what she wears after
 SILK, DHOTI = rgb(246, 232, 200), rgb(246, 244, 236)
 SILK_GROOM, MAROON_SILK = rgb(250, 208, 128), rgb(164, 28, 52)
 SAREE_BRIDE, BLOUSE_BRIDE = rgb(204, 24, 58), rgb(146, 16, 56)
@@ -319,7 +321,7 @@ def _nanna_head(t, *, old, mouth, smile, sad, closed, tears, glasses=None, heads
 def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, pedal=0.0, mouth=0.0, smile=0.6, sad=0.0,
           closed=False, tears=0.0, old=False, slippers="torn", towel="shoulder", nod=0.0, turn=0.0, tilt=0.0, lean=0.0,
           wet=0.0, best=False, left_at=None, right_at=None, outfit="village", glasses=None, headset=False, helmet=False,
-          bag=False, tired=0.0, wreath=False) -> Soup:
+          bag=False, tired=0.0, wreath=False, left_elbow=None, right_elbow=None) -> Soup:
     """about 1.6 tall. legs "stand" (walks when walk runs), "ride" (on the bicycle), "sit" (cross-legged on
     the floor) or "step" (sitting on a step, feet down in front). left is the arm at -x, right the arm at +x.
     slippers "torn", "new", "formal" (office shoes) or None (bare feet). legs "scooter" sits on the scooter.
@@ -332,6 +334,8 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         shirt, trousers, towel = (SHIRT_BEST if best else SHIRT_OFFICE), TROUSERS_OFFICE, None
     elif outfit == "tee":
         shirt, trousers, towel = TEE, TRACK, None
+    elif outfit == "gown":
+        shirt, trousers, towel = HOSPITAL, HOSPITAL, None
     elif outfit == "wedding":  # her father, in silk
         shirt, trousers, towel = SILK, DHOTI, "kanduva"
     elif outfit == "groom":
@@ -391,7 +395,7 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
     def front(y: float) -> float:
         return float(np.interp(y, [p[1] for p in profile], [p[0] for p in profile])) * 0.74
 
-    if outfit == "tee":
+    if outfit in ("tee", "gown"):
         u.add(torus((0, 1.182, 0.004), 0.064, 0.012, rx(0.30), n=30, k=6), shirt * 0.82)
     elif silk:
         u.add(torus((0, 1.182, 0.004), 0.062, 0.011, rx(0.30), n=30, k=6), GOLD)
@@ -435,11 +439,13 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         garland(u, 1.190, 0.800, front)
 
     wrists = {}
-    for sx, pose, at in ((-1, left, left_at), (1, right, right_at)):
+    for sx, pose, at, bend in ((-1, left, left_at, left_elbow), (1, right, right_at, right_elbow)):
         elbow, wrist = ARMS[pose]
         elbow, wrist = v3(sx * elbow[0], elbow[1], elbow[2]), v3(sx * wrist[0], wrist[1], wrist[2])
         if at is not None:
             wrist = np.asarray(at, F32)
+        if bend is not None:
+            elbow = np.asarray(bend, F32)
         shoulder = v3(sx * 0.196, 1.092, 0)
         if pose == "wave":
             wrist = wrist + v3(0.055 * math.sin(t * 8), 0.012 * math.sin(t * 16), 0)
@@ -478,6 +484,21 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
     elif lean:
         u = _moved(u, about((0, 0.72, 0), rx(lean)))
     s.extend(u)
+    return s
+
+
+def bust(smile: float = 0.9) -> Soup:
+    """his head and shoulders as a studio photograph has them: best shirt, glasses, a calm smile"""
+    s = Soup()
+    shirt = SHIRT  # the old blue one
+    s.add(lathe([(0.0, 0.900), (0.205, 0.905), (0.215, 0.985), (0.206, 1.070), (0.180, 1.140), (0.070, 1.185)], scale=(1, 1, 0.74),
+                smooth=True, sides=36), shirt, CLOTH)
+    for sx in (-1, 1):  # the collar
+        s.add(box((sx * 0.048, 1.158, 0.096), (0.074, 0.026, 0.060), rz(-sx * 0.55) @ rx(0.5)), shirt * 1.10, CLOTH)
+    for y in (1.085, 0.995):
+        s.add(bead(v3(0, y, 0.162 if y < 1.05 else 0.150), 0.0100), WHITE)
+    s.add(frustum((0, 1.170, 0), (0, 1.245, 0), 0.056, 0.054), SKIN_OLD)
+    s.extend(_nanna_head(0.0, old=True, mouth=0.0, smile=smile, sad=0.0, closed=False, tears=0.0, glasses=True))
     return s
 
 
@@ -644,14 +665,17 @@ WOMAN_ARMS = {
 
 def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, mouth=0.0, smile=0.8, sad=0.0,
           closed=False, tears=0.0, nod=0.0, turn=0.0, tilt=0.0, lean=0.0, gown=False, left_at=None, right_at=None,
-          lanyard=False, outfit="kurta", wreath=False, toe=0.0) -> Soup:
+          lanyard=False, outfit="kurta", wreath=False, toe=0.0, left_elbow=None, right_elbow=None) -> Soup:
     """about 1.55 tall: the grown daughter in a kurta, or in her graduation gown and cap.
     legs "stand", "step" (sitting on a step) or "kneel" (one knee down).
-    outfit "bride" (red silk saree and her wedding jewels) or "married" (a saree, mangalsutra and sindoor)"""
+    outfit "bride" (red silk saree and her wedding jewels), "married" (a saree, mangalsutra and sindoor) or
+    "plain" (the same, in a pale saree with no flowers and no shine: a daughter in mourning)"""
     s = Soup()
-    saree = outfit in ("bride", "married")
-    cloth = GOWN if gown else SAREE_BRIDE if outfit == "bride" else SAREE_MARRIED if outfit == "married" else KURTA
-    blouse = BLOUSE_BRIDE if outfit == "bride" else BLOUSE_MARRIED
+    saree = outfit in ("bride", "married", "plain")
+    plain = outfit == "plain"
+    cloth = GOWN if gown else {"bride": SAREE_BRIDE, "married": SAREE_MARRIED, "plain": SAREE_PLAIN}.get(outfit, KURTA)
+    blouse = {"bride": BLOUSE_BRIDE, "plain": BLOUSE_PLAIN}.get(outfit, BLOUSE_MARRIED)
+    trim = TRIM_PLAIN if plain else GOLD
     for sx in (-1, 1):
         if legs == "step":
             hip, knee, ankle = v3(sx * 0.075, 0.450, -0.040), v3(sx * 0.095, 0.470, 0.270), v3(sx * 0.095, 0.095, 0.305)
@@ -685,7 +709,7 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         s.add(lathe([(0.182, 0.108), (0.166, 0.200), (0.140, 0.420), (0.130, 0.600), (0.126, 0.760)], scale=(1, 1, 0.74),
                     smooth=True, sides=36), cloth, CLOTH)
         for y, r, k in ((0.116, 0.182, 0.010), (0.160, 0.173, 0.006)):
-            s.add(torus((0, y, 0), r, k, squash=(1, 0.74), n=48, k=5), GOLD)
+            s.add(torus((0, y, 0), r, k, squash=(1, 0.74), n=48, k=5), trim)
         for i in range(-3, 4):
             x = i * 0.022
             s.add(tube([v3(x * 0.7, 0.720, 0.094), v3(x, 0.420, 0.104), v3(x * 1.5, 0.185, 0.126)], 0.0042, sides=4),
@@ -725,14 +749,16 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         fall = bezier((0.124, 1.112, 0.016), (0.150, 1.130, -0.090), (0.120, 0.920, -0.150), (0.100, 0.640, -0.140), 18)
         for path, wide in ((drape, 0.062), (fall, 0.070)):
             u.add(tube(path, wide, sides=12, flat_axis=(0, 0, 1), flat=0.20), cloth, CLOTH)
-        u.add(tube([p + v3(-0.040, 0.030, 0.014) for p in drape], 0.0070, sides=5), GOLD)
-        u.add(tube([p + v3(0.040, -0.030, 0.012) for p in drape], 0.0050, sides=5), GOLD)
-        u.add(torus((0, 0.752, 0), 0.127, 0.015 if outfit == "bride" else 0.006, squash=(1, 0.72), n=40, k=6), GOLD)  # waist belt
-        chain = [(0.050, 0.022, 1.085)] if outfit == "married" else [(0.048, 0.010, 1.100), (0.070, 0.0, 1.000), (0.090, 0.0, 0.900)]
+        u.add(tube([p + v3(-0.040, 0.030, 0.014) for p in drape], 0.0070, sides=5), trim)
+        u.add(tube([p + v3(0.040, -0.030, 0.012) for p in drape], 0.0050, sides=5), trim)
+        if not plain:  # the waist belt
+            u.add(torus((0, 0.752, 0), 0.127, 0.015 if outfit == "bride" else 0.006, squash=(1, 0.72), n=40, k=6), GOLD)
+        married = outfit in ("married", "plain")
+        chain = [(0.050, 0.022, 1.085)] if married else [(0.048, 0.010, 1.100), (0.070, 0.0, 1.000), (0.090, 0.0, 0.900)]
         for spread, _, low in chain:
             path = bezier((-spread * 0.85, 1.140, 0.040), (-spread * 0.9, low, front(low) + 0.034), (spread * 0.9, low, front(low) + 0.034),
                           (spread * 0.85, 1.140, 0.040), 20)
-            if outfit == "married":  # the mangalsutra: black beads and gold
+            if married:  # the mangalsutra: black beads and gold
                 for i, p in enumerate(path):
                     u.add(bead(p, 0.0078), GOLD if i % 4 == 0 else rgb(26, 22, 24), FLAT)
                 for dx in (-0.016, 0.016):
@@ -755,11 +781,13 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
                            0.008, sides=6), rgb(32, 92, 190))
             u.add(box((0, 0.878, front(0.878) + 0.034), (0.068, 0.088, 0.007)), WHITE)
             u.add(box((0, 0.903, front(0.903) + 0.039), (0.052, 0.018, 0.004)), rgb(32, 92, 190), FLAT)
-    for sx, pose, at in ((-1, left, left_at), (1, right, right_at)):
+    for sx, pose, at, bend in ((-1, left, left_at, left_elbow), (1, right, right_at, right_elbow)):
         elbow, wrist = WOMAN_ARMS[pose]
         elbow, wrist = v3(sx * elbow[0], elbow[1], elbow[2]), v3(sx * wrist[0], wrist[1], wrist[2])
         if at is not None:
             wrist = np.asarray(at, F32)
+        if bend is not None:
+            elbow = np.asarray(bend, F32)
         shoulder = v3(sx * 0.152, 1.060, 0)
         if gown:  # wide black sleeves
             oid = u.add(capsule(shoulder, elbow, 0.050, 0.060, sides=12), GOWN, CLOTH)
@@ -769,10 +797,11 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
             mid = shoulder + (elbow - shoulder) * 0.75
             u.add(capsule(shoulder, mid, 0.045, 0.039, sides=10), blouse if saree else KURTA, CLOTH)
             if saree:
-                u.add(torus(mid, 0.040, 0.008, _axis_frame(elbow - shoulder), n=18, k=5), GOLD)
+                u.add(torus(mid, 0.040, 0.008, _axis_frame(elbow - shoulder), n=18, k=5), trim)
             _limb(u, mid, elbow, wrist, 0.033, SKIN_GIRL, SKIN_GIRL)
             d = unit(wrist - elbow)
-            for k, colour in ((0.035, rgb(230, 40, 60)), (0.052, rgb(250, 196, 60)), (0.069, rgb(40, 150, 90))):
+            bangles = ((0.045, GOLD),) if plain else ((0.035, rgb(230, 40, 60)), (0.052, rgb(250, 196, 60)), (0.069, rgb(40, 150, 90)))
+            for k, colour in bangles:
                 u.add(torus(wrist - d * k, 0.027, 0.0055, _axis_frame(d), n=18, k=5), colour)
         hand(u, wrist, unit(wrist - elbow), SKIN_GIRL, 0.036)
 
@@ -792,13 +821,15 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         h.add(ball(p, (0.052 - 0.0030 * i, 0.048 - 0.0022 * i, 0.048 - 0.0026 * i), detail=(12, 9)), HAIR)
     h.add(ball(braid[-1] + v3(0.004, -0.030, 0.004), (0.022, 0.016, 0.018), detail=(10, 8)), RIBBON)
     _features(h, centre, radii, spread=0.052, ey=1.344, size=0.025, mouth_y=1.262, mouth_w=0.034, smile=smile, sad=sad,
-              open_=mouth, closed=closed, kajal=True, tears=tears, t=t, skin=SKIN_GIRL, blush=0.9 if saree else 0.6)
+              open_=mouth, closed=closed, kajal=not plain, tears=tears, t=t, skin=SKIN_GIRL,
+              blush=0.2 if plain else 0.9 if saree else 0.6)
     h.add(bead(surface(centre, radii, 0, 1.412, 0.006), 0.0085), RED, FLAT)
-    if saree:  # jasmine threaded along the plait
-        for i, p in enumerate(braid[:8]):
-            for dx, dz in ((-0.045, -0.012), (0.045, -0.012), (0.0, -0.046)):
-                h.add(ball(p + v3(dx * (1 - i * 0.06), 0.012 * (i % 2), dz * (1 - i * 0.05)), (0.013, 0.013, 0.013), detail=(7, 5)),
-                      JASMINE)
+    if saree:
+        if not plain:  # jasmine threaded along the plait
+            for i, p in enumerate(braid[:8]):
+                for dx, dz in ((-0.045, -0.012), (0.045, -0.012), (0.0, -0.046)):
+                    h.add(ball(p + v3(dx * (1 - i * 0.06), 0.012 * (i % 2), dz * (1 - i * 0.05)), (0.013, 0.013, 0.013), detail=(7, 5)),
+                          JASMINE)
         h.add(tube([surface(centre, radii, 0, y, 0.022) for y in (1.452, 1.480, 1.500)], 0.0042, sides=4), KUMKUM, FLAT)
     if outfit == "bride":
         bashingam(h, centre, radii, 1.452)
@@ -835,4 +866,4 @@ def _axis_frame(d) -> np.ndarray:
     return np.stack([side, d, np.cross(side, d)], axis=1).astype(F32)
 
 
-__all__ = ["BROWN", "INK", "PINK", "child", "child_asleep", "knee_of", "nanna", "shoe", "slipper", "woman"]
+__all__ = ["BROWN", "INK", "PINK", "bust", "child", "child_asleep", "knee_of", "nanna", "shoe", "slipper", "woman"]
