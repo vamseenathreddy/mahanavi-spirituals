@@ -239,13 +239,14 @@ def recent(token: str, look: str = "", get=get, limit: int = 6) -> list[str]:
                                      ("instagram", where["instagram"], "media", "caption")):
         try:
             rows = get(f"{ident}/{edge}", where["token"], limit=limit,
-                       fields=f"id,{field}" + (",permalink" if name == "instagram" else "")).get("data") or []
+                       fields=f"id,{field}" + (",permalink,is_ai_generated" if name == "instagram" else "")).get("data") or []
         except MetaError as err:
             out.append(f"{name}: not readable ({err})")
             continue
         for row in rows:
             link = row.get("permalink") or f"https://www.facebook.com/reel/{row.get('id')}"
-            out.append(f"{name}: {link} | {(row.get(field) or '').split(chr(10))[0][:80]}")
+            label = " | AI info" if row.get("is_ai_generated") else ""
+            out.append(f"{name}: {link} | {(row.get(field) or '').split(chr(10))[0][:80]}{label}")
         out.append(f"{name}: {len(rows)} listed")
     if look.isdigit():
         try:
