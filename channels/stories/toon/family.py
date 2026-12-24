@@ -44,6 +44,7 @@ from channels.stories.toon.engine import (
 )
 
 SKIN, SKIN_OLD, SKIN_GIRL = rgb(198, 134, 92), rgb(186, 128, 92), rgb(230, 170, 124)
+SKIN_BABY = rgb(236, 180, 138)
 SHIRT, SHIRT_BEST = rgb(96, 140, 176), rgb(238, 228, 208)
 TROUSERS, BELT = rgb(94, 80, 70), rgb(70, 46, 30)
 TOWEL, TOWEL_EDGE = rgb(246, 242, 232), rgb(190, 46, 40)
@@ -670,6 +671,31 @@ def child_asleep(t: float, at, *, closed=True, smile=0.7, sad=0.0, tears=0.0, we
     for dx, big in ((0.30, 0.135), (0.47, 0.152), (0.64, 0.128)):
         s.add(torus((x + dx, 0.085, z - 0.01), big + rise, 0.008, rz(math.pi / 2), n=44, k=5, squash=(1.0, 1.36)),
               rgb(246, 196, 70))
+    return s
+
+
+def baby(t: float = 0.0, *, smile: float = 0.8) -> Soup:
+    """a newborn asleep in a cream swaddle: the head at the origin looking towards +z, the body lying down -y, with
+    the black dot on the cheek that a mother puts against the evil eye"""
+    s = Soup()
+    centre, radii = v3(0, 0.0, 0.0), (0.150, 0.145, 0.140)
+    s.add(ball(centre, radii, detail=(34, 24)), SKIN_BABY)
+    for sx in (-1, 1):
+        s.add(ball((sx * 0.146, -0.010, -0.004), (0.024, 0.032, 0.018), detail=(10, 8)), SKIN_BABY)
+    _features(s, centre, radii, spread=0.056, ey=-0.004, size=0.028, mouth_y=-0.074, mouth_w=0.024, smile=smile, closed=True,
+              brow=SKIN_BABY * 0.78, t=t, skin=SKIN_BABY, blush=1.0)
+    s.add(bead(surface(centre, radii, 0.082, -0.052, 0.004), 0.0095), rgb(28, 20, 20), FLAT)
+    for x in (-0.042, 0.004, 0.046):  # a few soft curls
+        s.add(tube(bezier((x - 0.012, 0.130, 0.062), (x, 0.166, 0.084), (x + 0.030, 0.158, 0.106), (x + 0.018, 0.128, 0.112), 8),
+                   np.linspace(0.011, 0.004, 8), sides=6), HAIR, FLAT)
+    wrap, band = rgb(250, 232, 180), rgb(236, 112, 92)
+    s.add(ball((0, 0.012, -0.040), (0.186, 0.184, 0.150), detail=(34, 24)), wrap, CLOTH)  # the hood behind the head
+    s.add(torus((0, -0.002, 0.040), 0.166, 0.013, rx(math.pi / 2), n=56, k=6, squash=(1.0, 0.99)), band)
+    s.add(lathe([(0.030, -0.600), (0.085, -0.560), (0.128, -0.430), (0.158, -0.300), (0.150, -0.200), (0.105, -0.120)],
+                scale=(1, 1, 0.82), smooth=True, sides=36), wrap, CLOTH)
+    for y, r in ((-0.265, 0.158), (-0.420, 0.131)):
+        s.add(torus((0, y, 0), r, 0.009, n=56, k=5, squash=(1.0, 0.82)), band)
+    s.add(tube([v3(-0.105, -0.128, 0.092), v3(0.020, -0.215, 0.142), v3(0.118, -0.330, 0.112)], 0.013, sides=8), band)  # the fold
     return s
 
 
