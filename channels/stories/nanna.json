@@ -1,6 +1,6 @@
 {
  "title": "నాన్న చెప్పిన అబద్ధం",
- "note": "The owner's emotional Nanna story (2026-12-24). Every scene in order. Voices: Aoede the grown daughter, Leda the little girl, Charon Nanna. 'take' groups the lines into separate voice requests. Sample only until he approves.",
+ "note": "The owner's emotional Nanna story (2026-12-24). Every scene in order; an 'unused' one stays only because it is part of a recorded take. Voices: Aoede the grown daughter, Leda the little girl, Charon Nanna. 'take' groups the lines into separate voice requests. Sample only until he approves.",
  "scenes": [
   {
    "key": "hook",
@@ -230,7 +230,7 @@
    ]
   },
   {
-   "key": "call",
+   "key": "call_old",
    "voice": "Aoede",
    "take": "d",
    "style": "soft and tender, missing him, slow",
@@ -238,6 +238,20 @@
    "phrases": [
     "పెళ్ళయ్యాక కూడా...",
     "రోజూ రాత్రి ఫోన్ చేసి అడుగుతాను.",
+    "నాన్నా...",
+    "తిన్నావా?"
+   ],
+   "unused": true
+  },
+  {
+   "key": "call",
+   "voice": "Aoede",
+   "take": "e",
+   "style": "soft and tender, remembering him with longing, a little sad, slow",
+   "say": "పెళ్ళయ్యాక కూడా... రోజూ రాత్రి ఫోన్ చేసి అడిగేదాన్ని. <short pause> నాన్నా... తిన్నావా?",
+   "phrases": [
+    "పెళ్ళయ్యాక కూడా...",
+    "రోజూ రాత్రి ఫోన్ చేసి అడిగేదాన్ని.",
     "నాన్నా...",
     "తిన్నావా?"
    ]
@@ -310,6 +324,42 @@
     "నాన్న ప్రేమ మాటల్లో కనిపించదు...",
     "అందుకే పెళ్ళయినా,",
     "కూతురి మనసు నాన్న దగ్గరే ఉంటుంది."
+   ],
+   "unused": true
+  },
+  {
+   "key": "meal",
+   "voice": "Aoede",
+   "take": "e",
+   "style": "the voice suddenly breaks, fighting back tears, very slow and heavy",
+   "say": "<breath> అదే... <short pause> మేమిద్దరం కలిసి తిన్న చివరి భోజనం.",
+   "phrases": [
+    "అదే...",
+    "మేమిద్దరం కలిసి తిన్న",
+    "చివరి భోజనం."
+   ]
+  },
+  {
+   "key": "bed",
+   "voice": "Charon",
+   "take": "c",
+   "style": "a dying old father on a hospital bed, very weak and faint, breathing hard between words, forcing a smile so that his daughter will not cry",
+   "say": "<sigh> నాకేం కాలేదమ్మా... <short pause> రేపే ఇంటికి వచ్చేస్తాను. <short pause> నువ్వు... ఏడవకు.",
+   "phrases": [
+    "నాకేం కాలేదమ్మా...",
+    "రేపే ఇంటికి వచ్చేస్తాను.",
+    "నువ్వు... ఏడవకు."
+   ]
+  },
+  {
+   "key": "gone",
+   "voice": "Aoede",
+   "take": "e",
+   "style": "crying quietly, hollow and numb with grief, very slow",
+   "say": "<sob> కానీ ఆ రేపు... <short pause> ఎప్పటికీ రాలేదు.",
+   "phrases": [
+    "కానీ ఆ రేపు...",
+    "ఎప్పటికీ రాలేదు."
    ]
   },
   {
@@ -321,6 +371,42 @@
    "phrases": [
     "అబద్ధం చెప్పినా సరే...",
     "నాన్నెప్పుడూ తప్పు చెయ్యడు."
+   ]
+  },
+  {
+   "key": "phone",
+   "voice": "Aoede",
+   "take": "f",
+   "style": "crying, the voice trembling badly, speaking through tears, sniffling, very slow",
+   "say": "<sob> ఇప్పటికీ రోజూ రాత్రి... నీ నంబర్‌కి ఫోన్ చేస్తాను నాన్నా. <short pause> తిన్నావా... అని అడగాలని.",
+   "phrases": [
+    "ఇప్పటికీ రోజూ రాత్రి...",
+    "నీ నంబర్‌కి ఫోన్ చేస్తాను నాన్నా.",
+    "తిన్నావా... అని అడగాలని."
+   ]
+  },
+  {
+   "key": "cry",
+   "voice": "Aoede",
+   "take": "f",
+   "style": "breaking down completely, sobbing hard, gasping between words, the voice cracking on every word",
+   "say": "<sob> ఇప్పుడు నేను... <sob> ఎవరికి చెప్పుకోగలను నాన్నా?",
+   "phrases": [
+    "ఇప్పుడు నేను...",
+    "ఎవరికి చెప్పుకోగలను నాన్నా?"
+   ]
+  },
+  {
+   "key": "want",
+   "voice": "Aoede",
+   "take": "f",
+   "style": "crying her heart out like a little girl, begging, barely able to speak, very slow",
+   "say": "<sob> నాకు నాన్న... మళ్ళీ కావాలి. <short pause> ఒక్కసారి... <sob> ఒక్కసారి రా నాన్నా.",
+   "phrases": [
+    "నాకు నాన్న...",
+    "మళ్ళీ కావాలి.",
+    "ఒక్కసారి...",
+    "ఒక్కసారి రా నాన్నా."
    ]
   }
  ]
