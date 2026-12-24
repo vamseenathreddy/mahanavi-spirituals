@@ -124,12 +124,12 @@ def fake_call(log, ig_status=("IN_PROGRESS", "FINISHED"), seen=""):
     return call
 
 
-def run_post(tmp_path, **kwargs):
+def run_post(tmp_path, ai=False, **kwargs):
     video = tmp_path / "a.mp4"
     video.write_bytes(b"12345")
     log, said = [], []
     failed = meta.post(video, "Title\n\nBody", KEY, get=fake_get(), call=fake_call(log, **kwargs),
-                       say=said.append, sleep=lambda s: None)
+                       say=said.append, sleep=lambda s: None, ai=ai)
     return failed, log, "\n".join(said)
 
 
@@ -166,3 +166,12 @@ def test_the_token_is_never_sent_to_another_host(tmp_path):
         assert "unexpected upload address" in str(err)
     else:
         raise AssertionError("it was sent")
+
+
+def test_the_ai_label_is_sent_only_when_asked(tmp_path):
+    _, plain, _ = run_post(tmp_path)
+    assert not [e for e in plain if "is_ai_generated" in e[2]]
+    _, labelled, _ = run_post(tmp_path, ai=True)
+    carried = [e for e in labelled if e[2].get("is_ai_generated") == "true"]
+    assert [e[1].rsplit("/", 1)[-1] for e in carried] == ["video_reels", "media"]
+    assert carried[0][2]["upload_phase"] == "finish"

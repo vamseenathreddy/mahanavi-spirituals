@@ -212,6 +212,11 @@ def targets(token: str, get=get) -> dict:
             "instagram": (page.get("instagram_business_account") or {}).get("id", "")}
 
 
+def _label(ai: bool) -> dict:
+    """Meta requires the label on a realistic AI voice or picture; it can only be set while posting."""
+    return {"is_ai_generated": "true"} if ai else {}
+
+
 def on_facebook(page_id: str, posting: str, title: str, call=call) -> bool:
     rows = call("GET", f"{GRAPH}/{page_id}/video_reels", posting,
                 {"fields": "description", "limit": "25"}).get("data") or []
@@ -234,8 +239,9 @@ def _send_file(url: str, video: Path, posting: str, call=call) -> None:
         raise MetaError("the video was not accepted")
 
 
-def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=call, sleep=time.sleep) -> str:
-    """Publish a Page Reel; returns its link."""
+def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=call, sleep=time.sleep,
+                  ai: bool = False) -> str:
+    """Publish a Page Reel; returns its link. ai: put Meta's "AI info" label on it."""
     edge = f"{GRAPH}/{page_id}/video_reels"
     start = call("POST", edge, posting, {"upload_phase": "start"})
     video_id = start.get("video_id")
@@ -243,7 +249,7 @@ def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=ca
         raise MetaError("Facebook did not open an upload")
     _send_file(start.get("upload_url", ""), video, posting, call)
     call("POST", edge, posting, {"upload_phase": "finish", "video_id": video_id,
-                                 "video_state": "PUBLISHED", "description": caption})
+                                 "video_state": "PUBLISHED", "description": caption, **_label(ai)})
     link = f"https://www.facebook.com/reel/{video_id}"
     for _ in range(POLLS):
         status = call("GET", f"{GRAPH}/{video_id}", posting, {"fields": "status"}).get("status") or {}
@@ -256,10 +262,12 @@ def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=ca
     return f"{link} (still processing)"
 
 
-def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=call, sleep=time.sleep) -> str:
-    """Publish an Instagram Reel; returns its link."""
+def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=call, sleep=time.sleep,
+                   ai: bool = False) -> str:
+    """Publish an Instagram Reel; returns its link. ai: put Meta's "AI info" label on it."""
     made = call("POST", f"{GRAPH}/{ig_id}/media", posting,
-                {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true"})
+                {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true",
+                 **_label(ai)})
     container = made.get("id")
     if not container:
         raise MetaError("Instagram did not open an upload")
@@ -283,7 +291,7 @@ def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=cal
 
 
 def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook", "instagram"),
-         say=print, get=get, call=call, sleep=time.sleep) -> int:
+         say=print, get=get, call=call, sleep=time.sleep, ai: bool = False) -> int:
     """Put one video on the Page and on Instagram. Returns how many of them failed.
 
     One failing does not stop the other, and a Reel whose first line is already
@@ -312,7 +320,7 @@ def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook
                     continue
             except MetaError as err:
                 say(f"{name}: could not read the newest posts ({err}); posting anyway")
-            say(f"{name}: posted {publish(video, caption, ident, where['token'], call, sleep)}")
+            say(f"{name}: posted {publish(video, caption, ident, where['token'], call, sleep, ai)}")
         except MetaError as err:
             failed += 1
             say(f"::warning::{name} failed: {err}")
