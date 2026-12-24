@@ -18,6 +18,10 @@ GREY = rgb(188, 186, 182)
 PINAFORE, BLOUSE, RIBBON = rgb(42, 80, 164), rgb(248, 248, 244), rgb(216, 40, 46)
 KURTA, DUPATTA, LEGGINGS = rgb(206, 64, 106), rgb(250, 190, 48), rgb(40, 92, 116)
 GOWN, STOLE = rgb(36, 32, 50), rgb(236, 176, 44)
+SHIRT_OFFICE, TROUSERS_OFFICE = rgb(176, 204, 236), rgb(52, 58, 78)
+TEE, TRACK = rgb(52, 124, 108), rgb(44, 50, 74)
+NIGHTIE, SKIRT, CHOLI = rgb(238, 140, 176), rgb(208, 36, 64), rgb(250, 188, 40)
+GOLDLINE = rgb(250, 200, 70)
 SLIPPER_OLD, STRAP_OLD = rgb(128, 138, 150), rgb(52, 76, 128)
 SLIPPER_NEW, STRAP_NEW = rgb(150, 92, 52), rgb(98, 54, 30)
 SHOE, TEAR = rgb(32, 26, 30), rgb(170, 222, 252)
@@ -114,6 +118,18 @@ def slipper(at, *, new: bool, broken: bool = False) -> Soup:
     return s
 
 
+def formal_shoe(at) -> Soup:
+    """a black leather shoe for office, toe towards +z"""
+    s = Soup()
+    at = np.asarray(at, F32)
+    dark = rgb(36, 28, 30)
+    oid = s.add(ball(at + v3(0, 0.040, 0.026), (0.056, 0.040, 0.105), detail=(20, 12)), dark)
+    s.add(ball(at + v3(0, 0.062, -0.030), (0.046, 0.040, 0.046), detail=(14, 10)), dark, oid=oid)
+    s.add(box(at + v3(0, 0.008, 0.016), (0.104, 0.016, 0.200)), rgb(20, 16, 18))
+    s.add(ball(at + v3(0.014, 0.073, 0.074), (0.016, 0.006, 0.012), detail=(8, 6)), rgb(190, 190, 206), FLAT)
+    return s
+
+
 def shoe(at) -> Soup:
     """one shiny school shoe, toe towards +z"""
     s = Soup()
@@ -142,10 +158,15 @@ ARMS = {  # elbow, wrist for the +x arm; mirrored for the other
     "lap": ((0.270, 0.905, 0.085), (0.130, 0.770, 0.270)),
     "pocket": ((0.280, 0.900, -0.030), (0.155, 0.745, 0.075)),
     "clap": ((0.260, 0.930, 0.140), (0.045, 1.030, 0.300)),
+    "type": ((0.262, 0.920, 0.110), (0.105, 1.058, 0.365)),
+    "back": ((0.335, 0.955, -0.075), (0.095, 0.850, -0.165)),
+    "watch": ((0.272, 0.930, 0.140), (0.060, 1.075, 0.255)),
+    "mouth": ((0.240, 1.020, 0.175), (0.040, 1.238, 0.212)),
+    "tie": ((0.230, 0.940, 0.140), (0.035, 1.100, 0.200)),
 }
 
 
-def _nanna_head(t, *, old, mouth, smile, sad, closed, tears) -> Soup:
+def _nanna_head(t, *, old, mouth, smile, sad, closed, tears, glasses=None, headset=False, helmet=False, tired=0.0) -> Soup:
     h = Soup()
     skin = SKIN_OLD if old else SKIN
     centre, radii = v3(0, 1.385, 0.012), (0.150, 0.170, 0.148)
@@ -166,30 +187,65 @@ def _nanna_head(t, *, old, mouth, smile, sad, closed, tears) -> Soup:
               open_=mouth, closed=closed, tears=tears, t=t, skin=skin, brow=GREY * 0.8 if old else HAIR)
     pts = [surface(centre, radii, 0.064 * a, 1.329 - 0.018 * a * a, 0.014) for a in (-1, -0.55, 0, 0.55, 1)]
     h.add(tube(pts, [0.006, 0.0125, 0.0110, 0.0125, 0.006], sides=8), hair)
-    if old:
-        frame = rgb(72, 56, 44)
+    if tired > 0:  # dark under the eyes, heavy lids
         for sx in (-1, 1):
-            c = surface(centre, radii, sx * 0.057, 1.402, 0.034)
+            h.add(ball(surface(centre, radii, sx * 0.057, 1.367, -0.004), (0.029, 0.009 * tired + 0.001, 0.008)),
+                  skin * (1 - 0.20 * tired))
+            pts = [surface(centre, radii, sx * 0.057 + 0.027 * a, 1.385 - 0.004 * (1 - a * a), 0.014) for a in (-1, 0, 1)]
+            h.add(tube(pts, 0.0024 * tired, sides=4), rgb(196, 104, 96), FLAT)
+            if not closed and tired > 0.45:  # the upper lid hangs half over the eye
+                top = [surface(centre, radii, sx * 0.057 + 0.031 * a, 1.421 - 0.007 * a * a, 0.020) for a in (-1, -0.5, 0, 0.5, 1)]
+                h.add(tube(top, 0.0085 * tired, sides=8, flat_axis=(0, 0, 1), flat=0.55), skin * 0.93)
+    if glasses if glasses is not None else old:
+        frame = rgb(72, 56, 44) if old else rgb(40, 40, 54)
+        for sx in (-1, 1):
+            c = surface(centre, radii, sx * 0.057, 1.402, 0.025)
             h.add(torus(c, 0.040, 0.0052, rx(math.pi / 2), n=28, k=6, squash=(1.12, 0.92)), frame, FLAT)
             h.add(tube([c + v3(sx * 0.044, 0.004, -0.004), (sx * 0.154, 1.402, 0.040), (sx * 0.154, 1.385, -0.010)], 0.0048, sides=5),
                   frame, FLAT)
-        h.add(tube([surface(centre, radii, x, 1.414, 0.036) for x in (-0.014, 0, 0.014)], 0.0048, sides=5), frame, FLAT)
+        h.add(tube([surface(centre, radii, x, 1.414, 0.027) for x in (-0.014, 0, 0.014)], 0.0048, sides=5), frame, FLAT)
+    if old:
         for y in (1.488, 1.508):
             h.add(tube([surface(centre, radii, x, y - 1.4 * x * x, 0.004) for x in (-0.05, -0.02, 0.02, 0.05)], 0.0024, sides=4),
                   skin * 0.72, FLAT)
+    if headset:
+        dark = rgb(38, 38, 48)
+        h.add(tube(bezier((-0.163, 1.385, -0.004), (-0.175, 1.640, -0.004), (0.175, 1.640, -0.004), (0.163, 1.385, -0.004), 20),
+                   0.013, sides=8), dark)
+        for sx in (-1, 1):
+            h.add(ball((sx * 0.166, 1.375, 0.000), (0.028, 0.052, 0.046), detail=(16, 12)), dark)
+            h.add(torus((sx * 0.190, 1.375, 0.000), 0.030, 0.006, rz(math.pi / 2), n=24, k=6), rgb(90, 160, 240), FLAT)
+        h.add(tube(bezier((-0.176, 1.355, 0.020), (-0.180, 1.290, 0.110), (-0.120, 1.275, 0.170), (-0.060, 1.278, 0.175), 12),
+                   0.006, sides=6), dark)
+        h.add(ball((-0.052, 1.278, 0.175), (0.020, 0.014, 0.014)), dark)
+    if helmet:
+        shell = rgb(206, 54, 48)
+        h.add(lathe([(0.190, 1.440), (0.188, 1.500), (0.160, 1.565), (0.105, 1.608), (0.0, 1.628)], (0, 0, -0.012), sides=30,
+                    smooth=True), shell)
+        h.add(torus((0, 1.442, -0.012), 0.188, 0.012, n=44, k=6), rgb(40, 34, 38))
+        h.add(tube([v3(-0.150, 1.488, 0.118), v3(0, 1.512, 0.178), v3(0.150, 1.488, 0.118)], 0.014, sides=8), rgb(196, 222, 246))
+        for sx in (-1, 1):
+            h.add(tube([v3(sx * 0.176, 1.440, 0.000), v3(sx * 0.130, 1.290, 0.060), v3(0, 1.214, 0.105)], 0.007, sides=5),
+                  rgb(40, 34, 38))
     return h
 
 
 def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, pedal=0.0, mouth=0.0, smile=0.6, sad=0.0,
           closed=False, tears=0.0, old=False, slippers="torn", towel="shoulder", nod=0.0, turn=0.0, tilt=0.0, lean=0.0,
-          wet=0.0, best=False, left_at=None, right_at=None) -> Soup:
+          wet=0.0, best=False, left_at=None, right_at=None, outfit="village", glasses=None, headset=False, helmet=False,
+          bag=False, tired=0.0) -> Soup:
     """about 1.6 tall. legs "stand" (walks when walk runs), "ride" (on the bicycle), "sit" (cross-legged on
     the floor) or "step" (sitting on a step, feet down in front). left is the arm at -x, right the arm at +x.
-    slippers "torn", "new" or None (bare feet)"""
+    slippers "torn", "new", "formal" (office shoes) or None (bare feet). legs "scooter" sits on the scooter.
+    outfit "village" (his old shirt and towel), "office" (formal shirt and ID card) or "tee" (at home)"""
     s = Soup()
     skin = SKIN_OLD if old else SKIN
     shirt = (SHIRT_BEST if best else SHIRT) * (1 - 0.24 * wet)
     trousers = TROUSERS * (1 - 0.2 * wet)
+    if outfit == "office":
+        shirt, trousers, towel = (SHIRT_BEST if best else SHIRT_OFFICE), TROUSERS_OFFICE, None
+    elif outfit == "tee":
+        shirt, trousers, towel = TEE, TRACK, None
     feet, hips, shoes_on = [], [], slippers
     for sx in (-1, 1):
         if legs == "ride":
@@ -205,6 +261,10 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
             hip = v3(sx * 0.092, 0.462, -0.040)
             knee = v3(sx * 0.118, 0.480, 0.300)
             ankle = v3(sx * 0.118, 0.110, 0.335)
+        elif legs == "scooter":
+            hip = v3(sx * 0.090, 0.660, -0.130)
+            knee = v3(sx * 0.130, 0.685, 0.190)
+            ankle = v3(sx * 0.105, 0.378, 0.280)
         else:
             stride = math.sin(walk + (0 if sx > 0 else math.pi)) if walk else 0.0
             lift, ahead = max(0.0, stride) * 0.075, stride * 0.150
@@ -221,7 +281,9 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         foot = s.add(ball(ankle + v3(0, -0.050, 0.046), (0.047, 0.028, 0.092), detail=(16, 10)), skin)
         for k in (-1, 0, 1):
             s.add(bead(ankle + v3(k * 0.022, -0.058, 0.130), 0.014), skin, oid=foot)
-        if shoes_on:
+        if shoes_on == "formal":
+            s.extend(formal_shoe(ankle + v3(0, -0.098, 0.022)))
+        elif shoes_on:
             s.extend(slipper(ankle + v3(0, -0.098, 0.046), new=shoes_on == "new", broken=shoes_on == "torn" and sx > 0))
     s.add(ball((hips[0] + hips[1]) / 2 + v3(0, 0.002, 0), (0.158, 0.092, 0.122)), trousers, CLOTH)
 
@@ -232,13 +294,33 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
     def front(y: float) -> float:
         return float(np.interp(y, [p[1] for p in profile], [p[0] for p in profile])) * 0.74
 
-    u.add(torus((0, 0.742, 0), 0.152, 0.017, squash=(1, 0.76)), BELT)
-    for y in (1.085, 0.995, 0.905, 0.815):
-        u.add(bead(v3(0, y, front(y) + 0.003), 0.0095), WHITE * 0.85)
-    for sx in (-1, 1):
-        u.add(box((sx * 0.048, 1.158, 0.096), (0.074, 0.026, 0.060), rz(-sx * 0.55) @ rx(0.5)), shirt * 1.12, CLOTH)
-    u.add(box((0.085, 1.015, front(1.015) - 0.002), (0.072, 0.074, 0.012), ry(0.45)), shirt * 0.86, CLOTH)
-    if not best:  # a patch that was stitched on long ago
+    if outfit == "tee":
+        u.add(torus((0, 1.182, 0.004), 0.064, 0.012, rx(0.30), n=30, k=6), shirt * 0.82)
+    else:
+        u.add(torus((0, 0.742, 0), 0.152, 0.017, squash=(1, 0.76)), BELT if outfit == "village" else rgb(30, 24, 26))
+        for y in (1.085, 0.995, 0.905, 0.815):
+            u.add(bead(v3(0, y, front(y) + 0.003), 0.0095), WHITE * 0.85)
+        for sx in (-1, 1):
+            u.add(box((sx * 0.048, 1.158, 0.096), (0.074, 0.026, 0.060), rz(-sx * 0.55) @ rx(0.5)), shirt * 1.12, CLOTH)
+        u.add(box((0.085, 1.015, front(1.015) - 0.002), (0.072, 0.074, 0.012), ry(0.45)), shirt * 0.86, CLOTH)
+    if outfit == "office":  # the company ID on its ribbon
+        ribbon = rgb(32, 92, 190)
+        for sx in (-1, 1):
+            u.add(tube(bezier((sx * 0.052, 1.175, 0.060), (sx * 0.075, 1.090, front(1.09) + 0.014),
+                              (sx * 0.040, 0.990, front(0.99) + 0.018), (sx * 0.006, 0.940, front(0.94) + 0.018), 12),
+                       0.010, sides=6, flat_axis=(0, 0, 1), flat=0.3), ribbon)
+        u.add(box((0, 0.892, front(0.892) + 0.012), (0.078, 0.100, 0.008)), WHITE)
+        u.add(box((0, 0.920, front(0.920) + 0.018), (0.060, 0.022, 0.004)), ribbon, FLAT)
+        u.add(ball((0, 0.882, front(0.882) + 0.020), (0.017, 0.019, 0.004)), skin, FLAT)
+        u.add(box((0, 0.856, front(0.856) + 0.019), (0.046, 0.006, 0.003)), rgb(80, 80, 96), FLAT)
+    if bag:  # the laptop bag on his back
+        dark = rgb(46, 48, 62)
+        u.add(box((0, 0.970, -0.190), (0.250, 0.330, 0.110)), dark, CLOTH)
+        u.add(box((0, 0.900, -0.252), (0.180, 0.150, 0.030)), dark * 1.3, CLOTH)
+        for sx in (-1, 1):
+            u.add(tube(bezier((sx * 0.100, 1.110, -0.140), (sx * 0.150, 1.230, 0.030), (sx * 0.140, 1.040, 0.150),
+                              (sx * 0.110, 0.880, -0.100), 14), 0.022, sides=6, flat_axis=(1, 0, 0), flat=0.35), dark * 0.8, CLOTH)
+    if not best and outfit == "village":  # a patch that was stitched on long ago
         u.add(box((-0.095, 0.860, front(0.86) - 0.010), (0.062, 0.056, 0.012), ry(-0.6) @ rz(0.2)), rgb(146, 122, 92) * (1 - 0.2 * wet),
               CLOTH)
     u.add(frustum((0, 1.170, 0), (0, 1.245, 0), 0.056, 0.054), skin)
@@ -257,7 +339,11 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         shoulder = v3(sx * 0.196, 1.092, 0)
         if pose == "wave":
             wrist = wrist + v3(0.055 * math.sin(t * 8), 0.012 * math.sin(t * 16), 0)
-        _limb(u, shoulder, elbow, wrist, 0.056, shirt, skin, cuff=shirt * 0.9)
+        _limb(u, shoulder, elbow, wrist, 0.056, shirt, shirt if outfit == "office" else skin,
+              cuff=None if outfit == "office" else shirt * 0.9)
+        if outfit == "office":
+            d = unit(wrist - elbow)
+            u.add(torus(wrist - d * 0.020, 0.040, 0.011, _axis_frame(d), n=20, k=6), shirt * 0.86)
         hand(u, wrist, unit(wrist - elbow), skin, 0.044)
         wrists[sx] = wrist
     if towel == "hand":
@@ -265,7 +351,8 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         u.add(tube(bezier(w + v3(-0.04, 0.02, 0.03), w + v3(0.02, 0.03, 0.06), w + v3(0.03, -0.08, 0.05), w + v3(0.02, -0.22, 0.02), 10),
                    np.linspace(0.042, 0.062, 10), sides=8, flat_axis=(0, 0, 1), flat=0.3), TOWEL, CLOTH)
 
-    head = _nanna_head(t, old=old, mouth=mouth, smile=smile, sad=sad, closed=closed, tears=tears)
+    head = _nanna_head(t, old=old, mouth=mouth, smile=smile, sad=sad, closed=closed, tears=tears, glasses=glasses,
+                       headset=headset, helmet=helmet, tired=tired)
     u.extend(_turn_head(head, 1.22, turn, nod, tilt))
 
     if legs == "ride":
@@ -279,6 +366,9 @@ def nanna(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         if lean:
             u = _moved(u, about((0, 0.72, 0), rx(lean)))
         _shift(u, (0, -0.262, -0.040))
+    elif legs == "scooter":
+        u = _moved(u, about((0, 0.72, 0), rx(0.14 + lean)))
+        _shift(u, (0, -0.066, -0.128))
     elif lean:
         u = _moved(u, about((0, 0.72, 0), rx(lean)))
     s.extend(u)
@@ -295,6 +385,7 @@ CHILD_ARMS = {
     "straps": ((0.190, 0.560, 0.045), (0.085, 0.610, 0.120)),
     "reach": ((0.190, 0.620, 0.120), (0.200, 0.660, 0.260)),
     "book": ((0.170, 0.520, 0.110), (0.075, 0.500, 0.230)),
+    "rub": ((0.195, 0.645, 0.095), (0.062, 0.862, 0.155)),
 }
 
 
@@ -344,7 +435,7 @@ def child_asleep(t: float, at) -> Soup:
 
 
 def child(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, mouth=0.0, smile=0.8, sad=0.0,
-          closed=False, nod=0.0, turn=0.0, tilt=0.0, shoes=True, bag=False) -> Soup:
+          closed=False, nod=0.0, turn=0.0, tilt=0.0, shoes=True, bag=False, outfit="school") -> Soup:
     """about 1.0 tall: a six year old in her school dress, hair in two plaits with red ribbons.
     legs "stand", "sit" (cross-legged) or "lie" is done by the scene"""
     s = Soup()
@@ -359,6 +450,10 @@ def child(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         if legs == "sit":
             s.add(ball(ankle, (0.055, 0.028, 0.032), detail=(12, 8)), SKIN_GIRL)
             continue
+        if outfit != "school":  # bare feet, with anklets
+            s.add(ball(ankle + v3(0, -0.040, 0.028), (0.032, 0.024, 0.060), detail=(12, 8)), SKIN_GIRL)
+            s.add(torus(ankle + v3(0, -0.006, 0), 0.036, 0.006, n=16, k=5), rgb(226, 230, 236))
+            continue
         s.add(frustum(ankle + v3(0, 0.050, 0), ankle + v3(0, -0.010, 0), 0.033, 0.033, sides=10), WHITE, CLOTH)
         if shoes:
             s.extend(shoe(ankle + v3(0, -0.070, 0.008)))
@@ -366,14 +461,31 @@ def child(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
             s.add(ball(ankle + v3(0, -0.040, 0.028), (0.032, 0.024, 0.060), detail=(12, 8)), SKIN_GIRL)
 
     u = Soup()
-    u.add(lathe([(0.200, 0.350), (0.150, 0.430), (0.108, 0.500), (0.104, 0.540)], scale=(1, 1, 0.82), smooth=True, sides=32),
-          PINAFORE, CLOTH)
+    blouse = BLOUSE
+    if outfit == "night":  # a long nightdress
+        blouse = NIGHTIE
+        u.add(lathe([(0.190, 0.215), (0.160, 0.330), (0.118, 0.470), (0.108, 0.540)], scale=(1, 1, 0.82), smooth=True, sides=32),
+              NIGHTIE, CLOTH)
+        u.add(torus((0, 0.228, 0), 0.184, 0.010, squash=(1, 0.82)), WHITE * 0.95)
+        u.add(torus((0, 0.690, 0.004), 0.050, 0.008, rx(0.25), n=24, k=5), WHITE * 0.95)
+    elif outfit == "dance":  # a little dance costume: a flared red skirt with gold borders
+        blouse = CHOLI
+        sway = 0.012 * math.sin(t * 9)
+        u.add(lathe([(0.265, 0.215), (0.205, 0.330), (0.135, 0.470), (0.104, 0.545)], (sway, 0, 0), scale=(1, 1, 0.86), smooth=True,
+                    sides=36), SKIRT, CLOTH)
+        for y, r in ((0.232, 0.258), (0.290, 0.228)):
+            u.add(torus((sway * 0.8, y, 0), r, 0.011, squash=(1, 0.86), n=44, k=5), GOLDLINE)
+        u.add(torus((0, 0.545, 0), 0.106, 0.016, squash=(1, 0.78)), GOLDLINE)
+    else:
+        u.add(lathe([(0.200, 0.350), (0.150, 0.430), (0.108, 0.500), (0.104, 0.540)], scale=(1, 1, 0.82), smooth=True, sides=32),
+              PINAFORE, CLOTH)
     u.add(lathe([(0.104, 0.535), (0.110, 0.610), (0.112, 0.660), (0.090, 0.690), (0.040, 0.705)], scale=(1, 1, 0.76), smooth=True),
-          BLOUSE, CLOTH)
-    u.add(torus((0, 0.538, 0), 0.105, 0.012, squash=(1, 0.78)), PINAFORE * 0.7)
-    for sx in (-1, 1):
-        u.add(tube(bezier((sx * 0.062, 0.535, 0.082), (sx * 0.072, 0.640, 0.100), (sx * 0.080, 0.705, 0.030), (sx * 0.070, 0.660, -0.080), 12),
-                   0.022, sides=8, flat_axis=(1, 0, 0), flat=0.3), PINAFORE, CLOTH)
+          blouse, CLOTH)
+    if outfit == "school":
+        u.add(torus((0, 0.538, 0), 0.105, 0.012, squash=(1, 0.78)), PINAFORE * 0.7)
+        for sx in (-1, 1):
+            u.add(tube(bezier((sx * 0.062, 0.535, 0.082), (sx * 0.072, 0.640, 0.100), (sx * 0.080, 0.705, 0.030),
+                              (sx * 0.070, 0.660, -0.080), 12), 0.022, sides=8, flat_axis=(1, 0, 0), flat=0.3), PINAFORE, CLOTH)
     u.add(frustum((0, 0.695, 0), (0, 0.740, 0), 0.036, 0.034), SKIN_GIRL)
     if bag:
         u.add(box((0, 0.545, -0.150), (0.200, 0.225, 0.110)), rgb(232, 112, 36), CLOTH)
@@ -388,8 +500,12 @@ def child(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
             wrist = wrist + v3(0, 0.030 * max(0.0, math.sin(t * 5.5)), 0)
         shoulder = v3(sx * 0.118, 0.660, 0)
         mid = shoulder + (elbow - shoulder) * 0.62
-        u.add(capsule(shoulder, mid, 0.044, 0.038, sides=10), BLOUSE, CLOTH)
+        u.add(capsule(shoulder, mid, 0.044, 0.038, sides=10), blouse, CLOTH)
         _limb(u, mid, elbow, wrist, 0.031, SKIN_GIRL, SKIN_GIRL)
+        if outfit == "dance":
+            d = unit(wrist - elbow)
+            for k, colour in ((0.020, GOLDLINE), (0.036, rgb(226, 40, 60)), (0.052, GOLDLINE)):
+                u.add(torus(wrist - d * k, 0.025, 0.0052, _axis_frame(d), n=18, k=5), colour)
         hand(u, wrist, unit(wrist - elbow), SKIN_GIRL, 0.030)
 
     h = _child_head(t, mouth=mouth, smile=smile, sad=sad, closed=closed)
@@ -414,7 +530,8 @@ WOMAN_ARMS = {
 
 
 def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, mouth=0.0, smile=0.8, sad=0.0,
-          closed=False, tears=0.0, nod=0.0, turn=0.0, tilt=0.0, lean=0.0, gown=False, left_at=None, right_at=None) -> Soup:
+          closed=False, tears=0.0, nod=0.0, turn=0.0, tilt=0.0, lean=0.0, gown=False, left_at=None, right_at=None,
+          lanyard=False) -> Soup:
     """about 1.55 tall: the grown daughter in a kurta, or in her graduation gown and cap.
     legs "stand", "step" (sitting on a step) or "kneel" (one knee down)"""
     s = Soup()
@@ -472,6 +589,13 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
         u.add(tube([v3(-0.040, 1.128, -0.070), v3(0, 1.140, -0.078), v3(0.040, 1.128, -0.070)], 0.022, sides=8), DUPATTA, CLOTH)
         for y in (0.93, 0.86, 0.79):
             u.add(bead(v3(0, y, front(y) + 0.004), 0.008), STOLE)
+        if lanyard:
+            for sx in (-1, 1):
+                u.add(tube(bezier((sx * 0.040, 1.120, 0.050), (sx * 0.055, 1.040, front(1.04) + 0.020),
+                                  (sx * 0.030, 0.960, front(0.96) + 0.028), (sx * 0.004, 0.920, front(0.92) + 0.030), 10),
+                           0.008, sides=6), rgb(32, 92, 190))
+            u.add(box((0, 0.878, front(0.878) + 0.034), (0.068, 0.088, 0.007)), WHITE)
+            u.add(box((0, 0.903, front(0.903) + 0.039), (0.052, 0.018, 0.004)), rgb(32, 92, 190), FLAT)
     for sx, pose, at in ((-1, left, left_at), (1, right, right_at)):
         elbow, wrist = WOMAN_ARMS[pose]
         elbow, wrist = v3(sx * elbow[0], elbow[1], elbow[2]), v3(sx * wrist[0], wrist[1], wrist[2])

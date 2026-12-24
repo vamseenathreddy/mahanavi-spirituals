@@ -1,5 +1,5 @@
-"""Nanna and the one lie he told every day, as a 3D cartoon told by his daughter: fourteen short scenes
-cut to the narration. A sample for the owner to judge: nothing here posts anything.
+"""Nanna, his software job and the one lie he told every day, as a 3D cartoon told by his daughter:
+fourteen short scenes cut to the narration. A sample for the owner to judge: nothing here posts anything.
 
   python3 -m channels.stories.toon.nanna_film --voices DIR --out film.mp4
   python3 -m channels.stories.toon.nanna_film --voices DIR --stills DIR [--at 1,2]
@@ -19,45 +19,46 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from PIL import Image, ImageDraw
 
 from channels.engine import reels
 from channels.stories import narration
 from channels.stories.ganesha_fruit_film import add, tone, write_wav
-from channels.stories.toon import cast, family, homes
-from channels.stories.toon.engine import F32, Renderer, Soup, ball, box, camera, project, rgb, torus, unit, v3
+from channels.stories.toon import cast, family, homes, office
+from channels.stories.toon.engine import F32, Renderer, Soup, ball, box, camera, project, rgb, rx, ry, unit, v3
 from channels.stories.toon.film import FPS, H, W, Film, Shot, clamp, ease, encode, lettering, mix, put
 from channels.stories.toon.squirrel_film import levelled, phrase_captions, stretched
+from mahanavi.video.rashi_2027_table import font
 
 STORY = Path(__file__).parents[1] / "nanna.json"
 SAY_Y = 1330
 WHITE, YELLOW = (255, 255, 255, 255), (255, 214, 46, 255)
-SPEAKER = {"ask": (255, 176, 214, 255), "ate": (156, 232, 255, 255), "why": (156, 232, 255, 255)}
-KEY_WORDS = ("అబద్ధం", "తిన్నానులే", "చెప్పులు", "చెప్పుల్లో", "బూట్లు", "చదువు", "డిగ్రీ", "వంతు", "ప్రేమ", "కళ్ళు")
+SPEAKER = {"ask": (255, 176, 214, 255), "lie": (156, 232, 255, 255), "why": (156, 232, 255, 255)}
+KEY_WORDS = ("అబద్ధం", "అలసట", "డెడ్‌లైన్లు", "లాప్‌టాప్", "డిగ్రీ", "వంతు", "ప్రేమ", "కళ్ళు", "ఒక్కరే")
 SLOWEST, PACE = 0.86, 12.0  # quick lines are slowed towards this many characters a second (for children)
 
+DESK = 0.74
+LAPTOP = (0.0, DESK, -0.05)
+DAD = v3(0.0, 0.0, -0.45)  # on his chair, at home and at work
+CHILD_BY_DAD = v3(0.50, 0.0, -0.40)  # close by his chair
+CHILD_AT_DESK = v3(0.72, 0.0, 0.04)  # at the end of the desk
+
 # ---------------------------------------------------------------- light
-DAWN = {"top": rgb(122, 140, 206), "low": rgb(255, 198, 144), "fog": rgb(244, 196, 168), "fog_start": 9.0, "fog_scale": 34.0,
-        "fog_most": 0.78, "sun": v3(0.66, 0.46, 0.28), "sky_light": v3(0.62, 0.60, 0.74), "ground_light": v3(0.56, 0.46, 0.40),
-        "to_sun": unit(v3(0.30, 0.50, 0.81))}
-NOON = {"top": rgb(108, 178, 236), "low": rgb(250, 238, 204), "fog": rgb(246, 232, 200), "fog_start": 10.0, "fog_scale": 46.0,
-        "fog_most": 0.62, "sun": v3(0.62, 0.55, 0.40), "sky_light": v3(0.62, 0.65, 0.72), "ground_light": v3(0.60, 0.50, 0.42),
-        "to_sun": unit(v3(-0.30, 0.78, 0.55))}
-RAIN = {"top": rgb(84, 100, 128), "low": rgb(150, 166, 184), "fog": rgb(140, 156, 176), "fog_start": 4.5, "fog_scale": 20.0,
-        "fog_most": 0.78, "sun": v3(0.20, 0.22, 0.26), "sky_light": v3(0.58, 0.64, 0.78), "ground_light": v3(0.42, 0.42, 0.46),
-        "to_sun": unit(v3(-0.20, 0.82, 0.53))}
-NIGHT = {"top": rgb(14, 22, 56), "low": rgb(44, 58, 106), "fog": rgb(36, 48, 92), "fog_start": 8.0, "fog_scale": 30.0,
-         "fog_most": 0.70, "sun": v3(0.22, 0.28, 0.46), "sky_light": v3(0.40, 0.46, 0.68), "ground_light": v3(0.30, 0.28, 0.38),
-         "to_sun": unit(v3(0.45, 0.62, 0.64))}
-ROOM = {"sun": v3(0.24, 0.20, 0.18), "sky_light": v3(0.50, 0.52, 0.66), "ground_light": v3(0.40, 0.34, 0.36),
-        "to_sun": unit(v3(0.20, 0.72, 0.66)), "fog_most": 0.0}
-SUNSET = {"top": rgb(126, 110, 184), "low": rgb(255, 180, 108), "fog": rgb(248, 170, 124), "fog_start": 10.0, "fog_scale": 36.0,
-          "fog_most": 0.76, "sun": v3(0.58, 0.45, 0.30), "sky_light": v3(0.64, 0.58, 0.68), "ground_light": v3(0.54, 0.43, 0.38),
-          "to_sun": unit(v3(0.42, 0.46, 0.78))}
+NIGHT = {"sun": v3(0.30, 0.25, 0.24), "sky_light": v3(0.62, 0.58, 0.66), "ground_light": v3(0.50, 0.40, 0.38),
+         "to_sun": unit(v3(0.45, 0.62, 0.64)), "fog_most": 0.0}
+HOME = {"sun": v3(0.30, 0.25, 0.20), "sky_light": v3(0.60, 0.56, 0.64), "ground_light": v3(0.48, 0.40, 0.36),
+        "to_sun": unit(v3(-0.30, 0.60, 0.74)), "fog_most": 0.0}
+OFFICE = {"sun": v3(0.32, 0.30, 0.27), "sky_light": v3(0.72, 0.73, 0.80), "ground_light": v3(0.58, 0.53, 0.50),
+          "to_sun": unit(v3(-0.35, 0.72, 0.60)), "fog_most": 0.0}
+EVENING = {"sun": v3(0.36, 0.24, 0.15), "sky_light": v3(0.58, 0.52, 0.62), "ground_light": v3(0.46, 0.38, 0.36),
+           "to_sun": unit(v3(-0.50, 0.55, 0.66)), "fog_most": 0.0}
+ROAD = {"top": rgb(150, 182, 232), "low": rgb(255, 214, 172), "fog": rgb(232, 210, 198), "fog_start": 9.0, "fog_scale": 40.0,
+        "fog_most": 0.75, "sun": v3(0.62, 0.50, 0.34), "sky_light": v3(0.66, 0.66, 0.78), "ground_light": v3(0.56, 0.48, 0.42),
+        "to_sun": unit(v3(0.35, 0.55, 0.76))}
 HALL = {"sun": v3(0.44, 0.40, 0.32), "sky_light": v3(0.70, 0.66, 0.66), "ground_light": v3(0.56, 0.48, 0.42),
         "to_sun": unit(v3(-0.30, 0.70, 0.65)), "fog_most": 0.0}
 
 
-# ---------------------------------------------------------------- the voices
 def scene_spans(x: np.ndarray, rate: int, says: list[str]) -> list[tuple[float, float]]:
     """like narration.scene_spans (the cuts fall in pauses, each scene getting its fair share of the speech),
     found step by step so that a long clip with many scenes is split quickly"""
@@ -116,19 +117,21 @@ def voice_track(folder: Path, scenes: list[dict]) -> tuple[np.ndarray, int, list
 
 # ---------------------------------------------------------------- things drawn over the 3D picture
 def light_pool(image: np.ndarray, vp, fov: float, lamps: list, dark: float) -> None:
-    """a warm lamp: brighter and yellower near it, a little darker far from it"""
+    """lamps (point, radius, strength, cool): brighter near each, warm like a bulb or blue like a screen,
+    a little darker far from all of them"""
     small = (H // 4, W // 4)
     gy, gx = np.mgrid[0: small[0], 0: small[1]].astype(F32) * 4
-    glow = np.zeros(small, F32)
-    for point, radius, strength in lamps:
+    warm, cool = np.zeros(small, F32), np.zeros(small, F32)
+    for point, radius, strength, blue in lamps:
         x, y, dist = project(vp, point)
         if dist <= 0:
             continue
         r = radius / math.tan(math.radians(fov) / 2) * H / 2 / dist
-        glow += strength * np.exp(-(((gx - x) ** 2 + (gy - y) ** 2) / (r * r)))
-    glow = np.clip(glow, 0, 1.2)
-    base = 1.0 - dark * (1.0 - np.clip(glow, 0, 1))
-    gain = np.stack([base + 0.10 * glow, base + 0.34 * glow, base + 0.58 * glow], -1)
+        light = cool if blue else warm
+        light += (strength * np.exp(-(((gx - x) ** 2 + (gy - y) ** 2) / (r * r)))).astype(F32)
+    warm, cool = np.clip(warm, 0, 1.2), np.clip(cool, 0, 1.2)
+    base = 1.0 - dark * (1.0 - np.clip(warm + cool, 0, 1))
+    gain = np.stack([base + 0.06 * warm + 0.20 * cool, base + 0.24 * warm + 0.17 * cool, base + 0.42 * warm + 0.12 * cool], -1)
     gain = cv2.resize(np.clip(gain * 128, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR)
     cv2.multiply(image, gain, dst=image, scale=1 / 128)
 
@@ -145,416 +148,56 @@ def halo(image: np.ndarray, x: float, y: float, r: int, colour, strength: float)
     image[y0:y1, x0:x1] = cv2.add(image[y0:y1, x0:x1], cv2.resize(light, (x1 - x0, y1 - y0), interpolation=cv2.INTER_LINEAR))
 
 
-# ---------------------------------------------------------------- weather and small things
-def rain(t: float, z: float, shelter, count: int = 520) -> Soup:
-    """falling streaks, none of them under the umbrella. shelter: (x, z, radius, height of its rim)"""
-    rng = np.random.default_rng(17)
-    at = rng.uniform((-2.4, 0.0, z - 3.0), (2.4, 3.4, z + 0.9), (count, 3)).astype(F32)
-    speed, long = rng.uniform(4.2, 5.6, count), rng.uniform(0.09, 0.17, count)
-    at[:, 1] = np.mod(at[:, 1] - speed * t, 3.4)
-    sx, sz, radius, rim = shelter
-    dry = (np.hypot(at[:, 0] - sx, at[:, 2] - sz) < radius + 0.02) & (at[:, 1] < rim + 0.05)
-    at, long = at[~dry], long[~dry]
-    slant = np.stack([0.10 * long, long, np.zeros_like(long)], -1).astype(F32)
-    wide = np.array([0.0042, 0.0, 0.0], F32)
-    pts = np.stack([at - wide, at + wide, at + slant + wide * 0.4, at + slant - wide * 0.4], 1).reshape(-1, 3).astype(F32)
-    base = np.arange(len(at)) * 4
-    faces = np.concatenate([np.stack([base, base + 1, base + 2], -1), np.stack([base, base + 2, base + 3], -1)])
-    s = Soup()
-    s.add((pts, None, faces), rgb(206, 220, 244), 1)
-    rng = np.random.default_rng(23)
-    for i in range(34):  # rings where the drops land
-        x, dz, phase = rng.uniform(-1.8, 1.8), rng.uniform(-2.0, 0.9), rng.uniform(0, 1)
-        if math.hypot(x - sx, z + dz - sz) < radius:
-            continue
-        age = (t * 1.7 + phase) % 1.0
-        s.add(torus((x, 0.022, z + dz), 0.025 + 0.085 * age, 0.0055 * (1 - age) + 0.001, n=14, k=4), rgb(190, 206, 232), 1)
-        del i
-    return s
+def bubble(text: str, dot: tuple, size: int = 48) -> np.ndarray:
+    """a phone or office pop-up: a white pill with a coloured dot"""
+    face = font(size, 800)
+    wide, high = int(face.getlength(text)) + size * 2 + 26, int(size * 2.2)
+    image = Image.new("RGBA", (wide + 20, high + 20))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((12, 15, 12 + wide, 15 + high), high // 3, fill=(20, 20, 40, 110))
+    draw.rounded_rectangle((8, 8, 8 + wide, 8 + high), high // 3, fill=(255, 255, 255, 246))
+    r = size * 0.34
+    cx, cy = 8 + size * 0.90, 8 + high / 2
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=dot)
+    draw.text((8 + size * 1.62, cy), text, font=face, fill=(34, 34, 56, 255), anchor="lm")
+    return np.array(image)
 
 
-def sweat(t: float, head) -> Soup:
-    s = Soup()
-    head = np.asarray(head, F32)
-    for i, (dx, phase) in enumerate(((-0.148, 0.0), (0.150, 0.45), (-0.112, 0.75), (0.098, 0.20))):
-        k = (t * 0.8 + phase) % 1.0
-        at = head + v3(dx + 0.012 * math.copysign(1, dx) * k, 0.070 - 0.14 * k, 0.105 - 0.02 * abs(dx))
-        s.add(ball(at, (0.011, 0.017 * (1 - 0.3 * k), 0.009), detail=(8, 6)), family.TEAR, 1)
-        del i
-    return s
+def stamp(image: np.ndarray, sprite: np.ndarray, cx: float, cy: float, scale: float = 1.0, alpha: float = 1.0) -> None:
+    if scale <= 0.05 or alpha <= 0.02:
+        return
+    rgba = cv2.resize(sprite, (max(2, int(sprite.shape[1] * scale)), max(2, int(sprite.shape[0] * scale))),
+                      interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_LINEAR)
+    h, w = rgba.shape[:2]
+    x0, y0 = int(cx - w / 2), int(cy - h / 2)
+    xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + w), min(H, y0 + h)
+    if xb <= xa or yb <= ya:
+        return
+    part = rgba[ya - y0: yb - y0, xa - x0: xb - x0].astype(F32)
+    a = part[..., 3:4] / 255 * alpha
+    region = image[ya:yb, xa:xb].astype(F32)
+    image[ya:yb, xa:xb] = (region * (1 - a) + part[..., 2::-1] * a).astype(np.uint8)
 
 
-def chair(at) -> Soup:
-    s = Soup()
-    x, _, z = at
-    s.add(box((x, 0.335, z - 0.03), (0.44, 0.07, 0.40)), rgb(150, 100, 60), 2)
-    for dx in (-0.19, 0.19):
-        for dz in (-0.20, 0.14):
-            s.add(box((x + dx, 0.155, z + dz), (0.05, 0.31, 0.05)), rgb(112, 72, 44), 2)
-        s.add(box((x + dx, 0.62, z - 0.22), (0.05, 0.56, 0.05)), rgb(112, 72, 44), 2)
-    s.add(box((x, 0.82, z - 0.22), (0.44, 0.16, 0.035)), rgb(150, 100, 60), 2)
-    return s
+def pop(age: float) -> float:
+    """grows past its size and settles"""
+    return 1.14 * ease(age / 0.22) - 0.14 * ease((age - 0.22) / 0.16)
 
 
-# ---------------------------------------------------------------- the film
-class NannaFilm(Film):
-    SHOTS = ("hook", "dawn", "sun", "rain", "ask", "ate", "truth", "shoes", "save", "degree", "gift", "why", "turn", "moral")
-
-    def __init__(self, voice: np.ndarray, rate: int, starts: list[float], ss: float = 1.5):
-        self.voice, self.rate = voice, rate
-        self.length = len(voice) / rate
-        self.cuts = [0.0] + [s - 0.2 for s in starts[1:]] + [self.length]
-        self.renderer = Renderer(ss=ss)
-        builders = {"home_night": lambda: homes.home_set(lit=True), "home_day": lambda: homes.home_set(lit=False),
-                    "road": homes.road_set, "yard": homes.yard_set, "room": homes.room_set, "shop": homes.shop_set,
-                    "stage": homes.stage_set, "hall": homes.hall_set}
-        self.sets = {name: build().arrays() for name, build in builders.items()}
-        self.current = None
-        self.scenes = json.loads(STORY.read_text(encoding="utf-8"))["scenes"]
-        if [s["key"] for s in self.scenes] != list(self.SHOTS):
-            raise SystemExit("the story's scenes and the shots do not match")
-        ends = [*[s - 0.25 for s in starts[1:]], self.length - 2.1]
-        self.words, self.said = [], []
-        for scene, a, b in zip(self.scenes, starts, ends, strict=True):
-            mine = phrase_captions(voice, rate, a, b, scene["phrases"], scene["say"].startswith("<"))
-            self.said.append(mine)
-            for s, e, text in mine:
-                key = any(word in text for word in KEY_WORDS)
-                colour = SPEAKER.get(scene["key"], YELLOW if key else WHITE)
-                size = 112 if "తిన్నానులే" in text or "అబద్ధం" in text else 104 if key else 96
-                self.words.append((s, min(e, b + 0.3), lettering(text, SAY_Y, size, colour)))
-        last_s, _, last = self.words[-1]
-        self.words[-1] = (last_s, self.length, last)  # the last words stay to the end
-        self.title = (lettering("నాన్న చెప్పిన", 410, 100, WHITE), lettering("అబద్ధం", 560, 176, YELLOW))
-        self.ask = lettering(reels.ASK, 1462, 52, YELLOW)
-        self.sparkle = np.random.default_rng(5).uniform(0, 1, (9, 3))
-
-    def heard(self, k: int, word: str, fallback: float) -> float:
-        """seconds into shot k at which a word is said"""
-        for start, _, text in self.said[k]:
-            if word in text:
-                return start - self.cuts[k]
-        return fallback * (self.cuts[k + 1] - self.cuts[k])
-
-    def mouth(self, t: float) -> float:
-        """how far a speaking mouth is open"""
-        n = int(self.rate * 0.03)
-        i = max(0, int(t * self.rate) - n // 2)
-        piece = self.voice[i: i + n]
-        if not piece.size:
-            return 0.0
-        db = 20 * math.log10(float(np.sqrt(np.mean(piece**2))) + 1e-9)
-        return clamp((db + 36) / 20)
-
-    @staticmethod
-    def shot(place, look, eye, target, fov=40.0, focus=None, reach=3.0) -> Shot:
-        shot = Shot(eye, target, fov, focus=target if focus is None else focus, reach=reach)
-        shot.place, shot.look = place, look
-        shot.lamps, shot.dark, shot.suns = [], 0.0, []
-        return shot
-
-    # ------------------------------------------------ the fourteen scenes
-    def shot_hook(self, t, u, d) -> Shot:
-        k = ease((u - 1.95) / 1.15)  # from his face down to what he walks in, once the title has gone
-        x = -0.95
-        shot = self.shot("home_night", NIGHT, mix((x + 0.20, 1.20, 1.72), (x + 0.26, 0.74, 0.98), k),
-                         mix((x, 1.04, -0.92), (x, 0.11, -0.42), k), 40, focus=(x, 0.4, -0.7), reach=2.8)
-        shot.add(put(family.nanna(t, "lap", "lap", legs="step", smile=0.8, sad=0.25,
-                                  closed=(u % 2.9) > 2.72, tilt=0.07 * math.sin(u * 1.3), nod=0.08), (x, 0, -0.98)))
-        shot.lamps = [((0.0, 1.0, -1.45), 1.15, 0.85), ((-1.55, 1.36, -1.38), 0.55, 0.7), ((x, 1.0, -0.6), 0.75, 0.55)]
-        shot.dark = 0.12
-        return shot
-
-    def shot_dawn(self, t, u, d) -> Shot:
-        x = -2.5 + 1.15 * u
-        pos = v3(x, 0, 0.10)
-        pedal = u * 4.4
-        k = ease(u / d)
-        shot = self.shot("road", DAWN, pos + v3(mix(2.9, 2.3, k), 1.36, mix(3.2, 2.7, k)), pos + v3(0.05, 0.82, 0), 39,
-                         focus=(x, 0.4, 0), reach=3.6)
-        rig = homes.bicycle(spin=u * 3.9, pedal=pedal)
-        rig.extend(family.nanna(t, "bars", "bars", legs="ride", pedal=pedal, smile=0.75, closed=(u % 3.0) > 2.82))
-        shot.add(put(rig, pos, math.pi / 2))
-        ahead = unit(pos + v3(0.05, 0.82, 0) - np.asarray(shot.eye, F32))
-        level = unit(v3(ahead[0], 0, ahead[2]))
-        left = v3(level[2], 0, -level[0])
-        sun = np.asarray(shot.eye, F32) + level * 40 + left * 5.5 + v3(0, 3.6 + 0.9 * k, 0)
-        shot.add(Soup_of(ball(sun, 1.25), rgb(255, 232, 150), 1))
-        shot.suns = [(sun, 420, (70, 160, 255), 0.85)]
-        return shot
-
-    def shot_sun(self, t, u, d) -> Shot:
-        smiling = ease((u - self.heard(2, "అయినా", 0.55)) / 0.7)
-        z = -1.45 + 1.10 * clamp(u / (d * 0.92))
-        pos = v3(0.05, 0, z)
-        walk = u * 5.0 if u < d * 0.92 else 0.0
-        shot = self.shot("yard", NOON, mix((0.85, 1.20, z + 3.7), (0.34, 1.52, z + 2.20), smiling),
-                         mix((0.0, 1.02, z), (0.04, 1.36, z), smiling), 40, focus=(0, 0.5, -0.9), reach=3.4)
-        body = family.nanna(t, "sack", "sack", walk=walk, lean=0.06, smile=0.1 + 0.9 * smiling, sad=0.6 * (1 - smiling),
-                            closed=smiling < 0.5 and (u % 2.2) > 1.9, towel="shoulder")
-        body.extend(homes.sack((0.0, 1.715, 0.02), 0.0, 1.02).moved(cast.about((0, 0.72, 0), family.rx(0.06))))
-        body.extend(sweat(t, (0.0, 1.385, 0.052)))
-        shot.add(put(body, pos + v3(0.012 * math.sin(u * 5.0), 0, 0), 0.14))
-        return shot
-
-    def shot_rain(self, t, u, d) -> Shot:
-        k = ease(u / d)
-        z = -0.80 + 0.95 * u / d
-        dad, girl = v3(-0.30, 0, z), v3(0.26, 0, z + 0.05)
-        shot = self.shot("road", RAIN, mix((0.60, 1.32, z + 3.70), (0.20, 1.26, z + 3.20), k), (0.11, 0.88, z), 40,
-                         focus=(0, 0.5, z), reach=2.6)
-        walk = u * 5.6
-        father = family.nanna(t, "down", "umbrella", walk=walk, wet=1.0, smile=0.9, turn=0.36, nod=0.14, tilt=0.03)
-        shot.add(put(father, dad))
-        shot.add(put(family.child(t, "straps", "straps", walk=walk * 1.3, bag=True, smile=1.0, turn=-0.20, nod=-0.22,
-                                  closed=(u % 2.4) > 2.25), girl))
-        top = girl + v3(0.03, 1.70, 0.02)
-        shot.add(homes.umbrella(dad + v3(0.245, 1.085, 0.30), top, 0.50))
-        shot.add(rain(t, z, (top[0], top[2], 0.50, top[1] - 0.175)))
-        drips = Soup()
-        for i, (dx, dy, phase) in enumerate(((-0.14, 1.30, 0.0), (-0.02, 1.215, 0.5), (-0.22, 1.02, 0.3), (-0.25, 0.70, 0.8))):
-            fall = (t * 1.4 + phase) % 1.0
-            drips.add(ball(dad + v3(dx, dy - 0.16 * fall, 0.17), (0.010, 0.020, 0.008), detail=(8, 6)), family.TEAR, 1)
-            del i
-        shot.add(drips)
-        return shot
-
-    def table_setting(self, shot, t) -> None:
-        """the two plates, the glass and the lamp of the night meal"""
-        shot.add(homes.plate((0.16, 0.016, 0.31), 1.0), homes.tumbler((0.45, 0.062, 0.24)))
-        shot.add(homes.plate((-0.21, 0.016, 0.27), 0.0))
-        shot.add(homes.lantern((-0.04, 0.016, -0.34), t))
-        shot.lamps = [((-0.04, 0.25, -0.30), 0.85, 0.75), ((0.0, 0.5, 0.2), 1.0, 0.35)]
-        shot.dark = 0.16
-
-    def shot_ask(self, t, u, d) -> Shot:
-        k = ease(u / d)
-        shot = self.shot("room", ROOM, mix((-0.02, 0.90, 1.90), (0.08, 0.82, 1.55), k), (0.20, 0.44, 0.02), 38,
-                         focus=(0, 0.3, 0), reach=2.2)
-        self.table_setting(shot, t)
-        shot.add(put(family.child(t, "lap", "lap", legs="sit", mouth=self.mouth(t), smile=0.4, sad=0.15, nod=-0.20, turn=-0.22,
-                                  tilt=0.12 * ease(u / 0.6)), (0.31, 0, 0.02), -0.55))
-        shot.add(put(family.nanna(t, "lap", "lap", legs="sit", smile=0.95, turn=0.10, nod=0.18), (-0.46, 0, -0.06), 0.70))
-        return shot
-
-    def shot_ate(self, t, u, d) -> Shot:
-        k = ease(u / d)
-        shot = self.shot("room", ROOM, mix((0.02, 1.24, 3.40), (-0.08, 1.14, 3.00), k), mix((-0.04, 0.22, 0.02), (-0.08, 0.27, 0.0), k),
-                         40, focus=(0, 0.3, 0), reach=2.2)
-        self.table_setting(shot, t)
-        shot.add(put(family.nanna(t, "lap", "pat", legs="sit", mouth=self.mouth(t), smile=0.95, turn=0.28, nod=0.10),
-                     (-0.46, 0, -0.06), 0.62))
-        eating = u > self.heard(5, "తిను.", 0.8) + 0.25
-        shot.add(put(family.child(t, "lap", "eat" if eating else "lap", legs="sit", smile=0.95, turn=-0.30, nod=-0.15,
-                                  closed=(u % 2.5) > 2.35), (0.31, 0, 0.02), -0.55))
-        return shot
-
-    def shot_truth(self, t, u, d) -> Shot:
-        k = ease((u - d * 0.14) / (d * 0.60))
-        shot = self.shot("room", ROOM, mix((0.40, 1.04, 2.55), (-0.06, 1.24, 2.62), k), mix((0.08, 0.14, 0.10), (-0.20, 0.34, -0.08), k),
-                         40, focus=(0, 0.3, 0), reach=2.2)
-        shot.add(family.child_asleep(t, (-0.02, 0.150, 0.26)))
-        smile = ease((u - self.heard(6, "చిరునవ్వుతో", 0.72)) / 0.6)
-        lower = self.heard(6, "ఎన్నో", 0.40) - 0.1  # till then he fills his stomach with water
-        drinking = 0.35 < u < lower
-        dad, yaw = v3(-0.34, 0, -0.30), 0.22
-        shot.add(put(family.nanna(t, "lap", "drink" if drinking else "tummy", legs="sit", smile=0.15 + 0.85 * smile,
-                                  sad=0.75 - 0.55 * smile, nod=-0.14 if drinking else 0.20, turn=0.12, tilt=0.06,
-                                  closed=drinking and u > 0.8, tears=0.55 * ease((u - d * 0.5) / 0.8), towel=None), dad, yaw))
-        if drinking:
-            wrist = family.ARMS["drink"][1]
-            local = v3(wrist[0], wrist[1] - 0.56 + 0.022, wrist[2] - 0.015 + 0.045)
-            shot.add(homes.tumbler(dad + family.ry(yaw) @ local, -0.55))
-        else:
-            shot.add(homes.tumbler((-0.62, 0.062, 0.24)))
-        shot.add(homes.plate((-0.74, 0.016, 0.02), 0.0))
-        shot.add(homes.lantern((0.46, 0.016, -0.26), t))
-        shot.lamps = [((0.46, 0.22, -0.20), 0.70, 0.75), ((-0.2, 0.55, 0.1), 0.6, 0.20)]
-        shot.dark = 0.34
-        return shot
-
-    def shot_shoes(self, t, u, d) -> Shot:
-        joy = ease((u - self.heard(7, "నాకు", 0.5) + 0.25) / 0.75)
-        dad, girl = v3(-0.22, 0, -0.35), v3(0.27, 0, -0.14)
-        near = ease(u / (d * 0.5)) * 0.10
-        shot = self.shot("shop", NOON, mix((0.50 - near, 0.56, 1.02 - near), (0.06, 1.14, 2.85), joy),
-                         mix((-0.09, 0.07, -0.29), (0.02, 0.70, -0.32), joy), 40, focus=(0, 0.3, -0.4), reach=2.6)
-        pose = "clap" if joy > 0.6 else "down"
-        clap = 0.025 * abs(math.sin(u * 10)) if joy > 0.6 else 0.0
-        apart = {sx: v3(sx * (family.ARMS["clap"][1][0] + clap), *family.ARMS["clap"][1][1:]) for sx in (-1, 1)}
-        shot.add(put(family.nanna(t, pose, pose, smile=0.95, turn=0.36 * joy, nod=0.16 * joy, closed=joy > 0.6 and (u % 2.2) > 2.05,
-                                  left_at=apart[-1] if joy > 0.6 else None, right_at=apart[1] if joy > 0.6 else None), dad))
-        hop = abs(math.sin(u * 7.0)) * 0.085 * clamp(joy * 2 - 1)
-        arms = "up" if joy > 0.55 else "down"
-        shot.add(put(family.child(t, arms, arms, smile=1.0, mouth=0.7 * clamp(joy * 2 - 1), turn=-0.28 * joy, nod=-0.14,
-                                  closed=joy > 0.8 and (u % 1.6) > 1.3), girl + v3(0, hop, 0), -0.06))
-        if joy > 0.3:
-            shot.glows.append((tuple(girl + v3(0.02, 0.05 + hop, 0.08)), 0.13, 0.55 * joy))
-        return shot
-
-    def shot_save(self, t, u, d) -> Shot:
-        study = ease((u - self.heard(8, "నా", 0.72) + 0.45) / 0.9)
-        shot = self.shot("room", ROOM, mix((-0.30, 1.16, 2.22), (0.00, 1.34, 3.55), study),
-                         mix((-0.27, 0.48, 0.12), (-0.04, 0.36, 0.0), study), 40, focus=(0, 0.3, 0), reach=2.2)
-        dad, yaw, tin = v3(-0.48, 0, -0.02), 0.45, v3(-0.21, 0.016, 0.27)
-        hand_at = tin + v3(0, 0.275, 0)
-        local = family.ry(-yaw) @ (hand_at - dad)
-        shot.add(put(family.nanna(t, "lap", "lap", legs="sit", smile=0.75, nod=0.30, turn=0.05 + 0.35 * study,
-                                  right_at=local + v3(0, 0.56, 0.015), towel=None), dad, yaw))
-        shot.add(homes.tin_box(tin))
-        for i in range(12):  # one rupee, then another
-            start = 0.25 + 0.62 * i
-            age = u - start
-            if 0 <= age < 0.40:
-                fall = (age / 0.40) ** 2
-                shot.add(homes.coin(hand_at + v3(0.004, -0.015 - 0.075 * fall, 0.012), age * 14, 1.35))
-        for i, (dx, dz) in enumerate(((0.14, 0.09), (0.11, 0.15), (0.17, 0.02))):
-            shot.add(homes.coin(tin + v3(dx, 0.006 + 0.008 * i, dz), i * 1.3, 0.0))
-        shot.add(homes.lantern((0.05, 0.016, 0.06), t))
-        girl = v3(0.46, 0, -0.04)
-        shot.add(put(family.child(t, "book", "book", legs="sit", smile=0.8, nod=0.30, tilt=0.05 * math.sin(u * 1.1),
-                                  closed=(u % 3.2) > 3.0), girl, -0.42))
-        shot.add(homes.book(girl + family.ry(-0.42) @ v3(0, 0.170, 0.255), -0.42).moved(
-            cast.about(girl + family.ry(-0.42) @ v3(0, 0.170, 0.255), family.ry(-0.42) @ family.rx(-0.55) @ family.ry(0.42))))
-        shot.lamps = [((0.05, 0.22, 0.10), 0.70, 0.90), ((0.3, 0.5, 0.0), 0.8, 0.30)]
-        shot.dark = 0.34
-        return shot
-
-    def shot_degree(self, t, u, d) -> Shot:
-        clap_at = self.heard(9, "అందరూ", 0.46) - 0.20
-        if u < clap_at:
-            k = ease(u / clap_at)
-            shot = self.shot("stage", HALL, mix((-0.15, 1.42, 3.40), (0.05, 1.55, 2.70), k), mix((0, 1.22, -0.25), (0, 1.32, -0.25), k),
-                             40, focus=(0, 0.8, -0.2), reach=2.8)
-            her = v3(0.0, 0.32, -0.25)
-            hold = v3(0.200, 1.145, 0.250)
-            shot.add(put(family.woman(t, "down", "raise", gown=True, smile=1.0, tilt=0.06 * math.sin(u * 2),
-                                      right_at=hold, closed=(u % 2.6) > 2.45), her))
-            shot.add(homes.certificate(her + hold + v3(0, 0.035, 0.02), 1.15))
-            for i, (x, shirt) in enumerate(((-0.66, rgb(70, 120, 190)), (0.68, rgb(214, 90, 70)))):  # clapping, at the sides
-                back = homes.person_far((0, 0, 0), shirt, rgb(196, 138, 98), rgb(36, 24, 22), t + i * 0.5, clap=1.0, seated=False)
-                shot.add(put(back, (x, -0.10, 0.95), math.pi, 0.92))
-            shot.add(cast.petals(u * 0.8 + 1.0, centre=(0, 0, -1.25), n=130))
-            shot.glows.append((tuple(her + hold + v3(0, 0.05, 0)), 0.20, 0.6))
-            return shot
-        v = u - clap_at
-        push = ease((v - self.heard(9, "నాన్న", 0.68) + clap_at + 0.5) / 1.3)
-        shot = self.shot("hall", HALL, mix((0.45, 1.42, 3.10), (0.10, 1.20, 1.45), push), mix((0.0, 0.92, -0.10), (0.02, 1.09, 0.02), push),
-                         40, focus=(0, 0.7, -0.4), reach=2.8)
-        shot.add(homes.audience(t, 1.0))
-        shot.add(chair((0, 0, 0)))
-        wipe = push > 0.55
-        dab = 0.012 * math.sin(v * 7) if wipe else 0.0
-        shot.add(put(family.nanna(t, "lap", "eye" if wipe else "chest", legs="step", old=True, best=True, smile=0.9,
-                                  tears=1.0, closed=wipe and (v % 2.4) > 1.1, nod=0.07, towel="hand" if wipe else "shoulder",
-                                  right_at=v3(0.100 + dab, 1.318, 0.205) if wipe else None), (0, 0, 0)))
-        return shot
-
-    def shot_gift(self, t, u, d) -> Shot:
-        k = ease(u / d)
-        fit = clamp((u - d * 0.22) / (d * 0.40))
-        on = fit >= 1.0
-        dad, girl = v3(-1.00, 0, -0.98), v3(-1.50, 0, -0.60)
-        shot = self.shot("home_day", SUNSET, mix((-0.70, 1.20, 2.20), (-0.96, 1.12, 1.80), k), mix((-1.19, 0.58, -0.66), (-1.14, 0.62, -0.72), k),
-                         40, focus=(-1.1, 0.4, -0.6), reach=2.4)
-        shot.add(put(family.nanna(t, "lap", "chest" if on else "lap", legs="step", old=True, slippers="new" if on else None,
-                                  smile=0.9, tears=0.8 * ease((u - d * 0.55) / 0.7), nod=0.20, turn=-0.20,
-                                  towel="shoulder"), dad))
-        shot.add(put(family.woman(t, "low", "low", legs="kneel", smile=1.0, nod=0.18 - 0.30 * ease((u - d * 0.70) / 0.6),
-                                  lean=0.12 * ease(fit * 2), turn=-0.42, closed=(u % 2.6) > 2.45), girl, math.pi / 2 + 0.08))
-        if not on:  # the new pair goes from her hands on to his feet
-            for i, sx in enumerate((-1, 1)):
-                start = v3(-1.24 + 0.085 * sx, 0.42, -0.56 + 0.03 * sx)
-                end = dad + v3(sx * 0.118, 0.012, 0.381)
-                shot.add(family.slipper(mix(start, end, ease(fit * 1.15 - 0.12 * i)), new=True))
-        shot.add(homes.gift_box((-0.66, 0, -0.34)))
-        shot.add(family.slipper((-1.57, 0.36, -0.90), new=False), family.slipper((-1.43, 0.36, -0.88), new=False, broken=True))
-        if on:
-            shot.glows.append((tuple(dad + v3(0, 0.06, 0.40)), 0.17, 0.55 * ease((u - d * 0.62) / 0.4)))
-        return shot
-
-    def together(self, t, shot, *, lean_in, mouth, tears) -> None:
-        """father and daughter side by side on the step, the old chappals beside them"""
-        dad, her = v3(-1.14, 0, -0.98), v3(-0.73, 0, -0.98)
-        shot.add(put(family.nanna(t, "lap", "lap", legs="step", old=True, slippers="new", smile=0.95, tears=tears,
-                                  closed=lean_in > 0.85, turn=0.40 * (1 - lean_in) + 0.04, tilt=-0.07 * lean_in, nod=0.05), dad))
-        body = family.woman(t, "lap", "lap", legs="step", mouth=mouth, smile=1.0, closed=lean_in > 0.9,
-                            turn=-0.34 * (1 - lean_in) - 0.04, tilt=0.34 * lean_in, tears=0.45 * lean_in)
-        shot.add(put(body, her).moved(cast.about(her + v3(0, 0.45, 0), family.rz(0.13 * lean_in))))
-        shot.add(family.slipper((-1.57, 0.36, -0.90), new=False), family.slipper((-1.43, 0.36, -0.88), new=False, broken=True))
-
-    def shot_why(self, t, u, d) -> Shot:
-        k = ease(u / d)
-        dad = v3(-1.00, 0, -0.98)
-        shot = self.shot("home_day", SUNSET, mix((-0.72, 1.24, 0.48), (-0.82, 1.22, 0.26), k), (-1.0, 1.08, -0.92), 38,
-                         focus=(-1.0, 0.8, -0.8), reach=2.0)
-        shot.add(put(family.nanna(t, "lap", "chest", legs="step", old=True, slippers="new", mouth=self.mouth(t), smile=0.65,
-                                  sad=0.35, tears=1.0, nod=0.04, tilt=0.05 * math.sin(u * 2.2)), dad))
-        return shot
-
-    def shot_turn(self, t, u, d) -> Shot:
-        lean_in = ease((u - self.heard(12, "ఇక", 0.74) + 0.25) / 0.9)
-        k = ease(u / d)
-        shot = self.shot("home_day", SUNSET, mix((-0.66, 1.20, 2.35), (-0.92, 1.14, 1.78), k), mix((-1.02, 0.80, -0.94), (-1.00, 0.88, -0.94), k),
-                         40, focus=(-0.95, 0.6, -0.8), reach=2.4)
-        self.together(t, shot, lean_in=lean_in, mouth=self.mouth(t), tears=0.6 + 0.4 * lean_in)
-        return shot
-
-    def shot_moral(self, t, u, d) -> Shot:
-        cut = self.heard(13, "ఆయన", 0.42) - 0.15
-        if u < cut:  # the two of them
-            k = ease(u / cut)
-            shot = self.shot("home_day", SUNSET, mix((-0.92, 1.14, 1.78), (-0.74, 1.30, 2.45), k),
-                             mix((-1.00, 0.88, -0.94), (-0.98, 0.82, -0.94), k), 40, focus=(-0.95, 0.6, -0.8), reach=2.4)
-            self.together(t, shot, lean_in=1.0, mouth=0.0, tears=0.8)
-            return shot
-        k = ease((u - cut) / max(1.0, d - cut - 0.6))  # only what he wore out for her
-        shot = self.shot("home_day", SUNSET, mix((-1.74, 1.02, 0.28), (-1.62, 0.90, -0.02), k),
-                         mix((-1.51, 0.34, -0.88), (-1.50, 0.36, -0.89), k), 40, focus=(-1.45, 0.4, -0.85), reach=1.6)
-        shot.add(family.slipper((-1.57, 0.36, -0.90), new=False), family.slipper((-1.43, 0.36, -0.88), new=False, broken=True))
-        shot.add(cast.petals(0.5 + (u - cut) * 0.55, centre=(-1.5, -1.0, -1.1), n=46))
-        shot.glows.append(((-1.50, 0.42, -0.90), 0.20, 0.55 * ease((u - cut) / 0.8)))
-        return shot
-
-    # ------------------------------------------------ one frame
-    def frame(self, t: float) -> np.ndarray:
-        k = max(i for i in range(len(self.SHOTS)) if t >= self.cuts[i] - 1e-6)
-        u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
-        shot = getattr(self, "shot_" + self.SHOTS[k])(t, u, d)
-        if shot.place != self.current:  # shadows kept for one set must not fall on another
-            self.renderer.still_maps.clear()
-            self.current = shot.place
-        vp = camera(shot.eye, shot.target, shot.fov)
-        batches = [s.arrays() for s in shot.soups if s.items]
-        image = self.renderer.render(batches, vp, shot.eye, shot.focus, shot.reach, shot.look, still=self.sets[shot.place])
-        if shot.lamps:
-            light_pool(image, vp, shot.fov, shot.lamps, shot.dark)
-        for point, radius, colour, strength in shot.suns:
-            x, y, dist = project(vp, point)
-            if dist > 0:
-                halo(image, x, y, radius, colour, strength)
-        self.shine(image, vp, shot, t)
-        if k == 0:
-            strength = ease((2.15 - t) / 0.35)  # gone before the camera tilts, so it never crosses his face
-            for line in self.title:
-                line.over(image, strength)
-        for start, end, words in self.words:
-            if start <= t < end:
-                words.over(image)
-        last = len(self.SHOTS) - 1
-        show = self.length - 1.7
-        if k == last and t > show:
-            self.ask.over(image, ease((t - show) / 0.3))
-        return image
+def pain_marks(image: np.ndarray, vp, point, t: float, strength: float) -> None:
+    x, y, dist = project(vp, point)
+    if dist <= 0 or strength <= 0:
+        return
+    over = image.copy()
+    beat = 1 + 0.16 * math.sin(t * 12)
+    for i in range(7):
+        a = -math.pi * 0.62 + i * math.pi * 1.24 / 6
+        p1 = (int(x + math.cos(a) * 56 * beat), int(y + math.sin(a) * 56 * beat))
+        p2 = (int(x + math.cos(a) * (104 + 22 * (i % 2)) * beat), int(y + math.sin(a) * (104 + 22 * (i % 2)) * beat))
+        cv2.line(over, p1, p2, (50, 50, 238), 14, cv2.LINE_AA)
+    cv2.addWeighted(over, strength, image, 1 - strength, 0, dst=image)
 
 
-def Soup_of(mesh, colour, mat: int = 0) -> Soup:
-    s = Soup()
-    s.add(mesh, colour, mat)
-    return s
-
-
-# ---------------------------------------------------------------- sound
 def noise_band(n: int, rate: int, centre: float, width: float, seed: int) -> np.ndarray:
     spectrum = np.fft.rfft(np.random.default_rng(seed).standard_normal(n))
     freqs = np.fft.rfftfreq(n, 1 / rate)
@@ -579,12 +222,545 @@ def piano(rate: int, f: float) -> np.ndarray:
     return tone(rate, 2.6, [(f, 1.0), (2 * f, 0.34), (3 * f, 0.13), (4 * f, 0.05)], 1.5, 0.008)
 
 
+NOTIFICATIONS = (("Meeting 10:00", (66, 133, 244, 255), -250, -330), ("Deadline: today!", (234, 67, 53, 255), 215, -230),
+                 ("Client call", (52, 168, 83, 255), -300, -60), ("P1 Bug!", (234, 67, 53, 255), -290, 110),
+                 ("Review PR #214", (251, 188, 5, 255), -40, -440), ("Status update?", (66, 133, 244, 255), 130, -350))
+
+
+# ---------------------------------------------------------------- the film
+class NannaFilm(Film):
+    SHOTS = ("hook", "morning", "office", "pain", "calls", "ask", "lie", "truth", "function", "health", "degree", "turn", "why",
+             "moral")
+
+    def __init__(self, voice: np.ndarray, rate: int, starts: list[float], ss: float = 1.5):
+        self.voice, self.rate = voice, rate
+        self.length = len(voice) / rate
+        self.cuts = [0.0] + [s - 0.2 for s in starts[1:]] + [self.length]
+        self.renderer = Renderer(ss=ss)
+        builders = {"flat": office.flat_set, "office": office.office_set, "road": office.traffic_set,
+                    "stage": homes.stage_set, "hall": homes.hall_set}
+        self.sets = {name: build().arrays() for name, build in builders.items()}
+        self.current = None
+        self.scenes = json.loads(STORY.read_text(encoding="utf-8"))["scenes"]
+        if [s["key"] for s in self.scenes] != list(self.SHOTS):
+            raise SystemExit("the story's scenes and the shots do not match")
+        ends = [*[s - 0.25 for s in starts[1:]], self.length - 2.1]
+        self.words, self.said = [], []
+        for scene, a, b in zip(self.scenes, starts, ends, strict=True):
+            mine = phrase_captions(voice, rate, a, b, scene["phrases"], scene["say"].startswith("<"))
+            self.said.append(mine)
+            for s, e, text in mine:
+                key = any(word in text for word in KEY_WORDS)
+                colour = SPEAKER.get(scene["key"], YELLOW if key else WHITE)
+                size = 112 if "అబద్ధం" in text or "అలసట లేద" in text else 104 if key else 96
+                self.words.append((s, min(e, b + 0.3), lettering(text, SAY_Y, size, colour)))
+        last_s, _, last = self.words[-1]
+        self.words[-1] = (last_s, self.length, last)  # the last words stay to the end
+        self.title = (lettering("నాన్న చెప్పిన", 410, 100, WHITE), lettering("అబద్ధం", 560, 176, YELLOW))
+        self.ask = lettering(reels.ASK, 1458, 60, YELLOW)
+        self.notes = [(bubble(text, dot), dx, dy) for text, dot, dx, dy in NOTIFICATIONS]
+        self.honk = bubble("బీప్! బీప్!", (251, 188, 5, 255), 68)
+        self.call_note = bubble("US client call", (52, 168, 83, 255), 48)
+        self.time_note = bubble("రాత్రి 1:00", (66, 133, 244, 255), 48)
+        self.sparkle = np.random.default_rng(5).uniform(0, 1, (9, 3))
+
+    def heard(self, k: int, word: str, fallback: float) -> float:
+        """seconds into shot k at which a word is said"""
+        for start, _, text in self.said[k]:
+            if word in text:
+                return start - self.cuts[k]
+        return fallback * (self.cuts[k + 1] - self.cuts[k])
+
+    def mouth(self, t: float) -> float:
+        """how far a speaking mouth is open"""
+        n = int(self.rate * 0.03)
+        i = max(0, int(t * self.rate) - n // 2)
+        piece = self.voice[i: i + n]
+        if not piece.size:
+            return 0.0
+        db = 20 * math.log10(float(np.sqrt(np.mean(piece**2))) + 1e-9)
+        return clamp((db + 36) / 20)
+
+    @staticmethod
+    def shot(place_name, look, eye, target, fov=40.0, focus=None, reach=3.0) -> Shot:
+        shot = Shot(eye, target, fov, focus=target if focus is None else focus, reach=reach)
+        shot.place, shot.look = place_name, look
+        shot.lamps, shot.dark, shot.suns, shot.stamps, shot.pain = [], 0.0, [], [], None
+        return shot
+
+    # ------------------------------------------------ pieces used by several scenes
+    @staticmethod
+    def keys(t: float) -> dict:
+        """wrists over the keyboard, fingers going"""
+        out = {}
+        for name, sx in (("left_at", -1), ("right_at", 1)):
+            x, y, z = family.ARMS["type"][1]
+            out[name] = v3(sx * x, y + 0.010 * max(0.0, math.sin(t * 15 + sx * 1.7)), z + 0.006 * math.sin(t * 9 + sx))
+        return out
+
+    def at_desk(self, t: float, *, typing: bool = True, left: str = "type", right: str = "type", yaw: float = 0.0, **kw) -> Soup:
+        kw.setdefault("outfit", "tee")
+        kw.setdefault("slippers", "formal" if kw["outfit"] == "office" else None)
+        kw.setdefault("glasses", True)
+        if typing:
+            hands = self.keys(t)
+            if left == "type":
+                kw.setdefault("left_at", hands["left_at"])
+            if right == "type":
+                kw.setdefault("right_at", hands["right_at"])
+        return put(family.nanna(t, left, right, legs="step", **kw), DAD, yaw)
+
+    @staticmethod
+    def screen(strength: float = 0.9) -> tuple:
+        return ((0.0, 0.98, -0.22), 0.46, strength, True)
+
+    @staticmethod
+    def sleeping(t: float) -> Soup:
+        return put(family.child_asleep(t, (0.52, 0.150, -1.42)), (0, 0.46, 0))
+
+    # ------------------------------------------------ the fourteen scenes
+    def shot_hook(self, t, u, d) -> Shot:
+        k = ease((u - 1.9) / max(0.8, d - 2.2))
+        shot = self.shot("flat", NIGHT, mix((0.16, 1.42, 1.04), (0.55, 1.62, 1.75), k), mix((0.0, 1.11, -0.47), (0.03, 1.00, -0.40), k),
+                         40, focus=(0, 0.7, -0.5), reach=2.6)
+        rubbing = 2.05 < u < 2.95
+        smile = ease((u - 3.0) / 0.45)
+        shot.add(self.at_desk(t, left="eye" if rubbing else "type", smile=0.15 + 0.85 * smile, sad=0.45 * (1 - smile), tired=1.0,
+                              closed=rubbing or (u % 2.8) > 2.66, nod=0.14 - 0.10 * smile, turn=-0.08 * smile))
+        shot.add(put(office.laptop(), LAPTOP), office.mug((0.37, DESK, -0.02)), office.clock((-0.14, 1.86, -2.02), 1.5, 0.13))
+        shot.add(office.paper((-0.36, DESK + 0.004, -0.02), 0.3).moved(cast.about((-0.36, DESK, -0.02), rx(-math.pi / 2))))
+        shot.lamps = [self.screen(1.0), ((-1.2, 1.6, -1.5), 0.9, 0.35, False)]
+        shot.dark = 0.30
+        return shot
+
+    def shot_morning(self, t, u, d) -> Shot:
+        away = max(1.0, self.heard(1, "ఆఫీసుకి", 0.6) - 0.1)
+        go = clamp((u - away) / (d - away)) ** 2
+        z = -0.45 + 0.20 * ease(u / away) + 1.55 * go
+        shot = self.shot("road", ROAD, mix((0.95, 1.58, 3.05), (1.30, 1.45, 3.75), ease(go * 1.3)),
+                         mix((0.0, 0.92, -0.30), (0.0, 0.90, 0.45), ease(go * 1.3)), 40, focus=(0, 0.5, z), reach=3.8)
+        looking = 0.7 < u < away
+        hands = {"right_at": v3(0.215, 1.053, 0.385)}
+        if not looking:
+            hands["left_at"] = v3(-0.215, 1.053, 0.385)
+        rider = family.nanna(t, "watch" if looking else "bars", "bars", legs="scooter", outfit="office", slippers="formal",
+                             helmet=True, bag=True, glasses=True, tired=0.6, smile=0.2 + 0.5 * go, sad=0.5 * (1 - go),
+                             closed=(u % 2.7) > 2.55, nod=0.18 if looking else 0.02, turn=-0.30 if looking else 0.04, **hands)
+        rig = office.scooter(spin=z / 0.2)
+        rig.extend(rider)
+        shot.add(put(rig, (0.0, 0.004 * math.sin(t * 34), z)))
+        creep = 0.10 * ease(u / away) + 0.55 * go
+        shot.add(put(office.car(rgb(214, 74, 62)), (-1.50, 0, -0.85 + creep)),
+                 put(office.car(rgb(232, 234, 240)), (1.55, 0, -2.00 + creep)),
+                 put(office.bus(), (-1.55, 0, -5.20 + creep)),
+                 put(office.car(rgb(70, 150, 104)), (0.10, 0, -3.70 + creep)),
+                 put(office.car(rgb(250, 196, 50), taxi=True), (1.60, 0, -5.90 + creep)))
+        for start, cx, cy in ((0.45, 250, 640), (1.55, 800, 560), (2.35, 270, 470)):
+            age = u - start
+            if 0 <= age < 0.8:
+                shot.stamps.append((self.honk, cx, cy + 6 * math.sin(age * 40), pop(age), 1.0 - ease((age - 0.6) / 0.2)))
+        return shot
+
+    def office_hours(self, t, u, d, shot, *, day: float, hours: float) -> None:
+        shot.add(office.city_view(day), office.clock((-0.90, 1.97, -3.20), hours, 0.20))
+        shot.add(put(office.laptop(), LAPTOP))
+
+    def shot_office(self, t, u, d) -> Shot:
+        food = self.heard(2, "భోజనం", 0.5) - 0.2
+        close = ease((u - food) / 1.0)
+        shot = self.shot("office", OFFICE, mix((0.70, 1.64, 1.60), (-0.10, 1.52, 1.45), close),
+                         mix((0.0, 1.06, -0.45), (-0.14, 0.97, -0.24), close), 40, focus=(0, 0.7, -0.5), reach=2.8)
+        self.office_hours(t, u, d, shot, day=0.05 + 0.50 * clamp(u / d), hours=9.0 + 8.5 * ease(u / d))
+        busy = ease(u / d)
+        shot.add(self.at_desk(t * (1.0 + 0.3 * busy), outfit="office", tired=0.2 + 0.6 * busy, smile=0.05, sad=0.2 + 0.4 * busy,
+                              closed=(u % 2.4) > 2.27, nod=0.12, turn=0.10 * math.sin(u * 2.4) * (1 - close)))
+        shot.add(office.tiffin((-0.35, DESK, 0.04)), office.mug((0.33, DESK, 0.02)))
+        if u > 1.3:
+            shot.add(office.mug((0.45, DESK, -0.14), rgb(64, 120, 200)))
+        if u > 2.6:
+            shot.add(office.mug((0.29, DESK, -0.19), rgb(240, 186, 60)))
+        hx, hy, _ = project(camera(v3(0.70, 1.64, 1.60), v3(0.0, 1.06, -0.45), 40), (0.0, 1.12, -0.47))
+        for i, (sprite, dx, dy) in enumerate(self.notes):
+            age = u - (0.10 + 0.28 * i)
+            if age >= 0:
+                cx = min(760, max(280, hx + dx))
+                cy = min(1180, max(360, hy + dy)) + 8 * math.sin(t * 2.3 + i)
+                shot.stamps.append((sprite, cx, cy, pop(age), 1.0 - ease((u - food) / 0.35)))
+        shot.lamps = [self.screen(0.35)]
+        return shot
+
+    def shot_pain(self, t, u, d) -> Shot:
+        back = self.heard(3, "నడుము", 0.36) - 0.12
+        again = self.heard(3, "అయినా", 0.60) + 0.30
+        if u < back:  # his eyes burn
+            k = ease(u / back)
+            shot = self.shot("office", EVENING, mix((0.42, 1.44, 1.22), (0.30, 1.37, 1.00), k), (0.0, 1.05, -0.45), 40,
+                             focus=(0, 0.8, -0.5), reach=2.0)
+            rub = 0.008 * math.sin(u * 13)
+            wrist = family.ARMS["eye"][1]
+            shot.add(self.at_desk(t, typing=False, left="eye", right="eye", outfit="office", glasses=False, tired=1.0, closed=True,
+                                  sad=0.85, smile=0.0, nod=0.12, left_at=v3(-wrist[0] + rub, wrist[1], wrist[2]),
+                                  right_at=v3(wrist[0] - rub, wrist[1], wrist[2])))
+        elif u < again:  # his back
+            v = u - back
+            k = ease(v / (again - back))
+            shot = self.shot("office", EVENING, mix((1.82, 1.24, 0.24), (1.62, 1.18, 0.10), k), (0.0, 0.90, -0.46), 40,
+                             focus=(0, 0.7, -0.5), reach=2.0)
+            ache = ease(v / 0.45)
+            shot.add(self.at_desk(t, typing=False, left="back", right="back", outfit="office", tired=1.0, closed=ache > 0.5,
+                                  sad=ache, smile=0.0, mouth=0.35 * ache, nod=-0.16 * ache, lean=-0.13 * ache))
+            shot.pain = ((-0.02, 0.69, -0.77), 0.85 * ache * (0.75 + 0.25 * math.sin(v * 9)))
+        else:  # and still he goes on
+            k = ease((u - again) / (d - again))
+            shot = self.shot("office", EVENING, mix((-0.52, 1.46, 1.16), (-0.34, 1.40, 0.90), k), (0.0, 1.06, -0.46), 40,
+                             focus=(0, 0.8, -0.5), reach=2.2)
+            shot.add(self.at_desk(t * 1.2, outfit="office", tired=0.9, smile=0.6, sad=0.2, nod=0.08, closed=(u % 2.6) > 2.46))
+        self.office_hours(t, u, d, shot, day=0.62 + 0.14 * u / d, hours=19.5 + u * 0.12)
+        shot.add(office.tiffin((-0.35, DESK, 0.04)), office.mug((0.33, DESK, 0.02)), office.mug((0.45, DESK, -0.14), rgb(64, 120, 200)))
+        if u < back:  # his glasses, taken off
+            shot.add(office.spectacles((0.27, DESK + 0.008, -0.17), 0.4))
+        shot.lamps = [self.screen(0.55)]
+        shot.dark = 0.14
+        return shot
+
+    def shot_calls(self, t, u, d) -> Shot:
+        k = ease(u / d)
+        shot = self.shot("flat", NIGHT, mix((-0.86, 1.52, 1.72), (-0.58, 1.46, 1.42), k), (0.20, 0.96, -0.72), 40,
+                         focus=(0.2, 0.6, -0.8), reach=2.8)
+        talking = math.sin(t * 1.9) > -0.35
+        shot.add(self.at_desk(t, headset=True, tired=1.0, smile=0.35, sad=0.3, closed=(u % 2.9) > 2.75, nod=0.06,
+                              mouth=0.55 * abs(math.sin(t * 8.7)) * talking, turn=0.05 * math.sin(u * 1.3)))
+        shot.add(put(office.laptop(), LAPTOP), office.mug((0.37, DESK, -0.02)), office.clock((-0.14, 1.88, -2.02), 1.0 + 0.9 * k, 0.14))
+        shot.add(self.sleeping(t))
+        for i, (sprite, cx, cy) in enumerate(((self.call_note, 330, 430), (self.time_note, 700, 560))):
+            age = u - (0.3 + 1.4 * i)
+            if age >= 0:
+                shot.stamps.append((sprite, cx, cy + 7 * math.sin(t * 2.1 + i), pop(age), 1.0))
+        shot.lamps = [self.screen(1.0), ((0.50, 1.05, -1.45), 0.55, 0.40, False)]
+        shot.dark = 0.30
+        return shot
+
+    def little_one(self, t, u, *, mouth, rub, smile, closed=False, nod=-0.20, at=CHILD_BY_DAD) -> Soup:
+        body = family.child(t, "hold", "rub" if rub else "down", outfit="night", mouth=mouth, smile=smile, sad=0.10,
+                            closed=closed or rub, nod=nod, turn=-0.42, tilt=0.10)
+        body.extend(office.teddy((-0.055, 0.455, 0.175), 0.2).moved(cast.about((-0.055, 0.455, 0.175), np.eye(3, dtype=F32) * 0.92)))
+        return put(body, at, -0.45)
+
+    def shot_ask(self, t, u, d) -> Shot:
+        k = ease(u / d)
+        shot = self.shot("flat", NIGHT, mix((0.82, 1.42, 2.65), (0.76, 1.34, 2.34), k), (0.43, 0.86, -0.16), 40,
+                         focus=(0.3, 0.6, -0.2), reach=2.4)
+        turned = ease((u - 0.5) / 0.7)
+        shot.add(self.at_desk(t, typing=turned < 0.4, headset=True, tired=1.0, smile=0.35 + 0.55 * turned, sad=0.2,
+                              turn=0.62 * turned, nod=0.16 * turned, closed=(u % 2.9) > 2.75))
+        shot.add(self.little_one(t, u, mouth=self.mouth(t), rub=u < 1.0, smile=0.35, at=CHILD_AT_DESK))
+        shot.add(put(office.laptop(), LAPTOP), office.mug((-0.37, DESK, -0.02)), self.sleeping_empty())
+        shot.lamps = [self.screen(0.85), ((0.75, 1.25, 0.05), 0.60, 0.45, False)]
+        shot.dark = 0.22
+        return shot
+
+    @staticmethod
+    def sleeping_empty() -> Soup:
+        """her cot with the sheet thrown back"""
+        s = Soup()
+        s.add(ball((0.52, 0.520, -1.44), (0.200, 0.058, 0.200), detail=(24, 14)), rgb(240, 226, 206), 5)
+        s.add(box((1.16, 0.500, -1.40), (0.70, 0.080, 0.62), ry(0.10)), rgb(62, 120, 170), 5)
+        return s
+
+    def shot_lie(self, t, u, d) -> Shot:
+        k = ease(u / d)
+        shot = self.shot("flat", NIGHT, mix((1.04, 1.40, 1.52), (0.92, 1.34, 1.28), k), (0.33, 0.91, -0.42), 40,
+                         focus=(0.2, 0.8, -0.4), reach=2.2)
+        yaw = 0.45
+        pat = v3(0.440, 1.040 + 0.014 * math.sin(u * 5.0) * (u > 1.2), -0.38)
+        local = ry(-yaw) @ (pat - DAD) + v3(0, 0.262, 0.040)
+        shot.add(self.at_desk(t, typing=False, left="lap", right="wave" if u > 0.6 else "lap", yaw=yaw, tired=1.0,
+                              mouth=self.mouth(t), smile=0.95, sad=0.22, turn=0.22, nod=0.14, tilt=0.05,
+                              closed=(u % 2.5) > 2.33, right_at=local if u > 0.6 else None))
+        shot.add(self.little_one(t, u, mouth=0.0, rub=False, smile=0.85, closed=(u % 2.2) > 1.7, nod=-0.10))
+        shot.add(put(office.laptop(), LAPTOP), self.sleeping_empty())
+        shot.lamps = [self.screen(0.75), ((0.75, 1.25, 0.05), 0.60, 0.50, False)]
+        shot.dark = 0.22
+        return shot
+
+    def shot_truth(self, t, u, d) -> Shot:
+        desk_at = self.heard(7, "ఎర్రబడ్డ", 0.55) - 0.02
+        if u < desk_at:  # he puts her to sleep
+            k = ease(u / desk_at)
+            shot = self.shot("flat", NIGHT, mix((0.26, 1.54, 1.04), (0.34, 1.49, 0.90), k), (0.78, 0.82, -1.25), 40,
+                             focus=(0.8, 0.6, -1.3), reach=2.4)
+            seat, yaw = v3(0.97, 0.0, -1.10), -0.42
+            pat = v3(0.76, 0.690 + 0.022 * abs(math.sin(u * 3.2)), -1.27)
+            local = ry(-yaw) @ (pat - seat) + v3(0, 0.262, 0.040)
+            shot.add(put(family.nanna(t, "give", "lap", legs="step", outfit="tee", slippers=None, glasses=True, tired=0.9,
+                                      smile=0.9, sad=0.2, turn=-0.30, nod=0.30, closed=(u % 2.7) > 2.55, left_at=local), seat, yaw))
+            shot.add(self.sleeping(t), put(office.laptop(), LAPTOP))
+            shot.add(office.teddy((0.40, 0.475, -1.14), 0.5))
+            shot.lamps = [((0.45, 1.15, -1.05), 0.65, 0.75, False), self.screen(0.5)]
+            shot.dark = 0.36
+            return shot
+        v = u - desk_at  # and goes back to work
+        k = ease(v / (d - desk_at))
+        shot = self.shot("flat", NIGHT, mix((0.24, 1.35, 0.80), (0.12, 1.30, 0.60), k), (0.0, 1.10, -0.47), 40,
+                         focus=(0, 0.8, -0.5), reach=2.4)
+        rubbing = v < 1.1
+        wrist = family.ARMS["eye"][1]
+        extra = {"left_at": v3(-wrist[0] + 0.008 * math.sin(v * 12), wrist[1], wrist[2])} if rubbing else {}
+        shot.add(self.at_desk(t, left="eye" if rubbing else "type", tired=1.0, closed=rubbing or (v % 2.6) > 2.45,
+                              smile=0.2 + 0.3 * ease((v - 1.6) / 0.8), sad=0.55, nod=0.10, **extra))
+        shot.add(put(office.laptop(), LAPTOP), self.sleeping(t), office.clock((-0.14, 1.86, -2.02), 2.25, 0.13))
+        shot.lamps = [self.screen(1.05)]
+        shot.dark = 0.36
+        return shot
+
+    def shot_function(self, t, u, d) -> Shot:
+        run_at = self.heard(8, "అయినా", 0.45) - 0.15
+        joy_at = d - 1.55
+        girl = v3(0.0, 0.32, -0.30)
+        if run_at <= u < joy_at:  # here he comes
+            v = u - run_at
+            k = clamp(v / (joy_at - run_at))
+            z = -1.45 + 1.30 * k
+            shot = self.shot("hall", HALL, mix((0.40, 1.42, 1.95), (0.18, 1.40, 1.85), ease(k)), (0.0, 1.00, -0.62), 40,
+                             focus=(0, 0.7, -0.6), reach=2.8)
+            shot.add(homes.audience(t, 0.0))
+            body = family.nanna(t, "chest", "wave", walk=v * 10.5, outfit="office", slippers="formal", glasses=True, bag=True,
+                                mouth=0.30 + 0.25 * abs(math.sin(v * 9)), smile=0.95, tired=0.4, turn=0.05, tilt=0.06)
+            body.extend(sweat(t, (0.0, 1.385, 0.052)))
+            shot.add(put(body, (0.04 * math.sin(v * 5.2), 0.025 * abs(math.sin(v * 10.5)), z)))
+            return shot
+        happy = u >= joy_at
+        k = ease((u - joy_at) / 1.4) if happy else ease(u / run_at)
+        eye = mix((0.0, 1.30, 1.95), (0.0, 1.22, 1.62), k) if happy else mix((0.0, 1.14, 2.20), (0.0, 1.16, 1.80), k)
+        shot = self.shot("stage", HALL, eye, (0.0, 0.90, -0.30), 40, focus=(0, 0.6, -0.3), reach=2.6)
+        hop = abs(math.sin(u * 8.0)) * 0.085 if happy else 0.0
+        arms = "up" if happy else "down"
+        look = 0.0 if happy else 0.42 * math.sin(u * 1.9)
+        shot.add(put(family.child(t, arms, arms, outfit="dance", mouth=0.6 if happy else 0.0, smile=1.0 if happy else 0.0,
+                                  sad=0.0 if happy else 0.85, turn=look, nod=-0.10 if happy else 0.12,
+                                  tilt=0.10 * math.sin(u * 7) if happy else 0.0, closed=(u % 2.3) > 2.16),
+                     girl + v3(0, hop, 0), 0.20 * math.sin(u * 4.0) if happy else 0.0))
+        if happy:
+            shot.glows.append((tuple(girl + v3(0, 0.55 + hop, 0.15)), 0.34, 0.45))
+            shot.add(cast.petals(u * 0.8 + 0.4, centre=(0, 0, -1.1), n=110))
+        else:
+            shot.lamps = [((0.0, 1.0, -0.1), 0.55, 0.55, False)]
+            shot.dark = 0.30
+        return shot
+
+    def shot_health(self, t, u, d) -> Shot:
+        items = self.heard(9, "నా", 0.34) - 0.15
+        carry = self.heard(9, "అన్నీ", 0.70) - 0.15
+        k = ease(u / d)
+        shot = self.shot("flat", NIGHT, mix((0.34, 1.58, 1.82), (0.18, 1.56, 1.55), k), (0.0, 1.22, -0.50), 40,
+                         focus=(0, 0.8, -0.6), reach=2.6)
+        pill, drink = u < 0.95, 0.95 <= u < min(items, 2.1)
+        extra: dict = {}
+        if pill:
+            start = v3(*family.ARMS["type"][1])
+            extra["right_at"] = mix(start, v3(*family.ARMS["mouth"][1]), ease((u - 0.15) / 0.6))
+        shot.add(self.at_desk(t, typing=not (pill or drink), left="type", right="mouth" if pill else "drink" if drink else "type",
+                              tired=1.0, smile=0.15 + 0.5 * ease((u - carry) / 0.6), sad=0.6 - 0.35 * ease((u - carry) / 0.6),
+                              closed=pill and u > 0.6 or drink or (u % 2.7) > 2.55, nod=-0.12 if drink else 0.06, **extra))
+        if pill:
+            at = DAD + extra["right_at"] + v3(-0.012, -0.262 + 0.040, -0.040 + 0.045)
+            shot.add(Soup_of(ball(at, (0.022, 0.012, 0.012)), rgb(240, 70, 70)))
+        elif drink:
+            wrist = family.ARMS["drink"][1]
+            shot.add(homes.tumbler(DAD + v3(wrist[0], wrist[1] - 0.262 + 0.022, wrist[2] - 0.040 + 0.030), -0.55))
+        shot.add(office.pills((0.30, DESK + 0.006, -0.02), 0.4).moved(cast.about((0.30, DESK + 0.006, -0.02), rx(-math.pi / 2))))
+        if not drink:
+            shot.add(homes.tumbler((0.42, DESK + 0.047, -0.05)))
+        shot.add(put(office.laptop(), LAPTOP), self.sleeping(t))
+        settle = ease((u - carry) / 0.8)
+        things = ((office.house_model, (0.0, 1.55, -0.52), 1.15), (self.fee, (-0.31, 1.36, -0.50), 1.0),
+                  (office.school_bag, (0.31, 1.33, -0.50), 1.05), (office.coin_stack, (0.24, 1.60, -0.56), 1.0))
+        for i, (make, at, size) in enumerate(things):
+            age = u - (items + 0.36 * i)
+            if age < 0:
+                continue
+            drop = v3(0, -0.10 * settle + 0.018 * math.sin(t * 2.4 + i * 1.3) * (1 - settle), 0)
+            where = v3(*at) + drop
+            shot.add(make(where, size * pop(age)))
+            shot.glows.append((tuple(where + v3(0, 0.08, -0.05)), 0.12, 0.30))
+        shot.lamps = [self.screen(0.85), ((0.0, 1.75, -0.3), 0.55, 0.50 * ease((u - items) / 0.5), False)]
+        shot.dark = 0.34
+        return shot
+
+    @staticmethod
+    def fee(at, k: float) -> Soup:
+        return office.paper((0, 0.09, 0), 0.25, head=rgb(214, 70, 60)).moved(office.place(at, 0.0, 0.85 * k))
+
+    def shot_degree(self, t, u, d) -> Shot:
+        clap_at = self.heard(10, "అందరూ", 0.46) - 0.20
+        if u < clap_at:
+            k = ease(u / clap_at)
+            shot = self.shot("stage", HALL, mix((-0.15, 1.42, 3.40), (0.05, 1.55, 2.70), k), mix((0, 1.22, -0.25), (0, 1.32, -0.25), k),
+                             40, focus=(0, 0.8, -0.2), reach=2.8)
+            her = v3(0.0, 0.32, -0.25)
+            hold = v3(0.200, 1.145, 0.250)
+            shot.add(put(family.woman(t, "down", "raise", gown=True, smile=1.0, tilt=0.06 * math.sin(u * 2),
+                                      right_at=hold, closed=(u % 2.6) > 2.45), her))
+            shot.add(homes.certificate(her + hold + v3(0, 0.035, 0.02), 1.15))
+            shot.add(cast.petals(u * 0.8 + 1.0, centre=(0, 0, -1.25), n=130))
+            shot.glows.append((tuple(her + hold + v3(0, 0.05, 0)), 0.20, 0.6))
+            return shot
+        v = u - clap_at
+        push = ease((v - self.heard(10, "నాన్న", 0.68) + clap_at + 0.5) / 1.3)
+        shot = self.shot("hall", HALL, mix((0.45, 1.42, 3.10), (0.10, 1.20, 1.45), push), mix((0.0, 0.92, -0.10), (0.02, 1.09, 0.02), push),
+                         40, focus=(0, 0.7, -0.4), reach=2.8)
+        shot.add(homes.audience(t, 1.0))
+        shot.add(chair((0, 0, 0)))
+        wipe = push > 0.55
+        dab = 0.012 * math.sin(v * 7) if wipe else 0.0
+        hand = v3(0.100 + dab, 1.318, 0.205)
+        shot.add(put(family.nanna(t, "lap", "eye" if wipe else "chest", legs="step", old=True, best=True, outfit="office",
+                                  slippers="formal", smile=0.9, tears=1.0, closed=wipe and (v % 2.4) > 1.1, nod=0.07,
+                                  right_at=hand if wipe else None), (0, 0, 0)))
+        if wipe:  # his handkerchief
+            at = hand + v3(-0.020, -0.262 + 0.010, -0.040 + 0.035)
+            shot.add(Soup_of(ball(at, (0.050, 0.044, 0.018)), rgb(250, 250, 246), 5))
+        return shot
+
+    def shot_turn(self, t, u, d) -> Shot:
+        close_at = self.heard(11, "లాప్‌టాప్", 0.45) - 0.35
+        now_at = self.heard(11, "ఇక", 0.86) - 0.25
+        shut = ease((u - close_at) / 0.9)
+        held = ease((u - now_at) / 0.7)
+        k = ease(u / d)
+        shot = self.shot("flat", HOME, mix((0.66, 1.60, 2.60), (0.54, 1.52, 2.30), k), mix((0.34, 1.02, -0.28), (0.33, 1.03, -0.28), k),
+                         40, focus=(0.3, 0.7, -0.3), reach=2.6)
+        angle = 102.0 * (1 - shut)
+        yaw = 0.30 * shut
+        reach_to = v3(0.36, 0.94, -0.20)
+        mine = ry(-yaw) @ (reach_to - DAD) + v3(0, 0.262, 0.040)
+        extra = {"right_at": mine} if held > 0.05 else {}
+        shot.add(self.at_desk(t, typing=shut < 0.1, left="type" if shut < 0.5 else "lap", yaw=yaw,
+                              right="give" if held > 0.05 else "type" if shut < 0.5 else "lap", old=True, tired=0.4,
+                              smile=0.3 + 0.65 * ease((u - close_at - 0.6) / 0.8), tears=held,
+                              turn=0.55 * ease((u - close_at - 0.2) / 0.7), nod=0.12 - 0.34 * ease((u - close_at - 0.2) / 0.7),
+                              closed=(u % 2.8) > 2.66, **extra))
+        shot.add(put(office.laptop(angle, glow=shut < 0.85), LAPTOP))
+        # she walks in from the side, leans over, shuts it, then takes his hand
+        enter = ease(u / 1.1)
+        her = v3(0.78 - 0.08 * enter, 0.0, -0.05)
+        lean = 0.34 * ease((u - close_at + 0.6) / 0.6) * (1 - 0.6 * ease((u - close_at - 1.3) / 0.6)) + 0.22 * held
+        lid = math.radians(angle)
+        on_lid = v3(0.155, DESK + 0.020 + 0.205 * math.sin(lid) + 0.020, 0.064 - 0.205 * math.cos(lid))
+        rest = her + v3(-0.05, 0.69, 0.17)
+        reaching = ease((u - close_at + 0.55) / 0.5) * (1 - ease((u - close_at - 1.3) / 0.6))
+        target = mix(rest, on_lid, reaching)
+        target = mix(target, reach_to + v3(0.02, 0.01, 0.02), held)
+        face_yaw = -math.pi / 2 - 0.10
+        local = ry(-face_yaw) @ (target - her)
+        q = local - v3(0, 0.70, 0)
+        local = rx(-lean) @ q + v3(0, 0.70, 0)
+        shot.add(put(family.woman(t, "down", "give", walk=u * 6.0 if enter < 0.96 else 0.0, lanyard=True, right_at=local,
+                                  smile=0.95, turn=0.48 * ease((u - 0.8) / 0.7), tilt=0.07, lean=lean, nod=0.10,
+                                  mouth=self.mouth(t) if u > now_at - 1.0 else 0.0, closed=(u % 2.5) > 2.35,
+                                  tears=0.6 * held), her, face_yaw))
+        shot.add(self.sleeping_empty())
+        shot.lamps = [((0.2, 1.35, 0.3), 0.85, 0.45, False), self.screen(0.6 * (1 - shut))]
+        shot.dark = 0.18
+        return shot
+
+    def shot_why(self, t, u, d) -> Shot:
+        k = ease(u / d)
+        shot = self.shot("flat", HOME, mix((0.46, 1.34, 0.70), (0.38, 1.29, 0.52), k), (0.03, 1.09, -0.46), 40,
+                         focus=(0, 0.9, -0.45), reach=2.0)
+        shot.add(self.at_desk(t, typing=False, left="lap", right="chest", old=True, mouth=self.mouth(t), smile=0.85, sad=0.35,
+                              tears=1.0, tired=0.4, turn=0.30, nod=0.04, tilt=0.07 * math.sin(u * 2.2), closed=u > d - 0.75))
+        shot.add(put(office.laptop(0.0, glow=False), LAPTOP))
+        shot.lamps = [((0.45, 1.35, 0.1), 0.75, 0.50, False)]
+        shot.dark = 0.20
+        return shot
+
+    def shot_moral(self, t, u, d) -> Shot:
+        k = ease((u - 0.6) / max(1.0, d - 2.2))
+        shot = self.shot("flat", NIGHT, mix((0.14, 1.36, 0.92), (-0.98, 1.80, 2.40), k), mix((0.0, 1.08, -0.47), (0.22, 0.94, -0.88), k),
+                         40, focus=(0.2, 0.7, -0.8), reach=3.0)
+        warm = ease((u - self.heard(13, "వెలుగులో", 0.6) + 0.4) / 0.8)
+        shot.add(self.at_desk(t, tired=0.85, smile=0.35 + 0.4 * warm, sad=0.25 * (1 - warm), nod=0.06, closed=(u % 3.0) > 2.86,
+                              turn=0.0))
+        shot.add(put(office.laptop(), LAPTOP), office.mug((0.37, DESK, -0.02)), self.sleeping(t),
+                 office.clock((-0.14, 1.88, -2.02), 1.0 + 0.25 * u / d, 0.14))
+        shot.glows.append(((0.0, 0.90, -0.08), 0.20, 0.25 + 0.30 * warm))
+        shot.lamps = [self.screen(1.0 + 0.15 * warm), ((0.50, 1.05, -1.45), 0.50, 0.30, False)]
+        shot.dark = 0.40
+        return shot
+
+    # ------------------------------------------------ one frame
+    def frame(self, t: float) -> np.ndarray:
+        k = max(i for i in range(len(self.SHOTS)) if t >= self.cuts[i] - 1e-6)
+        u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
+        shot = getattr(self, "shot_" + self.SHOTS[k])(t, u, d)
+        if shot.place != self.current:  # shadows kept for one set must not fall on another
+            self.renderer.still_maps.clear()
+            self.current = shot.place
+        vp = camera(shot.eye, shot.target, shot.fov)
+        batches = [s.arrays() for s in shot.soups if s.items]
+        image = self.renderer.render(batches, vp, shot.eye, shot.focus, shot.reach, shot.look, still=self.sets[shot.place])
+        if shot.lamps:
+            light_pool(image, vp, shot.fov, shot.lamps, shot.dark)
+        for point, radius, colour, strength in shot.suns:
+            x, y, dist = project(vp, point)
+            if dist > 0:
+                halo(image, x, y, radius, colour, strength)
+        self.shine(image, vp, shot, t)
+        if shot.pain:
+            pain_marks(image, vp, shot.pain[0], t, shot.pain[1])
+        for sprite, cx, cy, scale, alpha in shot.stamps:
+            stamp(image, sprite, cx, cy, scale, alpha)
+        if k == 0:
+            strength = ease((2.15 - t) / 0.35)  # gone before the camera pulls back
+            for line in self.title:
+                line.over(image, strength)
+        for start, end, words in self.words:
+            if start <= t < end:
+                words.over(image)
+        last = len(self.SHOTS) - 1
+        show = self.length - 1.7
+        if k == last and t > show:
+            self.ask.over(image, ease((t - show) / 0.3))
+        return image
+
+
+def Soup_of(mesh, colour, mat: int = 0) -> Soup:
+    s = Soup()
+    s.add(mesh, colour, mat)
+    return s
+
+
+def sweat(t: float, head) -> Soup:
+    s = Soup()
+    head = np.asarray(head, F32)
+    for dx, phase in ((-0.148, 0.0), (0.150, 0.45), (-0.112, 0.75), (0.098, 0.20)):
+        k = (t * 0.8 + phase) % 1.0
+        at = head + v3(dx + 0.012 * math.copysign(1, dx) * k, 0.070 - 0.14 * k, 0.105 - 0.02 * abs(dx))
+        s.add(ball(at, (0.011, 0.017 * (1 - 0.3 * k), 0.009), detail=(8, 6)), family.TEAR, 1)
+    return s
+
+
+def chair(at) -> Soup:
+    s = Soup()
+    x, _, z = at
+    s.add(box((x, 0.335, z - 0.03), (0.44, 0.07, 0.40)), rgb(150, 100, 60), 2)
+    for dx in (-0.19, 0.19):
+        for dz in (-0.20, 0.14):
+            s.add(box((x + dx, 0.155, z + dz), (0.05, 0.31, 0.05)), rgb(112, 72, 44), 2)
+        s.add(box((x + dx, 0.62, z - 0.22), (0.05, 0.56, 0.05)), rgb(112, 72, 44), 2)
+    s.add(box((x, 0.82, z - 0.22), (0.44, 0.16, 0.035)), rgb(150, 100, 60), 2)
+    return s
+
+
+# ---------------------------------------------------------------- sound
 def score(n: int, rate: int, cuts: list[float]) -> np.ndarray:
-    """a slow broken-chord piano: thoughtful, then warm, then full at the degree, resting at the end"""
+    """a slow broken-chord piano: thoughtful, tired at work, warm at home, full at the degree, resting at the end"""
     track = np.zeros(n, np.float32)
     total = n / rate
-    plan = [(0.0, ("Am", "F")), (cuts[1], ("C", "G", "Am", "F")), (cuts[6], ("Dm", "Am", "E")), (cuts[7], ("F", "C", "G", "Am")),
-            (cuts[9], ("C", "G", "Am", "F")), (cuts[10], ("F", "C", "G", "Am")), (cuts[13], ("F", "G"))]
+    plan = [(0.0, ("Am", "F")), (cuts[1], ("C", "G", "Am", "F")), (cuts[3], ("Dm", "Am", "F", "E")), (cuts[5], ("F", "C", "G", "Am")),
+            (cuts[7], ("Dm", "Am", "E")), (cuts[8], ("F", "C", "G", "Am")), (cuts[9], ("Dm", "F", "C", "E")),
+            (cuts[10], ("C", "G", "Am", "F")), (cuts[11], ("F", "C", "G", "Am")), (cuts[13], ("F", "G"))]
     notes: dict[str, np.ndarray] = {}
     step = 0.62
     for i, (begin, chords) in enumerate(plan):
@@ -604,10 +780,21 @@ def score(n: int, rate: int, cuts: list[float]) -> np.ndarray:
         add(track, rate, total - 2.8 + 0.07 * k, piano(rate, NOTE[name]), 0.15)
     pad = np.zeros(n, np.float32)
     t = np.arange(n) / rate
-    for a, b, chord, level in ((cuts[9], cuts[10], ("C4", "E4", "G4"), 1.0), (cuts[11], total - 0.6, ("F4", "A4", "C5"), 0.75)):
+    for a, b, chord, level in ((cuts[10], cuts[11], ("C4", "E4", "G4"), 1.0), (cuts[12], total - 0.6, ("F4", "A4", "C5"), 0.75)):
         wave_ = sum(np.sin(2 * np.pi * NOTE[x] * t) + 0.3 * np.sin(2 * np.pi * NOTE[x] * 2.003 * t) for x in chord) / 3
         pad += (wave_ * window(n, rate, a, b, 1.6) * level).astype(np.float32)
     return track + pad * 0.030
+
+
+def typing_clicks(track: np.ndarray, rate: int, a: float, b: float, level: float, seed: int) -> None:
+    rng = np.random.default_rng(seed)
+    m = int(0.022 * rate)
+    s = np.arange(m) / rate
+    click = (noise_band(m, rate, 3200, 1500, 31) * np.exp(-s * 330)).astype(np.float32)
+    at = a + 0.05
+    while at < b - 0.05:
+        add(track, rate, at, click, level * float(rng.uniform(0.6, 1.0)))
+        at += float(rng.uniform(0.07, 0.20))
 
 
 def soundtrack(film: NannaFilm) -> np.ndarray:
@@ -619,51 +806,68 @@ def soundtrack(film: NannaFilm) -> np.ndarray:
     rng = np.random.default_rng(3)
     t = np.arange(n) / rate
 
-    nights = sum(window(n, rate, cuts[a], cuts[b]) for a, b in ((0, 1), (4, 7), (8, 9)))  # crickets
+    nights = sum(window(n, rate, cuts[a], cuts[b]) for a, b in ((0, 1), (4, 8), (9, 10), (13, 14)))  # crickets far off
     chirp = np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 31 * t) > 0.2) * (np.sin(2 * np.pi * 1.7 * t) > -0.2)
-    track += (chirp * nights * 10 ** (-48 / 20)).astype(np.float32)
+    track += (chirp * nights * 10 ** (-54 / 20)).astype(np.float32)
 
-    for i in range(9):  # birds at dawn
-        when = cuts[1] + 0.15 + i * (cuts[2] - cuts[1] - 0.6) / 9 + rng.uniform(0, 0.2)
-        m = int(0.14 * rate)
-        s = np.arange(m) / rate
-        f0 = rng.uniform(2500, 3600)
-        call = np.sin(2 * np.pi * (f0 * s + 5200 * s**2)) * np.sin(np.pi * s / 0.14) ** 2
-        for again in (0.0, 0.17):
-            add(track, rate, when + again, call.astype(np.float32), 0.022)
-    bell = tone(rate, 0.9, [(2093.0, 1.0), (2093.0 * 2.76, 0.45), (2093.0 * 5.4, 0.2)], 5.5, 0.002)
-    for again in (0.0, 0.16):  # the cycle bell
-        add(track, rate, cuts[1] + 0.35 + again, bell, 0.055)
+    road = window(n, rate, cuts[1], cuts[2], 0.25)  # traffic
+    track += (noise_band(n, rate, 140, 120, 5) * road * 10 ** (-33 / 20)).astype(np.float32)
+    track += (noise_band(n, rate, 900, 700, 6) * road * 10 ** (-46 / 20)).astype(np.float32)
+    horn = tone(rate, 0.22, [(415.0, 1.0), (522.0, 0.9), (830.0, 0.35), (1044.0, 0.3)], 2.0, 0.01)
+    for start in (0.45, 1.55, 2.35):
+        for again in (0.0, 0.26):
+            add(track, rate, cuts[1] + start + again, horn, 0.030)
 
-    wet = window(n, rate, cuts[3], cuts[4], 0.3)  # rain
-    track += (noise_band(n, rate, 2600, 2400, 5) * wet * 10 ** (-31 / 20)).astype(np.float32)
-    track += (noise_band(n, rate, 400, 300, 6) * wet * 10 ** (-39 / 20)).astype(np.float32)
+    work = window(n, rate, cuts[2], cuts[4], 0.3)  # the office hum
+    track += (noise_band(n, rate, 420, 320, 9) * work * 10 ** (-47 / 20)).astype(np.float32)
+    ding = tone(rate, 0.7, [(1318.5, 1.0), (1976.0, 0.5)], 7.0, 0.003)
+    for i in range(len(NOTIFICATIONS)):
+        add(track, rate, cuts[2] + 0.10 + 0.28 * i, ding, 0.036)
+    tick = tone(rate, 0.09, [(2400.0, 1.0), (3700.0, 0.5)], 60, 0.001)
+    for i in range(int((cuts[3] - cuts[2]) / 0.5)):
+        add(track, rate, cuts[2] + 0.25 + 0.5 * i, tick, 0.016)
 
-    for i, f in enumerate((1800.0, 2350.0)):  # a plate is set down
-        add(track, rate, cuts[4] + 0.08 + 0.09 * i, tone(rate, 0.5, [(f, 1.0), (f * 2.3, 0.5)], 11, 0.001), 0.030)
+    back = cuts[3] + film.heard(3, "నడుము", 0.36) - 0.12
+    again = cuts[3] + film.heard(3, "అయినా", 0.60) + 0.30
+    desk_at = cuts[7] + film.heard(7, "ఎర్రబడ్డ", 0.55) - 0.02
+    close_at = cuts[11] + film.heard(11, "లాప్‌టాప్", 0.45) - 0.35
+    for a, b, level, seed in ((0.0, 2.0, 0.030, 1), (2.95, cuts[1], 0.030, 2), (cuts[2], cuts[3], 0.040, 3), (again, cuts[4], 0.040, 4),
+                              (cuts[4], cuts[5], 0.026, 5), (desk_at + 1.1, cuts[8], 0.030, 6),
+                              (cuts[9] + 2.1, cuts[10], 0.022, 7), (cuts[11], close_at, 0.026, 8), (cuts[13], cuts[14] - 1.8, 0.022, 9)):
+        typing_clicks(track, rate, a, b, level, seed)
+    add(track, rate, back, tone(rate, 0.9, [(98.0, 1.0), (147.0, 0.5)], 4.0, 0.02), 0.075)  # the ache
 
-    d = cuts[9] - cuts[8]  # coins
-    for i in range(12):
-        when = 0.25 + 0.62 * i + 0.40
-        if when < d - 0.2:
-            add(track, rate, cuts[8] + when, tone(rate, 0.5, [(3140.0, 1.0), (4710.0, 0.6), (6230.0, 0.3)], 11, 0.001), 0.050)
+    for i, f in enumerate((880.0, 1318.5)):  # the call connects
+        add(track, rate, cuts[4] + 0.12 + 0.14 * i, tone(rate, 0.25, [(f, 1.0)], 7.0, 0.005), 0.045)
 
-    hands = window(n, rate, cuts[9] + 0.5, cuts[10] - 0.3, 0.5)  # applause
-    claps = np.zeros(n, np.float32)
+    run = cuts[8] + film.heard(8, "అయినా", 0.45) - 0.15  # running feet, then clapping as she dances
+    joy = cuts[9] - 1.55
+    step = (noise_band(int(0.06 * rate), rate, 180, 160, 12) * np.exp(-np.arange(int(0.06 * rate)) / rate * 70)).astype(np.float32)
+    at = run + 0.05
+    while at < joy - 0.05:
+        add(track, rate, at, step, 0.075)
+        at += 0.30
     burst = noise_band(int(0.05 * rate), rate, 1500, 900, 9) * np.exp(-np.arange(int(0.05 * rate)) / rate * 120).astype(np.float32)
-    for when in rng.uniform(cuts[9] + 0.5, cuts[10] - 0.3, int((cuts[10] - cuts[9]) * 46)):
+    claps = np.zeros(n, np.float32)
+    for when in rng.uniform(joy + 0.15, cuts[9] - 0.2, 60):
+        add(claps, rate, float(when), burst, float(rng.uniform(0.02, 0.045)))
+    for when in rng.uniform(cuts[10] + 0.5, cuts[11] - 0.3, int((cuts[11] - cuts[10]) * 46)):
         add(claps, rate, float(when), burst, float(rng.uniform(0.02, 0.05)))
-    clap_at = film.heard(9, "అందరూ", 0.46)
-    louder = 0.55 + 0.45 * window(n, rate, cuts[9] + clap_at - 0.2, cuts[9] + clap_at + 2.2, 0.4)
+    clap_at = film.heard(10, "అందరూ", 0.46)
+    hands = window(n, rate, joy, cuts[9] - 0.1, 0.2) + window(n, rate, cuts[10] + 0.5, cuts[11] - 0.3, 0.5)
+    louder = 0.55 + 0.45 * np.maximum(window(n, rate, cuts[10] + clap_at - 0.2, cuts[10] + clap_at + 2.2, 0.4),
+                                      window(n, rate, joy, cuts[9], 0.2))
     track += claps * hands * louder
 
     chime = {f: tone(rate, 1.6, [(f, 1.0), (f * 2.76, 0.4)], 2.8, 0.004) for f in (783.99, 1046.5, 1318.5, 1568.0)}
     add(track, rate, 0.05, chime[783.99], 0.050)
-    for i, f in enumerate((783.99, 1046.5, 1318.5)):  # the new shoes, then the new chappals
-        add(track, rate, cuts[7] + film.heard(7, "నాకు", 0.5) + 0.25 + 0.11 * i, chime[f], 0.050)
-    fitted = cuts[10] + (cuts[11] - cuts[10]) * 0.62
+    items = cuts[9] + film.heard(9, "నా", 0.34) - 0.15
+    for i, f in enumerate((783.99, 1046.5, 1318.5, 1568.0)):  # one burden after another
+        add(track, rate, items + 0.36 * i, chime[f], 0.028)
+    shut = (noise_band(int(0.09 * rate), rate, 500, 450, 14) * np.exp(-np.arange(int(0.09 * rate)) / rate * 60)).astype(np.float32)
+    add(track, rate, close_at + 0.86, shut, 0.16)  # the lid comes down
     for i, f in enumerate((1046.5, 1318.5, 1568.0)):
-        add(track, rate, fitted + 0.11 * i, chime[f], 0.050)
+        add(track, rate, cuts[11] + film.heard(11, "ఇక", 0.86) - 0.1 + 0.11 * i, chime[f], 0.040)
     edge = int(0.04 * rate)  # no fade to silence: only enough not to click
     track[-edge:] *= np.linspace(1, 0, edge, dtype=np.float32)
     return track
