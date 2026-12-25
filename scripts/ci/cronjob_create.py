@@ -113,7 +113,7 @@ TARGETS = [
     ("post-mlakshmi-hindi.yml", "Mantra Sangam - Mahalakshmi Ashtakam Short (alternate days, 10-11 AM, from 29 Nov)", *_every_10(10, 0, 6)),
     ("post-vishnu-hindi.yml", "Mantra Sangam - Vishnu Sahasranamam Short (10-11 AM, from 28 Nov)", *_every_10(10, 0, 6)),
     ("post-shiva-telugu.yml", "Mahanavi - Shiva Slokam Short (12-1 PM, 29 Nov-13 Dec)", *_every_10(12, 0, 6)),
-    ("post-jeevitha-telugu.yml", "Mahanavi - Jeevitha Satyalu Short (8-9 PM, 29 Nov-28 Dec)", *_every_10(20, 0, 6)),
+    # PAUSED by the owner 2026-12-25 (text cards stop, an animated version is being made): ("post-jeevitha-telugu.yml", "Mahanavi - Jeevitha Satyalu Short (8-9 PM, 29 Nov-28 Dec)", *_every_10(20, 0, 6)),
     ("blog-daily-sites.yml", "Blogs (English and Hindi) - schedule next 3 days of posts (6 AM)", *_every_10(6, 0, 1)),
     ("post-tech-am.yml", "Reddy Linux - Tech Short morning (9-10 AM)", *_every_10(9, 0, 6)),
     ("post-tech-pm.yml", "Reddy Linux - Tech Short evening (6:30-7:30 PM)", *_every_10(18, 30, 6)),
