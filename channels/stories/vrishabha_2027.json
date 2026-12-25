@@ -1,0 +1,81 @@
+{
+  "title": "వృషభ రాశి 2027",
+  "note": "Sample only (2026-12-25). Owner proofreads the Telugu before anything is posted. 'say' is spoken; angle-bracket tags are sounds, not words. 'marks' are the words the screen waits for. Planet dates: IST, Lahiri, Swiss Ephemeris: Shani in the 11th till 3 Jun, in Mesha (12th, Sade Sati starts) 3 Jun to 20 Oct; Guru into Kanya (5th) 26 Nov. Months match the 2027 Vrishabha year card (content/rashi_year.py).",
+  "scenes": [
+    {
+      "key": "hook",
+      "style": "warm, confident Telugu astrologer speaking to one person, with a smile, unhurried",
+      "say": "వృషభ రాశి వారూ, వినండి! రెండు వేల ఇరవై ఏడు మీకు లాభాలతో మొదలవుతుంది.",
+      "marks": ["రెండు", "లాభాలతో"]
+    },
+    {
+      "key": "who",
+      "style": "friendly and clear",
+      "say": "కృత్తిక రెండు, మూడు, నాలుగు పాదాలు, రోహిణి, మృగశిర ఒకటి, రెండు పాదాల్లో పుట్టినవారిది వృషభ రాశి.",
+      "marks": ["కృత్తిక", "రోహిణి", "మృగశిర", "వృషభ"]
+    },
+    {
+      "key": "sky",
+      "style": "calm, explaining, with a little wonder",
+      "say": "జూన్ మూడు వరకు శని మీ పదకొండో ఇంట్లో ఉంటాడు. అది లాభ స్థానం. నవంబర్ ఇరవై ఆరున గురువు మీ ఐదో ఇంట్లోకి వస్తాడు. అదే మీ గురుబలం.",
+      "marks": ["శని", "నవంబర్", "అదే"]
+    },
+    {
+      "key": "lucky",
+      "style": "happy and hopeful, a little brighter",
+      "say": "<breath> ఫిబ్రవరి, మార్చి, ఏప్రిల్, నవంబర్, డిసెంబర్ నెలలు మీకు బాగా కలిసొస్తాయి. ఆదాయం పెరుగుతుంది, కొత్త అవకాశాలు వస్తాయి, ఇంట్లో సంతోషం, శుభవార్తలు.",
+      "marks": ["ఫిబ్రవరి", "మార్చి", "ఏప్రిల్", "నవంబర్", "డిసెంబర్", "ఆదాయం", "కొత్త", "ఇంట్లో", "శుభవార్తలు"]
+    },
+    {
+      "key": "careful",
+      "style": "gentle and caring, slightly slower",
+      "say": "ఇక జాగ్రత్త. జూన్ మూడు నుంచి ఏలినాటి శని మొదలవుతుంది. భయపడకండి. ఖర్చులకు లెక్క వేసుకోండి. కొత్త అప్పులు చేయకండి. నిద్ర, ఆరోగ్యం మీద శ్రద్ధ పెట్టండి. జూన్ నుంచి అక్టోబర్ వరకు ఓపిక పట్టండి.",
+      "marks": ["ఏలినాటి", "ఖర్చులకు", "కొత్త", "నిద్ర", "జూన్ నుంచి"]
+    },
+    {
+      "key": "remedy",
+      "style": "soft and devotional",
+      "say": "శుక్రవారం లక్ష్మీదేవిని పూజించండి. శనివారం నువ్వుల నూనెతో దీపం పెట్టండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః.",
+      "marks": ["శుక్రవారం", "శనివారం", "ఓం"]
+    },
+    {
+      "key": "close",
+      "style": "warm blessing, smiling",
+      "say": "నమ్మకంతో ముందుకు సాగండి. శుభం!",
+      "marks": ["నమ్మకంతో", "శుభం"]
+    },
+    {
+      "key": "subscribe",
+      "style": "bright, friendly, inviting, with a smile",
+      "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+      "marks": ["మరిన్ని"]
+    }
+  ],
+  "screen": {
+    "hero": "graha_shukra",
+    "hero_crop": [10, 4, 539, 282],
+    "good": ["లాభాలతో", "మొదలు!"],
+    "stars": [["కృత్తిక", "2,3,4 పాదాలు"], ["రోహిణి", "4 పాదాలు"], ["మృగశిర", "1,2 పాదాలు"]],
+    "yours": "మీది వృషభ రాశి!",
+    "sky_head": "2027లో పెద్ద మార్పు",
+    "planets": [["graha_shani", "జూన్ 3 దాకా · శని లాభ స్థానంలో"], ["graha_guru", "నవంబర్ 26 · గురువు 5వ ఇంట్లోకి"]],
+    "balam": "గురుబలం!",
+    "lucky_head": "అదృష్టం మీ వైపే",
+    "lucky_range": "ఫిబ్రవరి–ఏప్రిల్ · నవంబర్–డిసెంబర్",
+    "lucky_months": [2, 3, 4, 11, 12],
+    "lucky_peek": "graha_guru",
+    "cards": [["money", "ఆదాయం"], ["work", "కొత్త అవకాశం"], ["home", "ఇంట్లో సంతోషం"], ["news", "శుభవార్తలు"]],
+    "care_head": "జాగ్రత్త!",
+    "care_sub": "జూన్ 3 నుంచి ఏలినాటి శని",
+    "rows": [["money", "ఖర్చులు", "లెక్క వేసుకోండి"], ["loan", "అప్పులు", "కొత్తవి చేయకండి"], ["health", "ఆరోగ్యం", "నిద్ర, శ్రద్ధ ముఖ్యం"]],
+    "patience": "జూన్ – అక్టోబర్: ఓపిక పట్టండి",
+    "care_months": [6, 7, 8, 9, 10],
+    "remedy_head": "ఇలా చేయండి",
+    "remedy_picture": "lakshmi108/lakshmi_09.png",
+    "remedy_crop": [0, 60, 720, 640],
+    "remedy_lines": ["శుక్రవారం: లక్ష్మీదేవి పూజ", "శనివారం: నువ్వుల నూనె దీపం"],
+    "mantra": ["ఓం శ్రీ", "మహాలక్ష్మ్యై నమః"],
+    "blessing": "శుభం!",
+    "brave": "నమ్మకంతో ముందుకు సాగండి"
+  }
+}
