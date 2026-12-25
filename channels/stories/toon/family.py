@@ -813,7 +813,7 @@ WOMAN_ARMS = {
 def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, mouth=0.0, smile=0.8, sad=0.0,
           closed=False, tears=0.0, nod=0.0, turn=0.0, tilt=0.0, lean=0.0, gown=False, left_at=None, right_at=None,
           lanyard=False, outfit="kurta", wreath=False, toe=0.0, left_elbow=None, right_elbow=None, colours=None,
-          sindoor=True) -> Soup:
+          sindoor=True, bindi=True) -> Soup:
     """about 1.55 tall: the grown daughter in a kurta, or in her graduation gown and cap.
     legs "stand", "step" (sitting on a step) or "kneel" (one knee down).
     outfit "bride" (red silk saree and her wedding jewels), "married" (a saree, mangalsutra and sindoor) or
@@ -973,7 +973,8 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
     _features(h, centre, radii, spread=0.052, ey=1.344, size=0.025, mouth_y=1.262, mouth_w=0.034, smile=smile, sad=sad,
               open_=mouth, closed=closed, kajal=not plain, tears=tears, t=t, skin=SKIN_GIRL,
               blush=0.2 if plain else 0.9 if saree else 0.6)
-    h.add(bead(surface(centre, radii, 0, 1.412, 0.006), 0.0085), RED, FLAT)
+    if bindi:
+        h.add(bead(surface(centre, radii, 0, 1.412, 0.006), 0.0085), RED, FLAT)
     if saree:
         if not plain:  # jasmine threaded along the plait
             for i, p in enumerate(braid[:8]):

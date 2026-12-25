@@ -85,7 +85,7 @@ class JesusFilm(sf.Film):
         shot.add(self.candles(t))
         she = family.woman(t, "chest", "chest", legs="kneel", outfit="married", colours=(rgb(214, 214, 226), rgb(108, 76, 140)),
                            smile=0.0, sad=0.8, tears=1.0, closed=key in ("pr2", "amen"), nod=0.12 if key != "amen" else -0.18,
-                           sindoor=False)
+                           sindoor=False, bindi=False)
         shot.add(put(she, (-0.42, 0.0, 0.45), 0.45))
         vp = camera(shot.eye, shot.target, shot.fov)
         image = self.renderer.render([s.arrays() for s in shot.soups if s.items], vp, shot.eye, shot.focus, shot.reach, shot.look)
