@@ -993,8 +993,9 @@ class Film:
         if slay - 0.2 < u < proof + 0.4:
             fade = ease((u - slay + 0.2) / 0.4)
             gone = ease((u - slay - 0.9) / 0.8)
-            king = vc.ravana(t, open_mouth=0.6)
-            shot.add(king.moved(place((1.05 + 0.7 * gone, 1.05 - 0.9 * gone, -1.8), -0.25, 0.62 * fade * (1 - gone), 0.0, -0.9 * gone)))
+            size = 0.62 * fade * (1 - gone)
+            if size > 0.02:  # a model of no size has no surface directions to light
+                shot.add(vc.ravana(t, open_mouth=0.6).moved(place((1.05 + 0.7 * gone, 1.05 - 0.9 * gone, -1.8), -0.25, size, 0.0, -0.9 * gone)))
             shot.add(burst((1.05, 2.0, -1.6), u - slay - 0.55, rgb(255, 208, 70), 80, 1.3, 0.05, 17))
         shot.add(cast.petals(u * 0.9))
         if u > hail - 0.3:
