@@ -201,13 +201,16 @@ def test_a_status_that_cannot_be_read_yet_is_not_a_failure(tmp_path):
     assert link == "https://www.facebook.com/reel/v1" and len(reads) == 2
 
 
-def test_instagram_fetches_the_file_itself_when_uploads_are_refused(tmp_path):
+def test_instagram_is_first_asked_to_fetch_the_public_file_and_then_gets_uploads(tmp_path):
     public = "https://cdn.example/v.mp4"
-    failed, log, said = run_post(tmp_path, url=public, ig_status=("ERROR",) * meta.TRIES + ("FINISHED",))
-    assert failed == 0 and "instagram: posted" in said
+    failed, log, said = run_post(tmp_path, url=public, ig_status=("FINISHED",))
     made = [e[2] for e in log if e[1].endswith("/22/media") and e[0] == "POST"]
-    assert [m.get("video_url") for m in made] == [None] * meta.TRIES + [public]
-    assert "upload_type" not in made[-1] and len([e for e in log if e[1].endswith("/media_publish")]) == 1
+    assert failed == 0 and "instagram: posted" in said
+    assert [m.get("video_url") for m in made] == [public] and "upload_type" not in made[0]
+    failed, log, said = run_post(tmp_path, url=public, ig_status=("ERROR", "FINISHED"))
+    made = [e[2] for e in log if e[1].endswith("/22/media") and e[0] == "POST"]
+    assert failed == 0 and [m.get("video_url") for m in made] == [public, None]
+    assert made[1]["upload_type"] == "resumable" and len([e for e in log if e[1].endswith("/media_publish")]) == 1
 
 
 

@@ -92,7 +92,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--spec", required=True, type=Path)
     ap.add_argument("--dir", required=True, type=Path)
-    ap.add_argument("--to", default="all", choices=("all", "youtube", "meta"))
+    ap.add_argument("--to", default="all", choices=("all", "youtube", "meta", "instagram"))
     ap.add_argument("--meta-url", default="", help="public address of meta.mp4, for Instagram if the upload is refused")
     ap.add_argument("--cover-url", default="", help="public address of a JPEG to use as the Instagram cover")
     ap.add_argument("--dry-run", action="store_true", help="print what would be posted, post nothing")
@@ -101,7 +101,8 @@ def main(argv: list[str] | None = None) -> int:
     spec = load(a.spec)
     seo, caption, ai = build_seo(spec), caption_for(spec), bool(spec.get("ai_voice"))
     split = (a.dir / FACEBOOK_FILE).is_file()  # Facebook has its own, shorter file
-    missing = [n for n, to in ((YOUTUBE_FILE, "youtube"), (META_FILE, "meta")) if a.to in ("all", to) and not (a.dir / n).is_file()]
+    needs = {"all": (YOUTUBE_FILE, META_FILE), "youtube": (YOUTUBE_FILE,)}.get(a.to, (META_FILE,))
+    missing = [n for n in needs if not (a.dir / n).is_file()]
     if a.dry_run:
         print(f"--- YouTube title ---\n{seo.title}\n--- YouTube description ---\n{seo.full_caption()}\n"
               f"--- Facebook and Instagram caption ({len(caption)}) ---\n{caption}\n"
@@ -115,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"::error::missing files: {', '.join(missing)}")
         return 1
     ok = True
-    if a.to != "meta":
+    if a.to in ("all", "youtube"):
         try:
             ok = youtube(spec, a.dir / YOUTUBE_FILE, a.dir / THUMB_FILE)
         except Exception as exc:  # noqa: BLE001  Facebook and Instagram must still get their turn
@@ -124,14 +125,15 @@ def main(argv: list[str] | None = None) -> int:
     if a.to != "youtube":
         token = os.environ.get(meta.TOKEN_ENV, "").strip()
         extra = {"cover": a.cover_url} if a.cover_url else {}
+        only = {"to": ("instagram",)} if a.to == "instagram" else {}
         if not token:
             print(f"::error::{meta.TOKEN_ENV} is not set")
             ok = False
         elif split:
-            failed = meta.post(a.dir / FACEBOOK_FILE, caption_for(spec, "facebook"), token, to=("facebook",), ai=ai)
+            failed = 0 if only else meta.post(a.dir / FACEBOOK_FILE, caption_for(spec, "facebook"), token, to=("facebook",), ai=ai)
             failed += meta.post(a.dir / META_FILE, caption, token, to=("instagram",), ai=ai, url=a.meta_url, **extra)
             ok = ok and not failed
-        elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url, **extra):
+        elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url, **only, **extra):
             ok = False
     return 0 if ok else 1
 

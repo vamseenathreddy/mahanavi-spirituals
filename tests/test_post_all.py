@@ -64,3 +64,16 @@ def test_a_shorter_file_and_caption_for_facebook_only(tmp_path, monkeypatch):
         assert ASK in caption and "సబ్\u200cస్క్రైబ్" not in caption and "Subscribe" not in caption and not meta.BAIT.search(caption)
         assert sum(word.startswith("#") for word in caption.split()) <= meta.MAX_HASHTAGS
     assert len(brand_title(post_all.load(spec)["title"])) <= 100
+
+
+def test_instagram_alone_leaves_youtube_and_facebook_alone(tmp_path, monkeypatch):
+    sent = []
+    monkeypatch.setenv(meta.TOKEN_ENV, "k")
+    monkeypatch.setattr(meta, "post", lambda video, caption, token, **k: sent.append((video.name, k["to"])) or 0)
+    monkeypatch.setattr(post_all, "youtube", lambda *a: (_ for _ in ()).throw(AssertionError("youtube")))
+    (tmp_path / "meta.mp4").write_bytes(b"1")
+    spec = str(SPEC.with_name("rama_vamsha_post.json"))
+    assert post_all.main(["--spec", spec, "--dir", str(tmp_path), "--to", "instagram"]) == 0
+    (tmp_path / "facebook.mp4").write_bytes(b"1")
+    assert post_all.main(["--spec", spec, "--dir", str(tmp_path), "--to", "instagram"]) == 0
+    assert sent == [("meta.mp4", ("instagram",))] * 2

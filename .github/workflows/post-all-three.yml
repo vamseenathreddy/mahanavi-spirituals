@@ -23,6 +23,7 @@ on:
           - all
           - youtube
           - meta
+          - instagram
       cover:
         description: "Optional branch that holds only thumb.jpg, used as the Instagram cover."
         required: false
@@ -61,7 +62,13 @@ jobs:
             if git cat-file -e "FETCH_HEAD:$f" 2>/dev/null; then git show "FETCH_HEAD:$f" > "data/generated/post/$f"; fi
           done
           sha256sum data/generated/post/*
-          echo "META_URL=https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$(git rev-parse FETCH_HEAD)/meta.mp4" >> "$GITHUB_ENV"
+          # Instagram fetches meta.mp4 itself from here. jsDelivr stops at 20 MB, so a bigger file comes straight from GitHub.
+          sha=$(git rev-parse FETCH_HEAD)
+          if [ "$(git cat-file -s "FETCH_HEAD:meta.mp4" 2>/dev/null || echo 0)" -gt 20000000 ]; then
+            echo "META_URL=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$sha/meta.mp4" >> "$GITHUB_ENV"
+          else
+            echo "META_URL=https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$sha/meta.mp4" >> "$GITHUB_ENV"
+          fi
           if [ -n "$COVER" ]; then
             git fetch --quiet --depth=1 origin "refs/heads/$COVER"
             echo "COVER_URL=https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$(git rev-parse FETCH_HEAD)/thumb.jpg" >> "$GITHUB_ENV"

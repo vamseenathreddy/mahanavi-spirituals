@@ -320,12 +320,12 @@ def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=cal
                    ai: bool = False, url: str = "", cover: str = "") -> str:
     """Publish an Instagram Reel; returns its link. ai: put Meta's "AI info" label on it.
 
-    Instagram's upload server now and then refuses a good file, so everything before publishing is tried up to
-    three times, each with a new container, and then once more with Instagram fetching the file from url (a
-    public address of the same video), when one is given. Publishing itself is done once: nothing goes up twice.
+    When a public address of the same video is given (url), Instagram is first asked to fetch it: its upload
+    server has often refused good files here. The file itself is then uploaded up to three times, each with a
+    new container. Publishing itself is done once: nothing goes up twice.
     cover: public address of a JPEG to show as the Reel's cover. If every try with it fails, one more goes without.
     """
-    ways = [("", cover)] * TRIES + ([(url, cover)] if url else []) + ([("", "")] if cover else [])
+    ways = ([(url, cover)] if url else []) + [("", cover)] * TRIES + ([("", "")] if cover else [])
     for attempt, (way, picture) in enumerate(ways, 1):
         try:
             container = _ready_container(video, caption, ig_id, posting, call, sleep, ai, way, picture)
