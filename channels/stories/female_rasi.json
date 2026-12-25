@@ -1,0 +1,257 @@
+{
+ "title": "female rasi sample",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "hook",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "ఈ రోజు శనివారం, డిసెంబర్ ఇరవై ఆరు. చంద్రుడు కర్కాటక రాశిలో ఉన్నాడు. మీ రాశి ఫలం వినండి.",
+   "show": [
+    {
+     "mark": "ఈ",
+     "head": "26 డిసెంబర్ · శనివారం",
+     "big": "నేటి\nరాశి ఫలాలు",
+     "small": "చంద్రుడు కర్కాటక రాశిలో"
+    }
+   ],
+   "marks": [
+    "ఈ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r0",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "మేషం రాశి. ఇంటి విషయాలపై శ్రద్ధ అవసరం. తల్లి సలహా ఉపయోగపడుతుంది, విశ్రాంతి తీసుకోండి.",
+   "show": [
+    {
+     "mark": "మేషం",
+     "head": "1 / 12",
+     "big": "మేషం",
+     "small": "ఇంటి విషయాలపై శ్రద్ధ అవసరం. తల్లి సలహా ఉపయోగపడుతుంది, విశ్రాంతి తీసుకోండి"
+    }
+   ],
+   "marks": [
+    "మేషం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r1",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "వృషభం రాశి. కష్టపడిన పనికి మంచి ఫలితం దక్కుతుంది. చిన్న ప్రయాణం లాభిస్తుంది.",
+   "show": [
+    {
+     "mark": "వృషభం",
+     "head": "2 / 12",
+     "big": "వృషభం",
+     "small": "కష్టపడిన పనికి మంచి ఫలితం దక్కుతుంది. చిన్న ప్రయాణం లాభిస్తుంది"
+    }
+   ],
+   "marks": [
+    "వృషభం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r2",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "మిథునం రాశి. ఖర్చులు పెరగవచ్చు, బడ్జెట్ ప్రకారం నడుచుకోండి. ఓర్పుగా మాట్లాడండి.",
+   "show": [
+    {
+     "mark": "మిథునం",
+     "head": "3 / 12",
+     "big": "మిథునం",
+     "small": "ఖర్చులు పెరగవచ్చు, బడ్జెట్ ప్రకారం నడుచుకోండి. ఓర్పుగా మాట్లాడండి"
+    }
+   ],
+   "marks": [
+    "మిథునం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r3",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "కర్కాటకం రాశి. మాటలో మాధుర్యం ఉంటుంది. ఇంట్లో ఆనందకర వాతావరణం నెలకొంటుంది.",
+   "show": [
+    {
+     "mark": "కర్కాటకం",
+     "head": "4 / 12",
+     "big": "కర్కాటకం",
+     "small": "మాటలో మాధుర్యం ఉంటుంది. ఇంట్లో ఆనందకర వాతావరణం నెలకొంటుంది"
+    }
+   ],
+   "marks": [
+    "కర్కాటకం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r4",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "సింహం రాశి. దానధర్మాలు చేస్తే మనసుకు తృప్తి కలుగుతుంది. ఆరోగ్యంపై శ్రద్ధ ఉంచండి.",
+   "show": [
+    {
+     "mark": "సింహం",
+     "head": "5 / 12",
+     "big": "సింహం",
+     "small": "దానధర్మాలు చేస్తే మనసుకు తృప్తి కలుగుతుంది. ఆరోగ్యంపై శ్రద్ధ ఉంచండి"
+    }
+   ],
+   "marks": [
+    "సింహం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r5",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "కన్య రాశి. ధనలాభం ఉంటుంది. కోరికలు నెరవేరతాయి, స్నేహితుల వల్ల మేలు జరుగుతుంది.",
+   "show": [
+    {
+     "mark": "కన్య",
+     "head": "6 / 12",
+     "big": "కన్య",
+     "small": "ధనలాభం ఉంటుంది. కోరికలు నెరవేరతాయి, స్నేహితుల వల్ల మేలు జరుగుతుంది"
+    }
+   ],
+   "marks": [
+    "కన్య"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r6",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "తుల రాశి. కొత్త బాధ్యతలు వస్తాయి, వాటిని సమర్థంగా నిర్వహిస్తారు. ఆర్థికంగా మంచి రోజు.",
+   "show": [
+    {
+     "mark": "తుల",
+     "head": "7 / 12",
+     "big": "తుల",
+     "small": "కొత్త బాధ్యతలు వస్తాయి, వాటిని సమర్థంగా నిర్వహిస్తారు. ఆర్థికంగా మంచి రోజు"
+    }
+   ],
+   "marks": [
+    "తుల"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r7",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "వృశ్చికం రాశి. ప్రయాణాల్లో జాగ్రత్త అవసరం. గురువులు, పెద్దల మాట వింటే మేలు జరుగుతుంది.",
+   "show": [
+    {
+     "mark": "వృశ్చికం",
+     "head": "8 / 12",
+     "big": "వృశ్చికం",
+     "small": "ప్రయాణాల్లో జాగ్రత్త అవసరం. గురువులు, పెద్దల మాట వింటే మేలు జరుగుతుంది"
+    }
+   ],
+   "marks": [
+    "వృశ్చికం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r8",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "ధనుస్సు రాశి. ముఖ్యమైన పనులు నెమ్మదిగా సాగుతాయి. ఆరోగ్యంపై శ్రద్ధ పెట్టండి, ఓర్పుగా ఉండండి.",
+   "show": [
+    {
+     "mark": "ధనుస్సు",
+     "head": "9 / 12",
+     "big": "ధనుస్సు",
+     "small": "ముఖ్యమైన పనులు నెమ్మదిగా సాగుతాయి. ఆరోగ్యంపై శ్రద్ధ పెట్టండి, ఓర్పుగా ఉండండి"
+    }
+   ],
+   "marks": [
+    "ధనుస్సు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r9",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "మకరం రాశి. కుటుంబంలో సంతోషం ఉంటుంది. ముఖ్యమైన వ్యక్తులను కలిసే అవకాశం ఉంది.",
+   "show": [
+    {
+     "mark": "మకరం",
+     "head": "10 / 12",
+     "big": "మకరం",
+     "small": "కుటుంబంలో సంతోషం ఉంటుంది. ముఖ్యమైన వ్యక్తులను కలిసే అవకాశం ఉంది"
+    }
+   ],
+   "marks": [
+    "మకరం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r10",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "కుంభం రాశి. పెండింగ్ పనులు పూర్తి చేయడానికి మంచి రోజు. అప్పుల భారం తగ్గే సూచనలు ఉన్నాయి.",
+   "show": [
+    {
+     "mark": "కుంభం",
+     "head": "11 / 12",
+     "big": "కుంభం",
+     "small": "పెండింగ్ పనులు పూర్తి చేయడానికి మంచి రోజు. అప్పుల భారం తగ్గే సూచనలు ఉన్నాయి"
+    }
+   ],
+   "marks": [
+    "కుంభం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "r11",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "మీనం రాశి. ఆలోచనలు ఎక్కువగా ఉంటాయి. నిర్ణయాలు తొందరపడకుండా, ఆలోచించి తీసుకోండి.",
+   "show": [
+    {
+     "mark": "మీనం",
+     "head": "12 / 12",
+     "big": "మీనం",
+     "small": "ఆలోచనలు ఎక్కువగా ఉంటాయి. నిర్ణయాలు తొందరపడకుండా, ఆలోచించి తీసుకోండి"
+    }
+   ],
+   "marks": [
+    "మీనం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "rasi",
+   "key": "close",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "అందరికీ శుభం కలగాలి!",
+   "show": [
+    {
+     "mark": "అందరికీ",
+     "head": "ఆశీస్సులు",
+     "big": "శుభం\nభూయాత్!",
+     "small": "గ్రహాల గోచారం ఆధారంగా సాధారణ సూచన మాత్రమే, జాతకం కాదు"
+    }
+   ],
+   "marks": [
+    "అందరికీ"
+   ]
+  }
+ ]
+}
