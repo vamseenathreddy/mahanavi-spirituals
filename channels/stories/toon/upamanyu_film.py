@@ -913,7 +913,7 @@ def soundtrack(film: UpamanyuFilm) -> np.ndarray:
     t_ = np.arange(len(surf)) / rate
     surf *= (np.clip(t_ / 0.5, 0, 1) * np.clip((sea_len - t_) / 0.6, 0, 1) * (0.65 + 0.35 * np.sin(2 * np.pi * t_ / 2.2))).astype(np.float32)
     add(track, rate, cut["sea"], surf, 0.075)
-    add(track, rate, cut["give"], swell(rate, film.length - cut["give"], (293.66, 369.99, 440.0), 1.6, 1.6), 0.040)
+    add(track, rate, cut["give"], swell(rate, film.length - cut["give"], (293.66, 369.99, 440.0), 1.6, 0.03), 0.040)
     for i, f in enumerate((587.33, 739.99, 880.0, 1174.66)):
         add(track, rate, film.said["moral"][-1][1] + 0.05 + 0.14 * i, bell[f], 0.070)
     if film.outro:  # the button pops up, then the bell rings twice
@@ -922,7 +922,7 @@ def soundtrack(film: UpamanyuFilm) -> np.ndarray:
         ding = tone(rate, 1.4, [(1318.5, 1.0), (1318.5 * 2.76, 0.4)], 3.2, 0.003)
         for again in (0.0, 0.17):
             add(track, rate, cut["outro"] + ring + again, ding, 0.085)
-    fade = int(0.9 * rate)
+    fade = int(0.02 * rate)  # only enough not to click: a hard cut, never a fade-out
     track[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
     return track
 
