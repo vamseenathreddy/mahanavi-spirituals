@@ -562,6 +562,7 @@
   {
    "set": "cards",
    "data": {
+    "links": [],
     "items": [
      {
       "id": "fast",
@@ -982,8 +983,11 @@
     {
      "say": "And Policy checks every tool call before it happens. Say, no refunds above twenty dollars. That is a hard limit, not a polite request.",
      "shot": {
-      "on": "policy",
-      "dist": 1.2,
+      "on": [
+       "identity",
+       "policy"
+      ],
+      "dist": 1.1,
       "angle": 14
      },
      "do": [
@@ -1125,11 +1129,8 @@
     {
      "say": "A grounding check compares the answer with your source, to catch made up facts. Automated Reasoning checks test answers against your rules, using math.",
      "shot": {
-      "on": [
-       "ground",
-       "math"
-      ],
-      "dist": 1.15
+      "view": "front",
+      "dist": 1.0
      },
      "do": [
       {
@@ -1251,8 +1252,11 @@
     {
      "say": "But read the small print. Some models need your data kept for a while, to check for misuse. Check that setting first.",
      "shot": {
-      "on": "keep",
-      "dist": 1.2
+      "on": [
+       "link",
+       "keep"
+      ],
+      "dist": 1.05
      },
      "do": [
       {
@@ -1908,7 +1912,6 @@
       {
        "act": "pin",
        "on": "in",
-       "label": "Keep it here?",
        "at": "stay in one country"
       },
       {
@@ -2172,7 +2175,7 @@
    },
    "beats": [
     {
-     "say": "One more trap. Many tutorials show Bedrock Agents, now called Agents Classic. Since July thirtieth, twenty twenty six, new customers cannot use it.",
+     "say": "One more trap. Older guides show Bedrock Agents, now called Agents Classic. Since July thirtieth, twenty twenty six, new customers cannot use it.",
      "shot": {
       "mark": 0,
       "zoom": 1.7,
@@ -2219,6 +2222,7 @@
    "set": "layers",
    "title": "The whole\n**picture**",
    "data": {
+    "room": "studio",
     "layers": [
      {
       "id": "app",
@@ -2392,8 +2396,11 @@
     {
      "say": "Start small, and set a billing alert. Tokens cost real money.",
      "shot": {
-      "on": "alert",
-      "dist": 1.2
+      "on": [
+       "two",
+       "alert"
+      ],
+      "dist": 1.05
      },
      "do": [
       {
