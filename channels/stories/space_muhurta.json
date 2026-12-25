@@ -1,0 +1,209 @@
+{
+ "title": "space muhurta sample",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "hook",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "శుభమస్తు! శనివారం, డిసెంబర్ ఇరవై ఆరు. ఉదయం నుంచి సాయంత్రం వరకు, ఏ సమయంలో ఏం చేయాలో చూద్దాం.",
+   "show": [
+    {
+     "mark": "శుభమస్తు",
+     "head": "26 డిసెంబర్ · శనివారం",
+     "big": "నేటి\nముహూర్తాలు",
+     "small": "ఏ సమయంలో ఏం చేయాలి?"
+    }
+   ],
+   "marks": [
+    "శుభమస్తు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "varjyam1",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "ఉదయం ఐదు యాభై ఏడు నుంచి ఏడు ఇరవై మూడు వరకు వర్జ్యం. శుభ పనులు మొదలుపెట్టకండి.",
+   "show": [
+    {
+     "mark": "ఉదయం",
+     "head": "వర్జ్యం",
+     "big": "5:57 - 7:23",
+     "small": "శుభ పనులు మొదలుపెట్టకండి",
+     "from": "05:57",
+     "to": "07:23",
+     "good": false
+    }
+   ],
+   "marks": [
+    "ఉదయం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "durm",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "ఆరు నలభై మూడు నుంచి ఏడు ఇరవై ఎనిమిది వరకు దుర్ముహూర్తం. ముఖ్యమైన పనులు కాసేపు ఆపండి.",
+   "show": [
+    {
+     "mark": "ఆరు",
+     "head": "దుర్ముహూర్తం",
+     "big": "6:43 - 7:28",
+     "small": "ముఖ్యమైన పనులు కాసేపు ఆపండి",
+     "from": "06:43",
+     "to": "07:28",
+     "good": false
+    }
+   ],
+   "marks": [
+    "ఆరు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "gulika",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "ఎనిమిది ఆరు వరకు గుళిక కాలం. ఇప్పుడు చేసిన పని మళ్లీ జరుగుతుందని నమ్మకం. అప్పు తీసుకోవడం, అంత్యక్రియల పనులు చేయకండి.",
+   "show": [
+    {
+     "mark": "ఎనిమిది",
+     "head": "గుళిక కాలం",
+     "big": "6:43 - 8:06",
+     "small": "చేయవద్దు: అప్పు తీసుకోవడం,\nఅంత్యక్రియల పనులు",
+     "from": "06:43",
+     "to": "08:06",
+     "good": false
+    }
+   ],
+   "marks": [
+    "ఎనిమిది"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "varjyam2",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "ఏడు యాభై రెండు నుంచి తొమ్మిది ఇరవై వరకు మళ్లీ వర్జ్యం.",
+   "show": [
+    {
+     "mark": "ఏడు",
+     "head": "మళ్లీ వర్జ్యం",
+     "big": "7:52 - 9:20",
+     "small": "ప్రయాణం, శుభ పనులు వాయిదా",
+     "from": "07:52",
+     "to": "09:20",
+     "good": false
+    }
+   ],
+   "marks": [
+    "ఏడు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "rahu",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "తొమ్మిదిన్నర నుంచి పది యాభై మూడు వరకు రాహు కాలం. కొత్త ఒప్పందాలు, పెట్టుబడులు, ఇంటర్వ్యూ ప్రయత్నాలు మొదలుపెట్టకండి. రోజువారీ పని చేసుకోవచ్చు.",
+   "show": [
+    {
+     "mark": "తొమ్మిదిన్నర",
+     "head": "రాహు కాలం",
+     "big": "9:30 - 10:53",
+     "small": "వద్దు: కొత్త ఒప్పందం, పెట్టుబడి\nరోజువారీ పని చేసుకోవచ్చు",
+     "from": "09:30",
+     "to": "10:53",
+     "good": false
+    }
+   ],
+   "marks": [
+    "తొమ్మిదిన్నర"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "abhijit",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "పదకొండు యాభై నాలుగు నుంచి పన్నెండు ముప్పై ఎనిమిది వరకు అభిజిత్ ముహూర్తం. ఉద్యోగులు ముఖ్యమైన అభ్యర్థనలకు, వ్యాపారులు ఒప్పందాలకు వాడుకోండి.",
+   "show": [
+    {
+     "mark": "పదకొండు",
+     "head": "అభిజిత్ ముహూర్తం",
+     "big": "11:54 - 12:38",
+     "small": "ఉద్యోగులు: ముఖ్య అభ్యర్థనలు\nవ్యాపారులు: ఒప్పందాలు",
+     "from": "11:54",
+     "to": "12:38",
+     "good": true
+    }
+   ],
+   "marks": [
+    "పదకొండు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "yama",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "ఒంటిగంట ముప్పై తొమ్మిది నుంచి మూడు రెండు వరకు యమగండం. ప్రయాణం, కొత్త చికిత్స, కొత్త పని మొదలుపెట్టకండి.",
+   "show": [
+    {
+     "mark": "ఒంటిగంట",
+     "head": "యమగండం",
+     "big": "1:39 - 3:02",
+     "small": "వద్దు: ప్రయాణం, కొత్త చికిత్స,\nకొత్త పని",
+     "from": "13:39",
+     "to": "15:02",
+     "good": false
+    }
+   ],
+   "marks": [
+    "ఒంటిగంట"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "amrita",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "మూడు రెండు నుంచి నాలుగు ఇరవై ఆరు వరకు అమృత ఘడియ. కొత్త వ్యాపారం, కొనుగోళ్లు, శుభకార్యాలకు చాలా మంచి సమయం.",
+   "show": [
+    {
+     "mark": "మూడు",
+     "head": "అమృత ఘడియ",
+     "big": "3:02 - 4:26",
+     "small": "చేయవచ్చు: కొత్త వ్యాపారం,\nకొనుగోళ్లు, శుభకార్యాలు",
+     "from": "15:02",
+     "to": "16:26",
+     "good": true
+    }
+   ],
+   "marks": [
+    "మూడు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "close",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "ఈ రోజు స్టాక్ మార్కెట్ సెలవు. వచ్చే వారం ప్రణాళిక వేసుకోండి. పెట్టుబడి నిర్ణయం మీ పరిశీలనతోనే. శుభం భూయాత్!",
+   "show": [
+    {
+     "mark": "ఈ",
+     "head": "స్టాక్ మార్కెట్",
+     "big": "ఈ రోజు\nసెలవు",
+     "small": "వచ్చే వారం ప్రణాళిక వేయండి\nపెట్టుబడి మీ పరిశీలనతోనే"
+    }
+   ],
+   "marks": [
+    "ఈ"
+   ]
+  }
+ ]
+}
