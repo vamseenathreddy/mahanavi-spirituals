@@ -1,0 +1,81 @@
+{
+  "title": "మిథున రాశి 2027",
+  "note": "Sample (2026-12-25). Post only after the owner says yes. 'say' is spoken; angle-bracket tags are sounds, not words. 'marks' are the words the screen waits for. Planet dates: IST, Lahiri, Swiss Ephemeris: Guru in Karka (2nd) 25 Jan to 26 Jun, Shani in Meena (10th) till 3 Jun, then Mesha (11th) to 20 Oct, Rahu in Makara (8th) all year. Months match the 2027 Mithuna year card (content/rashi_year.py).",
+  "scenes": [
+    {
+      "key": "hook",
+      "style": "warm, confident Telugu astrologer speaking to one person, with a smile, unhurried",
+      "say": "మిథున రాశి వారూ, వినండి! రెండు వేల ఇరవై ఏడు మధ్యలో మీకు బంగారు కాలం రాబోతోంది.",
+      "marks": ["రెండు", "బంగారు"]
+    },
+    {
+      "key": "who",
+      "style": "friendly and clear",
+      "say": "మృగశిర మూడు, నాలుగు పాదాలు, ఆర్ద్ర, పునర్వసు ఒకటి, రెండు, మూడు పాదాల్లో పుట్టినవారిది మిథున రాశి.",
+      "marks": ["మృగశిర", "ఆర్ద్ర", "పునర్వసు", "మిథున"]
+    },
+    {
+      "key": "sky",
+      "style": "calm, explaining, with a little wonder",
+      "say": "జూన్ ఇరవై ఆరు వరకు గురువు మీ రెండో ఇంట్లో ఉంటాడు. అది ధన స్థానం. జూన్ మూడు నుంచి శని మీ పదకొండో ఇంట్లోకి వస్తాడు. అదే లాభ స్థానం.",
+      "marks": ["గురువు", "శని", "అదే"]
+    },
+    {
+      "key": "lucky",
+      "style": "happy and hopeful, a little brighter",
+      "say": "<breath> ఏప్రిల్, మే, జూన్ నెలలు మీకు బాగా కలిసొస్తాయి. ఆదాయం పెరుగుతుంది, కొత్త అవకాశాలు వస్తాయి, ఇంట్లో సంతోషం, శుభవార్తలు.",
+      "marks": ["ఏప్రిల్", "మే", "జూన్", "ఆదాయం", "కొత్త", "ఇంట్లో", "శుభవార్తలు"]
+    },
+    {
+      "key": "careful",
+      "style": "gentle and caring, slightly slower",
+      "say": "ఇక జాగ్రత్త. రాహువు మీ ఎనిమిదో ఇంట్లో ఉన్నాడు. ఆరోగ్యం మీద శ్రద్ధ పెట్టండి. పెద్ద పెట్టుబడులకు తొందరపడకండి. మాట విషయంలో నెమ్మదిగా ఉండండి. జనవరి, ఇంకా అక్టోబర్ నుంచి డిసెంబర్ వరకు ఓపిక పట్టండి.",
+      "marks": ["రాహువు", "ఆరోగ్యం", "పెద్ద", "మాట", "జనవరి"]
+    },
+    {
+      "key": "remedy",
+      "style": "soft and devotional",
+      "say": "బుధవారం గణపతిని పూజించండి. శుక్రవారం దుర్గాదేవిని దర్శించండి. ఓం గం గణపతయే నమః.",
+      "marks": ["బుధవారం", "శుక్రవారం", "ఓం"]
+    },
+    {
+      "key": "close",
+      "style": "warm blessing, smiling",
+      "say": "నమ్మకంతో ముందుకు సాగండి. శుభం!",
+      "marks": ["నమ్మకంతో", "శుభం"]
+    },
+    {
+      "key": "subscribe",
+      "style": "bright, friendly, inviting, with a smile",
+      "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+      "marks": ["మరిన్ని"]
+    }
+  ],
+  "screen": {
+    "hero": "graha_budha",
+    "hero_crop": [10, 4, 539, 282],
+    "good": ["బంగారు", "కాలం!"],
+    "stars": [["మృగశిర", "3,4 పాదాలు"], ["ఆర్ద్ర", "4 పాదాలు"], ["పునర్వసు", "1,2,3 పాదాలు"]],
+    "yours": "మీది మిథున రాశి!",
+    "sky_head": "2027లో పెద్ద మార్పు",
+    "planets": [["graha_guru", "జూన్ 26 దాకా · గురువు ధన స్థానంలో"], ["graha_shani", "జూన్ 3 నుంచి · శని లాభ స్థానంలో"]],
+    "balam": "లాభ యోగం!",
+    "lucky_head": "అదృష్టం మీ వైపే",
+    "lucky_range": "ఏప్రిల్ – జూన్: మీ సమయం",
+    "lucky_months": [4, 5, 6],
+    "lucky_peek": "graha_guru",
+    "cards": [["money", "ధన లాభం"], ["work", "కొత్త అవకాశం"], ["home", "ఇంట్లో సంతోషం"], ["news", "శుభవార్తలు"]],
+    "care_head": "జాగ్రత్త!",
+    "care_sub": "రాహువు 8వ ఇంట్లో",
+    "rows": [["health", "ఆరోగ్యం", "శ్రద్ధ పెట్టండి"], ["money", "పెట్టుబడులు", "తొందర వద్దు"], ["speech", "మాట", "నెమ్మదిగా, మృదువుగా"]],
+    "patience": "జనవరి, అక్టోబర్–డిసెంబర్: ఓపిక",
+    "care_months": [1, 10, 11, 12],
+    "remedy_head": "ఇలా చేయండి",
+    "remedy_picture": "Images/Wednesday_Ganesha/1.png",
+    "remedy_crop": [0, 20, 452, 383],
+    "remedy_lines": ["బుధవారం: గణపతి పూజ", "శుక్రవారం: దుర్గాదేవి దర్శనం"],
+    "mantra": ["ఓం గం", "గణపతయే నమః"],
+    "blessing": "శుభం!",
+    "brave": "నమ్మకంతో ముందుకు సాగండి"
+  }
+}

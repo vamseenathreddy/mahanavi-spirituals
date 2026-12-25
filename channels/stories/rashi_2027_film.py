@@ -287,6 +287,8 @@ class Film(mf.Film):
         """each good month lights as it is named; then one card for each thing that goes well"""
         count = len(self.spec["lucky_months"])
         spoken, said = self.cue["lucky"][:count], self.cue["lucky"][count:]
+        for k in range(1, count):  # months named together ("April to June") still light one after another
+            spoken[k] = max(spoken[k], spoken[k - 1] + 0.15)
         begin = self.edges[3]
         s, o = mf.pop(t, begin + 0.12)
         f.put(self.h_lucky, 540, 470, s, o * out)
@@ -366,10 +368,12 @@ class Film(mf.Film):
 
 
 class Portrait(mf.Picture):
-    """a gold-framed picture from any asset folder (the Mesha one reads only assets/images/deities/*.jpg)"""
+    """a gold-framed picture from any asset folder (the Mesha one reads only assets/images/deities/*.jpg);
+    a path that starts with "Images/" is read from the repository root"""
 
     def __init__(self, path: str, w: int, h: int, crop, zoom: float = 1.10, r: int = 30):
-        im = Image.open(mf.ROOT / "assets" / "images" / path).convert("RGB").crop(crop)
+        base = mf.ROOT if path.startswith("Images/") else mf.ROOT / "assets" / "images"
+        im = Image.open(base / path).convert("RGB").crop(crop)
         scale = max(w / im.width, h / im.height) * zoom
         big = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
         self.big = np.ascontiguousarray(np.asarray(big.filter(mf.ImageFilter.UnsharpMask(2, 55, 2))))
