@@ -1,0 +1,51 @@
+name: Channel A | Sri Krishna family line, 26 Dec 9:01 AM
+
+# Owner 2026-12-25: post the Sri Krishna family line video to YouTube, Facebook and Instagram on 26 Dec at 9:01 AM IST.
+# cron-job.org pings from 8:52 (scripts/ci/cronjob_create.py) and GitHub's schedule is a backup. This waits for 9:01,
+# then starts post-all-three.yml once. A later ping finds that run and does nothing.
+on:
+  schedule:
+    - cron: "22,42 3 26 12 *"
+  workflow_dispatch:
+
+concurrency:
+  group: post-krishna-vamsha
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait for 9:01 AM IST on 26 Dec and start the post
+        run: |
+          at=$(date -d "2026-12-26T09:01:00+05:30" +%s)
+          now=$(date +%s)
+          if [ $((at - now)) -gt 1500 ] || [ $((now - at)) -gt 10800 ]; then echo "Not the time (26 Dec 9:01 AM IST). Nothing to do."; exit 0; fi
+          if [ "$at" -gt "$now" ]; then sleep $((at - now)); fi
+          started=$(gh run list --workflow=post-all-three.yml --created ">=2026-12-26T03:31:00Z" --json conclusion --jq '[.[] | select(.conclusion != "failure" and .conclusion != "cancelled")] | length')
+          if [ "$started" != "0" ]; then echo "Already started."; exit 0; fi
+          gh workflow run post-all-three.yml --ref main -f spec=channels/stories/krishna_vamsha_post.json -f media=krishna-media -f cover=krishna-cover -f to=all -F dry_run=false
+
+      - name: Turn off the pings once it has been started
+        if: success()
+        env:
+          CRONJOB_ORG_API_KEY: ${{ secrets.CRONJOB_ORG_API_KEY }}
+        run: |
+          if [ $(date +%s) -ge $(date -d "2026-12-26T09:01:00+05:30" +%s) ]; then python3 scripts/ci/cronjob_disable.py post-krishna-vamsha.yml; fi
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/ci/notify_failure.py "Channel A | Sri Krishna family line 9:01"
