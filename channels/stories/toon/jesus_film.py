@@ -1,0 +1,134 @@
+"""Jesus channel sample (owner, 26 Dec 2026): the day's Telugu verse and a prayer said with tears. A woman kneels before
+a cross on a hill at dusk, candles burning. Nothing here posts anything.
+
+  python3 -m channels.stories.toon.jesus_film --wav a.wav --cues a.json --stills DIR --at 1,20   (or --out film.mp4)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from channels.stories import narration
+from channels.stories.toon import family, homes
+from channels.stories.toon import scenic_film as sf
+from channels.stories.toon import vamsha_cast as vc
+from channels.stories.toon import vamsha_film as vf
+from channels.stories.toon.engine import Soup, ball, box, camera, capsule, rgb, v3
+from channels.stories.toon.film import FPS, Shot, ease, encode, mix, put
+
+STYLE = ("a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, "
+         "slow, with small breaths and pauses, completely sincere, never theatrical")
+SCENES = (
+    ("hook", "ప్రభువా... <short pause> ఈ భారం ఇక నేను మోయలేకపోతున్నాను.", "అలసిన హృదయానికి", "ఒక ప్రార్థన", ""),
+    ("verse", "యేసు చెప్పాడు: <short pause> ప్రయాసపడి భారముమోయుచున్న సమస్తజనులారా, నా యొద్దకు రండి; నేను మీకు విశ్రాంతి కలుగజేతును.",
+     "మత్తయి 11:28", "నా యొద్దకు రండి;\nనేను విశ్రాంతి ఇస్తాను", ""),
+    ("pr1", "తండ్రీ... నా కన్నీళ్లు నీకు తెలుసు. <short pause> ఎవరికీ చెప్పలేని బాధ నా గుండెలో ఉంది.", "ప్రార్థన",
+     "నా కన్నీళ్లు\nనీకు తెలుసు", ""),
+    ("pr2", "నన్ను విడిచిపెట్టకు ప్రభువా. <short pause> నా కుటుంబాన్ని కాపాడు. అలసిన నా మనసుకు విశ్రాంతి ఇవ్వు.", "ప్రార్థన",
+     "నా కుటుంబాన్ని\nకాపాడు", ""),
+    ("amen", "యేసు నామంలో అడుగుతున్నాను తండ్రీ... <short pause> ఆమేన్.", "యేసు నామంలో", "ఆమేన్", ""),
+)
+
+
+def story() -> dict:
+    scenes = []
+    for key, say, head, big, small in SCENES:
+        mark = say.split()[0].strip(".,:!?")
+        scenes.append({"voice": "Aoede", "take": "jesus", "key": key, "style": STYLE, "say": say,
+                       "show": [{"mark": mark, "head": head, "big": big, "small": small}], "marks": [mark]})
+    return {"title": "jesus prayer sample", "scenes": scenes}
+
+
+class JesusFilm(sf.Film):
+    def hill(self) -> Soup:
+        def build():
+            s = homes.ground(rgb(92, 74, 62), rgb(70, 58, 56), zs=(-30.0, 8.0), seed=11)
+            s.extend(homes.hills(-27.0, 8, (84, 56, 92)))
+            s.add(ball((0.35, -0.55, -1.7), (1.9, 0.85, 1.2), detail=(30, 16)), rgb(104, 82, 66))
+            wood = rgb(120, 76, 42)
+            s.add(box((0.35, 1.35, -1.7), (0.17, 2.3, 0.14)), wood)
+            s.add(box((0.35, 1.98, -1.7), (1.12, 0.16, 0.14)), wood)
+            rng = np.random.default_rng(3)
+            for _ in range(60):
+                s.add(ball((rng.uniform(-3, 3), 0.02, rng.uniform(-2.0, 2.0)), (0.07, 0.04, 0.06), detail=(8, 5)), rgb(130, 112, 98))
+            return s
+
+        return self.kept("hill", build)
+
+    def candles(self, t: float) -> Soup:
+        s = Soup()
+        for i, (x, z, h) in enumerate(((0.45, 0.35, 0.26), (0.66, 0.2, 0.19), (0.84, 0.4, 0.14))):
+            s.add(capsule((x, 0.02, z), (x, h, z), 0.045, 0.045, sides=12), rgb(245, 236, 214))
+            flick = 1 + 0.12 * math.sin(t * 11 + i * 2) + 0.07 * math.sin(t * 17 + i)
+            s.add(ball((x + 0.006 * math.sin(t * 9 + i), h + 0.09, z), (0.028, 0.062 * flick, 0.028), detail=(12, 10)), rgb(255, 190, 60))
+        return s
+
+    def picture(self, k: int, t: float) -> np.ndarray:
+        key = self.order[k]
+        a = ease((t - self.cuts[k]) / max(0.1, self.cuts[k + 1] - self.cuts[k]))
+        path = {"hook": ((0.2, 1.9, 6.6), (0.0, 1.6, 5.4), (0.1, 1.35, 0), (0.1, 1.35, 0)),
+                "verse": ((1.0, 1.5, 5.0), (0.4, 1.5, 4.7), (0.15, 1.35, -0.3), (0.1, 1.3, -0.3)),
+                "pr1": ((-0.1, 1.15, 3.3), (-0.2, 1.1, 2.7), (-0.3, 1.1, 0.4), (-0.35, 1.08, 0.4)),
+                "pr2": ((0.9, 1.3, 3.6), (0.5, 1.2, 3.3), (-0.15, 1.1, 0.2), (-0.2, 1.1, 0.2)),
+                "amen": ((0.0, 1.4, 4.4), (0.2, 2.1, 6.4), (0.1, 1.25, 0), (0.25, 1.6, -0.8))}
+        e0, e1, t0, t1 = path[key]
+        shot = Shot(mix(e0, e1, a), mix(t0, t1, a), 40, focus=(-0.2, 0.9, 0.2), reach=4.0)
+        shot.look = sf.EVENING
+        shot.add(self.hill())
+        shot.add(vc.sun_disc(t, (0.35, 1.98, -1.95), 0.55))
+        shot.add(self.candles(t))
+        she = family.woman(t, "chest", "chest", legs="kneel", outfit="married", colours=(rgb(214, 214, 226), rgb(108, 76, 140)),
+                           smile=0.0, sad=0.8, tears=1.0, closed=key in ("pr2", "amen"), nod=0.12 if key != "amen" else -0.18,
+                           sindoor=False)
+        shot.add(put(she, (-0.42, 0.0, 0.45), 0.45))
+        vp = camera(shot.eye, shot.target, shot.fov)
+        image = self.renderer.render([s.arrays() for s in shot.soups if s.items], vp, shot.eye, shot.focus, shot.reach, shot.look)
+        self.shine(image, vp, shot)
+        for i in range(40):  # motes of light rising
+            x = int((i * 137.5 + 30 * math.sin(t * 0.5 + i)) % 1080)
+            y = int(1900 - ((i * 211 + t * (30 + i % 7 * 9)) % 1900))
+            cv2.circle(image, (x, y), 2 + i % 3, (150, 215, 255), -1, cv2.LINE_AA)
+        return image
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--story", type=Path, default=Path("channels/stories/jesus_sample.json"))
+    ap.add_argument("--write-story", action="store_true")
+    ap.add_argument("--wav", type=Path)
+    ap.add_argument("--cues", type=Path)
+    ap.add_argument("--stills", type=Path)
+    ap.add_argument("--at", default="")
+    ap.add_argument("--out", type=Path)
+    args = ap.parse_args()
+    if args.write_story:
+        args.story.write_text(json.dumps(story(), ensure_ascii=False, indent=1), encoding="utf-8")
+        return 0
+    voice, rate = narration.read(str(args.wav))
+    film = JesusFilm("jesus", voice, rate, json.loads(args.cues.read_text(encoding="utf-8")), story()["scenes"])
+    if args.stills:
+        args.stills.mkdir(parents=True, exist_ok=True)
+        for t in (float(v) for v in args.at.split(",")):
+            cv2.imwrite(str(args.stills / f"jesus_{t:06.1f}.jpg"), film.frame(t))
+        return 0
+    silent, wav = args.out.with_name(f"silent_{args.out.name}"), args.out.with_suffix(".track.wav")
+    encode(film, 0, int(film.length * FPS), silent)
+    track, out_rate = sf.soundtrack("jesus", film)
+    vf.write_stereo(wav, track, out_rate)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav), "-c:v", "copy", "-af",
+                    "loudnorm=I=-16:TP=-2:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
+                    "-shortest", str(args.out)], check=True)
+    silent.unlink()
+    wav.unlink()
+    print(args.out, round(film.length, 1), "seconds")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
