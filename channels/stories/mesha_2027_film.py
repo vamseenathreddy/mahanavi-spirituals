@@ -640,7 +640,7 @@ class Film:
             f.put(self.ribbon, x, y + 152, 1.0, p * out)
             f.put(label, x, y + 152, 1 + 0.035 * bump(t, at + 0.55), p * out)
         s, o = pop(t, balam, 0.5)
-        f.put(self.balam, 540, 1442, s * (1 + 0.03 * math.sin(t * 9)), o * out)
+        f.put(self.balam, 540, 1434, s * (1 + 0.03 * math.sin(t * 9)), o * out)
 
     def months(self, f: Frame, top: float, t: float, lit: dict, state: str, seen: float) -> None:
         for k in range(12):

@@ -273,7 +273,7 @@ class Film(mf.Film):
         self.h_rem = mf.words(d["remedy_head"], 84, mf.CREAM, 820)
         self.god = Portrait(d["remedy_picture"], 760, 610, tuple(d["remedy_crop"]), 1.09)
         self.day_lines = [mf.words(t, 58, mf.CREAM, 690) for t in d["remedy_lines"]]
-        self.mantra_lines = [mf.words(t, 104, mf.GOLD, 800) for t in d["mantra"]]
+        self.mantra_lines = [mf.words(t, 104, mf.GOLD, 780) for t in d["mantra"]]
         self.lamps = [mf.diya(k) for k in range(8)]
         self.shubham = mf.words(d["blessing"], 230, mf.GOLD, 800)
         self.brave = mf.words(d["brave"], 70, mf.CREAM, 820)
