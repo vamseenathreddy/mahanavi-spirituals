@@ -198,7 +198,7 @@ class Film(vf.Film):
                 self.period[name] = (a, b, p["good"])
                 end = max(last, b)
             else:
-                end = rise if name == "hook" else max(last, 17 * 60 + 49)
+                end = rise if name == "hook" else max(last, 17 * 60 + 45)
             self.track.append((last, end))
             last = end
 
