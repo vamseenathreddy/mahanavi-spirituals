@@ -1,0 +1,131 @@
+name: Mahanavi | 2027 Rashi Short queue (8-8:30 AM, 26 Dec-3 Jan)
+
+# Owner 2026-12-25: post the rest of the 2027 rashi Shorts, one a day between 8:00 and 8:30 AM IST, to YouTube,
+# Facebook and Instagram. The dates are in channels/stories/rashi_2027_queue.json; each day's files are on the
+# <rashi>-media branch. cron-job.org pings every 10 minutes from 8:00 to 8:50 (scripts/ci/cronjob_create.py) and
+# GitHub's schedule is a backup. channels/rashi_2027_queue.py picks the day's minute; post_all never posts a Short twice.
+on:
+  schedule:
+    - cron: "7,37 2 * * *"
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would be posted."
+        required: false
+        type: boolean
+        default: false
+      bypass_gate:
+        description: "Do not wait for the day's minute (testing)."
+        required: false
+        type: boolean
+        default: false
+      date:
+        description: "ISO date to run as (testing). Blank = today."
+        required: false
+        type: string
+        default: ""
+
+concurrency:
+  group: post-rashi-2027-queue
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      STATE_FILE: data/beej_state.json
+      POST_SLOT: rashi_2027_queue
+      PYTHONPATH: src:.
+      FORCE_POST: ${{ inputs.bypass_gate && 'true' || 'false' }}
+      NOW: ${{ inputs.date && format('{0}T08:30:00', inputs.date) || '' }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Wait for today's minute
+        run: python3 -m channels.rashi_2027_queue gate --wait --now "$NOW"
+
+      - name: Install minimal deps for state sync
+        run: pip install google-auth google-api-python-client
+
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+
+      - name: Decide whether this call should post
+        id: gate
+        run: python3 -m channels.rashi_2027_queue gate --now "$NOW"
+
+      - name: Take today's files
+        if: steps.gate.outputs.post == 'true'
+        env:
+          MEDIA: ${{ steps.gate.outputs.rashi }}-media
+        run: |
+          git fetch --quiet --depth=1 origin "refs/heads/$MEDIA"
+          mkdir -p data/generated/post
+          for f in youtube.mp4 meta.mp4 thumb.jpg; do git show "FETCH_HEAD:$f" > "data/generated/post/$f"; done
+          sha256sum data/generated/post/*
+          echo "META_URL=https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$(git rev-parse FETCH_HEAD)/meta.mp4" >> "$GITHUB_ENV"
+
+      - name: Install Python dependencies
+        if: steps.gate.outputs.post == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Post
+        if: steps.gate.outputs.post == 'true'
+        env:
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token.json
+          MAHANAVI_TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MAHANAVI_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+          SPEC: channels/stories/${{ steps.gate.outputs.rashi }}_2027_post.json
+        run: |
+          ARGS=(--spec "$SPEC" --dir data/generated/post --meta-url "$META_URL")
+          if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
+          python3 -m channels.post_all "${ARGS[@]}"
+
+      - name: Mark today done
+        if: steps.gate.outputs.post == 'true' && env.DRY_RUN != 'true'
+        run: python3 -m channels.rashi_2027_queue done --date "${{ steps.gate.outputs.date }}"
+
+      - name: Push state to Drive
+        if: always() && steps.gate.outputs.post == 'true' && env.DRY_RUN != 'true'
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
+
+      - name: Turn off the pings after the last Short
+        if: steps.gate.outputs.post == 'true' && steps.gate.outputs.last == 'true' && env.DRY_RUN != 'true'
+        env:
+          CRONJOB_ORG_API_KEY: ${{ secrets.CRONJOB_ORG_API_KEY }}
+        run: python3 scripts/ci/cronjob_disable.py post-rashi-2027-queue.yml
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/ci/notify_failure.py "Mahanavi | 2027 Rashi Short queue"
