@@ -9,29 +9,26 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import functools
 import json
 import math
-import re
 import subprocess
 from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import ImageFont
 from scipy.signal import resample_poly
 
 from channels.stories import narration
 from channels.stories.toon import cast, family, homes, trance
 from channels.stories.toon import krishna_vamsha_cast as kc
-from channels.stories.toon import srivaru_cast as sc
-from channels.stories.toon import upamanyu_cast as uc
 from channels.stories.toon import vamsha_cast as vc
 from channels.stories.toon import vamsha_film as vf
 from channels.stories.toon.engine import Renderer, Soup, ball, bead, box, camera, capsule, place, rgb, rx, torus, tube, v3
 from channels.stories.toon.film import FPS, Shot, ease, encode, mix, put
 from channels.stories.toon.nanna_film import ducking, room
-from mahanavi.content import muhurta_today
+from channels.stories.toon import space_sky as space
+from mahanavi.content import rashi_daily
 from mahanavi.video.rashi_2027_table import font
 
 W, H = 1080, 1920
@@ -88,6 +85,48 @@ def words(head: str, big: str, small: str = "", big_max: int = 148, bottom: int 
     return vf.layer(paint)
 
 
+HEADLINE = {1: "ఉత్సాహం, ఆరోగ్యం", 2: "ఖర్చులు జాగ్రత్త", 3: "కార్య సిద్ధి", 4: "ఓర్పు అవసరం", 5: "తొందర పడకండి",
+            6: "విజయం మీదే", 7: "సహకారం లభిస్తుంది", 8: "ఆరోగ్యం జాగ్రత్త", 9: "పట్టుదలతో విజయం", 10: "ఉద్యోగ విజయం",
+            11: "ధన లాభం", 12: "ఖర్చుల మీద కన్ను"}
+RATING = {1: 4, 2: 3, 3: 4, 4: 3, 5: 3, 6: 4, 7: 4, 8: 2, 9: 3, 10: 5, 11: 5, 12: 2}
+_MARS = ("ఎరుపు", (214, 40, 40, 255), "హనుమంతుడిని")
+_VENUS = ("తెలుపు", (245, 240, 230, 255), "లక్ష్మీదేవిని")
+_MERCURY = ("ఆకుపచ్చ", (40, 170, 70, 255), "శ్రీ విష్ణువును")
+_JUPITER = ("పసుపు", (250, 200, 30, 255), "దత్తాత్రేయుడిని")
+_SATURN = ("నీలం", (40, 80, 200, 255), "శనీశ్వరుడిని")
+LORDS = (_MARS, _VENUS, _MERCURY, ("ముత్యపు తెలుపు", (232, 236, 250, 255), "శివుడిని"), ("నారింజ", (245, 130, 20, 255), "సూర్యనారాయణుడిని"),
+         _MERCURY, _VENUS, _MARS, _JUPITER, _SATURN, _SATURN, _JUPITER)
+
+
+def arjuna_kneeling(t: float) -> Soup:
+    """on one knee before the Lord, palms joined, looking up"""
+    white, skin = cast.CREAM, cast.FAIR
+    s = vc.person(t, "fold", "fold", skin=skin, crown_k=1.0, dhoti=white, sash=rgb(36, 122, 92), cape=rgb(226, 110, 30),
+                  nod=-0.24 + 0.03 * math.sin(t))
+    s.items = s.items[8:]  # the standing legs
+    s = s.moved(place((0, -0.30, 0)))
+    for hip, knee, ankle, toe in (((0.10, 0.36, 0.0), (0.14, 0.44, 0.36), (0.15, 0.09, 0.33), (0.15, 0.05, 0.42)),
+                                  ((-0.10, 0.34, 0.0), (-0.13, 0.09, 0.24), (-0.14, 0.08, -0.22), (-0.14, 0.07, -0.33))):
+        oid = s.add(capsule(hip, knee, 0.110, 0.080), white)
+        s.add(capsule(knee, ankle, 0.074, 0.050), white, oid=oid)
+        s.add(capsule(ankle, toe, 0.045, 0.040), skin)
+        s.add(torus(ankle, 0.052, 0.013, n=16, k=6), vc.GOLD)
+    return s
+
+
+def blessing_krishna(t: float) -> Soup:
+    """standing, the right hand raised in blessing, the charioteer's whip in the other"""
+    nod = 0.12 + 0.03 * math.sin(t * 1.4)
+    s = vc.person(t, "bless", "down", skin=kc.BLUE_SKIN, dhoti=kc.YELLOW, sash=kc.ORANGE, crown_k=0.8, moustache=None, garland=True,
+                  nod=nod)
+    kc.feather(s, nod)
+    wrist = vc.ARMS["down"][1]
+    hand = v3(wrist[0], wrist[1] - 0.02, wrist[2])
+    s.add(tube([hand + v3(-0.03, 0.10, 0.02), hand, hand + v3(0.10, -0.22, 0.05), hand + v3(0.20, -0.34, 0.06),
+                hand + v3(0.27, -0.28, 0.06)], 0.012, sides=6), rgb(110, 70, 36))
+    return s
+
+
 # ---------------------------------------------------------------- the armies
 def soldier(colour) -> Soup:
     s = Soup()
@@ -106,7 +145,7 @@ class Film(vf.Film):
         self.kind, self.voice, self.rate = kind, voice, rate
         self.length = len(voice) / rate
         self.order = [s["key"] for s in scenes]
-        self.marks = {}
+        self.parts = {s["key"]: s["show"][0] for s in scenes}
         self.cuts = [0.0] + [s - 0.25 for s in cues["starts"][1:]] + [self.length]
         self.renderer = Renderer(ss=ss)
         self.cache: dict = {}
@@ -115,143 +154,77 @@ class Film(vf.Film):
             name = scene["key"]
             times = [t - self.cut(name) for t in cues[name]]
             times[0] = 0.0
-            self.marks[name] = times
             for i, part in enumerate(scene["show"]):
                 until = times[i + 1] if i + 1 < len(times) else None
-                extra = {"big_max": 136, "bottom": 905} if kind == "rasi" else {}
+                extra = {"big_max": 136, "bottom": 900} if kind == "rasi" else {}
                 self.say(name, times[i], until, words(part["head"], part["big"], part.get("small", ""), **extra), 0.35)
 
-    # -------------------------------------------- pond (muhurtas)
-    def pond_set(self) -> Soup:
-        def build():
-            s = homes.ground(rgb(66, 160, 190), rgb(48, 128, 170), zs=(-9.0, 9.0), y=-0.02, seed=3)
-            s.extend(homes.ground(rgb(112, 160, 70), rgb(92, 140, 60), zs=(-30.0, -8.6), seed=4))
-            s.extend(homes.hills(-28.0, 8, (96, 130, 140)))
-            s.extend(sc.gopuram(-2.6, -13.0, 0.9))
-            for x, z, k in ((3.2, -10.0, 1.3), (4.4, -13.0, 1.5), (-5.0, -10.5, 1.2)):
-                s.extend(uc.tree((x, 0, z), k, int(k * 10)))
-            s.extend(homes.palm(-3.3, -9.0, 3.6, 0.2, 5))
-            rng = np.random.default_rng(4)
-            for _ in range(150):  # reeds and bulrushes along both sides
-                side = 1 if rng.random() < 0.5 else -1
-                x, z = side * rng.uniform(0.95, 3.4), rng.uniform(-8.4, 1.0)
-                top, lean = rng.uniform(0.45, 1.5), rng.uniform(-0.2, 0.2)
-                s.add(tube([v3(x, 0, z), v3(x + lean * 0.4, top * 0.6, z), v3(x + lean, top, z)], [0.022, 0.016, 0.005],
-                           sides=5), rgb(70, 140, 60) * rng.uniform(0.8, 1.25), cast.FOLIAGE)
-                if rng.random() < 0.22:
-                    s.add(capsule((x + lean, top - 0.20, z), (x + lean, top + 0.04, z), 0.038, 0.038, sides=8), rgb(146, 84, 44))
-            for x, z, k in ((-0.62, -1.5, 0.9), (0.70, -2.4, 1.0), (-0.15, -3.8, 1.1), (0.9, -5.5, 1.0), (-1.1, -6.0, 1.1),
-                            (-0.95, 0.35, 0.8), (1.05, -0.4, 0.8)):
-                s.extend(uc.lotus_float((x, 0.01, z), k * 0.72))
-            return s
+    # -------------------------------------------- rasi phalalu: the words people look for
+    def signs(self, date: dt.date) -> None:
+        for name in self.order:
+            if not name[1:].isdigit():
+                continue
+            r = int(name[1:])
+            house = rashi_daily.house(r, date)
 
-        return self.kept("pond", build)
+            def paint(d, r=r, house=house):
+                word = HEADLINE[house]
+                stars = "★" * RATING[house] + "☆" * (5 - RATING[house])
+                face = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 58)
+                d.text((540, 942), word, font=font(70, 800), fill=(130, 255, 170) if RATING[house] >= 4 else (255, 176, 120),
+                       anchor="mm", stroke_width=8, stroke_fill=INK)
+                d.text((540, 1018), stars, font=face, fill=YELLOW, anchor="mm", stroke_width=5, stroke_fill=INK)
+                colour, dot, deity = LORDS[r]
+                f = font(50, 800)
+                label = f"శుభ రంగు: {colour}"
+                left = 540 - (f.getlength(label) + 62) / 2
+                d.ellipse([left, 1372, left + 46, 1418], fill=dot, outline=(255, 255, 255, 255), width=4)
+                d.text((left + 62, 1394), label, font=f, fill=WHITE, anchor="lm", stroke_width=6, stroke_fill=INK)
+                d.text((540, 1456), f"{deity} స్మరించండి", font=font(50, 800), fill=YELLOW, anchor="mm", stroke_width=6,
+                       stroke_fill=INK)
 
-    def scenery(self, t: float, look: dict, k: int, u: float, d: float) -> Shot:
-        a = ease(u / max(d, 0.1))
-        side = (-1, 1)[k % 2]
-        eye = mix((0.20 * side, 1.58, 4.6), (-0.12 * side, 1.52, 4.3), a)
-        shot = Shot(eye, (0.0, 1.38, 0.0), 40, focus=(0, 0.4, 0), reach=5.5)
-        shot.look = look
-        shot.add(self.pond_set())
-        for i in range(6):  # ripples widening on the water
-            x, z = ((-0.3, 0.8), (0.55, -0.9), (-0.6, -2.6), (0.2, -0.2), (0.8, 1.2), (-0.9, -4.0))[i]
-            g = (t * 0.35 + i / 6) % 1.0
-            shot.add(put(torus_soup(0.10 + 0.42 * g, 0.006 * (1 - g) + 0.001), (x, 0.012, z), 0.0))
-        return shot
+            self.say(name, 0.0, None, vf.layer(paint), 0.35)
 
-    def pond(self, k: int, t: float, u: float, d: float) -> Shot:
-        return self.scenery(t, sky_at(self.sun_at(t)[0]), k, u, d)
-
-    def rasi(self, k: int, t: float, u: float, d: float) -> Shot:
-        shot = self.scenery(t, vf.NIGHT if self.order[k] != "close" else DAWN, k, u, d)
-        rng = np.random.default_rng(12)
-        stars = Soup()
-        for i in range(90):
-            p = v3(rng.uniform(-9, 9), rng.uniform(1.6, 7.5), rng.uniform(-16.0, -11.0))
-            stars.add(bead(p, 0.030 + 0.018 * math.sin(t * 3 + i)), rgb(255, 244, 200), cast.FLAT)
-        shot.add(stars)
-        return shot
-
-    # -------------------------------------------- the sun over the day (muhurtas)
-    def day(self, date: str) -> None:
-        """where the sun stands in every scene: parts of (from second, to second, first hour, last hour, good)"""
-        f = muhurta_today.facts(dt.date.fromisoformat(date))
-        rise, sett = (minutes(x) for x in re.findall(r"\d+:\d\d [AP]M", f["sun"]))
-        self.rise, self.sett = rise, sett
-        part = lambda text: tuple((minutes(x) - rise) / (sett - rise) for x in text.split(" - "))
-        self.track = []
-        for k, name in enumerate(self.order):
-            a, b = self.cuts[k], self.cuts[k + 1]
-            if name == "shubha":
-                mid = a + self.marks[name][1]
-                self.track += [(a, mid, *part(f["good"][0][1]), True), (mid, b, *part(f["good"][1][1]), True)]
-            elif name == "hook":
-                self.track.append((a, b, -0.04, 0.13, None))
-            elif name == "close":
-                self.track.append((a, b, 0.55, 1.0, None))
+    # -------------------------------------------- muhurtas: the clock in space
+    def periods(self) -> None:
+        """from the script: each scene's period, and where the sun is (it only goes forward)"""
+        self.period, last = {}, None
+        rise = space.minutes(self.parts["varjyam1"]["from"]) if "varjyam1" in self.parts else 6 * 60
+        self.track, last = [], rise - 40
+        for name in self.order:
+            p = self.parts[name]
+            if "from" in p:
+                a, b = space.minutes(p["from"]), space.minutes(p["to"])
+                self.period[name] = (a, b, p["good"])
+                end = max(last, b)
             else:
-                spans = [part(x) for x in f[name].split(", ")]
-                step = (b - a) / len(spans)
-                self.track += [(a + i * step, a + (i + 1) * step, *sp, False) for i, sp in enumerate(spans)]
-        self.ends = vf.layer(self.paint_ends)
+                end = rise if name == "hook" else max(last, 17 * 60 + 49)
+            self.track.append((last, end))
+            last = end
 
-    def paint_ends(self, d) -> None:
-        for x, label, hour in ((200, "సూర్యోదయం", self.rise), (778, "సూర్యాస్తమయం", self.sett)):
-            for y, text, size in ((1236, label, 46), (1298, clock(hour), 56)):
-                d.text((x, y), text, font=font(size, 800), fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=INK)
+    def clock_picture(self, k: int, t: float) -> np.ndarray:
+        name = self.order[k]
+        u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
+        a, b = self.track[k]
+        image = space.sky(t)
+        now = a + (b - a) * ease(u / max(0.5, d * 0.7))
+        past = [self.period[n] for n in self.order[:k] if n in self.period]
+        space.dial(image, vf.stamp, t, now, self.period.get(name), past)
+        return image
 
-    def sun_at(self, t: float):
-        """(how far through the day, the part now showing)"""
-        i = max(i for i, p in enumerate(self.track) if t >= p[0] - 1e-6)
-        a, b, f0, f1, good = self.track[i]
-        glide = min(0.9, (b - a) / 3)
-        if i and t - a < glide:  # the sun travels from where it was
-            return mix1(self.track[i - 1][3], f0, ease((t - a) / glide)), self.track[i]
-        return mix1(f0, f1, ease((t - a - glide) / max(0.1, b - a - glide - 0.4))), self.track[i]
-
-    def draw_day(self, image: np.ndarray, t: float) -> None:
-        f, (_, _, f0, f1, good) = self.sun_at(t)
-        cx, cy, rx_, ry_ = 540, 1180, 420, 350
-        for i in range(36):
-            cv2.ellipse(image, (cx, cy), (rx_, ry_), 0, 180 + i * 5, 182.6 + i * 5, (255, 255, 255), 5, cv2.LINE_AA)
-        if good is not None:
-            colour = (60, 200, 40) if good else (40, 40, 230)
-            cv2.ellipse(image, (cx, cy), (rx_, ry_), 0, 180 + 180 * f0, 180 + 180 * f1, (255, 255, 255), 44, cv2.LINE_AA)
-            cv2.ellipse(image, (cx, cy), (rx_, ry_), 0, 180 + 180 * f0, 180 + 180 * f1, colour, 32, cv2.LINE_AA)
-        x = int(cx - rx_ * math.cos(math.pi * f))
-        y = int(cy - ry_ * math.sin(math.pi * f))
-        glow(image, x, y, 170, 0.75)
-        for i in range(16):
-            a = i * math.tau / 16 + t * 0.5
-            out = 52 if i % 2 else 66
-            cv2.line(image, (int(x + 38 * math.cos(a)), int(y + 38 * math.sin(a))),
-                     (int(x + out * math.cos(a)), int(y + out * math.sin(a))), (40, 180, 255), 7, cv2.LINE_AA)
-        cv2.circle(image, (x, y), 32, (40, 170, 255), -1, cv2.LINE_AA)
-        cv2.circle(image, (x, y), 23, (120, 232, 255), -1, cv2.LINE_AA)
-        self.ends.over(image)
-
-    # -------------------------------------------- the zodiac wheel (rasi phalalu)
-    def draw_wheel(self, image: np.ndarray, k: int, t: float) -> None:
-        key = self.order[k]
-        now = int(key[1:]) if key[1:].isdigit() else None
-        if now is None:
-            turn, shown = t * 0.8 if key == "hook" else 12 + (t - self.cuts[k]) * 0.5, None
-        else:
-            turn = now - 1 + ease((t - self.cuts[k]) / 0.8)
-            shown = now
-        cx, cy, r = 540, 1240, 250
-        glow(image, cx, cy, 270, 0.35)
-        cv2.circle(image, (cx, cy), r, (60, 190, 245), 6, cv2.LINE_AA)
-        cv2.circle(image, (cx, cy), r - 92, (60, 190, 245), 3, cv2.LINE_AA)
-        for i in range(12):
-            a = -math.pi / 2 + (i - turn) * math.tau / 12
-            x, y = int(cx + r * math.cos(a)), int(cy + r * math.sin(a))
-            on = i == shown
-            if on:
-                glow(image, x, y, 130, 0.9)
-            vf.stamp(image, sign(i, on), x, y, 1.25 if on else 0.92)
-        vf.stamp(image, sign(shown if shown is not None else int(t * 1.5) % 12, True), cx, cy, 1.8)
+    # -------------------------------------------- rasi phalalu: the stars of each sign
+    def rasi_picture(self, k: int, t: float) -> np.ndarray:
+        name = self.order[k]
+        u = t - self.cuts[k]
+        image = space.sky(t, 1)
+        if name[1:].isdigit():
+            now = int(name[1:])
+            space.constellation(image, vf.stamp, t, max(0, now - 1), now, min(1.0, u / 1.2))
+        else:  # the opening and the blessing: all the signs in turn
+            step = t * 0.9
+            space.constellation(image, vf.stamp, t, int(step) % 12, (int(step) + 1) % 12, min(1.0, (step % 1) * 1.6),
+                                (250, 1000, 580, 380))
+        return image
 
     # -------------------------------------------- family home (advice)
     def elders(self, t: float, nod: float):
@@ -320,81 +293,61 @@ class Film(vf.Film):
     def kuru(self, k: int, t: float, u: float, d: float) -> Shot:
         key = self.order[k]
         a = ease(u / max(d, 0.1))
-        path = {"hook": ((-1.4, 3.3, 9.6), (0.3, 2.0, 7.4), (0, 1.75, 0), (0, 1.80, 0)),
-                "sloka": ((-2.2, 1.9, 6.6), (1.6, 1.9, 6.4), (-0.3, 1.80, -1.0), (0.3, 1.80, -1.0)),
-                "meaning": ((0.7, 1.95, 6.4), (0.2, 1.85, 5.4), (0, 1.80, 0), (0, 1.85, 0)),
-                "lesson": ((-0.3, 1.85, 4.7), (0.15, 1.90, 3.9), (-0.30, 1.90, 0), (-0.20, 1.95, 0))}
+        path = {"hook": ((-1.2, 2.3, 7.0), (0.0, 1.6, 5.2), (0, 1.45, 0), (0, 1.45, 0)),
+                "sloka": ((-0.7, 1.55, 5.2), (0.5, 1.55, 5.0), (0, 1.45, 0), (0, 1.45, 0)),
+                "meaning": ((0.4, 1.6, 5.2), (0.0, 1.5, 4.8), (0, 1.45, 0), (0, 1.45, 0)),
+                "lesson": ((-0.2, 1.45, 4.8), (0.1, 1.4, 4.3), (0, 1.45, 0), (0, 1.45, 0))}
         e0, e1, t0, t1 = path.get(key, path["meaning"])
-        shot = Shot(mix(e0, e1, a), mix(t0, t1, a), 40, focus=(0, 1.2, 0), reach=5.0)
-        shot.look = vf.GOLDEN if key != "lesson" else EVENING
+        shot = Shot(mix(e0, e1, a), mix(t0, t1, a), 40, focus=(0, 1.0, 0), reach=4.0)
+        shot.look = vf.GOLDEN
         shot.add(self.field_set())
         for i, x in enumerate((-3.4, -2.3, 2.3, 3.4)):
             shot.add(vc.flag(t, (x, 0, -3.0 - (i % 2)), 2.3, rgb(236, 130, 30) if x < 0 else rgb(186, 30, 46), i))
-        sun = (-1.6, 2.6, -18.0)
-        shot.add(vc.sun_disc(t, sun, 0.9))
-        shot.glows.append((sun, 4.0, 0.55))
-        yaw = 1.02
+        # the chariot waits behind them, with its canopy, banner and white horses
+        yaw, spot = 1.20, (-0.75, 0.0, -1.55)
         car = Soup()
-        car.add(box((0, 0.57, -0.08), (0.66, 0.09, 0.86)), rgb(236, 186, 60))
-        car.add(box((0, 0.66, 0.34), (0.62, 0.14, 0.05)), rgb(206, 36, 40))
-        car.add(capsule((-0.44, 0.40, -0.05), (0.44, 0.40, -0.05), 0.03, 0.03), rgb(150, 100, 44))
+        car.add(box((0, 0.57, -0.08), (0.70, 0.10, 0.90)), rgb(236, 186, 60))
+        car.add(box((0, 0.70, 0.36), (0.66, 0.20, 0.05)), rgb(206, 36, 40))
         car.add(tube([v3(0, 0.50, 0.30), v3(0, 0.55, 1.05)], 0.028, sides=8), rgb(150, 100, 44))
-        for x in (-0.40, 0.40):
-            car.extend(vc.wheel((0, 0, 0), 0.34, 0.0).moved(place((x, 0.40, -0.05), math.pi / 2)))
-        arjuna = vc.person(t, "down", "fold" if key != "lesson" else "raise", skin=cast.FAIR, crown_k=1.0, dhoti=rgb(214, 60, 40),
-                           sash=rgb(36, 110, 96), nod=0.14 + 0.03 * math.sin(t))
-        car.extend(put(arjuna, (0.0, 0.62, -0.42), 0.45 - yaw, 0.86))
-        car.extend(put(vc.bow(t), (0.10, 0.66, -0.56), -yaw, 0.80))
-        car.extend(put(kc.krishna(t, "teach", nod=0.05 * math.sin(t * 1.6)), (0.0, 0.62, 0.24), -0.40 - yaw, 0.86))
-        car.extend(vc.flag(t, (0.0, 0.62, -0.50), 2.0, rgb(255, 150, 20), 2.0))
-        shot.add(put(car, (-0.38, 0, -0.1), yaw))
-        for i, x in enumerate((-0.22, 0.22)):  # two white horses before the chariot, pawing
-            at = (-0.38 + x * math.cos(yaw) + 0.98 * math.sin(yaw), 0, -0.1 - x * math.sin(yaw) + 0.98 * math.cos(yaw))
-            shot.add(put(vc.horse(t, gallop=0.14, phase=i * 2.4), at, yaw, 0.80))
-        dust = Soup()
-        for i in range(26):  # dust on the wind
-            x = ((i * 0.63 + t * 0.45) % 8.0) - 4.0
-            dust.add(ball((x, 0.10 + 0.05 * (i % 3), 1.2 - (i % 7) * 0.6), (0.035, 0.025, 0.03), detail=(6, 4)), rgb(226, 176, 110))
-        shot.add(dust)
+        for x in (-0.42, 0.42):
+            car.extend(vc.wheel((0, 0, 0), 0.36, 0.0).moved(place((x, 0.40, -0.05), math.pi / 2)))
+        for x in (-0.30, 0.30):
+            for z in (-0.45, 0.25):
+                car.add(capsule((x, 0.60, z), (x, 1.62, z), 0.022, 0.022, sides=8), rgb(236, 186, 60))
+        car.add(ball((0, 1.68, -0.10), (0.44, 0.24, 0.50), detail=(18, 12)), rgb(232, 120, 30))
+        car.add(torus((0, 1.66, -0.10), 0.45, 0.035, squash=(1, 1.12)), rgb(236, 186, 60))
+        car.add(ball((0, 1.96, -0.10), (0.06, 0.11, 0.06), detail=(10, 8)), rgb(236, 186, 60))
+        car.extend(vc.flag(t, (0.0, 0.62, -0.52), 1.9, rgb(255, 140, 20), 2.0))
+        shot.add(put(car, spot, yaw))
+        for i, x in enumerate((-0.22, 0.22)):
+            at = (spot[0] + x * math.cos(yaw) + 1.0 * math.sin(yaw), 0, spot[2] - x * math.sin(yaw) + 1.0 * math.cos(yaw))
+            shot.add(put(vc.horse(t, gallop=0.10, phase=i * 2.4), at, yaw, 0.82))
+        # Krishna blesses; Arjuna kneels before him, his bow and arrows laid down
+        shot.add(vc.sun_disc(t, (0.40, 1.52, -0.32), 0.30))
+        shot.add(put(blessing_krishna(t), (0.38, 0, 0.0), -0.32))
+        shot.add(put(arjuna_kneeling(t), (-0.42, 0, 0.18), 1.05))
+        shot.add(vc.bow(t, at=(0.0, 0.0, 0.0)).moved(place((-0.78, 0.06, 0.86), 1.45, 0.80, pitch=math.pi / 2)))
+        quiver = Soup()
+        quiver.add(capsule((-0.66, 0.08, 0.62), (-0.34, 0.08, 0.80), 0.065, 0.065, sides=12), rgb(36, 110, 96))
+        for f in (0.0, 1.0):
+            quiver.add(bead(v3(-0.66 + 0.32 * f, 0.08, 0.62 + 0.18 * f), 0.072), rgb(236, 186, 60))
+        for i in range(4):
+            quiver.add(tube([v3(-0.66, 0.07 + 0.02 * i, 0.62 - 0.015 * i), v3(-0.86, 0.07 + 0.02 * i, 0.50 - 0.03 * i)], 0.008, sides=5),
+                       rgb(230, 224, 214))
+        shot.add(quiver)
         return shot
 
     # -------------------------------------------- one frame
     def picture(self, k: int, t: float) -> np.ndarray:
-        u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
+        if self.kind == "pond":
+            return self.clock_picture(k, t)
         if self.kind == "rasi":
-            return self.night_pond(k, t)
+            return self.rasi_picture(k, t)
+        u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
         shot = getattr(self, self.kind)(k, t, u, d)
         vp = camera(shot.eye, shot.target, shot.fov)
         image = self.renderer.render([s.arrays() for s in shot.soups if s.items], vp, shot.eye, shot.focus, shot.reach, shot.look)
         self.shine(image, vp, shot)
-        if self.kind == "pond":
-            self.draw_day(image, t)
-        return image
-
-    def night_pond(self, k: int, t: float) -> np.ndarray:
-        """the rasi background: the pond is drawn once per sky, then ripples, stars and the wheel move on it"""
-        key = "dawn" if self.order[k] == "close" else "night"
-        if key not in self.cache:
-            shot = self.rasi(0 if key == "night" else 0, 0.0, 0.0, 1.0) if key == "night" else self.scenery(0.0, DAWN, 0, 0.0, 1.0)
-            vp = camera(shot.eye, shot.target, shot.fov)
-            self.cache[key] = self.renderer.render([s.arrays() for s in shot.soups if s.items], vp, shot.eye, shot.focus,
-                                                   shot.reach, shot.look)
-        zoom = 1.025 + 0.025 * math.sin(t * 0.22)
-        image = cv2.warpAffine(self.cache[key], np.float32([[zoom, 0, 540 * (1 - zoom)], [0, zoom, 960 * (1 - zoom)]]),
-                               (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        rng = np.random.default_rng(5)
-        for i in range(46):  # twinkling stars
-            x, y = int(rng.uniform(20, W - 20)), int(rng.uniform(30, 520))
-            a = 0.5 + 0.5 * math.sin(t * 2.6 + i * 1.7)
-            glow(image, x, y, int(8 + 12 * a), 0.35 + 0.55 * a)
-        for i in range(9):  # ripples widening on the water
-            x, y = int(rng.uniform(80, W - 80)), int(rng.uniform(1520, 1860))
-            g = (t * 0.33 + i / 9) % 1.0
-            over = image[y - 40:y + 40, x - 110:x + 110]
-            ring = over.copy()
-            cv2.ellipse(ring, (110, 40), (int(12 + 92 * g), int(4 + 30 * g)), 0, 0, 360, (255, 245, 225), 3, cv2.LINE_AA)
-            cv2.addWeighted(ring, 1 - g, over, g, 0, dst=over)
-        self.draw_wheel(image, k, t)
         return image
 
     def frame(self, t: float) -> np.ndarray:
@@ -410,60 +363,6 @@ class Film(vf.Film):
         return image
 
 
-def minutes(text: str) -> int:
-    return dt.datetime.strptime(text.strip(), "%I:%M %p").hour * 60 + int(text.strip().split(":")[1][:2])
-
-
-def clock(m: int) -> str:
-    return f"{(m // 60 - 1) % 12 + 1}:{m % 60:02d}"
-
-
-def mix1(a: float, b: float, x: float) -> float:
-    return a + (b - a) * x
-
-
-def sky_at(f: float) -> dict:
-    """the sky for this part of the day: dawn, clear morning, evening"""
-    stops = ((0.0, DAWN), (0.25, MORNING), (0.65, MORNING), (1.0, EVENING))
-    f = min(1.0, max(0.0, f))
-    for (a, one), (b, two) in zip(stops, stops[1:]):
-        if f <= b:
-            x = (f - a) / (b - a)
-            return {key: one[key] + (two[key] - one[key]) * x for key in one}
-    return EVENING
-
-
-def glow(image: np.ndarray, x: int, y: int, r: int, strength: float) -> None:
-    x0, x1, y0, y1 = max(0, x - r), min(W, x + r), max(0, y - r), min(H, y + r)
-    gx = (np.arange(x0, x1, dtype=np.float32) - x) / r
-    gy = (np.arange(y0, y1, dtype=np.float32) - y) / r
-    fall = np.clip(1 - np.sqrt(gx[None, :] ** 2 + gy[:, None] ** 2), 0, 1) ** 2
-    light = (fall[..., None] * np.array([60, 190, 255], np.float32) * strength).astype(np.uint8)
-    image[y0:y1, x0:x1] = cv2.add(image[y0:y1, x0:x1], light)
-
-
-@functools.lru_cache(maxsize=None)
-def sign(i: int, on: bool) -> np.ndarray:
-    """a zodiac sign on its round plate, premultiplied BGRA"""
-    size = 132
-    img = Image.new("RGBA", (size * 2, size * 2))
-    d = ImageDraw.Draw(img)
-    d.ellipse([8, 8, size * 2 - 8, size * 2 - 8], fill=(120, 20, 40, 255) if on else (36, 28, 90, 255),
-              outline=(255, 208, 80, 255), width=14)
-    face = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 150)
-    d.text((size, size), chr(0x2648 + i), font=face, fill=(255, 226, 110, 255) if on else (235, 235, 255, 255), anchor="mm")
-    rgba = np.asarray(img.resize((size, size), Image.LANCZOS)).astype(np.float32)
-    rgba[..., :3] *= rgba[..., 3:] / 255
-    return rgba[..., [2, 1, 0, 3]].round().astype(np.uint8)
-
-
-def torus_soup(r: float, thick: float) -> Soup:
-    s = Soup()
-    s.add(torus((0, 0, 0), r, thick, n=40, k=5), rgb(206, 240, 250), cast.FLAT)
-    return s
-
-
-# ---------------------------------------------------------------- sound
 def soundtrack(kind: str, film: Film) -> tuple[np.ndarray, int]:
     rate = trance.RATE
     voice = resample_poly(film.voice, rate, film.rate).astype(np.float32)
@@ -514,7 +413,9 @@ def main() -> int:
     voice, rate = narration.read(str(args.wav))
     film = Film(args.kind, voice, rate, json.loads(args.cues.read_text(encoding="utf-8")), scenes)
     if args.kind == "pond":
-        film.day(args.date)
+        film.periods()
+    if args.kind == "rasi":
+        film.signs(dt.date.fromisoformat(args.date))
     if args.stills:
         args.stills.mkdir(parents=True, exist_ok=True)
         for t in (float(v) for v in args.at.split(",")):
