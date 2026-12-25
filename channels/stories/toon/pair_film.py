@@ -46,7 +46,7 @@ def heart(image, t: float, x: float) -> None:
 def name_layer(a: int, b: int):
     def paint(d):
         for x, r in ((255, a), (795, b)):
-            size = 68
+            size = 86
             while font(size, 800).getlength(NAMES[r]) > 300:
                 size -= 2
             d.text((x, 1290), NAMES[r], font=font(size, 800), fill=sf.WHITE, anchor="mm", stroke_width=8, stroke_fill=sf.INK)
