@@ -1,0 +1,264 @@
+{
+ "title": "female samples",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "hook",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "శుభమస్తు! ఈ రోజు శనివారం, డిసెంబర్ ఇరవై ఆరు. నేటి ముహూర్తాలు శ్రద్ధగా వినండి.",
+   "show": [
+    {
+     "mark": "శుభమస్తు",
+     "head": "26 డిసెంబర్ · శనివారం",
+     "big": "నేటి\nముహూర్తాలు",
+     "small": "హైదరాబాద్ సమయాలు"
+    }
+   ],
+   "marks": [
+    "శుభమస్తు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "shubha",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "శుభ ఘడియలు. అభిజిత్ ముహూర్తం, పదకొండు గంటల యాభై నాలుగు నిమిషాల నుంచి, పన్నెండు గంటల ముప్పై ఎనిమిది నిమిషాల వరకు. <short pause> అమృత ఘడియ, మధ్యాహ్నం మూడు గంటల రెండు నిమిషాల నుంచి, నాలుగు గంటల ఇరవై ఆరు నిమిషాల వరకు.",
+   "show": [
+    {
+     "mark": "శుభ",
+     "head": "అభిజిత్ ముహూర్తం",
+     "big": "11:54 - 12:38",
+     "small": "శుభ ఘడియలు"
+    },
+    {
+     "mark": "అమృత",
+     "head": "అమృత ఘడియ",
+     "big": "3:02 - 4:26",
+     "small": "మధ్యాహ్నం · శుభ ఘడియలు"
+    }
+   ],
+   "marks": [
+    "శుభ",
+    "అమృత"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "rahu",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "రాహు కాలం, ఉదయం తొమ్మిదిన్నర నుంచి, పది గంటల యాభై మూడు నిమిషాల వరకు. కొత్త పనులు మొదలుపెట్టకండి.",
+   "show": [
+    {
+     "mark": "రాహు",
+     "head": "రాహు కాలం",
+     "big": "9:30 - 10:53",
+     "small": "ఉదయం · కొత్త పనులు వద్దు"
+    }
+   ],
+   "marks": [
+    "రాహు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "yama",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "యమగండం, మధ్యాహ్నం ఒంటిగంట ముప్పై తొమ్మిది నిమిషాల నుంచి, మూడు గంటల రెండు నిమిషాల వరకు.",
+   "show": [
+    {
+     "mark": "యమగండం",
+     "head": "యమగండం",
+     "big": "1:39 - 3:02",
+     "small": "మధ్యాహ్నం · ప్రయాణాలు వద్దు"
+    }
+   ],
+   "marks": [
+    "యమగండం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "gulika",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "గుళిక కాలం, ఉదయం ఆరు గంటల నలభై మూడు నిమిషాల నుంచి, ఎనిమిది గంటల ఆరు నిమిషాల వరకు.",
+   "show": [
+    {
+     "mark": "గుళిక",
+     "head": "గుళిక కాలం",
+     "big": "6:43 - 8:06",
+     "small": "ఉదయం"
+    }
+   ],
+   "marks": [
+    "గుళిక"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "durm",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "దుర్ముహూర్తం, ఉదయం ఆరు గంటల నలభై మూడు నిమిషాల నుంచి, ఏడు గంటల ఇరవై ఎనిమిది నిమిషాల వరకు.",
+   "show": [
+    {
+     "mark": "దుర్ముహూర్తం",
+     "head": "దుర్ముహూర్తం",
+     "big": "6:43 - 7:28",
+     "small": "ఉదయం · శుభకార్యాలు వద్దు"
+    }
+   ],
+   "marks": [
+    "దుర్ముహూర్తం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "varjyam",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "వర్జ్యం, ఉదయం ఐదు గంటల యాభై ఏడు నుంచి, ఏడు గంటల ఇరవై మూడు వరకు. మళ్లీ ఏడు గంటల యాభై రెండు నుంచి, తొమ్మిది గంటల ఇరవై వరకు.",
+   "show": [
+    {
+     "mark": "వర్జ్యం",
+     "head": "వర్జ్యం",
+     "big": "5:57 - 7:23\n7:52 - 9:20",
+     "small": "ఉదయం · శుభ పనులు వద్దు"
+    }
+   ],
+   "marks": [
+    "వర్జ్యం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "muhurta",
+   "key": "close",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "మీ రోజు శుభంగా సాగాలని కోరుకుంటున్నాను. శుభం భూయాత్!",
+   "show": [
+    {
+     "mark": "మీ",
+     "head": "ఆశీస్సులు",
+     "big": "శుభం\nభూయాత్!",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "మీ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "maata",
+   "key": "hook",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "మంచి మాట. కోడలు, అత్తమామలు. ఇల్లు ప్రేమగా ఉండాలంటే నాలుగు మాటలు.",
+   "show": [
+    {
+     "mark": "మంచి",
+     "head": "కోడలు - అత్తమామలు",
+     "big": "ఇల్లు ప్రేమగా\nఉండాలంటే...",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "మంచి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "maata",
+   "key": "p1",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "వాళ్లని అమ్మా నాన్నల్లా పలకరించు. రోజూ ఐదు నిమిషాలు కూర్చుని మాట్లాడు.",
+   "show": [
+    {
+     "mark": "వాళ్లని",
+     "head": "కోడలు - అత్తమామలు",
+     "big": "అమ్మా నాన్నల్లా\nపలకరించు",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "వాళ్లని"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "maata",
+   "key": "p2",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "ఇంటి పద్ధతులు అడిగి తెలుసుకో. నచ్చనిది ఉంటే నెమ్మదిగా, ఎదురుగా చెప్పు.",
+   "show": [
+    {
+     "mark": "ఇంటి",
+     "head": "కోడలు - అత్తమామలు",
+     "big": "నచ్చనిది\nనెమ్మదిగా చెప్పు",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "ఇంటి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "maata",
+   "key": "p3",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "వాళ్ల ఆరోగ్యం, మందులు, భోజనం గుర్తుంచుకో. ఆ శ్రద్ధే ప్రేమను పెంచుతుంది.",
+   "show": [
+    {
+     "mark": "వాళ్ల",
+     "head": "కోడలు - అత్తమామలు",
+     "big": "ఆరోగ్యం, మందులు\nగుర్తుంచుకో",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "వాళ్ల"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "maata",
+   "key": "p4",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "గౌరవం ఇవ్వు. నీ గౌరవం నువ్వు కాపాడుకో. రెండూ కలిస్తేనే బంధం నిలుస్తుంది.",
+   "show": [
+    {
+     "mark": "గౌరవం",
+     "head": "కోడలు - అత్తమామలు",
+     "big": "గౌరవం ఇవ్వు,\nగౌరవం కాపాడుకో",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "గౌరవం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "maata",
+   "key": "om",
+   "style": "a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile",
+   "say": "ఓం నమః శివాయ. మీ ఇంట్లో శాంతి నిలవాలి.",
+   "show": [
+    {
+     "mark": "ఓం",
+     "head": "కోడలు - అత్తమామలు",
+     "big": "ఓం నమః శివాయ",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "ఓం"
+   ]
+  }
+ ]
+}
