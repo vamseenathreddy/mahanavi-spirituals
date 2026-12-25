@@ -3,7 +3,7 @@
   "scenes": [
     {
       "key": "hook",
-      "style": "a warm male storyteller, hushed, full of wonder and devotion, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, thrilled, like revealing an amazing secret. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "శ్రీవారి చిబుకం మీద తెల్లని పచ్చకర్పూరం... <short pause> అది ఒక భక్తుడి దెబ్బకు గుర్తు అని మీకు తెలుసా?",
       "marks": [
         "శ్రీవారి",
@@ -14,7 +14,7 @@
     },
     {
       "key": "golla",
-      "style": "a warm male storyteller, warm and reverent, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, excited and proud, punching the surprise. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "తిరుమలలో ప్రతి ఉదయం తలుపులు తెరిచి తొలి దర్శనం చేసేది రాజు కాదు, ధనవంతుడు కాదు... సన్నిధి గొల్ల! ఒక యాదవ భక్తుడి వంశం!",
       "marks": [
         "తిరుమలలో",
@@ -25,7 +25,7 @@
     },
     {
       "key": "garden",
-      "style": "a warm male storyteller, tender storytelling, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, vivid and engaging, painting the scene. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "రామానుజుల ఆజ్ఞతో, అనంతాళ్వాన్ స్వామి పూలతోట కోసం చెరువు తవ్వుతున్నాడు. నిండు గర్భిణి అయిన భార్య, మట్టి మోస్తోంది.",
       "marks": [
         "రామానుజుల",
@@ -36,7 +36,7 @@
     },
     {
       "key": "boy",
-      "style": "a warm male storyteller, gentle, then tense, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, dramatic, building fast suspense, loud at the throw. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "ఒక చిన్న బాలుడు వచ్చి ఆమెకు సాయం చేశాడు. నా సేవలో ఇంకొకరా అని కోపంతో, అనంతాళ్వాన్ గునపం విసిరాడు! అది బాలుడి చిబుకానికి తగిలింది.",
       "marks": [
         "బాలుడు",
@@ -47,7 +47,7 @@
     },
     {
       "key": "bleed",
-      "style": "a warm male storyteller, shaken, voice breaking with emotion, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, stunned, then an emotional outburst of wonder at Srinivasa. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "గుడిలోకి వెళ్ళి చూస్తే... <short pause> స్వామి చిబుకం నుంచి రక్తం! ఆ బాలుడు... సాక్షాత్తు శ్రీనివాసుడే! అనంతాళ్వాన్ కన్నీళ్ళతో కర్పూరం అద్దాడు.",
       "marks": [
         "గుడిలోకి",
@@ -58,7 +58,7 @@
     },
     {
       "key": "today",
-      "style": "a warm male storyteller, reverent and proud, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, proud and emphatic. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "ఈ రోజుకీ స్వామికి ఆ కర్పూరం అద్దుతారు. ఆ గునపం ఆలయ ద్వారం దగ్గరే దర్శనమిస్తుంది!",
       "marks": [
         "ఈ",
@@ -68,7 +68,7 @@
     },
     {
       "key": "potter",
-      "style": "a warm male storyteller, tender and humble, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, warm but animated, joyful at the miracle. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "భీముడనే పేద కుమ్మరి. బంగారం లేదు... మట్టితోనే పూలు చేసి స్వామికి అర్పించేవాడు. రాజు సమర్పించిన బంగారు పూల పక్కన, ఆ మట్టిపూలే కనిపించాయి!",
       "marks": [
         "భీముడనే",
@@ -80,7 +80,7 @@
     },
     {
       "key": "pot",
-      "style": "a warm male storyteller, moved, quiet wonder, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, joyful astonishment. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "అందుకే ఈ రోజుకీ, బంగారు పాత్రలు ఎన్ని ఉన్నా, శ్రీవారికి పెరుగన్నం మట్టి ఓడులోనే!",
       "marks": [
         "అందుకే",
@@ -91,7 +91,7 @@
     },
     {
       "key": "padi",
-      "style": "a warm male storyteller, deeply devotional, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, stirring and passionate devotion. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "కులశేఖర ఆళ్వారు ఒక మహారాజు. స్వామీ, నీ గుడిలో గడపనై పడి ఉన్నా చాలు, అని వేడుకున్నాడు. గర్భాలయం ముందున్న ఆ గడపే... కులశేఖర పడి!",
       "marks": [
         "కులశేఖర",
@@ -103,7 +103,7 @@
     },
     {
       "key": "annamayya",
-      "style": "a warm male storyteller, musical, full of love, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, bright, musical, celebratory. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "అన్నమయ్య స్వామిపై ముప్పై రెండు వేల సంకీర్తనలు పాడాడని ప్రతీతి. రాగిరేకుల మీద చెక్కిన ఆ పాటలు, గుడిలోనే దాగి, మళ్ళీ మనకు దొరికాయి.",
       "marks": [
         "అన్నమయ్య",
@@ -114,7 +114,7 @@
     },
     {
       "key": "pride",
-      "style": "a warm male storyteller, rising, proud and overflowing with devotion, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, a rousing, soaring declaration of pride, loud and triumphant. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "రాజ్యాలు మారాయి, యుగాలు గడిచాయి... కానీ ఏడుకొండలవాడిపై భక్తి చెక్కుచెదరలేదు! ఇది మన వారసత్వం. మన గర్వం!",
       "marks": [
         "రాజ్యాలు",
@@ -125,7 +125,7 @@
     },
     {
       "key": "govinda",
-      "style": "a warm male storyteller, a heartfelt devotional call, like a whole crowd of pilgrims, ending in surrender, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, a loud jubilant temple chant calling to the Lord with all your heart. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "కళ్ళు మూసుకుని ఒక్కసారి పిలవండి... <short pause> ఏడుకొండలవాడా! వెంకటరమణా! గోవిందా... గోవిందా!",
       "marks": [
         "కళ్ళు",
@@ -136,7 +136,7 @@
     },
     {
       "key": "subscribe",
-      "style": "a warm male storyteller, warm and inviting, clear Telugu, slow and unhurried pace",
+      "style": "an energetic, powerful male devotional storyteller with a strong, bright, projected voice and lively rising and falling intonation, cheerful and inviting. Full of life, never flat or sleepy. Clear Telugu, medium pace, not rushed",
       "say": "ఇలాంటి భక్తి విశేషాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
       "marks": [
         "ఇలాంటి",
