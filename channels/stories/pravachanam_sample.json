@@ -1,0 +1,562 @@
+{
+ "title": "samples",
+ "scenes": [
+  {
+   "voice": "Algenib",
+   "take": "muhurta",
+   "key": "hook",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, welcoming and auspicious",
+   "say": "శుభమస్తు! ఈ రోజు శనివారం, డిసెంబర్ ఇరవై ఆరు. నేటి ముహూర్తాలు శ్రద్ధగా వినండి.",
+   "show": [
+    {
+     "mark": "శుభమస్తు",
+     "head": "26 డిసెంబర్ · శనివారం",
+     "big": "నేటి\nముహూర్తాలు",
+     "small": "హైదరాబాద్ సమయాలు"
+    }
+   ],
+   "marks": [
+    "శుభమస్తు"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "muhurta",
+   "key": "shubha",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, glad",
+   "say": "శుభ ఘడియలు. అభిజిత్ ముహూర్తం, పదకొండు గంటల యాభై నాలుగు నిమిషాల నుంచి, పన్నెండు గంటల ముప్పై ఎనిమిది నిమిషాల వరకు. <short pause> అమృత ఘడియ, మధ్యాహ్నం మూడు గంటల రెండు నిమిషాల నుంచి, నాలుగు గంటల ఇరవై ఆరు నిమిషాల వరకు.",
+   "show": [
+    {
+     "mark": "శుభ",
+     "head": "అభిజిత్ ముహూర్తం",
+     "big": "11:54 - 12:38",
+     "small": "శుభ ఘడియలు"
+    },
+    {
+     "mark": "అమృత",
+     "head": "అమృత ఘడియ",
+     "big": "3:02 - 4:26",
+     "small": "మధ్యాహ్నం · శుభ ఘడియలు"
+    }
+   ],
+   "marks": [
+    "శుభ",
+    "అమృత"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "muhurta",
+   "key": "rahu",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, serious, gently warning",
+   "say": "రాహు కాలం, ఉదయం తొమ్మిదిన్నర నుంచి, పది గంటల యాభై మూడు నిమిషాల వరకు. కొత్త పనులు మొదలుపెట్టకండి.",
+   "show": [
+    {
+     "mark": "రాహు",
+     "head": "రాహు కాలం",
+     "big": "9:30 - 10:53",
+     "small": "ఉదయం · కొత్త పనులు వద్దు"
+    }
+   ],
+   "marks": [
+    "రాహు"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "muhurta",
+   "key": "yama",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "యమగండం, మధ్యాహ్నం ఒంటిగంట ముప్పై తొమ్మిది నిమిషాల నుంచి, మూడు గంటల రెండు నిమిషాల వరకు.",
+   "show": [
+    {
+     "mark": "యమగండం",
+     "head": "యమగండం",
+     "big": "1:39 - 3:02",
+     "small": "మధ్యాహ్నం · ప్రయాణాలు వద్దు"
+    }
+   ],
+   "marks": [
+    "యమగండం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "muhurta",
+   "key": "gulika",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "గుళిక కాలం, ఉదయం ఆరు గంటల నలభై మూడు నిమిషాల నుంచి, ఎనిమిది గంటల ఆరు నిమిషాల వరకు.",
+   "show": [
+    {
+     "mark": "గుళిక",
+     "head": "గుళిక కాలం",
+     "big": "6:43 - 8:06",
+     "small": "ఉదయం"
+    }
+   ],
+   "marks": [
+    "గుళిక"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "muhurta",
+   "key": "durm",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "దుర్ముహూర్తం, ఉదయం ఆరు గంటల నలభై మూడు నిమిషాల నుంచి, ఏడు గంటల ఇరవై ఎనిమిది నిమిషాల వరకు.",
+   "show": [
+    {
+     "mark": "దుర్ముహూర్తం",
+     "head": "దుర్ముహూర్తం",
+     "big": "6:43 - 7:28",
+     "small": "ఉదయం · శుభకార్యాలు వద్దు"
+    }
+   ],
+   "marks": [
+    "దుర్ముహూర్తం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "muhurta",
+   "key": "varjyam",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "వర్జ్యం, ఉదయం ఐదు గంటల యాభై ఏడు నుంచి, ఏడు గంటల ఇరవై మూడు వరకు. మళ్లీ ఏడు గంటల యాభై రెండు నుంచి, తొమ్మిది గంటల ఇరవై వరకు.",
+   "show": [
+    {
+     "mark": "వర్జ్యం",
+     "head": "వర్జ్యం",
+     "big": "5:57 - 7:23\n7:52 - 9:20",
+     "small": "ఉదయం · శుభ పనులు వద్దు"
+    }
+   ],
+   "marks": [
+    "వర్జ్యం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "muhurta",
+   "key": "close",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, blessing warmly",
+   "say": "మీ రోజు శుభంగా సాగాలని ఆశీర్వదిస్తున్నాను. శుభం భూయాత్!",
+   "show": [
+    {
+     "mark": "మీ",
+     "head": "ఆశీస్సులు",
+     "big": "శుభం\nభూయాత్!",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "మీ"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "hook",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, welcoming",
+   "say": "ఈ రోజు శనివారం, డిసెంబర్ ఇరవై ఆరు. చంద్రుడు కర్కాటక రాశిలో ఉన్నాడు. మీ రాశి ఫలం వినండి.",
+   "show": [
+    {
+     "mark": "ఈ",
+     "head": "26 డిసెంబర్ · శనివారం",
+     "big": "నేటి\nరాశి ఫలాలు",
+     "small": "చంద్రుడు కర్కాటక రాశిలో"
+    }
+   ],
+   "marks": [
+    "ఈ"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r0",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "మేషం రాశి. ఇంటి విషయాలపై శ్రద్ధ అవసరం. తల్లి సలహా ఉపయోగపడుతుంది, విశ్రాంతి తీసుకోండి.",
+   "show": [
+    {
+     "mark": "మేషం",
+     "head": "1 / 12",
+     "big": "మేషం",
+     "small": "ఇంటి విషయాలపై శ్రద్ధ అవసరం. తల్లి సలహా ఉపయోగపడుతుంది, విశ్రాంతి తీసుకోండి"
+    }
+   ],
+   "marks": [
+    "మేషం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r1",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "వృషభం రాశి. కష్టపడిన పనికి మంచి ఫలితం దక్కుతుంది. చిన్న ప్రయాణం లాభిస్తుంది.",
+   "show": [
+    {
+     "mark": "వృషభం",
+     "head": "2 / 12",
+     "big": "వృషభం",
+     "small": "కష్టపడిన పనికి మంచి ఫలితం దక్కుతుంది. చిన్న ప్రయాణం లాభిస్తుంది"
+    }
+   ],
+   "marks": [
+    "వృషభం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r2",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "మిథునం రాశి. ఖర్చులు పెరగవచ్చు, బడ్జెట్ ప్రకారం నడుచుకోండి. ఓర్పుగా మాట్లాడండి.",
+   "show": [
+    {
+     "mark": "మిథునం",
+     "head": "3 / 12",
+     "big": "మిథునం",
+     "small": "ఖర్చులు పెరగవచ్చు, బడ్జెట్ ప్రకారం నడుచుకోండి. ఓర్పుగా మాట్లాడండి"
+    }
+   ],
+   "marks": [
+    "మిథునం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r3",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "కర్కాటకం రాశి. మాటలో మాధుర్యం ఉంటుంది. ఇంట్లో ఆనందకర వాతావరణం నెలకొంటుంది.",
+   "show": [
+    {
+     "mark": "కర్కాటకం",
+     "head": "4 / 12",
+     "big": "కర్కాటకం",
+     "small": "మాటలో మాధుర్యం ఉంటుంది. ఇంట్లో ఆనందకర వాతావరణం నెలకొంటుంది"
+    }
+   ],
+   "marks": [
+    "కర్కాటకం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r4",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "సింహం రాశి. దానధర్మాలు చేస్తే మనసుకు తృప్తి కలుగుతుంది. ఆరోగ్యంపై శ్రద్ధ ఉంచండి.",
+   "show": [
+    {
+     "mark": "సింహం",
+     "head": "5 / 12",
+     "big": "సింహం",
+     "small": "దానధర్మాలు చేస్తే మనసుకు తృప్తి కలుగుతుంది. ఆరోగ్యంపై శ్రద్ధ ఉంచండి"
+    }
+   ],
+   "marks": [
+    "సింహం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r5",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "కన్య రాశి. ధనలాభం ఉంటుంది. కోరికలు నెరవేరతాయి, స్నేహితుల వల్ల మేలు జరుగుతుంది.",
+   "show": [
+    {
+     "mark": "కన్య",
+     "head": "6 / 12",
+     "big": "కన్య",
+     "small": "ధనలాభం ఉంటుంది. కోరికలు నెరవేరతాయి, స్నేహితుల వల్ల మేలు జరుగుతుంది"
+    }
+   ],
+   "marks": [
+    "కన్య"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r6",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "తుల రాశి. కొత్త బాధ్యతలు వస్తాయి, వాటిని సమర్థంగా నిర్వహిస్తారు. ఆర్థికంగా మంచి రోజు.",
+   "show": [
+    {
+     "mark": "తుల",
+     "head": "7 / 12",
+     "big": "తుల",
+     "small": "కొత్త బాధ్యతలు వస్తాయి, వాటిని సమర్థంగా నిర్వహిస్తారు. ఆర్థికంగా మంచి రోజు"
+    }
+   ],
+   "marks": [
+    "తుల"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r7",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "వృశ్చికం రాశి. ప్రయాణాల్లో జాగ్రత్త అవసరం. గురువులు, పెద్దల మాట వింటే మేలు జరుగుతుంది.",
+   "show": [
+    {
+     "mark": "వృశ్చికం",
+     "head": "8 / 12",
+     "big": "వృశ్చికం",
+     "small": "ప్రయాణాల్లో జాగ్రత్త అవసరం. గురువులు, పెద్దల మాట వింటే మేలు జరుగుతుంది"
+    }
+   ],
+   "marks": [
+    "వృశ్చికం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r8",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "ధనుస్సు రాశి. ముఖ్యమైన పనులు నెమ్మదిగా సాగుతాయి. ఆరోగ్యంపై శ్రద్ధ పెట్టండి, ఓర్పుగా ఉండండి.",
+   "show": [
+    {
+     "mark": "ధనుస్సు",
+     "head": "9 / 12",
+     "big": "ధనుస్సు",
+     "small": "ముఖ్యమైన పనులు నెమ్మదిగా సాగుతాయి. ఆరోగ్యంపై శ్రద్ధ పెట్టండి, ఓర్పుగా ఉండండి"
+    }
+   ],
+   "marks": [
+    "ధనుస్సు"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r9",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "మకరం రాశి. కుటుంబంలో సంతోషం ఉంటుంది. ముఖ్యమైన వ్యక్తులను కలిసే అవకాశం ఉంది.",
+   "show": [
+    {
+     "mark": "మకరం",
+     "head": "10 / 12",
+     "big": "మకరం",
+     "small": "కుటుంబంలో సంతోషం ఉంటుంది. ముఖ్యమైన వ్యక్తులను కలిసే అవకాశం ఉంది"
+    }
+   ],
+   "marks": [
+    "మకరం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r10",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "కుంభం రాశి. పెండింగ్ పనులు పూర్తి చేయడానికి మంచి రోజు. అప్పుల భారం తగ్గే సూచనలు ఉన్నాయి.",
+   "show": [
+    {
+     "mark": "కుంభం",
+     "head": "11 / 12",
+     "big": "కుంభం",
+     "small": "పెండింగ్ పనులు పూర్తి చేయడానికి మంచి రోజు. అప్పుల భారం తగ్గే సూచనలు ఉన్నాయి"
+    }
+   ],
+   "marks": [
+    "కుంభం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "r11",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull",
+   "say": "మీనం రాశి. ఆలోచనలు ఎక్కువగా ఉంటాయి. నిర్ణయాలు తొందరపడకుండా, ఆలోచించి తీసుకోండి.",
+   "show": [
+    {
+     "mark": "మీనం",
+     "head": "12 / 12",
+     "big": "మీనం",
+     "small": "ఆలోచనలు ఎక్కువగా ఉంటాయి. నిర్ణయాలు తొందరపడకుండా, ఆలోచించి తీసుకోండి"
+    }
+   ],
+   "marks": [
+    "మీనం"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "rasi",
+   "key": "close",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, blessing warmly",
+   "say": "అందరికీ శుభం కలగాలి!",
+   "show": [
+    {
+     "mark": "అందరికీ",
+     "head": "ఆశీస్సులు",
+     "big": "శుభం\nభూయాత్!",
+     "small": "గ్రహాల గోచారం ఆధారంగా సాధారణ సూచన మాత్రమే, జాతకం కాదు"
+    }
+   ],
+   "marks": [
+    "అందరికీ"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "gita",
+   "key": "hook",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, reverent",
+   "say": "భగవద్గీత. మొదటి అధ్యాయం, అర్జున విషాద యోగం. మొదటి శ్లోకం.",
+   "show": [
+    {
+     "mark": "భగవద్గీత",
+     "head": "1వ అధ్యాయం · 1వ శ్లోకం",
+     "big": "భగవద్గీత",
+     "small": "అర్జున విషాద యోగం"
+    }
+   ],
+   "marks": [
+    "భగవద్గీత"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "gita",
+   "key": "sloka",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, chanting the Sanskrit verse slowly and clearly in traditional style",
+   "say": "ధర్మక్షేత్రే కురుక్షేత్రే <short pause> సమవేతా యుయుత్సవః । <short pause> మామకాః పాండవాశ్చైవ <short pause> కిమకుర్వత సంజయ ॥",
+   "show": [
+    {
+     "mark": "ధర్మక్షేత్రే",
+     "head": "శ్లోకం",
+     "big": "ధర్మక్షేత్రే\nకురుక్షేత్రే",
+     "small": "సమవేతా యుయుత్సవః ।"
+    },
+    {
+     "mark": "మామకాః",
+     "head": "శ్లోకం",
+     "big": "మామకాః\nపాండవాశ్చైవ",
+     "small": "కిమకుర్వత సంజయ ॥"
+    }
+   ],
+   "marks": [
+    "ధర్మక్షేత్రే",
+    "మామకాః"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "gita",
+   "key": "meaning",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, explaining gently",
+   "say": "అర్థం. ధృతరాష్ట్రుడు అడుగుతున్నాడు: సంజయా! ధర్మభూమి అయిన కురుక్షేత్రంలో, యుద్ధం చేయాలని చేరిన నా కుమారులు, పాండవులు ఏం చేశారు?",
+   "show": [
+    {
+     "mark": "అర్థం",
+     "head": "అర్థం",
+     "big": "సంజయా!",
+     "small": "ధర్మభూమి కురుక్షేత్రంలో యుద్ధానికి చేరారు..."
+    },
+    {
+     "mark": "నా",
+     "head": "ధృతరాష్ట్రుడి ప్రశ్న",
+     "big": "ఏం చేశారు?",
+     "small": "నా కుమారులు, పాండవులు"
+    }
+   ],
+   "marks": [
+    "అర్థం",
+    "నా"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "gita",
+   "key": "lesson",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, wise and thoughtful",
+   "say": "నా వాళ్లు, పరాయి వాళ్లు అనే భేదంతోనే ఈ ప్రశ్న మొదలైంది. మన బాధలకు మూలం కూడా తరచూ ఆ భేదమే.",
+   "show": [
+    {
+     "mark": "నా",
+     "head": "ఈ రోజు పాఠం",
+     "big": "నా వాళ్లు\nపరాయి వాళ్లు",
+     "small": "అనే భేదంతోనే ఈ ప్రశ్న మొదలైంది"
+    },
+    {
+     "mark": "మన",
+     "head": "ఈ రోజు పాఠం",
+     "big": "బాధలకు\nమూలం",
+     "small": "తరచూ ఆ భేదమే"
+    }
+   ],
+   "marks": [
+    "నా",
+    "మన"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "satyam",
+   "key": "hook",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, inviting",
+   "say": "జీవిత సత్యం. కర్మ. ఒక్క నిమిషం వినండి.",
+   "show": [
+    {
+     "mark": "జీవిత",
+     "head": "జీవిత సత్యం",
+     "big": "కర్మ",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "జీవిత"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "satyam",
+   "key": "verse",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, reciting slowly like a proverb",
+   "say": "నువ్వు నాటిన విత్తనమే, <short pause> రేపు చెట్టై ఎదుగుతుంది. <short pause> మంచి చేస్తే మంచి, <short pause> చెడు చేస్తే చెడు.",
+   "show": [
+    {
+     "mark": "నువ్వు",
+     "head": "కర్మ",
+     "big": "నువ్వు నాటిన విత్తనమే\nరేపు చెట్టై ఎదుగుతుంది",
+     "small": ""
+    },
+    {
+     "mark": "మంచి",
+     "head": "కర్మ",
+     "big": "మంచి చేస్తే మంచి\nచెడు చేస్తే చెడు",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "నువ్వు",
+    "మంచి"
+   ]
+  },
+  {
+   "voice": "Algenib",
+   "take": "satyam",
+   "key": "meaning",
+   "style": "a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with devotion, a little slow but never dull, explaining gently",
+   "say": "ఈరోజు మనం చేసే పనులే రేపటి మన జీవితాన్ని తయారు చేస్తాయి. మంచి విత్తనం నాటితే మంచి ఫలమే వస్తుంది.",
+   "show": [
+    {
+     "mark": "ఈరోజు",
+     "head": "భావం",
+     "big": "కర్మ",
+     "small": "ఈరోజు మనం చేసే పనులే రేపటి మన జీవితాన్ని తయారు చేస్తాయి. మంచి విత్తనం నాటితే మంచి ఫలమే వస్తుంది."
+    }
+   ],
+   "marks": [
+    "ఈరోజు"
+   ]
+  }
+ ]
+}
