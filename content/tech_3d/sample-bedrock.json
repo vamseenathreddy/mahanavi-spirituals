@@ -1,0 +1,2494 @@
+{
+ "format": 2,
+ "title": "Amazon Bedrock Explained: What It Can Do, and What It Cannot",
+ "youtube_title": "AWS Bedrock Explained in 8 Minutes: What It Can and Cannot Do",
+ "length": "long",
+ "headline": [
+  "**Amazon**",
+  "**Bedrock**"
+ ],
+ "kicker": "What it can do, and what it cannot",
+ "sub": "Amazon Bedrock explained in 3D: what it can do, and where it stops. Models, knowledge bases, agents, guardrails, privacy, cost and limits.",
+ "about": "We follow a tiny online candle shop that wants a helper for customer questions. On the way: one door to more than one hundred models, the Converse API in a few lines of Python, Knowledge Bases, AgentCore, Guardrails, privacy, pricing, and the honest list of things Bedrock cannot do.",
+ "chapter_names": [
+  "What is AWS Bedrock? (the short answer)",
+  "One API, 100+ foundation models",
+  "Your first call with the Converse API",
+  "Knowledge Bases (RAG): make AI know your data",
+  "Agents and AgentCore: AI that does things",
+  "Bedrock Guardrails explained",
+  "Is your data private on Bedrock?",
+  "AWS Bedrock pricing: tokens, batch and tiers",
+  "What AWS Bedrock CANNOT do",
+  "The whole picture, and how to try it"
+ ],
+ "more": [
+  "What Amazon Bedrock can do:",
+  "Call 100+ foundation models through one service",
+  "Answer from your own documents (Knowledge Bases)",
+  "Act with tools (AgentCore)",
+  "Filter and check answers (Guardrails)",
+  "",
+  "What it cannot do:",
+  "Promise every answer is true",
+  "Give unlimited speed (quotas)",
+  "Offer every model in every region",
+  "Keep a model forever (end of life)",
+  "Run just any model you bring",
+  "Replace SageMaker AI for training your own models"
+ ],
+ "hashtags": [
+  "#AWS",
+  "#AmazonBedrock",
+  "#GenerativeAI",
+  "#CloudComputing",
+  "#3D"
+ ],
+ "comment": "What would you build with Amazon Bedrock, and which limit surprised you? Tell us below, and save this video for later.",
+ "category": "Cloud",
+ "ask": "Which limit surprised you the most? Tell me in the comments.",
+ "tags": [
+  "aws bedrock",
+  "amazon bedrock",
+  "aws bedrock explained",
+  "amazon bedrock tutorial",
+  "what is aws bedrock",
+  "bedrock agents",
+  "agentcore",
+  "knowledge bases",
+  "rag",
+  "guardrails",
+  "generative ai",
+  "foundation models",
+  "converse api",
+  "aws ai",
+  "aws for beginners",
+  "sagemaker vs bedrock",
+  "llm",
+  "cloud computing",
+  "3d animation",
+  "reddy linux"
+ ],
+ "accent": "#62b0ff",
+ "warm": "#ffb454",
+ "thumb": {
+  "scene": 2,
+  "beat": 1,
+  "at": 0.85,
+  "text": [
+   "AWS",
+   "**BEDROCK**",
+   "CAN vs CAN'T"
+  ],
+  "side": "left"
+ },
+ "assets": {
+  "photos": {
+   "switch": {
+    "commons": "File:Vintage telephone switchboard (49467795397).jpg",
+    "author": "Mike McBey"
+   },
+   "catalog": {
+    "commons": "File:Wooden Card Catalog Furniture.jpg",
+    "author": "MarkBuckawicki"
+   },
+   "tools": {
+    "commons": "File:Tools hang on a red wall in a workshop with wrenches and a tape measure displayed neatly in rows.jpg",
+    "author": "Shixart1985"
+   },
+   "rail": {
+    "commons": "File:Windy Point on Abraham Lake (explore) - Flickr - Peggy2012CREATIVELENZ.jpg",
+    "author": "Peggy2012CREATIVELENZ"
+   },
+   "vault": {
+    "commons": "File:Cleveland FRB Vault Door.jpg",
+    "author": "Spamguy"
+   }
+  },
+  "pages": {
+   "whatis": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+    "find": [
+     "100+ foundation models"
+    ],
+    "show": "docs.aws.amazon.com/bedrock/userguide/what-is-bedrock",
+    "wait": 9,
+    "close": [
+     "[data-id='awsccc-cb-btn-decline']",
+     "[data-id='awsccc-cb-btn-accept']"
+    ]
+   },
+   "reasoning": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+    "find": [
+     "No prompt injection protection"
+    ],
+    "show": "docs.aws.amazon.com/bedrock/userguide/automated-reasoning",
+    "wait": 9,
+    "close": [
+     "[data-id='awsccc-cb-btn-decline']",
+     "[data-id='awsccc-cb-btn-accept']"
+    ]
+   },
+   "quota": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html",
+    "find": [
+     "not a capacity guarantee"
+    ],
+    "show": "docs.aws.amazon.com/bedrock/userguide/scaling-throughput",
+    "wait": 9,
+    "close": [
+     "[data-id='awsccc-cb-btn-decline']",
+     "[data-id='awsccc-cb-btn-accept']"
+    ]
+   },
+   "lifecycle": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html",
+    "find": [
+     "requests made to it will fail"
+    ],
+    "show": "docs.aws.amazon.com/bedrock/userguide/model-lifecycle",
+    "wait": 9,
+    "close": [
+     "[data-id='awsccc-cb-btn-decline']",
+     "[data-id='awsccc-cb-btn-accept']"
+    ]
+   },
+   "classic": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+    "find": [
+     "no longer be open to new customers"
+    ],
+    "show": "docs.aws.amazon.com/bedrock/userguide/agents-classic",
+    "wait": 9,
+    "close": [
+     "[data-id='awsccc-cb-btn-decline']",
+     "[data-id='awsccc-cb-btn-accept']"
+    ]
+   }
+  },
+  "terminals": {
+   "code": {
+    "run": "cat content/tech_3d/ask_bedrock.py",
+    "show": "cat ask_bedrock.py",
+    "noblank": false,
+    "cols": 84,
+    "max": 20
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "Amazon Bedrock is a fully managed service with 100+ foundation models from Amazon, Anthropic, DeepSeek, Moonshot AI, MiniMax, OpenAI, xAI and others",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+  },
+  {
+   "fact": "Definitions of foundation model and token; the console playground lets you test different models",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+  },
+  {
+   "fact": "The Converse API works with all Amazon Bedrock models that support messages",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+  },
+  {
+   "fact": "Knowledge Bases: connectors, chunks, embeddings, retrieval and citations",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+  },
+  {
+   "fact": "How a knowledge base answers a query",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+  },
+  {
+   "fact": "AgentCore Gateway turns APIs and Lambda functions into tools; Memory, Identity, Policy (intercepts every tool call)",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+  },
+  {
+   "fact": "Guardrails: content filters, denied topics, sensitive information filters, grounding and Automated Reasoning checks",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+  },
+  {
+   "fact": "Contextual grounding checks detect and filter hallucinations",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+  },
+  {
+   "fact": "Automated Reasoning checks: detect mode only, English (US), no prompt injection protection",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html"
+  },
+  {
+   "fact": "Your content is not used to improve the base models and is not shared with model providers; encrypted at rest in your Region; AWS PrivateLink",
+   "url": "https://aws.amazon.com/bedrock/faqs/"
+  },
+  {
+   "fact": "Some models require data retention for abuse detection",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+  },
+  {
+   "fact": "Service tiers: Priority, Standard, Flex, Reserved",
+   "url": "https://aws.amazon.com/bedrock/service-tiers/"
+  },
+  {
+   "fact": "Batch inference for select models at 50 percent of the on-demand price, typically within 24 hours",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-bedrock-fms-batch-inference-50-price/"
+  },
+  {
+   "fact": "Batch job completion is not guaranteed (26 October 2026)",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html"
+  },
+  {
+   "fact": "Smart routing and Bedrock Gateway are in gated preview (re:Invent 2026 recap)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/"
+  },
+  {
+   "fact": "Quotas in tokens and requests per minute, 429 and 503 errors, a quota is not a capacity guarantee",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html"
+  },
+  {
+   "fact": "Which models are in which Regions",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html"
+  },
+  {
+   "fact": "Global cross-Region inference can process requests in supported commercial Regions worldwide, about 10 percent cheaper than geographic",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/global-cross-region-inference.html"
+  },
+  {
+   "fact": "Models are Active, Legacy or End-of-Life; 6 month or 45 day Legacy periods; requests fail after EOL",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html"
+  },
+  {
+   "fact": "Custom Model Import supports only certain model families, in a few Regions",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html"
+  },
+  {
+   "fact": "Customization methods: fine-tuning, reinforcement fine-tuning, distillation",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+  },
+  {
+   "fact": "SageMaker AI is for building and training your own models; many start with Bedrock",
+   "url": "https://docs.aws.amazon.com/decision-guides/latest/bedrock-or-sagemaker/bedrock-or-sagemaker.html"
+  },
+  {
+   "fact": "Amazon Bedrock Agents Classic closed to new customers from 30 July 2026",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+  }
+ ],
+ "scenes": [
+  {
+   "set": "desk",
+   "data": {
+    "device": "phone",
+    "url": "candle-shop.example/help",
+    "text": "Hi! Ask us anything about your order.",
+    "fields": [
+     "Type your question"
+    ],
+    "button": "Send",
+    "color": "#2f7cf6",
+    "room": "apartment",
+    "exposure": 0.95,
+    "title": "Candle shop help"
+   },
+   "beats": [
+    {
+     "say": "A shop's chat box answers you in seconds. But which AI is really doing the talking?",
+     "shot": {
+      "view": "wide",
+      "shift": [
+       0.17,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "load",
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "say": "With Amazon Bedrock, a shop can choose from more than one hundred AI models. Today: what it can do for a tiny candle shop, and what it cannot.",
+     "shot": {
+      "view": "device",
+      "shift": [
+       0.17,
+       0
+      ],
+      "angle": -15
+     },
+     "do": [
+      {
+       "act": "talk",
+       "on": "bar",
+       "who": "q",
+       "name": "Customer",
+       "text": "Can I **return** my candle?",
+       "tail": "right",
+       "dx": 260,
+       "dy": 260,
+       "at": "a tiny candle shop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "title": "One door,\n**100+ models**",
+   "data": {
+    "image": "switch"
+   },
+   "beats": [
+    {
+     "say": "Picture an old telephone switchboard. One desk, and from it, a line to almost anyone you want.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.12,
+      "slide": 0.45
+     },
+     "do": []
+    },
+    {
+     "say": "Bedrock is like that for AI. One doorway, and behind it, models from Amazon, Anthropic, OpenAI, DeepSeek, Moonshot, MiniMax and more.",
+     "shot": {
+      "u": 0.34,
+      "v": 0.6,
+      "zoom": 1.4,
+      "slide": 0.35
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "**One door.** Many models.",
+       "at": "One doorway"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "whatis",
+    "room": "lobby"
+   },
+   "beats": [
+    {
+     "say": "Here it is in Amazon's own words: more than one hundred foundation models, inside one fully managed service.",
+     "shot": {
+      "mark": 0,
+      "zoom": 1.7,
+      "shift": [
+       0.2,
+       0
+      ],
+      "from": "wide",
+      "hold": 2.0,
+      "move": 2.6
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "dur": 1.4,
+       "at": "more than one hundred"
+      }
+     ]
+    },
+    {
+     "say": "A foundation model is a very large AI, trained on massive amounts of data. Fully managed means Amazon runs the machines.",
+     "shot": {
+      "view": "screen",
+      "v": 0.4,
+      "zoom": 1.25,
+      "shift": [
+       0.2,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "You run **no servers.**",
+       "pos": "left",
+       "at": "Amazon runs the machines"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "chip",
+   "data": {
+    "cores": 16,
+    "memory": 4
+   },
+   "beats": [
+    {
+     "say": "Behind every answer is powerful hardware, moving huge numbers between chips like this. Normally you would rent and look after such machines.",
+     "shot": {
+      "view": "whole",
+      "dist": 1.05
+     },
+     "do": [
+      {
+       "act": "flow",
+       "from": "memory",
+       "to": "die",
+       "at": "moving huge numbers"
+      },
+      {
+       "act": "light",
+       "on": "memory",
+       "at": "moving huge numbers"
+      },
+      {
+       "act": "light",
+       "on": "die",
+       "at": "look after"
+      }
+     ]
+    },
+    {
+     "say": "With Bedrock, that work stays on Amazon's side. In the normal mode you pay for what you use.",
+     "shot": {
+      "view": "part",
+      "on": "die",
+      "dist": 1.1
+     },
+     "do": [
+      {
+       "act": "flow",
+       "from": "die",
+       "to": "memory",
+       "at": 0.1
+      },
+      {
+       "act": "key",
+       "text": "Pay for use, **not machines.**",
+       "at": "pay for what you use"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "title": "Your first\n**question**",
+   "data": {
+    "device": "laptop",
+    "terminal": {
+     "title": "reddy@linux: ~/candle-shop",
+     "size": 36
+    },
+    "room": "studio"
+   },
+   "beats": [
+    {
+     "say": "So how do you ask a model something? Here is a tiny Python program. It calls one function, named converse.",
+     "shot": {
+      "view": "screen",
+      "u": 0.42,
+      "v": 0.42,
+      "zoom": 1.15,
+      "from": "wide",
+      "hold": 1.6,
+      "move": 2.4
+     },
+     "do": [
+      {
+       "act": "type",
+       "asset": "code",
+       "dur": 1.0,
+       "at": 0.6
+      },
+      {
+       "act": "out",
+       "asset": "code",
+       "every": 0.16,
+       "at": 1.8
+      },
+      {
+       "act": "mark",
+       "find": "bedrock.converse(",
+       "at": "named converse"
+      }
+     ]
+    },
+    {
+     "say": "You pass the name of a model and your message, and the answer comes back as plain text.",
+     "shot": {
+      "view": "screen",
+      "u": 0.36,
+      "v": 0.42,
+      "zoom": 1.45
+     },
+     "do": [
+      {
+       "act": "mark",
+       "find": "modelId",
+       "at": "name of a model"
+      },
+      {
+       "act": "mark",
+       "find": "print(",
+       "at": "plain text"
+      }
+     ]
+    },
+    {
+     "say": "Change that one name, and the same code talks to a different model, as long as it supports messages.",
+     "shot": {
+      "view": "screen",
+      "u": 0.36,
+      "v": 0.36,
+      "zoom": 1.6
+     },
+     "do": [
+      {
+       "act": "mark",
+       "find": "modelId",
+       "at": "that one name"
+      },
+      {
+       "act": "aha",
+       "text": "Change **one line,**\nchange the model.",
+       "at": "talks to a different"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "items": [
+     {
+      "id": "fast",
+      "icon": "zap",
+      "title": "Small + fast",
+      "sub": "simple questions",
+      "color": "#4dffa6"
+     },
+     {
+      "id": "deep",
+      "icon": "brain",
+      "title": "Big + careful",
+      "sub": "hard problems"
+     },
+     {
+      "id": "see",
+      "icon": "image",
+      "title": "Sees pictures",
+      "sub": "photos and files",
+      "color": "#ffc36b"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Pick a model for each job. Small and fast for simple questions, big and careful for hard ones, and some can read pictures.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "fast",
+       "at": "Small and fast"
+      },
+      {
+       "act": "show",
+       "on": "deep",
+       "at": "big and careful"
+      },
+      {
+       "act": "show",
+       "on": "see",
+       "at": "read pictures"
+      },
+      {
+       "act": "light",
+       "on": "see",
+       "at": "read pictures"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "title": "It knows\n**your shop**",
+   "data": {
+    "links": [],
+    "items": [
+     {
+      "id": "old",
+      "icon": "file-text",
+      "title": "Old rule",
+      "sub": "return in 7 days"
+     },
+     {
+      "id": "new",
+      "icon": "file-text",
+      "title": "New rule",
+      "sub": "return in 14 days",
+      "color": "#4dffa6"
+     },
+     {
+      "id": "model",
+      "icon": "brain",
+      "title": "The model",
+      "sub": "trained long ago"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Now a puzzle. Yesterday your shop changed its return rule. What does the model need to get the new rule right?",
+     "shot": {
+      "view": "front",
+      "dist": 1.05
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "old",
+       "at": "changed its return rule"
+      },
+      {
+       "act": "show",
+       "on": "new",
+       "at": "changed its return rule"
+      },
+      {
+       "act": "show",
+       "on": "model",
+       "at": "What does the model"
+      },
+      {
+       "act": "quiz",
+       "q": "To know the **new** rule, the model needs...",
+       "options": [
+        "Retraining",
+        "Your new file",
+        "Nothing"
+       ],
+       "answer": 1,
+       "reveal": "new file",
+       "at": "What does the model"
+      }
+     ],
+     "pause": 2.7
+    },
+    {
+     "say": "It needs your new file. On its own, a model only knows what it learned in training. It has never seen your rule.",
+     "shot": {
+      "view": "front",
+      "dist": 1.05,
+      "dolly": 0.02
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "new",
+       "at": "new file"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "catalog"
+   },
+   "beats": [
+    {
+     "say": "This is where Bedrock Knowledge Bases helps. Think of a librarian with a card catalogue.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.12,
+      "slide": 0.45
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "**Knowledge Bases**",
+       "at": "Knowledge Bases"
+      }
+     ]
+    },
+    {
+     "say": "Your documents are cut into pieces, and each piece gets numbers that capture its meaning.",
+     "shot": {
+      "u": 0.32,
+      "v": 0.42,
+      "zoom": 1.55,
+      "slide": 0.3
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Pieces become **numbers**",
+       "at": "gets numbers"
+      }
+     ]
+    },
+    {
+     "say": "When a question arrives, the best matching pieces are found and handed to the model with it.",
+     "shot": {
+      "u": 0.66,
+      "v": 0.6,
+      "zoom": 1.4,
+      "slide": 0.35
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Find the **right pieces** first",
+       "at": "best matching"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "items": [
+     {
+      "id": "files",
+      "icon": "folder",
+      "title": "Your files",
+      "sub": "S3, Drive, web"
+     },
+     {
+      "id": "pieces",
+      "icon": "search",
+      "title": "Search",
+      "sub": "best pieces"
+     },
+     {
+      "id": "model",
+      "icon": "brain",
+      "title": "Model",
+      "sub": "writes"
+     },
+     {
+      "id": "answer",
+      "icon": "file-text",
+      "title": "Answer",
+      "sub": "with sources",
+      "color": "#4dffa6"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "You can connect files in Amazon S three, SharePoint, Confluence, Google Drive, OneDrive, or a website.",
+     "shot": {
+      "on": [
+       "files",
+       "pieces"
+      ],
+      "dist": 1.05
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "files",
+       "at": "connect files"
+      },
+      {
+       "act": "show",
+       "on": "pieces",
+       "at": "OneDrive"
+      }
+     ]
+    },
+    {
+     "say": "The model answers from those pieces and can cite them, so you can check the source.",
+     "shot": {
+      "on": [
+       "model",
+       "answer"
+      ],
+      "dist": 1.05
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "model",
+       "at": "The model answers"
+      },
+      {
+       "act": "show",
+       "on": "answer",
+       "at": "cite them"
+      },
+      {
+       "act": "light",
+       "on": "answer",
+       "at": "cite them"
+      },
+      {
+       "act": "tick",
+       "on": "answer",
+       "at": "check the source"
+      }
+     ]
+    },
+    {
+     "say": "Rule changed? Update the file, sync it, and the next answer uses the new one.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "files",
+       "at": "Update the file"
+      },
+      {
+       "act": "aha",
+       "text": "Update the **file,**\nnot the model.",
+       "at": "sync it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "title": "It can\n**do things**",
+   "data": {
+    "image": "tools"
+   },
+   "beats": [
+    {
+     "say": "Answering is nice. Doing is better. An agent is a model that can use tools to finish a job.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.12,
+      "slide": 0.45
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "An **agent** uses tools",
+       "at": "use tools"
+      }
+     ]
+    },
+    {
+     "say": "Look up an order, check the stock, send an email. Each is a tool, and the agent picks.",
+     "shot": {
+      "u": 0.42,
+      "v": 0.5,
+      "zoom": 1.45,
+      "slide": 0.3
+     },
+     "do": [
+      {
+       "act": "list",
+       "items": [
+        "Look up an **order**",
+        "Check the **stock**",
+        "Send an **email**"
+       ],
+       "at": "Look up an order"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "links": [],
+    "items": [
+     {
+      "id": "gateway",
+      "icon": "plug",
+      "title": "Gateway",
+      "sub": "your code as tools"
+     },
+     {
+      "id": "memory",
+      "icon": "hard-drive",
+      "title": "Memory",
+      "sub": "remembers"
+     },
+     {
+      "id": "identity",
+      "icon": "key-round",
+      "title": "Identity",
+      "sub": "acts for whom"
+     },
+     {
+      "id": "policy",
+      "icon": "shield-check",
+      "title": "Policy",
+      "sub": "hard limits",
+      "color": "#ffc36b"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Amazon's agent toolkit is called Agent Core. Its Gateway turns your programs, like Lambda functions, into tools an agent can call.",
+     "shot": {
+      "on": "gateway",
+      "dist": 1.15
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "gateway",
+       "at": "Its Gateway"
+      },
+      {
+       "act": "light",
+       "on": "gateway",
+       "at": "Lambda functions"
+      }
+     ]
+    },
+    {
+     "say": "Memory lets an agent remember, and Identity controls who it acts for.",
+     "shot": {
+      "on": [
+       "memory",
+       "identity"
+      ],
+      "dist": 1.05
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "memory",
+       "at": "Memory lets"
+      },
+      {
+       "act": "show",
+       "on": "identity",
+       "at": "Identity controls"
+      }
+     ]
+    },
+    {
+     "say": "And Policy checks every tool call before it happens. Say, no refunds above twenty dollars. That is a hard limit, not a polite request.",
+     "shot": {
+      "on": "policy",
+      "dist": 1.2,
+      "angle": 14
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "policy",
+       "at": "Policy checks"
+      },
+      {
+       "act": "light",
+       "on": "policy",
+       "at": "every tool call"
+      },
+      {
+       "act": "aha",
+       "text": "Give it tools,\nand **set limits.**",
+       "at": "hard limit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "title": "**Guardrails**",
+   "data": {
+    "image": "rail"
+   },
+   "beats": [
+    {
+     "say": "A mountain road has a guard rail. Not because drivers are bad, but because things can go wrong.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.55,
+      "zoom": 1.12,
+      "slide": 0.6
+     },
+     "do": []
+    },
+    {
+     "say": "Bedrock Guardrails is that rail for AI. It can check what goes in, and what comes out.",
+     "shot": {
+      "u": 0.3,
+      "v": 0.68,
+      "zoom": 1.45,
+      "slide": 0.35
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "A **safety rail** for AI",
+       "at": "that rail for AI"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "tree",
+    "links": [],
+    "items": [
+     {
+      "id": "harm",
+      "icon": "shield",
+      "title": "Harmful",
+      "sub": "content filters",
+      "color": "#ff6b6b",
+      "level": 0
+     },
+     {
+      "id": "topic",
+      "icon": "hand",
+      "title": "Banned",
+      "sub": "your topics",
+      "color": "#ff6b6b",
+      "level": 0
+     },
+     {
+      "id": "private",
+      "icon": "lock",
+      "title": "Private",
+      "sub": "details hidden",
+      "level": 0
+     },
+     {
+      "id": "ground",
+      "icon": "search",
+      "title": "Grounding",
+      "sub": "made up facts",
+      "color": "#4dffa6",
+      "level": 1
+     },
+     {
+      "id": "math",
+      "icon": "scan-line",
+      "title": "Reasoning",
+      "sub": "your rules",
+      "color": "#ffc36b",
+      "level": 1
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "It can block harmful content, refuse topics you name, such as medical advice, and hide private details like phone numbers.",
+     "shot": {
+      "on": [
+       "harm",
+       "topic",
+       "private"
+      ],
+      "dist": 1.05
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "harm",
+       "at": "harmful content"
+      },
+      {
+       "act": "show",
+       "on": "topic",
+       "at": "topics you name"
+      },
+      {
+       "act": "show",
+       "on": "private",
+       "at": "private details"
+      },
+      {
+       "act": "light",
+       "on": "private",
+       "at": "phone numbers"
+      }
+     ]
+    },
+    {
+     "say": "A grounding check compares the answer with your source, to catch made up facts. Automated Reasoning checks test answers against your rules, using math.",
+     "shot": {
+      "on": [
+       "ground",
+       "math"
+      ],
+      "dist": 1.15
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "ground",
+       "at": "grounding check"
+      },
+      {
+       "act": "show",
+       "on": "math",
+       "at": "Automated Reasoning"
+      },
+      {
+       "act": "light",
+       "on": "ground",
+       "at": "made up"
+      },
+      {
+       "act": "key",
+       "text": "Check the answer **against facts**",
+       "at": "made up"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "title": "Is your data\n**private?**",
+   "data": {
+    "image": "vault"
+   },
+   "beats": [
+    {
+     "say": "Every business asks the same question. Does my data train someone's AI?",
+     "shot": {
+      "u": 0.55,
+      "v": 0.5,
+      "zoom": 1.12,
+      "slide": 0.45
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Does my data **train** AI?",
+       "at": "train someone"
+      }
+     ]
+    },
+    {
+     "say": "Amazon's answer for Bedrock: your content is not used to improve the base models, and it is not shared with the model providers.",
+     "shot": {
+      "u": 0.66,
+      "v": 0.48,
+      "zoom": 1.4,
+      "slide": 0.35
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Not used to **train** base models\nNot shared with **model makers**",
+       "at": "not used to improve"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "links": [],
+    "items": [
+     {
+      "id": "enc",
+      "icon": "lock",
+      "title": "Encrypted",
+      "sub": "in your region",
+      "color": "#4dffa6"
+     },
+     {
+      "id": "link",
+      "icon": "network",
+      "title": "Private link",
+      "sub": "no public internet",
+      "color": "#4dffa6"
+     },
+     {
+      "id": "keep",
+      "icon": "clock",
+      "title": "Some keep it",
+      "sub": "misuse checks",
+      "color": "#ffc36b"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Stored data is encrypted and kept in your region, and apps can reach Bedrock over a private link.",
+     "shot": {
+      "on": [
+       "enc",
+       "link"
+      ],
+      "dist": 1.05
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "enc",
+       "at": "encrypted"
+      },
+      {
+       "act": "show",
+       "on": "link",
+       "at": "private link"
+      }
+     ]
+    },
+    {
+     "say": "But read the small print. Some models need your data kept for a while, to check for misuse. Check that setting first.",
+     "shot": {
+      "on": "keep",
+      "dist": 1.2
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "keep",
+       "at": "read the small print"
+      },
+      {
+       "act": "light",
+       "on": "keep",
+       "at": "kept for a while"
+      },
+      {
+       "act": "key",
+       "text": "Check the **retention** setting",
+       "at": "that setting"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "keys",
+   "title": "What it\n**costs**",
+   "data": {
+    "items": [
+     "Can",
+     "I",
+     "re",
+     "turn",
+     "this",
+     "?"
+    ],
+    "caseText": "ONE  QUESTION  IN  PIECES"
+   },
+   "beats": [
+    {
+     "say": "What does it cost? For text models you mostly pay by the token, a small piece of text a model reads as one unit.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "drop",
+       "dur": 2.0,
+       "at": "by the token"
+      }
+     ]
+    },
+    {
+     "say": "Tokens go in with your question and come out with the answer. Every model cuts text differently. This is just an example.",
+     "shot": {
+      "view": "front",
+      "angle": -18,
+      "up": 32
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "all",
+       "at": "come out"
+      },
+      {
+       "act": "key",
+       "text": "**Tokens** in, tokens out",
+       "at": "Tokens go in"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "compare",
+   "data": {
+    "items": [
+     {
+      "id": "std",
+      "label": "Standard",
+      "value": 100
+     },
+     {
+      "id": "batch",
+      "label": "Batch",
+      "value": 50,
+      "color": "#4dffa6"
+     }
+    ],
+    "max": 100
+   },
+   "beats": [
+    {
+     "say": "Standard is the normal rate. If a job can wait, batch runs some models at half price, usually within a day, though not guaranteed.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "grow",
+       "at": "Standard is"
+      },
+      {
+       "act": "label",
+       "on": "batch",
+       "label": "Half price",
+       "sub": "for jobs that can wait",
+       "at": "half price"
+      }
+     ]
+    },
+    {
+     "say": "There is also Flex for slower work, Priority for urgent work, and Reserved capacity you book in advance.",
+     "shot": {
+      "view": "low",
+      "dist": 1.15
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "**Flex**  |  **Priority**  |  **Reserved**",
+       "at": "also Flex"
+      },
+      {
+       "act": "aha",
+       "text": "Can it **wait?**\nThen pay less.",
+       "at": "book in advance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "tree",
+    "links": [
+     [
+      "router",
+      "small"
+     ],
+     [
+      "router",
+      "big"
+     ]
+    ],
+    "items": [
+     {
+      "id": "router",
+      "icon": "git-branch",
+      "title": "Smart routing",
+      "sub": "limited preview",
+      "color": "#ffc36b",
+      "level": 0
+     },
+     {
+      "id": "small",
+      "icon": "zap",
+      "title": "Small model",
+      "sub": "cheap",
+      "color": "#4dffa6",
+      "level": 1
+     },
+     {
+      "id": "big",
+      "icon": "brain",
+      "title": "Big model",
+      "sub": "costs more",
+      "level": 1
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "And new this December, in limited preview: smart routing. It sends each request to the model with the right balance of price and performance.",
+     "shot": {
+      "view": "front",
+      "dist": 1.02
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "router",
+       "at": "smart routing"
+      },
+      {
+       "act": "show",
+       "on": "small",
+       "at": "right balance"
+      },
+      {
+       "act": "show",
+       "on": "big",
+       "at": "right balance"
+      },
+      {
+       "act": "link",
+       "from": "router",
+       "to": "small",
+       "at": "right balance"
+      },
+      {
+       "act": "link",
+       "from": "router",
+       "to": "big",
+       "at": "and performance"
+      }
+     ]
+    },
+    {
+     "say": "So a simple hello need not wake the biggest model.",
+     "shot": {
+      "on": [
+       "router",
+       "small"
+      ],
+      "dist": 1.05
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "small",
+       "at": "simple hello"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "title": "What it\n**cannot** do",
+   "data": {
+    "layout": "tree",
+    "links": [],
+    "items": [
+     {
+      "id": "right",
+      "icon": "check",
+      "title": "Always right",
+      "sub": "every answer",
+      "level": 0
+     },
+     {
+      "id": "speed",
+      "icon": "zap",
+      "title": "No speed limit",
+      "sub": "as fast as you like",
+      "level": 0
+     },
+     {
+      "id": "where",
+      "icon": "globe",
+      "title": "Every region",
+      "sub": "every model",
+      "level": 1
+     },
+     {
+      "id": "ever",
+      "icon": "hourglass",
+      "title": "Forever",
+      "sub": "same model",
+      "level": 1
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Now the honest part: what Bedrock cannot do for you.",
+     "shot": {
+      "view": "front",
+      "dist": 1.02
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "right",
+       "at": "honest part"
+      },
+      {
+       "act": "show",
+       "on": "speed",
+       "at": "what Bedrock cannot"
+      },
+      {
+       "act": "show",
+       "on": "where",
+       "at": "cannot do"
+      },
+      {
+       "act": "show",
+       "on": "ever",
+       "at": "for you"
+      }
+     ]
+    },
+    {
+     "say": "It cannot promise it is always right, give unlimited speed, offer every model everywhere, or keep a model forever.",
+     "shot": {
+      "view": "front",
+      "dist": 1.02
+     },
+     "do": [
+      {
+       "act": "cross",
+       "on": "right",
+       "at": "always right"
+      },
+      {
+       "act": "cross",
+       "on": "speed",
+       "at": "unlimited speed"
+      },
+      {
+       "act": "cross",
+       "on": "where",
+       "at": "every model everywhere"
+      },
+      {
+       "act": "cross",
+       "on": "ever",
+       "at": "model forever"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "reasoning",
+    "room": "city"
+   },
+   "beats": [
+    {
+     "say": "First, it cannot promise every answer is true. Guardrails catch many mistakes, not all.",
+     "shot": {
+      "view": "wide",
+      "shift": [
+       0.2,
+       0
+      ]
+     },
+     "do": []
+    },
+    {
+     "say": "Even Automated Reasoning checks only warn. They do not block, they work only in English, and they do not stop prompt injection.",
+     "shot": {
+      "mark": 0,
+      "zoom": 1.6,
+      "shift": [
+       0.2,
+       0
+      ],
+      "move": 2.6
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "dur": 1.2,
+       "at": "prompt injection"
+      },
+      {
+       "act": "list",
+       "items": [
+        "Warns, does **not block**",
+        "**English** only",
+        "No **prompt injection** shield"
+       ],
+       "at": "only warn"
+      }
+     ]
+    },
+    {
+     "say": "That is a trick where hidden words tell the AI to ignore its rules. So check the answers that matter.",
+     "shot": {
+      "view": "screen",
+      "v": 0.45,
+      "zoom": 1.2,
+      "shift": [
+       0.2,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "**Check** the answers\nthat matter.",
+       "at": "that matter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "datacenter",
+   "data": {
+    "racks": [
+     {
+      "id": "app",
+      "label": "YOUR APP",
+      "side": "l",
+      "slot": 3
+     },
+     {
+      "id": "model",
+      "label": "MODEL",
+      "side": "r",
+      "slot": 5,
+      "color": "#ffc36b"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Second, it cannot go infinitely fast. Your account has a quota, a limit on requests and tokens per minute.",
+     "shot": {
+      "on": "app",
+      "dist": 2.9,
+      "angle": 46,
+      "shift": [
+       0.06,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "app",
+       "at": "Your account"
+      },
+      {
+       "act": "packet",
+       "from": "app",
+       "to": "model",
+       "dur": 1.5,
+       "at": "requests"
+      },
+      {
+       "act": "packet",
+       "from": "app",
+       "to": "model",
+       "dur": 1.5,
+       "at": "per minute"
+      },
+      {
+       "act": "light",
+       "on": "model",
+       "at": "per minute"
+      }
+     ]
+    },
+    {
+     "say": "Ask for too much, and you get error four twenty nine. Even inside your quota, Amazon may be out of capacity: error five oh three.",
+     "shot": {
+      "on": "model",
+      "dist": 2.9,
+      "angle": 50,
+      "shift": [
+       -0.04,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "packet",
+       "from": "app",
+       "to": "model",
+       "dur": 1.1,
+       "color": "#ff6b6b",
+       "at": "too much"
+      },
+      {
+       "act": "packet",
+       "delay": 0.3,
+       "from": "app",
+       "to": "model",
+       "dur": 1.1,
+       "color": "#ff6b6b",
+       "at": "too much"
+      },
+      {
+       "act": "packet",
+       "delay": 0.6,
+       "from": "app",
+       "to": "model",
+       "dur": 1.1,
+       "color": "#ff6b6b",
+       "at": "too much"
+      },
+      {
+       "act": "key",
+       "text": "**429**: over your quota\n**503**: no capacity right now",
+       "pos": "left",
+       "at": "four twenty nine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "quota",
+    "room": "hall"
+   },
+   "beats": [
+    {
+     "say": "Amazon says it plainly: your quota is not a capacity guarantee. So make your app wait a moment, and try again.",
+     "shot": {
+      "mark": 0,
+      "zoom": 1.7,
+      "shift": [
+       0.2,
+       0
+      ],
+      "from": "wide",
+      "hold": 1.8,
+      "move": 2.6
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "dur": 1.3,
+       "at": "not a capacity guarantee"
+      },
+      {
+       "act": "key",
+       "text": "Wait, then **try again**",
+       "pos": "left",
+       "at": "wait a moment"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "earth",
+   "data": {
+    "points": [
+     {
+      "id": "in",
+      "lat": 19.1,
+      "lon": 72.9
+     },
+     {
+      "id": "de",
+      "lat": 50.1,
+      "lon": 8.7
+     },
+     {
+      "id": "sg",
+      "lat": 1.35,
+      "lon": 103.8
+     },
+     {
+      "id": "jp",
+      "lat": 35.7,
+      "lon": 139.7
+     },
+     {
+      "id": "au",
+      "lat": -33.9,
+      "lon": 151.2
+     }
+    ],
+    "sun": [
+     12,
+     95
+    ]
+   },
+   "beats": [
+    {
+     "say": "Third, not every model lives in every region, a place where Amazon runs data centres.",
+     "shot": {
+      "lat": 24,
+      "lon": 70,
+      "alt": 2.3,
+      "side": 0.6
+     },
+     "do": [
+      {
+       "act": "pin",
+       "on": "jp",
+       "at": "not every model"
+      },
+      {
+       "act": "pin",
+       "on": "de",
+       "at": "every region"
+      },
+      {
+       "act": "pin",
+       "on": "in",
+       "label": "Mumbai region",
+       "sub": "one of many",
+       "at": "a place"
+      },
+      {
+       "act": "pin",
+       "on": "sg",
+       "at": "data centres"
+      }
+     ]
+    },
+    {
+     "say": "With the global option, your request may run in any supported region in the world, about ten percent cheaper than the geographic option.",
+     "shot": {
+      "lat": 18,
+      "lon": 100,
+      "alt": 2.5
+     },
+     "do": [
+      {
+       "act": "arc",
+       "from": "in",
+       "to": "de",
+       "dur": 1.4,
+       "at": "global option"
+      },
+      {
+       "act": "arc",
+       "from": "in",
+       "to": "sg",
+       "dur": 1.1,
+       "at": "any supported"
+      },
+      {
+       "act": "arc",
+       "from": "in",
+       "to": "jp",
+       "dur": 1.4,
+       "at": "in the world"
+      },
+      {
+       "act": "arc",
+       "from": "in",
+       "to": "au",
+       "dur": 1.4,
+       "at": "ten percent"
+      }
+     ]
+    },
+    {
+     "say": "Good for cost. But if your data must stay in one country, do not choose global.",
+     "shot": {
+      "lat": 22,
+      "lon": 74,
+      "alt": 1.7
+     },
+     "do": [
+      {
+       "act": "pin",
+       "on": "in",
+       "label": "Keep it here?",
+       "at": "stay in one country"
+      },
+      {
+       "act": "aha",
+       "text": "Global is cheaper,\n**but not local.**",
+       "at": "choose global"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "lifecycle",
+    "room": "apartment"
+   },
+   "beats": [
+    {
+     "say": "Fourth, models do not last forever. They go from Active, to Legacy, to End of Life.",
+     "shot": {
+      "view": "wide",
+      "shift": [
+       0.2,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "list",
+       "items": [
+        "**Active**",
+        "**Legacy**",
+        "**End of Life**"
+       ],
+       "at": "from Active"
+      }
+     ]
+    },
+    {
+     "say": "After that date, requests simply fail, and nothing moves your app for you. Most models give six months of notice, some only forty five days.",
+     "shot": {
+      "mark": 0,
+      "zoom": 1.6,
+      "shift": [
+       0.2,
+       0
+      ],
+      "move": 2.6
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "dur": 1.3,
+       "at": "simply fail"
+      },
+      {
+       "act": "key",
+       "text": "Notice: **6 months**\nor only **45 days**",
+       "pos": "left",
+       "at": "six months"
+      }
+     ]
+    },
+    {
+     "say": "So note your model's date, and plan your move early.",
+     "shot": {
+      "view": "screen",
+      "v": 0.45,
+      "zoom": 1.2,
+      "shift": [
+       0.2,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "Models **retire.**\nPlan your next one.",
+       "at": "plan your move"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "row",
+    "links": [
+     [
+      "mine",
+      "ok"
+     ]
+    ],
+    "items": [
+     {
+      "id": "mine",
+      "icon": "box",
+      "title": "Your model",
+      "sub": "bring the weights"
+     },
+     {
+      "id": "ok",
+      "icon": "boxes",
+      "title": "Some families",
+      "sub": "Llama, Mistral, Qwen",
+      "color": "#4dffa6"
+     },
+     {
+      "id": "no",
+      "icon": "circle-help",
+      "title": "Others",
+      "sub": "not supported",
+      "color": "#ff6b6b"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Fifth, it cannot run just any model. You can bring your own weights, but only for certain families, such as Llama, Mistral and Qwen, and only in a few regions.",
+     "shot": {
+      "view": "front",
+      "dist": 1.02
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "mine",
+       "at": "your own weights"
+      },
+      {
+       "act": "show",
+       "on": "ok",
+       "at": "certain families"
+      },
+      {
+       "act": "link",
+       "from": "mine",
+       "to": "ok",
+       "at": "certain families"
+      },
+      {
+       "act": "tick",
+       "on": "ok",
+       "at": "Llama"
+      },
+      {
+       "act": "show",
+       "on": "no",
+       "at": "only in a few"
+      },
+      {
+       "act": "cross",
+       "on": "no",
+       "at": "only in a few"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "links": [],
+    "items": [
+     {
+      "id": "sheet",
+      "icon": "chart-line",
+      "title": "Your sales",
+      "sub": "three years"
+     },
+     {
+      "id": "b",
+      "icon": "bot",
+      "title": "Bedrock",
+      "sub": "apps and agents"
+     },
+     {
+      "id": "s",
+      "icon": "chart-column",
+      "title": "SageMaker AI",
+      "sub": "build and train",
+      "color": "#4dffa6"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "A second puzzle. You have three years of candle sales in a spreadsheet, and want to forecast next month. Which would you use?",
+     "shot": {
+      "view": "front",
+      "dist": 1.02
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "sheet",
+       "at": "three years"
+      },
+      {
+       "act": "show",
+       "on": "b",
+       "at": "Which would"
+      },
+      {
+       "act": "show",
+       "on": "s",
+       "at": "Which would"
+      },
+      {
+       "act": "quiz",
+       "q": "**Forecast** sales from a spreadsheet?",
+       "options": [
+        "Bedrock",
+        "SageMaker AI",
+        "Guardrails"
+       ],
+       "answer": 1,
+       "reveal": "SageMaker",
+       "at": "Which would"
+      }
+     ],
+     "pause": 2.7
+    },
+    {
+     "say": "SageMaker AI. Bedrock is for apps and agents on ready made models. SageMaker is for building and training your own, like this forecast. Many teams start with Bedrock.",
+     "shot": {
+      "view": "front",
+      "dist": 1.02,
+      "dolly": 0.02
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "s",
+       "at": "SageMaker AI"
+      },
+      {
+       "act": "tick",
+       "on": "s",
+       "at": "SageMaker AI"
+      },
+      {
+       "act": "light",
+       "on": "b",
+       "at": "start with Bedrock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "monitor",
+    "page": "classic",
+    "room": "lobby"
+   },
+   "beats": [
+    {
+     "say": "One more trap. Many tutorials show Bedrock Agents, now called Agents Classic. Since July thirtieth, twenty twenty six, new customers cannot use it.",
+     "shot": {
+      "mark": 0,
+      "zoom": 1.7,
+      "shift": [
+       0.2,
+       0
+      ],
+      "from": "wide",
+      "hold": 2.4,
+      "move": 2.6
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "dur": 1.3,
+       "at": "new customers cannot"
+      }
+     ]
+    },
+    {
+     "say": "Starting today? Follow guides that use Agent Core.",
+     "shot": {
+      "view": "screen",
+      "v": 0.45,
+      "zoom": 1.2,
+      "shift": [
+       0.2,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "New here? Use **AgentCore**",
+       "pos": "left",
+       "at": "use Agent Core"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "layers",
+   "title": "The whole\n**picture**",
+   "data": {
+    "layers": [
+     {
+      "id": "app",
+      "look": "glass",
+      "h": 0.8
+     },
+     {
+      "id": "guard",
+      "look": "gold",
+      "h": 0.7
+     },
+     {
+      "id": "data",
+      "look": "circuit",
+      "h": 1.0
+     },
+     {
+      "id": "models",
+      "look": "crystal",
+      "h": 1.2
+     },
+     {
+      "id": "infra",
+      "look": "metal",
+      "h": 1.4
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "So here is the whole picture. Your app sits on top. Guardrails check what goes in and out.",
+     "shot": {
+      "view": "whole",
+      "shift": [
+       -0.12,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "open",
+       "dur": 2.2,
+       "at": "whole picture"
+      },
+      {
+       "act": "label",
+       "on": "app",
+       "label": "Your app",
+       "until": "on top",
+       "side": "r",
+       "at": "Your app"
+      },
+      {
+       "act": "label",
+       "on": "guard",
+       "label": "Guardrails",
+       "sub": "safety rail",
+       "side": "r",
+       "at": "Guardrails check"
+      }
+     ]
+    },
+    {
+     "say": "Knowledge bases and agents add your data and actions. Below are the models, on Amazon's machines.",
+     "shot": {
+      "view": "whole",
+      "shift": [
+       -0.12,
+       0
+      ],
+      "angle": -24
+     },
+     "do": [
+      {
+       "act": "label",
+       "on": "data",
+       "label": "Data and tools",
+       "sub": "knowledge bases, agents",
+       "until": "and actions",
+       "side": "r",
+       "at": "Knowledge bases"
+      },
+      {
+       "act": "label",
+       "on": "models",
+       "label": "Models",
+       "sub": "100+ to choose",
+       "until": "the models",
+       "side": "r",
+       "at": "the models"
+      },
+      {
+       "act": "label",
+       "on": "infra",
+       "label": "Amazon's machines",
+       "side": "r",
+       "at": "Amazon's machines"
+      }
+     ]
+    },
+    {
+     "say": "You build the app. Bedrock brings the brains.",
+     "shot": {
+      "view": "wide",
+      "shift": [
+       -0.1,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "aha",
+       "text": "You build the app.\n**Bedrock brings brains.**",
+       "at": "brings the brains"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "row",
+    "links": [
+     [
+      "play",
+      "two"
+     ]
+    ],
+    "items": [
+     {
+      "id": "play",
+      "icon": "mouse-pointer-click",
+      "title": "Playground",
+      "sub": "in the console"
+     },
+     {
+      "id": "two",
+      "icon": "repeat",
+      "title": "Compare",
+      "sub": "two models, one question"
+     },
+     {
+      "id": "alert",
+      "icon": "triangle-alert",
+      "title": "Billing alert",
+      "sub": "set it first",
+      "color": "#ffc36b"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Want to try it? In the AWS console, open a playground and ask two different models the same question.",
+     "shot": {
+      "view": "front"
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "play",
+       "at": "open a playground"
+      },
+      {
+       "act": "show",
+       "on": "two",
+       "at": "two different models"
+      }
+     ]
+    },
+    {
+     "say": "Start small, and set a billing alert. Tokens cost real money.",
+     "shot": {
+      "on": "alert",
+      "dist": 1.2
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": "alert",
+       "at": "billing alert"
+      },
+      {
+       "act": "light",
+       "on": "alert",
+       "at": "billing alert"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "phone",
+    "url": "candle-shop.example/help",
+    "text": "Hi! Ask us anything about your order.",
+    "fields": [
+     "Type your question"
+    ],
+    "button": "Send",
+    "color": "#2f7cf6",
+    "room": "apartment",
+    "exposure": 0.95,
+    "title": "Candle shop help"
+   },
+   "beats": [
+    {
+     "say": "Back to our candle shop. A customer asks about returns. Your new rule is found, a model writes the answer, and guardrails check it.",
+     "shot": {
+      "view": "device",
+      "shift": [
+       0.17,
+       0
+      ],
+      "angle": -12
+     },
+     "do": [
+      {
+       "act": "load",
+       "at": 0.1
+      },
+      {
+       "act": "talk",
+       "on": "bar",
+       "who": "q",
+       "name": "Customer",
+       "text": "Can I **return** my candle?",
+       "tail": "right",
+       "dx": 260,
+       "dy": 200,
+       "until": "a model writes",
+       "at": "A customer asks"
+      },
+      {
+       "act": "talk",
+       "on": "bar",
+       "who": "y",
+       "name": "Shop helper",
+       "text": "Yes, within **14 days**, unused. (Source: Returns page)",
+       "tail": "right",
+       "dx": 260,
+       "dy": 300,
+       "at": "a model writes"
+      }
+     ]
+    },
+    {
+     "say": "Now you know what to check before you build. Which limit surprised you the most? Tell me in the comments, and subscribe for more.",
+     "shot": {
+      "view": "wide",
+      "shift": [
+       0.17,
+       0
+      ]
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Which **limit**\nsurprised you?",
+       "pos": "left",
+       "at": "Which limit"
+      },
+      {
+       "act": "subscribe",
+       "at": "subscribe for more"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
