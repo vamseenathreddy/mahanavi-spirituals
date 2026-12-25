@@ -402,7 +402,7 @@
       "v": 0.4,
       "zoom": 1.25,
       "shift": [
-       0.2,
+       0.3,
        0
       ]
      },
@@ -425,7 +425,7 @@
    },
    "beats": [
     {
-     "say": "Behind every answer is powerful hardware, moving huge numbers between chips like this. Normally you would rent and look after such machines.",
+     "say": "Behind every answer is powerful hardware, moving huge numbers between chips like this.",
      "shot": {
       "view": "whole",
       "dist": 1.05
@@ -445,12 +445,12 @@
       {
        "act": "light",
        "on": "die",
-       "at": "look after"
+       "at": "chips like this"
       }
      ]
     },
     {
-     "say": "With Bedrock, that work stays on Amazon's side. In the normal mode you pay for what you use.",
+     "say": "With Bedrock, looking after it is Amazon's job. In the normal mode you pay for what you use.",
      "shot": {
       "view": "part",
       "on": "die",
@@ -596,7 +596,7 @@
       {
        "act": "show",
        "on": "fast",
-       "at": "Small and fast"
+       "at": "Pick a model"
       },
       {
        "act": "show",
@@ -949,12 +949,12 @@
       {
        "act": "show",
        "on": "gateway",
-       "at": "Its Gateway"
+       "at": "Amazon's agent"
       },
       {
        "act": "light",
        "on": "gateway",
-       "at": "Lambda functions"
+       "at": "Its Gateway"
       }
      ]
     },
@@ -981,7 +981,7 @@
      ]
     },
     {
-     "say": "And Policy checks every tool call before it happens. Say, no refunds above twenty dollars. That is a hard limit, not a polite request.",
+     "say": "And Policy checks every tool call before it happens. Say, no refunds above twenty dollars. That is a hard limit.",
      "shot": {
       "on": [
        "identity",
@@ -1290,7 +1290,10 @@
      "this",
      "?"
     ],
-    "caseText": "ONE  QUESTION  IN  PIECES"
+    "caseText": "ONE  QUESTION  IN  PIECES",
+    "colors": [
+     "#2c5fb8"
+    ]
    },
    "beats": [
     {
@@ -1429,7 +1432,7 @@
    },
    "beats": [
     {
-     "say": "And new this December, in limited preview: smart routing. It sends each request to the model with the right balance of price and performance.",
+     "say": "And new this December, in limited preview: smart routing. It sends each request to the model with the right balance of price and performance. For now it works with Anthropic and OpenAI models.",
      "shot": {
       "view": "front",
       "dist": 1.02
@@ -1438,7 +1441,7 @@
       {
        "act": "show",
        "on": "router",
-       "at": "smart routing"
+       "at": "And new this"
       },
       {
        "act": "show",
@@ -1601,12 +1604,12 @@
      "do": []
     },
     {
-     "say": "Even Automated Reasoning checks only warn. They do not block, they work only in English, and they do not stop prompt injection.",
+     "say": "Even Automated Reasoning checks only warn. They do not block, they work only in US English, and they do not stop prompt injection.",
      "shot": {
       "mark": 0,
       "zoom": 1.6,
       "shift": [
-       0.2,
+       0.3,
        0
       ],
       "move": 2.6
@@ -1622,7 +1625,7 @@
        "act": "list",
        "items": [
         "Warns, does **not block**",
-        "**English** only",
+        "**US English** only",
         "No **prompt injection** shield"
        ],
        "at": "only warn"
@@ -1671,7 +1674,7 @@
    },
    "beats": [
     {
-     "say": "Second, it cannot go infinitely fast. Your account has a quota, a limit on requests and tokens per minute.",
+     "say": "Second, it cannot go infinitely fast. Your account has quotas, which limit how much you can send each minute.",
      "shot": {
       "on": "app",
       "dist": 2.9,
@@ -1692,19 +1695,19 @@
        "from": "app",
        "to": "model",
        "dur": 1.5,
-       "at": "requests"
+       "at": "how much"
       },
       {
        "act": "packet",
        "from": "app",
        "to": "model",
        "dur": 1.5,
-       "at": "per minute"
+       "at": "each minute"
       },
       {
        "act": "light",
        "on": "model",
-       "at": "per minute"
+       "at": "each minute"
       }
      ]
     },
@@ -1770,7 +1773,7 @@
       "mark": 0,
       "zoom": 1.7,
       "shift": [
-       0.2,
+       0.3,
        0
       ],
       "from": "wide",
@@ -1864,7 +1867,7 @@
      ]
     },
     {
-     "say": "With the global option, your request may run in any supported region in the world, about ten percent cheaper than the geographic option.",
+     "say": "The global option can run your request in any supported region in the world. For some models it is about ten percent cheaper than the geographic option.",
      "shot": {
       "lat": 18,
       "lon": 100,
@@ -1902,7 +1905,7 @@
      ]
     },
     {
-     "say": "Good for cost. But if your data must stay in one country, do not choose global.",
+     "say": "But if your data has to stay put, skip global, and pick a region or a geography.",
      "shot": {
       "lat": 22,
       "lon": 74,
@@ -1912,12 +1915,12 @@
       {
        "act": "pin",
        "on": "in",
-       "at": "stay in one country"
+       "at": "stay put"
       },
       {
        "act": "aha",
        "text": "Global is cheaper,\n**but not local.**",
-       "at": "choose global"
+       "at": "skip global"
       }
      ]
     }
@@ -1953,12 +1956,12 @@
      ]
     },
     {
-     "say": "After that date, requests simply fail, and nothing moves your app for you. Most models give six months of notice, some only forty five days.",
+     "say": "After End of Life, requests simply fail, and nothing moves your app for you. Most models give six months of notice, some only forty five days.",
      "shot": {
       "mark": 0,
       "zoom": 1.6,
       "shift": [
-       0.2,
+       0.3,
        0
       ],
       "move": 2.6
@@ -2043,7 +2046,7 @@
       {
        "act": "show",
        "on": "mine",
-       "at": "your own weights"
+       "at": "it cannot run"
       },
       {
        "act": "show",
@@ -2112,7 +2115,7 @@
       {
        "act": "show",
        "on": "sheet",
-       "at": "three years"
+       "at": "A second puzzle"
       },
       {
        "act": "show",
@@ -2140,7 +2143,7 @@
      "pause": 2.7
     },
     {
-     "say": "SageMaker AI. Bedrock is for apps and agents on ready made models. SageMaker is for building and training your own, like this forecast. Many teams start with Bedrock.",
+     "say": "SageMaker AI. Bedrock is for apps and agents on ready made models. SageMaker is for building and training your own, like this forecast.",
      "shot": {
       "view": "front",
       "dist": 1.02,
@@ -2160,7 +2163,7 @@
       {
        "act": "light",
        "on": "b",
-       "at": "start with Bedrock"
+       "at": "ready made models"
       }
      ]
     }
@@ -2203,7 +2206,7 @@
       "v": 0.45,
       "zoom": 1.2,
       "shift": [
-       0.2,
+       0.3,
        0
       ]
      },
@@ -2384,7 +2387,7 @@
       {
        "act": "show",
        "on": "play",
-       "at": "open a playground"
+       "at": "Want to try"
       },
       {
        "act": "show",
