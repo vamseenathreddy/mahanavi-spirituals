@@ -1,0 +1,177 @@
+{
+  "title": "ఉపమన్యుడు",
+  "note": "Sample only (2026-12-25). Shiva Purana / Linga Purana / Mahabharata Anushasana Parva story of Upamanyu. The mother's voice tells it (Aoede); Shiva, also as Indra, has a male voice (Charon). The first 20 seconds are the hook. Owner proofreads before anything is posted.",
+  "scenes": [
+    {
+      "key": "confess",
+      "voice": "Aoede",
+      "style": "a young Telugu mother confessing to herself, tearful and trembling, very slow, close and quiet",
+      "say": "<breath> నా బిడ్డని నేను మోసం చేశాను... పాలు అడిగితే, పిండి నీళ్లు ఇచ్చాను.",
+      "phrases": [
+        "నా బిడ్డని",
+        "నేను మోసం చేశాను...",
+        "పాలు అడిగితే,",
+        "పిండి నీళ్లు ఇచ్చాను."
+      ]
+    },
+    {
+      "key": "hook",
+      "voice": "Aoede",
+      "style": "a dramatic Telugu storyteller building suspense, lively, each claim bigger than the last",
+      "say": "ఆ పిండి నీళ్లు తాగిన బాబే... దేవతలనే వణికించాడు! శ్రీకృష్ణుడికే గురువయ్యాడు! ఎలాగో తెలుసా?",
+      "phrases": [
+        "ఆ పిండి నీళ్లు తాగిన బాబే...",
+        "దేవతలనే వణికించాడు!",
+        "శ్రీకృష్ణుడికే గురువయ్యాడు!",
+        "ఎలాగో తెలుసా?"
+      ]
+    },
+    {
+      "key": "taste",
+      "voice": "Aoede",
+      "style": "warm, fond Telugu storyteller, unhurried",
+      "say": "ఆ బాబే ఉపమన్యుడు. ఒకసారి మేనమామ ఇంట్లో, ఆవు పాల రుచి చూశాడు.",
+      "phrases": [
+        "ఆ బాబే ఉపమన్యుడు.",
+        "ఒకసారి మేనమామ ఇంట్లో,",
+        "ఆవు పాల రుచి చూశాడు."
+      ]
+    },
+    {
+      "key": "flour",
+      "voice": "Aoede",
+      "style": "tender and sad, the voice breaking a little",
+      "say": "ఇంటికొచ్చి అమ్మని పాలు అడిగాడు. అమ్మ పిండిని నీళ్లలో కలిపి ఇచ్చింది. ఒక్క గుక్క తాగి... అమ్మా, ఇవి పాలు కావు, అన్నాడు.",
+      "phrases": [
+        "ఇంటికొచ్చి అమ్మని పాలు అడిగాడు.",
+        "అమ్మ పిండిని నీళ్లలో కలిపి ఇచ్చింది.",
+        "ఒక్క గుక్క తాగి...",
+        "అమ్మా, ఇవి పాలు కావు,",
+        "అన్నాడు."
+      ]
+    },
+    {
+      "key": "mantra",
+      "voice": "Aoede",
+      "style": "deeply moved, then quietly strong",
+      "say": "ఆ తల్లి గుండె పగిలింది. పాలిచ్చేది ఆ శివుడే నాన్నా, అంటూ, నమః శివాయ నేర్పింది.",
+      "phrases": [
+        "ఆ తల్లి గుండె పగిలింది.",
+        "పాలిచ్చేది ఆ శివుడే నాన్నా,",
+        "అంటూ,",
+        "నమః శివాయ నేర్పింది."
+      ]
+    },
+    {
+      "key": "tapas",
+      "voice": "Aoede",
+      "style": "grand and intense, growing with wonder",
+      "say": "ఆ పసివాడు హిమాలయాల్లో తపస్సు మొదలుపెట్టాడు. ఆ తపస్సు వేడికి... లోకాలే మండిపోయాయి!",
+      "phrases": [
+        "ఆ పసివాడు హిమాలయాల్లో",
+        "తపస్సు మొదలుపెట్టాడు.",
+        "ఆ తపస్సు వేడికి...",
+        "లోకాలే మండిపోయాయి!"
+      ]
+    },
+    {
+      "key": "test",
+      "voice": "Aoede",
+      "style": "hushed suspense",
+      "say": "దేవతలు వేడుకోగా, భక్తిని పరీక్షించడానికి శివుడు ఇంద్రుడి వేషంలో వచ్చాడు.",
+      "phrases": [
+        "దేవతలు వేడుకోగా,",
+        "భక్తిని పరీక్షించడానికి",
+        "శివుడు ఇంద్రుడి వేషంలో వచ్చాడు."
+      ]
+    },
+    {
+      "key": "offer",
+      "voice": "Charon",
+      "style": "Indra, king of the gods, grand and proud, rich deep voice",
+      "say": "బాలకా! నేను ఇంద్రుడిని. ఏ వరమైనా అడుగు!",
+      "phrases": [
+        "బాలకా!",
+        "నేను ఇంద్రుడిని.",
+        "ఏ వరమైనా అడుగు!"
+      ]
+    },
+    {
+      "key": "choice",
+      "voice": "Aoede",
+      "style": "soft amazement",
+      "say": "బాబు పాలు అడగలేదు. శివభక్తి కావాలి, అన్నాడు.",
+      "phrases": [
+        "బాబు పాలు అడగలేదు.",
+        "శివభక్తి కావాలి,",
+        "అన్నాడు."
+      ]
+    },
+    {
+      "key": "mock",
+      "voice": "Charon",
+      "style": "dismissive and mocking, with a short proud laugh",
+      "say": "హ! ఆ బూడిద పూసుకునేవాడు ఏమిస్తాడు? వదిలేయ్!",
+      "phrases": [
+        "హ!",
+        "ఆ బూడిద పూసుకునేవాడు",
+        "ఏమిస్తాడు?",
+        "వదిలేయ్!"
+      ]
+    },
+    {
+      "key": "anger",
+      "voice": "Aoede",
+      "style": "fierce and proud, strong",
+      "say": "బాబు కోపంతో లేచాడు. నా శివుడిని ఒక్క మాట అన్నా వినను!",
+      "phrases": [
+        "బాబు కోపంతో లేచాడు.",
+        "నా శివుడిని",
+        "ఒక్క మాట అన్నా వినను!"
+      ]
+    },
+    {
+      "key": "bless",
+      "voice": "Charon",
+      "style": "Lord Shiva, very warm and loving, deep, slow, full of grace",
+      "say": "నాయనా... నీ భక్తి గెలిచింది. ఈ పాల సముద్రమే నీది!",
+      "phrases": [
+        "నాయనా...",
+        "నీ భక్తి గెలిచింది.",
+        "ఈ పాల సముద్రమే నీది!"
+      ]
+    },
+    {
+      "key": "home",
+      "voice": "Aoede",
+      "style": "joyful with tears",
+      "say": "బాబు పరుగున అమ్మ దగ్గరికి వెళ్ళాడు.",
+      "phrases": [
+        "బాబు పరుగున",
+        "అమ్మ దగ్గరికి వెళ్ళాడు."
+      ]
+    },
+    {
+      "key": "moral",
+      "voice": "Aoede",
+      "style": "very slow and deeply emotional, each line given time, the last line proud",
+      "say": "ఆ అమ్మ పాలు ఇవ్వలేకపోయింది... ఒక్క మంత్రం ఇచ్చింది. ఆ మంత్రమే ఆమె బిడ్డని, శ్రీకృష్ణుడికే గురువుని చేసింది.",
+      "phrases": [
+        "ఆ అమ్మ పాలు ఇవ్వలేకపోయింది...",
+        "ఒక్క మంత్రం ఇచ్చింది.",
+        "ఆ మంత్రమే ఆమె బిడ్డని,",
+        "శ్రీకృష్ణుడికే",
+        "గురువుని చేసింది."
+      ]
+    }
+  ],
+  "youtube_outro": {
+    "voice": "Aoede",
+    "style": "warm, cheerful and friendly",
+    "say": "ఇలాంటి భక్తి కథల కోసం, ఛానల్ సబ్‌స్క్రైబ్ చేయండి!",
+    "phrases": [
+      "ఇలాంటి భక్తి కథల కోసం,",
+      "ఛానల్ సబ్‌స్క్రైబ్ చేయండి!"
+    ]
+  }
+}
