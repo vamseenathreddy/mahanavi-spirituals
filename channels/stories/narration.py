@@ -5,7 +5,6 @@ The voice reads the whole story in one go (one request on the free tier), with a
 
 from __future__ import annotations
 
-import itertools
 import re
 import wave
 
@@ -58,17 +57,28 @@ def scene_spans(x: np.ndarray, rate: int, says: list[str]) -> list[tuple[float, 
     def speech(a: float, b: float) -> float:
         return (b - a) - sum(max(0.0, min(b, q) - max(a, p)) for p, q in pauses)
 
-    best, best_cost = None, float("inf")
-    for chosen in itertools.combinations(range(len(inner)), len(says) - 1):
-        starts = [first] + [inner[i][1] for i in chosen]
-        ends = [inner[i][0] for i in chosen] + [end]
-        spoken = np.array([speech(a, b) for a, b in zip(starts, ends, strict=True)])
-        cost = 30 * ((spoken / spoken.sum() - weights) ** 2).sum() - 0.15 * sum(inner[i][1] - inner[i][0] for i in chosen)
-        if cost < best_cost:
-            best, best_cost = list(zip(starts, ends, strict=True)), cost
-    if best is None:
+    spoken = speech(first, end)  # the same for every choice of scene ends
+
+    def off(k: int, a: float, b: float) -> float:
+        return 30 * (speech(a, b) / spoken - weights[k]) ** 2
+
+    count, last = len(inner), len(says) - 1
+    if count < last:
         raise ValueError(f"not enough pauses to find {len(says)} scenes")
-    return best
+    if not last:
+        return [(first, end)]
+    # best[j]: (cost, chosen pauses) when the scene just finished ends at pause j (kept scene by scene,
+    # so a long story with many pauses is cut at once)
+    best = [(off(0, first, a) - 0.15 * (b - a), [j]) for j, (a, b) in enumerate(inner)]
+    for k in range(1, last):
+        best = [min(((best[i][0] + off(k, inner[i][1], a) - 0.15 * (b - a), [*best[i][1], j])
+                     for i in range(k - 1, j)), default=(float("inf"), []), key=lambda t: t[0])
+                for j, (a, b) in enumerate(inner)]
+    chosen = min(((cost + off(last, inner[j][1], end), path) for j, (cost, path) in enumerate(best) if path),
+                 key=lambda t: t[0])[1]
+    starts = [first] + [inner[i][1] for i in chosen]
+    ends = [inner[i][0] for i in chosen] + [end]
+    return list(zip(starts, ends, strict=True))
 
 
 def shorten_silence(x: np.ndarray, rate: int, keep: float = 0.28) -> np.ndarray:

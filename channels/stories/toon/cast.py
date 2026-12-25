@@ -253,7 +253,7 @@ def kumara(t: float = 0.0, pose="spear", seated=False, smile=0.0, look_up=0.0) -
 
 
 # ---------------------------------------------------------------- Shiva
-def shiva(t: float = 0.0, closed=True, pose="bless", nod=0.0) -> Soup:
+def shiva(t: float = 0.0, closed=True, pose="bless", nod=0.0, open_mouth=0.0) -> Soup:
     s = Soup()
     seat = s.add(ball((0, 0.035, 0.03), (0.66, 0.055, 0.50), detail=(30, 10)), ORANGE, CLOTH)
     rng = np.random.default_rng(11)
@@ -308,7 +308,7 @@ def shiva(t: float = 0.0, closed=True, pose="bless", nod=0.0) -> Soup:
     for i in range(4):
         drop = (t * 1.3 + i / 4) % 1
         h.add(ball((-0.28 - 0.03 * drop, 1.30 - 0.34 * drop, 0.05), (0.012, 0.022, 0.012), detail=(8, 6)), rgb(160, 226, 252), FLAT)
-    face(h, centre, radii, 0.068, 1.055, 0.030, closed=closed, mouth_y=0.965, mouth_w=0.045)
+    face(h, centre, radii, 0.068, 1.055, 0.030, closed=closed, mouth_y=0.965, mouth_w=0.045, open_mouth=open_mouth)
     h.add(ball(surface(centre, radii, 0, 1.012, 0.006), (0.020, 0.028, 0.022)), rgb(118, 156, 200))
     for y in (1.128, 1.150, 1.172):
         h.add(tube([surface(centre, radii, 0.085 * a, y - 0.008 * a * a, 0.008) for a in (-1, -0.5, 0, 0.5, 1)], 0.0055, sides=6), WHITE, FLAT)
@@ -521,7 +521,7 @@ def worlds(t: float, grow: float, radius: float = 0.55) -> Soup:
     return s
 
 
-def petals(u: float, centre=(0, 0, 0), n: int = 130) -> Soup:
+def petals(u: float, centre=(0, 0, 0), n: int = 130, keep=None) -> Soup:
     rng = np.random.default_rng(7)
     s = Soup()
     colours = (ORANGE, YELLOW, RED, PINK)
@@ -533,6 +533,8 @@ def petals(u: float, centre=(0, 0, 0), n: int = 130) -> Soup:
         if y < 0.02:
             continue
         p = centre + v3(x + 0.12 * math.sin(u * 2 + phase), y, z + 0.08 * math.cos(u * 2.4 + phase))
+        if keep is not None and not keep(p):
+            continue
         turn = ry(phase + u * 2) @ rz(0.7 * math.sin(u * 3 + phase))
         s.add(ball(p, (size, size * 0.22, size * 0.6), turn, detail=(8, 4)), colours[i % 4])
     return s
