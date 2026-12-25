@@ -71,8 +71,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--raw", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--tempo", type=float, default=1.0, help="below 1 reads the whole story a little more slowly")
+    ap.add_argument("--story", type=Path, default=STORY)
+    ap.add_argument("--gap", type=float, default=GAP, help="seconds of quiet between scenes")
     args = ap.parse_args(argv)
-    scenes = json.loads(STORY.read_text(encoding="utf-8"))["scenes"]
+    scenes = json.loads(args.story.read_text(encoding="utf-8"))["scenes"]
     says = [s["say"] for s in scenes]
     x, rate = narration.read(str(args.raw))
     if args.tempo < 1:
@@ -83,10 +85,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {scene['key']:11s} {a:7.2f} - {b:7.2f}  {b - a:5.2f} s  {p:4.1f} letters/s")
     args.out.mkdir(parents=True, exist_ok=True)
     for name, count in (("", len(scenes) - 1), ("_yt", len(scenes))):
-        voice, starts = narration.assemble(x, rate, found[:count], gap=GAP, lead=LEAD, tail=TAIL)
+        voice, starts = narration.assemble(x, rate, found[:count], gap=args.gap, lead=LEAD, tail=TAIL)
         total = len(voice) / rate
         cues: dict = {"total": round(total, 2), "starts": [round(s, 2) for s in starts]}
-        ends = [s - GAP for s in starts[1:]] + [total - TAIL]
+        ends = [s - args.gap for s in starts[1:]] + [total - TAIL]
         for scene, a, b in zip(scenes, starts, ends, strict=False):
             piece = voice[int(a * rate): int(b * rate)]
             cues[scene["key"]] = [round(a + t, 2) for t in mark_times(piece, rate, scene["say"], scene["marks"])]
