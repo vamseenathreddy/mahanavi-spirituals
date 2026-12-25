@@ -35,10 +35,11 @@ def build_seo(spec: dict) -> LuckSeo:
 
 
 def caption_for(spec: dict, app: str = "") -> str:
-    """The Facebook and Instagram caption. A spec may carry "facebook_description" when its cut shows less."""
+    """The Facebook and Instagram caption. A spec may carry "facebook_description" when its cut shows less, and
+    "facebook_title" or "instagram_title" when each app gets its own first line."""
     seo = build_seo(spec)
     words = spec.get(f"{app}_description")
-    return meta.social_caption(seo.title, "\n".join(words) if words else seo.description, tags=tuple(spec["meta_tags"]))
+    return meta.social_caption(spec.get(f"{app}_title") or seo.title, "\n".join(words) if words else seo.description, tags=tuple(spec["meta_tags"]))
 
 
 def youtube(spec: dict, video: Path, thumb: Path) -> bool:
@@ -99,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
 
     spec = load(a.spec)
-    seo, caption, ai = build_seo(spec), caption_for(spec), bool(spec.get("ai_voice"))
+    seo, caption, ai = build_seo(spec), caption_for(spec, "instagram"), bool(spec.get("ai_voice"))
     split = (a.dir / FACEBOOK_FILE).is_file()  # Facebook has its own, shorter file
     needs = {"all": (YOUTUBE_FILE, META_FILE), "youtube": (YOUTUBE_FILE,)}.get(a.to, (META_FILE,))
     missing = [n for n in needs if not (a.dir / n).is_file()]

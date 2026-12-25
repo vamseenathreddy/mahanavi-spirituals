@@ -103,7 +103,7 @@ class Film(vf.Film):
         if "subscribe" in self.order:
             self.say("subscribe", 0.0, None, vf.caption("భక్తి విశేషాల కోసం\nసబ్‌స్క్రైబ్ చేయండి", 92, YELLOW))
         else:
-            self.say("govinda", self.span("govinda") - 3.0, None, vf.caption(reels.ASK.replace(" కోసం ", " కోసం\n"), 56, WHITE, 1465))
+            self.say("govinda", self.span("govinda") - 3.0, None, vf.caption(reels.ASK.replace(" కోసం ", " కోసం\n"), 60, WHITE, 420))
 
     # ------------------------------------------------ shared sets
     def sanctum(self, t: float, eye, target, fov=40, *, camphor=1.0, drop=0.0, flowers=True, arch=True, focus=(0, 1.3, 0),
