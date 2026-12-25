@@ -1,0 +1,149 @@
+{
+ "title": "rashi pairs",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "pair",
+   "key": "hook",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "ఈ రెండు రాశులు కలిస్తే ఏమవుతుందో తెలుసా? <short pause> మీ రాశికి సరిజోడి ఏదో చూడండి!",
+   "show": [
+    {
+     "mark": "ఈ",
+     "head": "మీ సరిజోడి ఏది?",
+     "big": "ఈ రెండు రాశులు\nకలిస్తే?",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "ఈ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "pair",
+   "key": "p1",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "మేషం, మిథునం. ఉత్సాహం, మాటకారితనం కలిసే జంట. వీళ్ల మధ్య విసుగు అనేదే ఉండదు!",
+   "show": [
+    {
+     "mark": "మేషం",
+     "head": "జంట 1 / 6",
+     "big": "ఉత్సాహం\n+ మాటకారితనం",
+     "small": "విసుగే ఉండదు"
+    }
+   ],
+   "marks": [
+    "మేషం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "pair",
+   "key": "p2",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "వృషభం, కర్కాటకం. ప్రేమ, భద్రత కలిసే జంట. వీళ్ల ఇల్లే ఒక స్వర్గం!",
+   "show": [
+    {
+     "mark": "వృషభం",
+     "head": "జంట 2 / 6",
+     "big": "ప్రేమ\n+ భద్రత",
+     "small": "ఇల్లే స్వర్గం"
+    }
+   ],
+   "marks": [
+    "వృషభం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "pair",
+   "key": "p3",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "సింహం, తుల. గౌరవం, సమతుల్యం కలిసే జంట. ఒకరికొకరు వన్నె తెస్తారు!",
+   "show": [
+    {
+     "mark": "సింహం",
+     "head": "జంట 3 / 6",
+     "big": "గౌరవం\n+ సమతుల్యం",
+     "small": "ఒకరికొకరు వన్నె"
+    }
+   ],
+   "marks": [
+    "సింహం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "pair",
+   "key": "p4",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "కన్య, వృశ్చికం. శ్రద్ధ, పట్టుదల కలిసే జంట. అనుకున్నది సాధించి చూపిస్తారు!",
+   "show": [
+    {
+     "mark": "కన్య",
+     "head": "జంట 4 / 6",
+     "big": "శ్రద్ధ\n+ పట్టుదల",
+     "small": "అనుకున్నది సాధిస్తారు"
+    }
+   ],
+   "marks": [
+    "కన్య"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "pair",
+   "key": "p5",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "ధనుస్సు, కుంభం. స్వేచ్ఛ, కొత్త ఆలోచన కలిసే జంట. ప్రాణ స్నేహితుల్లా ఉంటారు!",
+   "show": [
+    {
+     "mark": "ధనుస్సు",
+     "head": "జంట 5 / 6",
+     "big": "స్వేచ్ఛ\n+ కొత్త ఆలోచన",
+     "small": "ప్రాణ స్నేహితులు"
+    }
+   ],
+   "marks": [
+    "ధనుస్సు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "pair",
+   "key": "p6",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "మకరం, మీనం. బాధ్యత, దయ కలిసే జంట. కష్టంలోనూ ఒకరి చేయి ఒకరు వదలరు!",
+   "show": [
+    {
+     "mark": "మకరం",
+     "head": "జంట 6 / 6",
+     "big": "బాధ్యత\n+ దయ",
+     "small": "చేయి వదలరు"
+    }
+   ],
+   "marks": [
+    "మకరం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "pair",
+   "key": "close",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "ఇది రాశుల స్వభావం ప్రకారం మాత్రమే. పెళ్లికి నక్షత్రాలు, జాతకం తప్పక చూడండి. <short pause> ప్రేమ, గౌరవం ఉంటే ప్రతి జంటా మంచి జంటే!",
+   "show": [
+    {
+     "mark": "ఇది",
+     "head": "గుర్తుంచుకోండి",
+     "big": "ప్రేమ, గౌరవం\nఉంటే చాలు",
+     "small": "పెళ్లికి జాతకం చూడాలి"
+    }
+   ],
+   "marks": [
+    "ఇది"
+   ]
+  }
+ ]
+}
