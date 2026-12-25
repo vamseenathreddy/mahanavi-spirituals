@@ -82,6 +82,17 @@ def gita(chapter: int, verse: int, sanskrit: str, meaning: str, lesson: str, hoo
                 f"కురుక్షేత్రంలో అడిగిన ప్రశ్న, మన జీవితానికి పాఠం 🏹 {where}", f"రోజుకో గీతా శ్లోకం 🦚 {where}: {hook}", GITA_PLAYLIST)
 
 
+def maata(topic: dict) -> dict:
+    name = topic["title"]
+    needle = f"మంచి మాట: {name}"
+    body = [f"{needle}. ఇల్లు ప్రేమగా ఉండాలంటే నాలుగు మాటలు.", ""] + [f"• {p}" for p in topic["points"]] + ["", topic["end"], "",
+            "Manchi Maata in Telugu: life advice for family and relationships."]
+    return spec(f"{needle} 🏡 ఇల్లు ప్రేమగా ఉండాలంటే", needle, body,
+                ["మంచి మాట", "manchi maata", "family relationships telugu", "jeevitha satyalu", "telugu life quotes"],
+                ["#మంచిమాట", "#ManchiMaata", "#TeluguQuotes", "#కుటుంబం", "#MahanaviSpirituals"],
+                f"{name}: ఇంట్లో శాంతి కోసం ఈ నాలుగు పనులు 🪔", f"ఈ మాటలు ప్రతి ఇంటికీ అవసరం 💛 {name}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--kind", required=True, choices=("rasi", "muhurta"))
