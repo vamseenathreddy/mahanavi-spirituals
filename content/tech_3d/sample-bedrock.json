@@ -263,7 +263,7 @@
    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
   },
   {
-   "fact": "SageMaker AI is for building and training your own models; many start with Bedrock",
+   "fact": "SageMaker AI builds, trains and deploys your own models; Bedrock is for apps and agents on ready models",
    "url": "https://docs.aws.amazon.com/decision-guides/latest/bedrock-or-sagemaker/bedrock-or-sagemaker.html"
   },
   {
@@ -409,7 +409,7 @@
      "do": [
       {
        "act": "key",
-       "text": "You run **no servers.**",
+       "text": "You run\n**no servers.**",
        "pos": "left",
        "at": "Amazon runs the machines"
       }
@@ -1292,8 +1292,9 @@
     ],
     "caseText": "ONE  QUESTION  IN  PIECES",
     "colors": [
-     "#2c5fb8"
-    ]
+     "#d5deee"
+    ],
+    "ambient": 0.16
    },
    "beats": [
     {
@@ -1317,11 +1318,6 @@
       "up": 32
      },
      "do": [
-      {
-       "act": "light",
-       "on": "all",
-       "at": "come out"
-      },
       {
        "act": "key",
        "text": "**Tokens** in, tokens out",
@@ -1609,7 +1605,7 @@
       "mark": 0,
       "zoom": 1.6,
       "shift": [
-       0.3,
+       0.33,
        0
       ],
       "move": 2.6
@@ -1773,7 +1769,7 @@
       "mark": 0,
       "zoom": 1.7,
       "shift": [
-       0.3,
+       0.33,
        0
       ],
       "from": "wide",
@@ -1789,7 +1785,7 @@
       },
       {
        "act": "key",
-       "text": "Wait, then **try again**",
+       "text": "Wait, then\n**try again**",
        "pos": "left",
        "at": "wait a moment"
       }
@@ -1919,7 +1915,7 @@
       },
       {
        "act": "aha",
-       "text": "Global is cheaper,\n**but not local.**",
+       "text": "Global can be cheaper,\n**but not local.**",
        "at": "skip global"
       }
      ]
@@ -2206,14 +2202,14 @@
       "v": 0.45,
       "zoom": 1.2,
       "shift": [
-       0.3,
+       0.33,
        0
       ]
      },
      "do": [
       {
        "act": "key",
-       "text": "New here? Use **AgentCore**",
+       "text": "New here?\nUse **AgentCore**",
        "pos": "left",
        "at": "use Agent Core"
       }
