@@ -46,3 +46,21 @@ def test_the_squirrel_story_words_fit_each_app():
     assert ASK in caption and not meta.BAIT.search(caption)
     assert sum(word.startswith("#") for word in caption.split()) <= meta.MAX_HASHTAGS
     assert len(brand_title(spec["title"])) <= 100 and spec["needle"] in spec["title"]
+
+
+def test_a_shorter_file_and_caption_for_facebook_only(tmp_path, monkeypatch):
+    sent = []
+    monkeypatch.setenv(meta.TOKEN_ENV, "k")
+    monkeypatch.setattr(meta, "post", lambda video, caption, token, **k: sent.append((video.name, caption, k)) or 0)
+    for name in ("meta.mp4", "facebook.mp4"):
+        (tmp_path / name).write_bytes(b"1")
+    spec = SPEC.with_name("rama_vamsha_post.json")
+    assert post_all.main(["--spec", str(spec), "--dir", str(tmp_path), "--to", "meta", "--cover-url", "https://c/t.jpg"]) == 0
+    (fb, fb_caption, fb_extra), (ig, ig_caption, ig_extra) = sent
+    assert (fb, fb_extra["to"], ig, ig_extra["to"]) == ("facebook.mp4", ("facebook",), "meta.mp4", ("instagram",))
+    assert ig_extra["cover"] == "https://c/t.jpg" and "cover" not in fb_extra
+    assert "త్రిశంకు" in ig_caption and "త్రిశంకు స్వర్గం" not in fb_caption and "Trishanku" not in fb_caption
+    for caption in (fb_caption, ig_caption):
+        assert ASK in caption and "సబ్\u200cస్క్రైబ్" not in caption and "Subscribe" not in caption and not meta.BAIT.search(caption)
+        assert sum(word.startswith("#") for word in caption.split()) <= meta.MAX_HASHTAGS
+    assert len(brand_title(post_all.load(spec)["title"])) <= 100

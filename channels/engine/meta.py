@@ -294,11 +294,13 @@ def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=ca
     return f"{link} (still processing)"
 
 
-def _ready_container(video: Path, caption: str, ig_id: str, posting: str, call, sleep, ai: bool, url: str) -> str:
+def _ready_container(video: Path, caption: str, ig_id: str, posting: str, call, sleep, ai: bool, url: str,
+                     cover: str = "") -> str:
     """An Instagram container with the video processed: uploaded from the file, or fetched from url."""
     source = {"video_url": url} if url else {"upload_type": "resumable"}
     made = call("POST", f"{GRAPH}/{ig_id}/media", posting,
-                {"media_type": "REELS", "caption": caption, "share_to_feed": "true", **source, **_label(ai)})
+                {"media_type": "REELS", "caption": caption, "share_to_feed": "true", **source,
+                 **({"cover_url": cover} if cover else {}), **_label(ai)})
     container = made.get("id")
     if not container:
         raise MetaError("Instagram did not open an upload")
@@ -315,17 +317,18 @@ def _ready_container(video: Path, caption: str, ig_id: str, posting: str, call, 
 
 
 def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=call, sleep=time.sleep,
-                   ai: bool = False, url: str = "") -> str:
+                   ai: bool = False, url: str = "", cover: str = "") -> str:
     """Publish an Instagram Reel; returns its link. ai: put Meta's "AI info" label on it.
 
     Instagram's upload server now and then refuses a good file, so everything before publishing is tried up to
     three times, each with a new container, and then once more with Instagram fetching the file from url (a
     public address of the same video), when one is given. Publishing itself is done once: nothing goes up twice.
+    cover: public address of a JPEG to show as the Reel's cover. If every try with it fails, one more goes without.
     """
-    ways = [""] * TRIES + ([url] if url else [])
-    for attempt, way in enumerate(ways, 1):
+    ways = [("", cover)] * TRIES + ([(url, cover)] if url else []) + ([("", "")] if cover else [])
+    for attempt, (way, picture) in enumerate(ways, 1):
         try:
-            container = _ready_container(video, caption, ig_id, posting, call, sleep, ai, way)
+            container = _ready_container(video, caption, ig_id, posting, call, sleep, ai, way, picture)
             break
         except MetaError:
             if attempt == len(ways):
@@ -341,7 +344,7 @@ def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=cal
 
 
 def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook", "instagram"),
-         say=print, get=get, call=call, sleep=time.sleep, ai: bool = False, url: str = "") -> int:
+         say=print, get=get, call=call, sleep=time.sleep, ai: bool = False, url: str = "", cover: str = "") -> int:
     """Put one video on the Page and on Instagram. Returns how many of them failed.
 
     One failing does not stop the other, and a Reel whose first line is already
@@ -370,7 +373,7 @@ def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook
                     continue
             except MetaError as err:
                 say(f"{name}: could not read the newest posts ({err}); posting anyway")
-            extra = {"url": url} if url and name == "instagram" else {}
+            extra = {k: v for k, v in (("url", url), ("cover", cover)) if v and name == "instagram"}
             say(f"{name}: posted {publish(video, caption, ident, where['token'], call, sleep, ai, **extra)}")
         except MetaError as err:
             failed += 1

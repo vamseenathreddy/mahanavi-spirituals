@@ -21,6 +21,8 @@ from channels.engine import meta
 from mahanavi.content.rashi_luck import LuckSeo
 
 YOUTUBE_FILE, META_FILE, THUMB_FILE = "youtube.mp4", "meta.mp4", "thumb.jpg"
+# Optional: a shorter cut for Facebook, whose Reels upload stops at 90 seconds. Without it Facebook gets META_FILE.
+FACEBOOK_FILE = "facebook.mp4"
 
 
 def load(path: Path) -> dict:
@@ -32,9 +34,11 @@ def build_seo(spec: dict) -> LuckSeo:
                    hashtags=list(spec["hashtags"]), extra_tags=list(spec["tags"]))
 
 
-def caption_for(spec: dict) -> str:
+def caption_for(spec: dict, app: str = "") -> str:
+    """The Facebook and Instagram caption. A spec may carry "facebook_description" when its cut shows less."""
     seo = build_seo(spec)
-    return meta.social_caption(seo.title, seo.description, tags=tuple(spec["meta_tags"]))
+    words = spec.get(f"{app}_description")
+    return meta.social_caption(seo.title, "\n".join(words) if words else seo.description, tags=tuple(spec["meta_tags"]))
 
 
 def youtube(spec: dict, video: Path, thumb: Path) -> bool:
@@ -90,15 +94,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dir", required=True, type=Path)
     ap.add_argument("--to", default="all", choices=("all", "youtube", "meta"))
     ap.add_argument("--meta-url", default="", help="public address of meta.mp4, for Instagram if the upload is refused")
+    ap.add_argument("--cover-url", default="", help="public address of a JPEG to use as the Instagram cover")
     ap.add_argument("--dry-run", action="store_true", help="print what would be posted, post nothing")
     a = ap.parse_args(argv)
 
     spec = load(a.spec)
     seo, caption, ai = build_seo(spec), caption_for(spec), bool(spec.get("ai_voice"))
+    split = (a.dir / FACEBOOK_FILE).is_file()  # Facebook has its own, shorter file
     missing = [n for n, to in ((YOUTUBE_FILE, "youtube"), (META_FILE, "meta")) if a.to in ("all", to) and not (a.dir / n).is_file()]
     if a.dry_run:
         print(f"--- YouTube title ---\n{seo.title}\n--- YouTube description ---\n{seo.full_caption()}\n"
               f"--- Facebook and Instagram caption ({len(caption)}) ---\n{caption}\n"
+              + (f"--- Facebook caption ({len(caption_for(spec, 'facebook'))}) ---\n{caption_for(spec, 'facebook')}\n"
+                 f"Facebook gets {FACEBOOK_FILE}, Instagram {META_FILE}.\n" if split else "") +
               f"--- YouTube first comment ---\n{spec.get('comment') or '(none)'}\n"
               f"Meta AI label: {'on' if ai else 'off'}. Missing files: {', '.join(missing) or 'none'}.\n"
               "Dry run: nothing was posted.")
@@ -115,10 +123,15 @@ def main(argv: list[str] | None = None) -> int:
             ok = False
     if a.to != "youtube":
         token = os.environ.get(meta.TOKEN_ENV, "").strip()
+        extra = {"cover": a.cover_url} if a.cover_url else {}
         if not token:
             print(f"::error::{meta.TOKEN_ENV} is not set")
             ok = False
-        elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url):
+        elif split:
+            failed = meta.post(a.dir / FACEBOOK_FILE, caption_for(spec, "facebook"), token, to=("facebook",), ai=ai)
+            failed += meta.post(a.dir / META_FILE, caption, token, to=("instagram",), ai=ai, url=a.meta_url, **extra)
+            ok = ok and not failed
+        elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url, **extra):
             ok = False
     return 0 if ok else 1
 

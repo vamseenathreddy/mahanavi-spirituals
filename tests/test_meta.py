@@ -209,3 +209,17 @@ def test_instagram_fetches_the_file_itself_when_uploads_are_refused(tmp_path):
     assert [m.get("video_url") for m in made] == [None] * meta.TRIES + [public]
     assert "upload_type" not in made[-1] and len([e for e in log if e[1].endswith("/media_publish")]) == 1
 
+
+
+def test_instagram_gets_the_cover_and_drops_it_only_as_a_last_resort(tmp_path):
+    video = tmp_path / "a.mp4"
+    video.write_bytes(b"1")
+    cover = "https://cdn.example/t.jpg"
+    log = []
+    assert meta.instagram_reel(video, "Title", "22", POSTING, call=fake_call(log, ig_status=("FINISHED",)),
+                               sleep=lambda s: None, cover=cover)
+    assert [e[2].get("cover_url") for e in log if e[1].endswith("/22/media")] == [cover]
+    log = []
+    assert meta.instagram_reel(video, "Title", "22", POSTING, sleep=lambda s: None, cover=cover,
+                               call=fake_call(log, ig_status=("ERROR",) * meta.TRIES + ("FINISHED",)))
+    assert [e[2].get("cover_url") for e in log if e[1].endswith("/22/media")] == [cover] * meta.TRIES + [None]

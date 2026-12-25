@@ -1,7 +1,8 @@
 name: Channel A | One finished Short to YouTube, Facebook and Instagram
 
 # Owner 2026-12-24: post a Short he has seen to all three. Dispatch only. It posts the exact files kept on a
-# media branch (youtube.mp4, meta.mp4, thumb.jpg) with the words in a JSON spec; nothing is rendered here.
+# media branch (youtube.mp4, meta.mp4, thumb.jpg, and facebook.mp4 when Facebook needs a shorter cut) with the
+# words in a JSON spec; nothing is rendered here. A branch may hold only the files its run needs.
 on:
   workflow_dispatch:
     inputs:
@@ -10,7 +11,7 @@ on:
         required: true
         type: string
       media:
-        description: "Branch that holds youtube.mp4, meta.mp4 and thumb.jpg."
+        description: "Branch that holds youtube.mp4, meta.mp4, thumb.jpg and (optional) facebook.mp4."
         required: true
         type: string
       to:
@@ -22,6 +23,11 @@ on:
           - all
           - youtube
           - meta
+      cover:
+        description: "Optional branch that holds only thumb.jpg, used as the Instagram cover."
+        required: false
+        type: string
+        default: ""
       dry_run:
         description: "Only show the title, description and caption. Untick to post."
         required: false
@@ -45,13 +51,21 @@ jobs:
       - name: Take the approved files
         env:
           MEDIA: ${{ inputs.media }}
+          COVER: ${{ inputs.cover }}
         run: |
           case "$MEDIA" in ""|-*|*[!A-Za-z0-9._-]*) echo "::error::bad branch name"; exit 1;; esac
+          case "$COVER" in -*|*[!A-Za-z0-9._-]*) echo "::error::bad branch name"; exit 1;; esac
           git fetch --quiet --depth=1 origin "refs/heads/$MEDIA"
           mkdir -p data/generated/post
-          for f in youtube.mp4 meta.mp4 thumb.jpg; do git show "FETCH_HEAD:$f" > "data/generated/post/$f"; done
+          for f in youtube.mp4 meta.mp4 facebook.mp4 thumb.jpg; do
+            if git cat-file -e "FETCH_HEAD:$f" 2>/dev/null; then git show "FETCH_HEAD:$f" > "data/generated/post/$f"; fi
+          done
           sha256sum data/generated/post/*
           echo "META_URL=https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$(git rev-parse FETCH_HEAD)/meta.mp4" >> "$GITHUB_ENV"
+          if [ -n "$COVER" ]; then
+            git fetch --quiet --depth=1 origin "refs/heads/$COVER"
+            echo "COVER_URL=https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$(git rev-parse FETCH_HEAD)/thumb.jpg" >> "$GITHUB_ENV"
+          fi
 
       - uses: actions/setup-python@v5
         with:
@@ -91,6 +105,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           ARGS=(--spec "$SPEC" --dir data/generated/post --to "$TO" --meta-url "$META_URL")
+          if [ -n "${COVER_URL:-}" ]; then ARGS+=(--cover-url "$COVER_URL"); fi
           if [ "$DRY_RUN" != "false" ]; then ARGS+=(--dry-run); fi
           python3 -m channels.post_all "${ARGS[@]}"
 
