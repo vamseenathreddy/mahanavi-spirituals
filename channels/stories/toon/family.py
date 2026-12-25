@@ -812,7 +812,8 @@ WOMAN_ARMS = {
 
 def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, mouth=0.0, smile=0.8, sad=0.0,
           closed=False, tears=0.0, nod=0.0, turn=0.0, tilt=0.0, lean=0.0, gown=False, left_at=None, right_at=None,
-          lanyard=False, outfit="kurta", wreath=False, toe=0.0, left_elbow=None, right_elbow=None, colours=None) -> Soup:
+          lanyard=False, outfit="kurta", wreath=False, toe=0.0, left_elbow=None, right_elbow=None, colours=None,
+          sindoor=True) -> Soup:
     """about 1.55 tall: the grown daughter in a kurta, or in her graduation gown and cap.
     legs "stand", "step" (sitting on a step) or "kneel" (one knee down).
     outfit "bride" (red silk saree and her wedding jewels), "married" (a saree, mangalsutra and sindoor) or
@@ -979,7 +980,8 @@ def woman(t: float = 0.0, left="down", right="down", *, legs="stand", walk=0.0, 
                 for dx, dz in ((-0.045, -0.012), (0.045, -0.012), (0.0, -0.046)):
                     h.add(ball(p + v3(dx * (1 - i * 0.06), 0.012 * (i % 2), dz * (1 - i * 0.05)), (0.013, 0.013, 0.013), detail=(7, 5)),
                           JASMINE)
-        h.add(tube([surface(centre, radii, 0, y, 0.022) for y in (1.452, 1.480, 1.500)], 0.0042, sides=4), KUMKUM, FLAT)
+        if sindoor:
+            h.add(tube([surface(centre, radii, 0, y, 0.022) for y in (1.452, 1.480, 1.500)], 0.0042, sides=4), KUMKUM, FLAT)
     if outfit == "bride":
         bashingam(h, centre, radii, 1.452)
         h.add(torus(surface(centre, radii, -0.020, 1.310, 0.020), 0.0085, 0.0022, rx(math.pi / 2), n=16, k=4), GOLD, FLAT)
