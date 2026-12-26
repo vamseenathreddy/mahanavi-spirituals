@@ -125,6 +125,8 @@ def gita(day: dt.date) -> tuple[dict, dict]:
               "chanting the Sanskrit verse slowly and clearly in traditional style"),
         elder("meaning", f"అర్థం. {v['meaning']}", [{"head": "అర్థం", "big": v["meaning_head"]}], "explaining gently"),
         elder("lesson", f"ఈ రోజు పాఠం. {v['lesson']}", [{"head": "ఈ రోజు పాఠం", "big": v["lesson_head"]}], "wise and thoughtful"),
+        elder("close", "జై శ్రీకృష్ణ! <short pause> ఓం నమో భగవతే వాసుదేవాయ!",
+              [{"head": "జై శ్రీకృష్ణ", "big": "ఓం నమో భగవతే\nవాసుదేవాయ"}], "devotional, full of feeling, slow and clear"),
     ]
     return {"title": "gita", "scenes": scenes}, v
 

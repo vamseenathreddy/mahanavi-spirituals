@@ -20,7 +20,7 @@ from PIL import ImageFont
 from scipy.signal import resample_poly
 
 from channels.stories import narration
-from channels.stories.toon import cast, family, homes, trance
+from channels.stories.toon import cast, family, gita_art, homes, trance
 from channels.stories.toon import krishna_vamsha_cast as kc
 from channels.stories.toon import vamsha_cast as vc
 from channels.stories.toon import vamsha_film as vf
@@ -43,11 +43,12 @@ EVENING = vf.look((86, 40, 110), (255, 146, 90), (214, 110, 110), sun=(0.62, 0.4
 
 
 # ---------------------------------------------------------------- words
-def words(head: str, big: str, small: str = "", big_max: int = 148, bottom: int = 880):
+def words(head: str, big: str, small: str = "", big_max: int = 148, bottom: int = 880, top: int = 300, shade=(60, 990)):
     """large letters straight on the picture, with a soft shade behind them (no card)"""
     def paint(d):
-        for y in range(60, 990, 6):
-            a = int(115 * max(0.0, 1 - ((y - 525) / 465) ** 2) ** 2)
+        mid, half = sum(shade) / 2, (shade[1] - shade[0]) / 2
+        for y in range(shade[0], shade[1], 6):
+            a = int(135 * max(0.0, 1 - ((y - mid) / half) ** 2) ** 2)
             d.rectangle([0, y, W, y + 5], fill=(12, 6, 20, a))
 
         def fit(text, top, height, width=800):
@@ -75,8 +76,8 @@ def words(head: str, big: str, small: str = "", big_max: int = 148, bottom: int 
             return y + len(lines) * size * 1.3
 
         size, lines = fit(head, 66, 100)
-        y = draw(lines, size, 300, YELLOW) + 34
-        size, lines = fit(big, big_max, 340 if small else 420)
+        y = draw(lines, size, top, YELLOW) + 34
+        size, lines = fit(big, big_max, min(340 if small else 420, bottom - y - (90 if small else 0)))
         y = draw(lines, size, y, WHITE) + 28
         if small:
             size, lines = fit(small, 66, bottom - y)
@@ -98,47 +99,6 @@ LORDS = (_MARS, _VENUS, _MERCURY, ("ముత్యపు తెలుపు", (
          _MERCURY, _VENUS, _MARS, _JUPITER, _SATURN, _SATURN, _JUPITER)
 
 
-def arjuna_kneeling(t: float) -> Soup:
-    """on one knee before the Lord, palms joined, looking up"""
-    white, skin = cast.CREAM, cast.FAIR
-    s = vc.person(t, "fold", "fold", skin=skin, crown_k=1.0, dhoti=white, sash=rgb(36, 122, 92), cape=rgb(226, 110, 30),
-                  nod=-0.24 + 0.03 * math.sin(t))
-    s.items = s.items[8:]  # the standing legs
-    s = s.moved(place((0, -0.30, 0)))
-    for hip, knee, ankle, toe in (((0.10, 0.36, 0.0), (0.14, 0.44, 0.36), (0.15, 0.09, 0.33), (0.15, 0.05, 0.42)),
-                                  ((-0.10, 0.34, 0.0), (-0.13, 0.09, 0.24), (-0.14, 0.08, -0.22), (-0.14, 0.07, -0.33))):
-        oid = s.add(capsule(hip, knee, 0.110, 0.080), white)
-        s.add(capsule(knee, ankle, 0.074, 0.050), white, oid=oid)
-        s.add(capsule(ankle, toe, 0.045, 0.040), skin)
-        s.add(torus(ankle, 0.052, 0.013, n=16, k=6), vc.GOLD)
-    return s
-
-
-def blessing_krishna(t: float) -> Soup:
-    """standing, the right hand raised in blessing, the charioteer's whip in the other"""
-    nod = 0.12 + 0.03 * math.sin(t * 1.4)
-    s = vc.person(t, "bless", "down", skin=kc.BLUE_SKIN, dhoti=kc.YELLOW, sash=kc.ORANGE, crown_k=0.8, moustache=None, garland=True,
-                  nod=nod)
-    kc.feather(s, nod)
-    wrist = vc.ARMS["down"][1]
-    hand = v3(wrist[0], wrist[1] - 0.02, wrist[2])
-    s.add(tube([hand + v3(-0.03, 0.10, 0.02), hand, hand + v3(0.10, -0.22, 0.05), hand + v3(0.20, -0.34, 0.06),
-                hand + v3(0.27, -0.28, 0.06)], 0.012, sides=6), rgb(110, 70, 36))
-    return s
-
-
-# ---------------------------------------------------------------- the armies
-def soldier(colour) -> Soup:
-    s = Soup()
-    s.add(capsule((0, 0.10, 0), (0, 0.62, 0), 0.085, 0.13, sides=8), colour)
-    s.add(ball((0, 0.86, 0), (0.11, 0.12, 0.11), detail=(10, 8)), rgb(198, 140, 100))
-    s.add(ball((0, 0.95, 0), (0.12, 0.08, 0.12), detail=(10, 8)), rgb(214, 170, 60))
-    s.add(tube([v3(0.17, 0.05, 0), v3(0.17, 1.45, 0)], 0.015, sides=5), rgb(110, 76, 40))
-    s.add(ball((0.17, 1.50, 0), (0.026, 0.07, 0.015), detail=(8, 6)), rgb(206, 212, 222))
-    s.add(ball((-0.10, 0.45, 0.11), (0.12, 0.14, 0.035), detail=(10, 8)), rgb(176, 130, 50))
-    return s
-
-
 # ---------------------------------------------------------------- the film
 class Film(vf.Film):
     def __init__(self, kind, voice, rate, cues, scenes, ss: float = 1.25):
@@ -157,6 +117,8 @@ class Film(vf.Film):
             for i, part in enumerate(scene["show"]):
                 until = times[i + 1] if i + 1 < len(times) else None
                 extra = {"big_max": 136, "bottom": 900} if kind == "rasi" else {}
+                if kind == "kuru":  # over the sky and the banner, clear of the faces
+                    extra = {"big_max": 108, "bottom": 735, "top": 295, "shade": (180, 810)}
                 self.say(name, times[i], until, words(part["head"], part["big"], part.get("small", ""), **extra), 0.35)
 
     # -------------------------------------------- rasi phalalu: the words people look for
@@ -272,72 +234,6 @@ class Film(vf.Film):
             shot.add(put(family.child(t, "down", "up", smile=1.0), (0.12 + 0.06 * math.sin(t), 0, 0.75), -0.2))
         return shot
 
-    # -------------------------------------------- Kurukshetra (Gita)
-    def field_set(self) -> Soup:
-        def build():
-            s = homes.ground(rgb(190, 128, 70), rgb(150, 96, 56), zs=(-30.0, 8.0), seed=5)
-            s.extend(homes.hills(-27.0, 8, (120, 66, 66)))
-            rng = np.random.default_rng(8)
-            for side, colour in ((-1, (236, 140, 30)), (1, (176, 30, 50))):
-                for row in range(5):
-                    for i in range(7):
-                        x = side * (1.55 + i * 0.52) + rng.uniform(-0.1, 0.1)
-                        z = -3.6 - row * 1.15 + rng.uniform(-0.2, 0.2)
-                        s.extend(soldier(rgb(*colour)).moved(place((x, 0, z), -side * 0.5, 0.95)))
-            for _ in range(70):
-                s.add(ball((rng.uniform(-4, 4), 0.02, rng.uniform(-2.5, 2.5)), (0.06, 0.03, 0.05), detail=(8, 5)),
-                      rgb(120, 84, 56))
-            return s
-
-        return self.kept("field", build)
-
-    def kuru(self, k: int, t: float, u: float, d: float) -> Shot:
-        key = self.order[k]
-        a = ease(u / max(d, 0.1))
-        path = {"hook": ((-1.2, 2.3, 7.0), (0.0, 1.6, 5.2), (0, 1.45, 0), (0, 1.45, 0)),
-                "sloka": ((-0.7, 1.55, 5.2), (0.5, 1.55, 5.0), (0, 1.45, 0), (0, 1.45, 0)),
-                "meaning": ((0.4, 1.6, 5.2), (0.0, 1.5, 4.8), (0, 1.45, 0), (0, 1.45, 0)),
-                "lesson": ((-0.2, 1.45, 4.8), (0.1, 1.4, 4.3), (0, 1.45, 0), (0, 1.45, 0))}
-        e0, e1, t0, t1 = path.get(key, path["meaning"])
-        shot = Shot(mix(e0, e1, a), mix(t0, t1, a), 40, focus=(0, 1.0, 0), reach=4.0)
-        shot.look = vf.GOLDEN
-        shot.add(self.field_set())
-        for i, x in enumerate((-3.4, -2.3, 2.3, 3.4)):
-            shot.add(vc.flag(t, (x, 0, -3.0 - (i % 2)), 2.3, rgb(236, 130, 30) if x < 0 else rgb(186, 30, 46), i))
-        # the chariot waits behind them, with its canopy, banner and white horses
-        yaw, spot = 1.20, (-0.75, 0.0, -1.55)
-        car = Soup()
-        car.add(box((0, 0.57, -0.08), (0.70, 0.10, 0.90)), rgb(236, 186, 60))
-        car.add(box((0, 0.70, 0.36), (0.66, 0.20, 0.05)), rgb(206, 36, 40))
-        car.add(tube([v3(0, 0.50, 0.30), v3(0, 0.55, 1.05)], 0.028, sides=8), rgb(150, 100, 44))
-        for x in (-0.42, 0.42):
-            car.extend(vc.wheel((0, 0, 0), 0.36, 0.0).moved(place((x, 0.40, -0.05), math.pi / 2)))
-        for x in (-0.30, 0.30):
-            for z in (-0.45, 0.25):
-                car.add(capsule((x, 0.60, z), (x, 1.62, z), 0.022, 0.022, sides=8), rgb(236, 186, 60))
-        car.add(ball((0, 1.68, -0.10), (0.44, 0.24, 0.50), detail=(18, 12)), rgb(232, 120, 30))
-        car.add(torus((0, 1.66, -0.10), 0.45, 0.035, squash=(1, 1.12)), rgb(236, 186, 60))
-        car.add(ball((0, 1.96, -0.10), (0.06, 0.11, 0.06), detail=(10, 8)), rgb(236, 186, 60))
-        car.extend(vc.flag(t, (0.0, 0.62, -0.52), 1.9, rgb(255, 140, 20), 2.0))
-        shot.add(put(car, spot, yaw))
-        for i, x in enumerate((-0.22, 0.22)):
-            at = (spot[0] + x * math.cos(yaw) + 1.0 * math.sin(yaw), 0, spot[2] - x * math.sin(yaw) + 1.0 * math.cos(yaw))
-            shot.add(put(vc.horse(t, gallop=0.10, phase=i * 2.4), at, yaw, 0.82))
-        # Krishna blesses; Arjuna kneels before him, his bow and arrows laid down
-        shot.add(vc.sun_disc(t, (0.40, 1.52, -0.32), 0.30))
-        shot.add(put(blessing_krishna(t), (0.38, 0, 0.0), -0.32))
-        shot.add(put(arjuna_kneeling(t), (-0.42, 0, 0.18), 1.05))
-        shot.add(vc.bow(t, at=(0.0, 0.0, 0.0)).moved(place((-0.78, 0.06, 0.86), 1.45, 0.80, pitch=math.pi / 2)))
-        quiver = Soup()
-        quiver.add(capsule((-0.66, 0.08, 0.62), (-0.34, 0.08, 0.80), 0.065, 0.065, sides=12), rgb(36, 110, 96))
-        for f in (0.0, 1.0):
-            quiver.add(bead(v3(-0.66 + 0.32 * f, 0.08, 0.62 + 0.18 * f), 0.072), rgb(236, 186, 60))
-        for i in range(4):
-            quiver.add(tube([v3(-0.66, 0.07 + 0.02 * i, 0.62 - 0.015 * i), v3(-0.86, 0.07 + 0.02 * i, 0.50 - 0.03 * i)], 0.008, sides=5),
-                       rgb(230, 224, 214))
-        shot.add(quiver)
-        return shot
-
     # -------------------------------------------- one frame
     def picture(self, k: int, t: float) -> np.ndarray:
         if self.kind == "pond":
@@ -345,6 +241,9 @@ class Film(vf.Film):
         if self.kind == "rasi":
             return self.rasi_picture(k, t)
         u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
+        if self.kind == "kuru":
+            self.painting = getattr(self, "painting", None) or gita_art.Painting()
+            return self.painting.frame(self.order[k], t, min(1.0, u / max(d, 0.1)))
         shot = getattr(self, self.kind)(k, t, u, d)
         vp = camera(shot.eye, shot.target, shot.fov)
         image = self.renderer.render([s.arrays() for s in shot.soups if s.items], vp, shot.eye, shot.focus, shot.reach, shot.look)

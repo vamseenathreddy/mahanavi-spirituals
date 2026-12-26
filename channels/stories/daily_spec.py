@@ -75,7 +75,8 @@ def gita(chapter: int, verse: int, sanskrit: str, meaning: str, lesson: str, hoo
     needle = f"భగవద్గీత {where}"
     title = f"{needle}: {hook}"
     body = [f"భగవద్గీత {where}, తెలుగు అర్థంతో.", "", sanskrit, "", f"అర్థం: {meaning}", f"నేటి పాఠం: {lesson}", "",
-            f"Bhagavad Gita chapter {chapter} verse {verse} with meaning in Telugu, one sloka a day."]
+            f"Bhagavad Gita chapter {chapter} verse {verse} with meaning in Telugu, one sloka a day.", "",
+            "జై శ్రీకృష్ణ! ఓం నమో భగవతే వాసుదేవాయ 🙏"]
     return spec(title, needle, body,
                 ["భగవద్గీత", "bhagavad gita telugu", "gita sloka telugu", "bhagavad gita with meaning", needle],
                 ["#భగవద్గీత", "#BhagavadGita", "#GitaSloka", "#SriKrishna", "#MahanaviSpirituals"],
