@@ -250,6 +250,7 @@ class ProkeralaPanchangProvider(PanchangProvider):
             karana=all_names("karana", translate_karana),
             yoga=all_names("yoga", translate_yoga),
             amrit_kaal=find_period(auspicious, _AUSPICIOUS_MATCH["amrit_kaal"]),
+            brahma_muhurtham=find_period(auspicious, "Brahma"),
             moonrise=_parse_iso_time_optional(data.get("moonrise")),
             moonset=_parse_iso_time_optional(data.get("moonset")),
             festivals=[],  # not part of this endpoint's response

@@ -82,6 +82,9 @@ def muhurta(day: dt.date, facts: dict) -> dict:
                 advice = "ముఖ్య పనులు, ఒప్పందాలు" if name in GOOD_ADVICE else "కొనుగోళ్లు, శుభకార్యాలు"
                 show = f"{clash} సమయం వదిలి\n{advice}"
             periods.append((a, b, "good", True, name, say, show))
+    for a, b in _spans(facts.get("brahma") or "")[:1]:  # prayer and study, so a clash with Varjyam changes nothing
+        periods.append((a, b, "brahma", True, "బ్రహ్మ ముహూర్తం", "ధ్యానం, పూజ, చదువుకు ఇది ఉత్తమ సమయం.",
+                        "ధ్యానం, పూజ, చదువుకు\nఉత్తమ సమయం"))
     periods.sort()
     scenes = [scene("hook", f"శుభమస్తు! {_date_words(day)}. ఉదయం నుంచి సాయంత్రం వరకు, ఏ సమయంలో ఏం చేయాలో చూద్దాం.",
                     [{"head": _date_head(day), "big": "నేటి\nముహూర్తాలు", "small": "ఏ సమయంలో ఏం చేయాలి?"}])]

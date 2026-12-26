@@ -64,9 +64,9 @@ def muhurta(day: dt.date, story: dict) -> dict:
                       f"మంచి సమయం మిస్ అవ్వకండి 🕉️ {date}"), day, 2)
     body = [f"{date} {week} నేటి ముహూర్తాలు (హైదరాబాద్, IST):"] + rows
     body += ["", "సంప్రదాయ పంచాంగ నమ్మకాల ఆధారంగా సాధారణ సమాచారం. పెట్టుబడి నిర్ణయాలు మీ పరిశీలనతోనే.",
-             f"Today muhurtham in Telugu, {day:%d %B %Y}: Rahu Kalam, Yamagandam, Gulika, Durmuhurtham, Varjyam, Abhijit."]
+             f"Today muhurtham in Telugu, {day:%d %B %Y}: Rahu Kalam, Yamagandam, Gulika, Durmuhurtham, Varjyam, Abhijit, Brahma Muhurtham."]
     return spec(title, needle, body,
-                ["నేటి ముహూర్తాలు", "today muhurtham telugu", "rahu kalam today", "rahu kalam telugu", f"{date} ముహూర్తాలు"],
+                ["నేటి ముహూర్తాలు", "today muhurtham telugu", "rahu kalam today", "rahu kalam telugu", "brahma muhurtham telugu", "బ్రహ్మ ముహూర్తం", f"{date} ముహూర్తాలు"],
                 ["#నేటిముహూర్తాలు", "#రాహుకాలం", "#TodayMuhurtham", "#Panchangam", "#MahanaviSpirituals"], facebook, instagram)
 
 

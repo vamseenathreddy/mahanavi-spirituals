@@ -47,6 +47,7 @@ class PanchangData:
     karana: str = ""
     yoga: str = ""
     amrit_kaal: str = ""
+    brahma_muhurtham: str = ""
     moonrise: time | None = None
     moonset: time | None = None
     festivals: list[str] = field(default_factory=list)

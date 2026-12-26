@@ -167,7 +167,13 @@ def facts(day: dt.date) -> dict:
         source = "prokerala"     # the two windows the Shubha Ghadiyalu Short shows, in its order
         good = [(PANCHANG_LABELS[k], v) for k, v in (("abhijit_muhurtham", p.abhijit_muhurtham), ("amrit_kaal", p.amrit_kaal)) if v]
     fmt = lambda t: re.sub(r"^0", "", t.strftime("%I:%M %p"))  # noqa: E731
+    brahma = p.brahma_muhurtham.split(",")[0].strip()
+    brahma_from = source if brahma else "sunrise"
+    if not brahma:  # the traditional rule: it starts 96 minutes before sunrise and lasts 48
+        rise = p.sunrise.hour * 60 + p.sunrise.minute
+        brahma = f"{_fmt(rise - 96)} - {_fmt(rise - 48)}"
     return {
+        "brahma": brahma, "brahma_from": brahma_from,
         "good": good, "rahu": p.rahu_kalam, "yama": p.yamagandam, "gulika": p.gulika_kalam, "durm": p.durmuhurtham,
         "varjyam": p.varjyam, "tithi": local.tithi or "", "sun": f"సూర్యోదయం {fmt(p.sunrise)}  •  సూర్యాస్తమయం {fmt(p.sunset)}", "source": source,
     }

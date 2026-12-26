@@ -38,7 +38,9 @@ def panchang(day: dt.date) -> dict:
 
     if load_panchang(get_settings(), day) != "prokerala":
         raise SystemExit("::error::Prokerala gave no timings, so no muhurta video was made (timings must be Prokerala's)")
-    return muhurta_facts.facts(day)
+    facts = muhurta_facts.facts(day)
+    print(f"Brahma muhurtham {facts['brahma']} (from {facts['brahma_from']})")
+    return facts
 
 
 def script(kind: str, day: dt.date) -> tuple[dict, object]:
