@@ -45,9 +45,9 @@ def request_body(parts: list[tuple[str, str]], voice: str, model: str = MODEL) -
     }
 
 
-def joined(scenes: list[dict]) -> list[tuple[str, str]]:
+def joined(scenes: list[dict], marks: bool = True) -> list[tuple[str, str]]:
     """scenes as parts, with a long pause between them so they can be told apart in the clip"""
-    return [(scene["say"] + (" <long pause>" if i < len(scenes) - 1 else ""), scene.get("style", ""))
+    return [(scene["say"] + (" <long pause>" if marks and i < len(scenes) - 1 else ""), scene.get("style", ""))
             for i, scene in enumerate(scenes)]
 
 
@@ -58,9 +58,11 @@ def story_parts(path: str) -> list[tuple[str, str]]:
 def cast_parts(path: str) -> dict[str, list[tuple[str, str]]]:
     """for a story whose scenes name their own voice: each voice's scenes, in story order. Scenes with a
     "take" are read in one request per take, so a long story is split reliably; its clip is <voice>_<take>"""
-    scenes = json.loads(Path(path).read_text(encoding="utf-8"))["scenes"]
+    story = json.loads(Path(path).read_text(encoding="utf-8"))
+    scenes = story["scenes"]
     keys = dict.fromkeys((s["voice"], s.get("take", "")) for s in scenes)
-    return {f"{voice}_{take}" if take else voice: joined([s for s in scenes if (s["voice"], s.get("take", "")) == (voice, take)])
+    return {f"{voice}_{take}" if take else voice: joined([s for s in scenes if (s["voice"], s.get("take", "")) == (voice, take)],
+                                                           story.get("marks", True))
             for voice, take in keys}
 
 

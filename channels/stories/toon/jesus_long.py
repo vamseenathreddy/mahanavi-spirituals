@@ -163,13 +163,50 @@ def paste(image: np.ndarray, layer, level: float) -> None:
     part[:] = ((part.astype(np.uint16) * (255 - a) + colour * a) // 255).astype(np.uint8)
 
 
+def dove_and_petals(image: np.ndarray, t: float) -> None:
+    """a white dove crossing the sky and petals falling"""
+    fly = (t % 24.0) / 24.0
+    x, y, flap = -140 + 2200 * fly, 250 - 130 * math.sin(fly * math.pi) + 14 * math.sin(t * 2.2), math.sin(t * 8.0)
+    at = lambda pts: np.array([(x + a, y + b) for a, b in pts], np.int32)  # noqa: E731
+    white, shade = (250, 250, 252), (222, 222, 232)
+    cv2.fillPoly(image, [at([(-6, -4), (-44, -52 * flap - 14), (-18, -46 * flap - 18), (20, -6)])], shade, cv2.LINE_AA)
+    cv2.ellipse(image, (int(x), int(y)), (34, 13), -8, 0, 360, white, -1, cv2.LINE_AA)
+    cv2.fillPoly(image, [at([(-28, 0), (-62, -10), (-60, 14)])], white, cv2.LINE_AA)
+    cv2.circle(image, (int(x + 32), int(y - 9)), 11, white, -1, cv2.LINE_AA)
+    cv2.fillPoly(image, [at([(41, -11), (53, -7), (41, -4)])], (60, 170, 240), cv2.LINE_AA)
+    cv2.fillPoly(image, [at([(-12, -2), (-20, -70 * flap - 8), (6, -58 * flap - 14), (18, 0)])], white, cv2.LINE_AA)
+    for i in range(20):
+        px = (i * 293 + 70 * math.sin(t * 0.7 + i)) % W
+        py = (i * 163 + t * (45 + i % 5 * 12)) % (H + 60) - 30
+        cv2.ellipse(image, (int(px), int(py)), (10, max(3, int(6 * abs(math.sin(t * 2.4 + i))))), t * 90 + i * 40, 0, 360,
+                    (226, 214, 250) if i % 2 else (245, 242, 250), -1, cv2.LINE_AA)
+
+
+def subscribe_card() -> tuple[np.ndarray, np.ndarray, int, int]:
+    card = Image.new("RGBA", (780, 250), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle([0, 0, 778, 248], 36, fill=(18, 8, 26, 225), outline=(240, 190, 70, 255), width=5)
+    d.rounded_rectangle([50, 35, 560, 140], 24, fill=(204, 24, 24, 255))
+    d.text((305, 87), "SUBSCRIBE", font=font(62, 800), fill=(255, 255, 255, 255), anchor="mm")
+    gold = (255, 205, 80, 255)
+    d.pieslice([615, 30, 715, 130], 180, 360, fill=gold)
+    d.rectangle([615, 80, 715, 120], fill=gold)
+    d.rounded_rectangle([597, 114, 733, 132], 9, fill=gold)
+    d.ellipse([650, 132, 680, 158], fill=gold)
+    d.ellipse([656, 16, 674, 36], fill=gold)
+    d.text((390, 198), "బెల్ నొక్కి  ALL ఎంచుకోండి", font=font(54, 800), fill=(255, 235, 150, 255), anchor="mm")
+    a = np.asarray(card)
+    return a[..., 2::-1].astype(np.uint16), a[..., 3:].astype(np.uint16), 1055, 770
+
+
 class Long:
     def __init__(self, scenes: list[dict], cuts: list[float], length: float):
         self.scenes, self.cuts, self.length = scenes, [*cuts, length], length
         engine.W, engine.H = W, H
         renderer = Renderer(ss=1.25)
         self.views = {name: [view(renderer, name, i) for i in range(LOOP)] for name in dict.fromkeys(s["shot"] for s in scenes)}
-        self.words = [words(s["head"], s["big"]) for s in scenes]
+        self.words = [words(s["head"], s["big"], height=440 if s.get("cta") else 700) for s in scenes]
+        self.card = subscribe_card()
         y, x = np.mgrid[0:H, 0:W].astype(np.float32)  # a soft shade behind the words
         shade = np.clip((x - 780) / 520, 0, 1) * 0.42
         self.shade = ((1 - shade) * 256).astype(np.uint16)[..., None]
@@ -193,6 +230,9 @@ class Long:
             x = int((i * 137.5 + 30 * math.sin(t * 0.5 + i)) % W)
             y = int((H + 40) - ((i * 211 + t * (18 + i % 7 * 6)) % (H + 60)))
             cv2.circle(image, (x, y), 2 + i % 2, (150, 215, 255), -1, cv2.LINE_AA)
+        dove_and_petals(image, t)
+        if self.scenes[k].get("cta"):
+            paste(image, self.card, 1.0 if self.scenes[k - 1].get("cta") else min(1.0, u / 0.5))
         left = self.cuts[k + 1] - t
         paste(image, self.words[k], max(0.0, min(1.0, u / 0.5, left / 0.4 if k < len(self.scenes) - 1 else 1.0)))
         return image
