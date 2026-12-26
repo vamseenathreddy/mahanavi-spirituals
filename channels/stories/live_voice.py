@@ -37,8 +37,14 @@ def match(script: str, heard: str) -> float:
     return difflib.SequenceMatcher(None, letters(script), letters(heard), autojunk=False).ratio()
 
 
-def enough(script: str) -> float:
-    return 0.72 if re.search(r"\d", script) else 0.85  # a time may be heard back as words
+def passes(script: str, words: str) -> tuple[bool, float]:
+    """the whole line must match, and a time period ("... వరకు") must match more closely still: a wrong time
+    in a muhurta is worse than a missing video"""
+    score = match(script, words)
+    good = score >= 0.85 and not re.search(r"\d", words)
+    if good and "వరకు" in script:
+        good = match(script.split("వరకు")[0], words.split("వరకు")[0]) >= 0.93
+    return good, score
 
 
 async def _say(client, model: str, voice: str, style: str, text: str) -> bytes:
@@ -74,7 +80,8 @@ def heard(client, pcm: bytes) -> str:
         for model in CHECKERS:
             try:
                 return client.models.generate_content(model=model, contents=[
-                    clip, "Write exactly what is spoken, in Telugu script, word for word, numbers as digits. Nothing else."
+                    clip, "Write exactly what is spoken, in Telugu script, word for word. Write every number and time as Telugu words exactly as spoken, "
+                    "never as digits. Nothing else."
                 ]).text or ""
             except Exception as exc:  # noqa: BLE001
                 problem = type(exc).__name__
@@ -96,8 +103,8 @@ def line(client, model: str, voice: str, style: str, text: str, tries: int = 3) 
         try:
             pcm = asyncio.run(asyncio.wait_for(_say(client, model, voice, style, text), 120))
             words = heard(client, pcm)
-            score = match(text, words)
-            if score >= enough(text):
+            good, score = passes(text, words)
+            if good:
                 return trim(np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0)
             problem = f"read differently from the script (match {score:.2f})"
             print(f"check: {model} match {score:.2f} | script: {text} | heard: {' '.join(words.split())}")
