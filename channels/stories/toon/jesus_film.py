@@ -17,9 +17,10 @@ import numpy as np
 from channels.stories import narration
 from channels.stories.toon import family, homes
 from channels.stories.toon import scenic_film as sf
+from channels.stories.toon.cast import CLOTH
 from channels.stories.toon import vamsha_cast as vc
 from channels.stories.toon import vamsha_film as vf
-from channels.stories.toon.engine import Soup, ball, box, camera, capsule, rgb, v3
+from channels.stories.toon.engine import Soup, ball, box, camera, capsule, rgb, tube, v3
 from channels.stories.toon.film import FPS, Shot, ease, encode, mix, put
 
 STYLE = ("a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, "
@@ -43,6 +44,51 @@ def story() -> dict:
         scenes.append({"voice": "Aoede", "take": "jesus", "key": key, "style": STYLE, "say": say,
                        "show": [{"mark": mark, "head": head, "big": big, "small": small}], "marks": [mark]})
     return {"title": "jesus prayer sample", "scenes": scenes}
+
+
+def saree_over_head() -> Soup:
+    """the pallu drawn over her head, falling over her shoulders and spreading on the ground as she kneels:
+    one smooth cloth, open only at the face and the joined hands, with a gold border"""
+    rows = np.array((  # height, half width, half depth, centre front to back, half opening in degrees
+        (1.262, .015, .015, .060, 0), (1.240, .105, .110, .070, 30), (1.170, .172, .180, .072, 58),
+        (1.060, .190, .197, .068, 62), (0.950, .168, .172, .048, 55), (0.850, .232, .240, .010, 48),
+        (0.700, .250, .272, -.005, 52), (0.540, .240, .285, -.020, 46), (0.400, .285, .340, -.015, 14),
+        (0.200, .350, .430, .015, 0), (0.015, .430, .540, .020, 0)), dtype=np.float32)
+    fine = np.linspace(0, len(rows) - 1, 4 * len(rows) - 3)
+    rows = np.stack([np.interp(fine, np.arange(len(rows)), rows[:, c]) for c in range(5)], axis=1).astype(np.float32)
+    n = 64
+    share = np.linspace(0, 1, n, dtype=np.float32)
+    rings, edges = [], [[], []]
+    for y, wide, deep, zc, gap in rows:
+        g = math.radians(float(gap))
+        a = g + (math.tau - 2 * g) * share
+        fold = 1 + (0.035 if y < 0.6 else 0.012) * np.sin(a * 11) * min(1.0, max(0.0, (1.0 - y) * 2))
+        ring = np.stack([wide * fold * np.sin(a), np.full(n, y), zc + deep * fold * np.cos(a)], axis=1)
+        rings.append(ring)
+        edges[0].append(ring[0])
+        edges[1].append(ring[-1])
+    pts = np.concatenate(rings).astype(np.float32)
+    faces = []
+    for r in range(len(rows) - 1):
+        for i in range(n - 1):
+            a, b = r * n + i, (r + 1) * n + i
+            faces += [(a, b, a + 1), (a + 1, b, b + 1)]
+    faces = np.array(faces)
+    normals = np.zeros_like(pts)
+    face_n = np.cross(pts[faces[:, 1]] - pts[faces[:, 0]], pts[faces[:, 2]] - pts[faces[:, 0]])
+    for c in range(3):
+        np.add.at(normals, faces[:, c], face_n)
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True) + 1e-9
+    out = pts - np.array((0, 0, 0.02), np.float32)
+    out[:, 1] = 0
+    if (normals * out).sum() < 0:
+        normals = -normals
+    s = Soup()
+    s.add((pts, normals.astype(np.float32), faces), rgb(226, 222, 236), CLOTH)
+    for edge in edges:
+        s.add(tube(np.array(edge, np.float32), 0.011, sides=8), rgb(236, 184, 60))
+    s.add(tube(rings[-1], 0.012, sides=8), rgb(236, 184, 60))
+    return s
 
 
 class JesusFilm(sf.Film):
@@ -72,11 +118,11 @@ class JesusFilm(sf.Film):
     def picture(self, k: int, t: float) -> np.ndarray:
         key = self.order[k]
         a = ease((t - self.cuts[k]) / max(0.1, self.cuts[k + 1] - self.cuts[k]))
-        path = {"hook": ((0.2, 1.9, 6.6), (0.0, 1.6, 5.4), (0.1, 1.35, 0), (0.1, 1.35, 0)),
-                "verse": ((1.0, 1.5, 5.0), (0.4, 1.5, 4.7), (0.15, 1.35, -0.3), (0.1, 1.3, -0.3)),
-                "pr1": ((-0.1, 1.15, 3.3), (-0.2, 1.1, 2.7), (-0.3, 1.1, 0.4), (-0.35, 1.08, 0.4)),
-                "pr2": ((0.9, 1.3, 3.6), (0.5, 1.2, 3.3), (-0.15, 1.1, 0.2), (-0.2, 1.1, 0.2)),
-                "amen": ((0.0, 1.4, 4.4), (0.2, 2.1, 6.4), (0.1, 1.25, 0), (0.25, 1.6, -0.8))}
+        path = {"hook": ((-0.9, 1.9, 6.4), (-0.8, 1.6, 5.3), (0.0, 1.35, 0), (0.0, 1.35, 0)),
+                "verse": ((-1.7, 1.55, 4.8), (-1.2, 1.5, 4.5), (0.0, 1.35, -0.3), (0.0, 1.3, -0.3)),
+                "pr1": ((0.9, 1.3, 3.2), (0.8, 1.25, 2.8), (-0.2, 1.1, 0.2), (-0.25, 1.08, 0.2)),
+                "pr2": ((-1.3, 1.4, 3.7), (-0.9, 1.3, 3.4), (-0.15, 1.1, 0.1), (-0.15, 1.1, 0.1)),
+                "amen": ((-0.6, 1.4, 4.4), (-0.4, 2.1, 6.4), (0.0, 1.25, 0), (0.2, 1.6, -0.8))}
         e0, e1, t0, t1 = path[key]
         shot = Shot(mix(e0, e1, a), mix(t0, t1, a), 40, focus=(-0.2, 0.9, 0.2), reach=4.0)
         shot.look = sf.EVENING
@@ -86,7 +132,8 @@ class JesusFilm(sf.Film):
         she = family.woman(t, "chest", "chest", legs="kneel", outfit="married", colours=(rgb(214, 214, 226), rgb(108, 76, 140)),
                            smile=0.0, sad=0.8, tears=1.0, closed=key in ("pr2", "amen"), nod=0.12 if key != "amen" else -0.18,
                            sindoor=False, bindi=False)
-        shot.add(put(she, (-0.42, 0.0, 0.45), 0.45))
+        shot.add(put(she, (-0.42, 0.0, 0.45), 2.30))
+        shot.add(put(saree_over_head(), (-0.42, 0.0, 0.45), 2.30))
         vp = camera(shot.eye, shot.target, shot.fov)
         image = self.renderer.render([s.arrays() for s in shot.soups if s.items], vp, shot.eye, shot.focus, shot.reach, shot.look)
         self.shine(image, vp, shot)
