@@ -67,6 +67,16 @@
   {
    "key": "t1s1",
    "take": "take1",
+   "shot": "cross",
+   "head": "ఆయన పిలుపు",
+   "big": "బలవంతులను\nమాత్రమే కాదు",
+   "say": "ఆయన బలవంతులను మాత్రమే పిలవలేదు. గెలిచిన వారిని మాత్రమే పిలవలేదు. అలసిపోయిన వారిని పిలిచారు. అంటే ఆ పిలుపు మీ కోసం, నా కోసం.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
+  },
+  {
+   "key": "t1s2",
+   "take": "take1",
    "shot": "open",
    "head": "ప్రార్థన",
    "big": "ఇదిగో\nనేను వచ్చాను",
@@ -75,7 +85,7 @@
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
   {
-   "key": "t1s2",
+   "key": "t1s3",
    "take": "take1",
    "shot": "night",
    "head": "ప్రార్థన",
@@ -85,7 +95,7 @@
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
   {
-   "key": "t1s3",
+   "key": "t1s4",
    "take": "take1",
    "shot": "kneel",
    "head": "ప్రార్థన",
@@ -95,7 +105,7 @@
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
   {
-   "key": "t1s4",
+   "key": "t1s5",
    "take": "take1",
    "shot": "night",
    "head": "రాత్రి కన్నీళ్లు",
@@ -105,7 +115,7 @@
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
   {
-   "key": "t1s5",
+   "key": "t1s6",
    "take": "take1",
    "shot": "close",
    "head": "పైకి నవ్వు",
@@ -115,12 +125,22 @@
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
   {
-   "key": "t1s6",
+   "key": "t1s7",
    "take": "take1",
    "shot": "open",
    "head": "ప్రార్థన",
    "big": "నన్ను\nబాగుచేయి",
    "say": "విరిగిన ఈ మనసును నీ చేతుల్లోకి తీసుకో. ముక్కలను ఒక్కొక్కటిగా చేర్చి, మళ్ళీ బాగుచేయి ప్రభువా.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
+  },
+  {
+   "key": "t1s8",
+   "take": "take1",
+   "shot": "kneel",
+   "head": "ప్రార్థన",
+   "big": "నీ పాదాల దగ్గర\nకూర్చుంటాను",
+   "say": "నీ పాదాల దగ్గర కొంచెం సేపు కూర్చోనివ్వు తండ్రీ. ఏ మాటలూ రాకపోయినా, నా కన్నీళ్లే నా ప్రార్థనగా స్వీకరించు.",
    "voice": "Aoede",
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
@@ -195,6 +215,26 @@
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
   {
+   "key": "t2s7",
+   "take": "take2",
+   "shot": "cross",
+   "head": "అప్పగింత",
+   "big": "ఈ భారం\nనీకే ఇస్తున్నాను",
+   "say": "ఇన్నాళ్ళూ అన్నీ నేనే మోయాలని అనుకున్నాను. ఈ రోజు ఆ భారాన్ని నీ చేతుల్లో పెడుతున్నాను. మళ్ళీ వెనక్కి తీసుకోకుండా నన్ను బలపరచు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
+  },
+  {
+   "key": "t2s8",
+   "take": "take2",
+   "shot": "night",
+   "head": "ఆలస్యం అయినా",
+   "big": "నమ్మకం\nపోనివ్వకు",
+   "say": "ఎన్నో రోజులుగా అడుగుతున్నాను, ఇంకా జవాబు రాలేదు అనిపిస్తోంది. అయినా నీ మీద నమ్మకం పోకుండా నన్ను నిలబెట్టు ప్రభువా.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
+  },
+  {
    "key": "t3s0",
    "take": "take3",
    "shot": "family",
@@ -255,6 +295,26 @@
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
   {
+   "key": "t3s6",
+   "take": "take3",
+   "shot": "family",
+   "head": "వృద్ధులు, ఒంటరివారు",
+   "big": "ఒంటరి వారిని\nఆదరించు",
+   "say": "పలకరించేవారు లేక ఒంటరిగా ఉన్న పెద్దలను, భర్తను లేదా భార్యను పోగొట్టుకున్నవారిని, నీ ప్రేమతో ఆదరించు తండ్రీ.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
+  },
+  {
+   "key": "t3s7",
+   "take": "take3",
+   "shot": "family",
+   "head": "యవనస్తులు",
+   "big": "దారి\nచూపించు",
+   "say": "చదువు, ఉద్యోగం, పెళ్లి విషయాల్లో కలవరపడుతున్న యవనస్తులకు సరైన దారి చూపించు. నిరాశ వారిని ఓడించకుండా కాపాడు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
+  },
+  {
    "key": "t4s0",
    "take": "take4",
    "shot": "dawn",
@@ -277,6 +337,26 @@
   {
    "key": "t4s2",
    "take": "take4",
+   "shot": "open",
+   "head": "ప్రార్థన",
+   "big": "ప్రశాంతమైన\nనిద్ర ఇవ్వు",
+   "say": "ఈ రోజు నుంచి భయంతో కాకుండా ప్రశాంతంగా నిద్రపోయేలా చేయి. ఉదయం లేవగానే కొత్త ఆశ, కొత్త బలం మా గుండెల్లో నింపు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
+  },
+  {
+   "key": "t4s3",
+   "take": "take4",
+   "shot": "bible",
+   "head": "మత్తయి 11:28",
+   "big": "ప్రయాసపడి భారముమోయుచున్న సమస్తజనులారా, నా యొద్దకు రండి; నేను మీకు విశ్రాంతి కలుగజేతును.",
+   "say": "మరొక్కసారి ఆ వాక్యం వినండి. ప్రయాసపడి భారముమోయుచున్న సమస్తజనులారా, నా యొద్దకు రండి; నేను మీకు విశ్రాంతి కలుగజేతును.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
+  },
+  {
+   "key": "t4s4",
+   "take": "take4",
    "shot": "wide",
    "head": "కృతజ్ఞత",
    "big": "ధన్యవాదాలు\nప్రభువా",
@@ -285,7 +365,7 @@
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
   {
-   "key": "t4s3",
+   "key": "t4s5",
    "take": "take4",
    "shot": "kneel",
    "head": "చివరి ప్రార్థన",
@@ -295,7 +375,7 @@
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
   {
-   "key": "t4s4",
+   "key": "t4s6",
    "take": "take4",
    "shot": "cross",
    "head": "యేసు నామంలో",
@@ -305,7 +385,7 @@
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical, always pausing clearly for a second after each passage"
   },
   {
-   "key": "t4s5",
+   "key": "t4s7",
    "take": "take4",
    "shot": "wide",
    "head": "దేవుడు మిమ్మల్ని దీవించును గాక",
@@ -316,7 +396,7 @@
    "cta": true
   },
   {
-   "key": "t4s6",
+   "key": "t4s8",
    "take": "take4",
    "shot": "open",
    "head": "ప్రతి ఆదివారం, బుధవారం",
