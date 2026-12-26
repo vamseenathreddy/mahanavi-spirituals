@@ -1,0 +1,29 @@
+name: Voice | Gemini Live test (samples only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q google-genai
+      - name: Read two lines
+        env:
+          MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
+        run: python3 scripts/ci/live_voice_test.py
+      - name: Keep the clips on a branch
+        run: |
+          list=""
+          for f in out_live/*.wav; do [ -f "$f" ] && list+=$(printf '100644 blob %s\t%s' "$(git hash-object -w "$f")" "$(basename "$f")")$'\n'; done
+          tree=$(printf '%s' "$list" | git mktree)
+          sha=$(git -c user.name=ci -c user.email=ci@users.noreply.github.com commit-tree "$tree" -m "live voice test")
+          git push --quiet --force origin "$sha:refs/heads/live-voice-test"
