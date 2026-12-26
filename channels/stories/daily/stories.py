@@ -110,7 +110,7 @@ def muhurta(day: dt.date, facts: dict) -> dict:
     scenes.append(scene("close", f"{say} పెట్టుబడి నిర్ణయం మీ పరిశీలనతోనే.",
                         [{"head": "స్టాక్ మార్కెట్", "big": big, "small": f"{small}\nపెట్టుబడి మీ పరిశీలనతోనే"}]))
     scenes.append(scene("free", f"{FREE_TIME} శుభం భూయాత్!",  # what to do in the hours no list names (owner, 27 Dec 2026)
-                        [{"head": "మిగతా సమయం", "big": "సాధారణ\nసమయం", "small": "రోజువారీ పనులు చేసుకోవచ్చు\nకొత్త పనులు శుభ సమయంలో"}]))
+                        [{"head": "మిగతా సమయం", "big": "సాధారణ సమయం", "big_max": 112, "small": "రోజువారీ పనులు చేసుకోవచ్చు\nకొత్త పనులు శుభ సమయంలో"}]))
     return {"title": "muhurta", "scenes": scenes}
 
 

@@ -141,6 +141,8 @@ class Film(vf.Film):
             for i, part in enumerate(scene["show"]):
                 until = times[i + 1] if i + 1 < len(times) else None
                 extra = {"big_max": 136, "bottom": 900} if kind == "rasi" else {}
+                if "big_max" in part:  # a shorter headline, so the lines under it can be large
+                    extra["big_max"] = part["big_max"]
                 if kind == "kuru":  # under the sloka, over the sky and the chariot's roof
                     if not part.get("hide"):
                         self.say(name, times[i], until, words("", part["big"], big_max=76, bottom=765, top=470, shade=(200, 820)), 0.12)
