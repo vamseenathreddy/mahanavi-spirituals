@@ -88,7 +88,8 @@ jobs:
           if [ -n "$DATE" ]; then echo "date=$DATE" >> "$GITHUB_OUTPUT"; fi
 
       - name: Keep the try count
-        if: steps.gate.outputs.kind != ''
+        # A build-only run must not use up one of the day's tries.
+        if: steps.gate.outputs.kind != '' && (github.event_name != 'workflow_dispatch' || inputs.post)
         run: bash scripts/ci/daily_state.sh push
 
       - name: Install ffmpeg, text shaping and fonts
