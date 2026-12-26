@@ -117,24 +117,26 @@ def gita(day: dt.date) -> tuple[dict, dict]:
     def elder(key, say, shows, feel):
         return scene(key, say, shows, voice="Algenib", style=f"{ELDER}, {feel}")
 
-    def said(head, text, mark=""):
-        """on screen exactly what is spoken, a few words at a time"""
-        return [{"head": head, "big": line} for line in lines(text)]
+    def said(text, hide=False):
+        """on screen exactly what is spoken, a few words at a time; hidden lines only move the camera on"""
+        return [{"head": "", "big": line, "hide": hide} for line in lines(text)]
 
+    # no sound marks such as <short pause> here: the voice once read one out as words. Each part is its own reading.
     hook = f"భగవద్గీత. {ORDINAL[v['chapter']]} అధ్యాయం, అర్జున విషాద యోగం. {ORDINAL[v['verse']]} శ్లోకం."
+    meaning = f"దీని అర్థం ఏంటంటే, {v['meaning']}"
     scenes = [
-        elder("hook", hook, said(where, hook), "reverent"),
-        elder("sloka", f"{v['first']} । <short pause> {v['second']} ॥",
-              [{"head": "శ్లోకం", "big": v["first"]}, {"head": "శ్లోకం", "big": v["second"]}],
-              "chanting the Sanskrit verse slowly and clearly in traditional style"),
-        elder("meaning", f"అర్థం. {v['meaning']}", said("అర్థం", v["meaning"]), "explaining gently"),
-        elder("lesson", f"ఈ రోజు పాఠం. {v['lesson']}", said("ఈ రోజు పాఠం", v["lesson"]), "wise and thoughtful"),
-        elder("close", "జై శ్రీకృష్ణ! <short pause> ఓం నమో భగవతే వాసుదేవాయ!",
-              [{"head": "జై శ్రీకృష్ణ", "big": "జై శ్రీకృష్ణ!"}, {"head": "జై శ్రీకృష్ణ", "big": "ఓం నమో భగవతే\nవాసుదేవాయ"}],
+        elder("hook", hook, said(hook), "reverent"),
+        elder("sloka", f"{v['first']} । {v['second']} ॥", [{"head": "", "big": v[k], "hide": True} for k in ("first", "second")],
+              "chanting the Sanskrit verse slowly and clearly in traditional style, resting between the two halves"),
+        elder("meaning", meaning, said(meaning, hide=True), "explaining gently"),
+        elder("lesson", f"ఈ రోజు పాఠం. {v['lesson']}", said(f"ఈ రోజు పాఠం. {v['lesson']}"), "wise and thoughtful"),
+        elder("close", "జై శ్రీకృష్ణ! ఓం నమో భగవతే వాసుదేవాయ!",
+              [{"head": "", "big": "జై శ్రీకృష్ణ!"}, {"head": "", "big": "ఓం నమో భగవతే\nవాసుదేవాయ"}],
               "devotional, full of feeling, slow and clear"),
     ]
-    scenes[-1]["take"] = "close"  # read on its own, so it never runs into the meaning
-    return {"title": "gita", "scenes": scenes}, v
+    for part in scenes:
+        part["take"] = part["key"]
+    return {"title": "gita", "scenes": scenes, "sloka": [f"{v['first']} ।", f"{v['second']} ॥"]}, v
 
 
 def lines(text: str, most: int = 34) -> list[str]:

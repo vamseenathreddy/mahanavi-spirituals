@@ -87,6 +87,29 @@ def words(head: str, big: str, small: str = "", big_max: int = 148, bottom: int 
     return vf.layer(paint)
 
 
+def sloka_layer(padas) -> object:
+    """the whole verse in small letters, on screen from the first moment to the last"""
+    def paint(d):
+        for y in range(270, 540, 6):
+            a = int(150 * max(0.0, 1 - ((y - 405) / 135) ** 4))
+            d.rectangle([0, y, W, y + 5], fill=(12, 6, 20, a))
+        y = 334
+        for pada in padas:
+            size = 46
+            while size > 30 and font(size, 800).getlength(pada) > 900:
+                size -= 2
+            rows = [pada]
+            if size < 40:  # too long for one row: two rows read better than tiny letters
+                size, words_ = 46, pada.split()
+                half = (len(words_) + 1) // 2
+                rows = [" ".join(words_[:half]), " ".join(words_[half:])]
+            for row in rows:
+                d.text((540, y), row, font=font(size, 800), fill=YELLOW, anchor="mm", stroke_width=5, stroke_fill=INK)
+                y += 56
+
+    return vf.layer(paint)
+
+
 HEADLINE = {1: "ఉత్సాహం, ఆరోగ్యం", 2: "ఖర్చులు జాగ్రత్త", 3: "కార్య సిద్ధి", 4: "ఓర్పు అవసరం", 5: "తొందర పడకండి",
             6: "విజయం మీదే", 7: "సహకారం లభిస్తుంది", 8: "ఆరోగ్యం జాగ్రత్త", 9: "పట్టుదలతో విజయం", 10: "ఉద్యోగ విజయం",
             11: "ధన లాభం", 12: "ఖర్చుల మీద కన్ను"}
@@ -102,7 +125,7 @@ LORDS = (_MARS, _VENUS, _MERCURY, ("ముత్యపు తెలుపు", (
 
 # ---------------------------------------------------------------- the film
 class Film(vf.Film):
-    def __init__(self, kind, voice, rate, cues, scenes, ss: float = 1.25):
+    def __init__(self, kind, voice, rate, cues, scenes, ss: float = 1.25, sloka=()):
         self.kind, self.voice, self.rate = kind, voice, rate
         self.length = len(voice) / rate
         self.order = [s["key"] for s in scenes]
@@ -118,12 +141,14 @@ class Film(vf.Film):
             for i, part in enumerate(scene["show"]):
                 until = times[i + 1] if i + 1 < len(times) else None
                 extra = {"big_max": 136, "bottom": 900} if kind == "rasi" else {}
-                if kind == "kuru":  # over the sky and the banner, clear of the faces
-                    extra = {"big_max": 108, "bottom": 735, "top": 295, "shade": (180, 810)}
-                fade = 0.12 if kind == "kuru" else 0.35
-                self.say(name, times[i], until, words(part["head"], part["big"], part.get("small", ""), **extra), fade)
+                if kind == "kuru":  # under the sloka, over the sky and the chariot's roof
+                    if not part.get("hide"):
+                        self.say(name, times[i], until, words("", part["big"], big_max=76, bottom=765, top=470, shade=(200, 820)), 0.12)
+                    continue
+                self.say(name, times[i], until, words(part["head"], part["big"], part.get("small", ""), **extra), 0.35)
         if kind == "kuru":
             self.shots = self.camera_plan(cues)
+            self.words.insert(0, (0.0, self.length + 1, sloka_layer(sloka), 0.35))
 
     def camera_plan(self, cues: dict) -> list:
         """a new framing with each new line of words, but never more often than every 2.6 seconds"""
@@ -340,9 +365,11 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
 
-    scenes = [s for s in json.loads(args.story.read_text(encoding="utf-8"))["scenes"] if s["take"] == args.take or (args.kind == "kuru" and s["take"] == "close")]
+    story = json.loads(args.story.read_text(encoding="utf-8"))
+    scenes = [s for s in story["scenes"] if args.kind == "kuru" or s["take"] == args.take]
     voice, rate = narration.read(str(args.wav))
-    film = Film(args.kind, voice, rate, json.loads(args.cues.read_text(encoding="utf-8")), scenes)
+    film = Film(args.kind, voice, rate, json.loads(args.cues.read_text(encoding="utf-8")), scenes,
+                sloka=story.get("sloka", ()))
     if args.kind == "pond":
         film.periods()
     if args.kind == "rasi":

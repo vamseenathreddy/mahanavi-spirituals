@@ -13,6 +13,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -63,7 +64,9 @@ def record(story: dict, out: Path, key: str) -> dict[str, tuple[np.ndarray, int,
     from voice_sample import joined, speak
 
     takes = {}
-    for take in dict.fromkeys(s["take"] for s in story["scenes"]):
+    for n, take in enumerate(dict.fromkeys(s["take"] for s in story["scenes"])):
+        if n > 1:
+            time.sleep(21)  # the free tier takes only a few requests a minute
         scenes = [s for s in story["scenes"] if s["take"] == take]
         problems = []
         for model in MODELS:
