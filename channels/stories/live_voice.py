@@ -27,8 +27,8 @@ RULE = ("You are a voice actor recording a script. Read the user's text aloud ex
 
 
 UNITS = {"సున్నా": 0, "ఒకటి": 1, "రెండు": 2, "మూడు": 3, "నాలుగు": 4, "నాల్గు": 4, "ఐదు": 5, "అయిదు": 5, "ఆరు": 6,
-         "ఏడు": 7, "ఎనిమిది": 8, "తొమ్మిది": 9}
-TEENS = {"పది": 10, "పదకొండు": 11, "పన్నెండు": 12, "పదమూడు": 13, "పద్నాలుగు": 14, "పధ్నాలుగు": 14, "పదిహేను": 15,
+         "ఏడు": 7, "ఎనిమిది": 8, "తొమ్మిది": 9}  # with the other ways a transcript spells some of these
+TEENS = {"పది": 10, "పదకొండు": 11, "పదుకొండు": 11, "పదెనిమిది": 18, "పన్నెండు": 12, "పదమూడు": 13, "పద్నాలుగు": 14, "పధ్నాలుగు": 14, "పదిహేను": 15,
          "పదహారు": 16, "పదిహేడు": 17, "పద్దెనిమిది": 18, "పద్ధెనిమిది": 18, "పంతొమ్మిది": 19, "పందొమ్మిది": 19}
 TENS = {"ఇరవై": 20, "ముప్పై": 30, "ముప్ఫై": 30, "నలభై": 40, "యాభై": 50, "ఏభై": 50}
 
@@ -102,13 +102,13 @@ def as_wav(pcm: bytes) -> bytes:
 def heard(client, pcm: bytes) -> str:
     from google.genai import types
 
-    clip = types.Part.from_bytes(data=as_wav(pcm), mime_type="audio/wav")
+    clip = types.Part.from_bytes(data=as_wav(bytes(RATE) + pcm), mime_type="audio/wav")  # half a second of quiet first
     problem = ""
     for attempt in range(2):
         for model in CHECKERS:
             try:
                 return client.models.generate_content(model=model, contents=[
-                    clip, "Write exactly what is spoken, in Telugu script, word for word. Nothing else."
+                    clip, "Write exactly what is spoken, in Telugu script, word for word. Write numbers and clock times as digits. Nothing else."
                 ]).text or ""
             except Exception as exc:  # noqa: BLE001
                 problem = type(exc).__name__

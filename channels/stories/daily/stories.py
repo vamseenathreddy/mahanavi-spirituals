@@ -142,6 +142,9 @@ def gita(day: dt.date) -> tuple[dict, dict]:
     ]
     for part in scenes:
         part["take"] = part["key"]
+    approved = HERE / "voice" / f"gita_{v['chapter']}_{v['verse']}_sloka.wav"  # a chant the owner has heard and passed
+    if approved.is_file():
+        scenes[1]["recorded"] = str(approved)
     return {"title": "gita", "scenes": scenes, "sloka": [f"{v['first']} ।", f"{v['second']} ॥"]}, v
 
 

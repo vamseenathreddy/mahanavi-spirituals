@@ -84,6 +84,11 @@ def record(story: dict, out: Path, key: str) -> dict[str, tuple[np.ndarray, int,
     asked = 0
     for take in dict.fromkeys(s["take"] for s in story["scenes"]):
         scenes = [s for s in story["scenes"] if s["take"] == take]
+        if scenes[0].get("recorded"):
+            x, rate = narration.read(scenes[0]["recorded"])
+            takes[take] = (x, rate, split(x, rate, scenes))
+            print(f"voice for {take}: the approved recording")
+            continue
         problems = []
         for model in models:
             if model in used_up:
