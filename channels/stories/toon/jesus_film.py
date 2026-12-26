@@ -51,7 +51,7 @@ def saree_over_head() -> Soup:
     one smooth cloth, open only at the face and the joined hands, with a gold border"""
     rows = np.array((  # height, half width, half depth, centre front to back, half opening in degrees
         (1.262, .015, .015, .060, 0), (1.240, .105, .110, .070, 30), (1.170, .172, .180, .072, 58),
-        (1.060, .190, .197, .068, 62), (0.950, .168, .172, .048, 55), (0.850, .232, .240, .010, 48),
+        (1.060, .190, .197, .068, 62), (0.950, .175, .235, .020, 55), (0.850, .232, .240, .010, 48),
         (0.700, .250, .272, -.005, 52), (0.540, .240, .285, -.020, 46), (0.400, .285, .340, -.015, 14),
         (0.200, .350, .430, .015, 0), (0.015, .430, .540, .020, 0)), dtype=np.float32)
     fine = np.linspace(0, len(rows) - 1, 4 * len(rows) - 3)
