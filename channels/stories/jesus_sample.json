@@ -3,33 +3,51 @@
  "scenes": [
   {
    "voice": "Aoede",
-   "take": "jesus",
+   "take": "main",
    "key": "hook",
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical",
-   "say": "ప్రభువా... <short pause> ఈ భారం ఇక నేను మోయలేకపోతున్నాను.",
+   "say": "అందరూ నిద్రపోయాక... <short pause> ఒంటరిగా నేను ఏడ్చిన రాత్రులు, నీకు మాత్రమే తెలుసు ప్రభువా.",
    "show": [
     {
-     "mark": "ప్రభువా",
-     "head": "అలసిన హృదయానికి",
-     "big": "ఒక ప్రార్థన",
+     "mark": "అందరూ",
+     "head": "అందరూ నిద్రపోయాక...",
+     "big": "నా ఏడుపు\nనీకు మాత్రమే\nతెలుసు",
      "small": ""
     }
    ],
    "marks": [
-    "ప్రభువా"
+    "అందరూ"
    ]
   },
   {
    "voice": "Aoede",
-   "take": "jesus",
+   "take": "main",
+   "key": "alone",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical",
+   "say": "పైకి నవ్వుతూ కనిపిస్తున్నాను తండ్రీ... <short pause> కానీ లోపల... పూర్తిగా విరిగిపోయాను.",
+   "show": [
+    {
+     "mark": "పైకి",
+     "head": "పైకి నవ్వు",
+     "big": "లోపల\nవిరిగిపోయాను",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "పైకి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "main",
    "key": "verse",
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical",
-   "say": "యేసు చెప్పాడు: <short pause> ప్రయాసపడి భారముమోయుచున్న సమస్తజనులారా, నా యొద్దకు రండి; నేను మీకు విశ్రాంతి కలుగజేతును.",
+   "say": "యేసు చెప్పాడు: <short pause> ప్రయాసపడి భారము మోయుచున్న సమస్త జనులారా, నా యొద్దకు రండి; నేను మీకు విశ్రాంతి కలుగజేతును.",
    "show": [
     {
      "mark": "యేసు",
      "head": "మత్తయి 11:28",
-     "big": "నా యొద్దకు రండి;\nనేను విశ్రాంతి ఇస్తాను",
+     "big": "నా యొద్దకు రండి;\nనేను విశ్రాంతి\nఇస్తాను",
      "small": ""
     }
    ],
@@ -39,46 +57,82 @@
   },
   {
    "voice": "Aoede",
-   "take": "jesus",
+   "take": "main",
    "key": "pr1",
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical",
-   "say": "తండ్రీ... నా కన్నీళ్లు నీకు తెలుసు. <short pause> ఎవరికీ చెప్పలేని బాధ నా గుండెలో ఉంది.",
+   "say": "అందుకే వచ్చాను తండ్రీ... <short pause> ఈ భారం ఇక నేను ఒక్కదాన్నే మోయలేను.",
    "show": [
     {
-     "mark": "తండ్రీ",
+     "mark": "అందుకే",
      "head": "ప్రార్థన",
-     "big": "నా కన్నీళ్లు\nనీకు తెలుసు",
+     "big": "ఈ భారం\nమోయలేను",
      "small": ""
     }
    ],
    "marks": [
-    "తండ్రీ"
+    "అందుకే"
    ]
   },
   {
    "voice": "Aoede",
-   "take": "jesus",
+   "take": "main",
    "key": "pr2",
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical",
-   "say": "నన్ను విడిచిపెట్టకు ప్రభువా. <short pause> నా కుటుంబాన్ని కాపాడు. అలసిన నా మనసుకు విశ్రాంతి ఇవ్వు.",
+   "say": "ఎవరికీ చెప్పలేని బాధ... అప్పుల భయం, అనారోగ్యం, అవమానాలు... <short pause> అన్నీ నీ పాదాల దగ్గర పెడుతున్నాను.",
    "show": [
     {
-     "mark": "నన్ను",
+     "mark": "ఎవరికీ",
      "head": "ప్రార్థన",
-     "big": "నా కుటుంబాన్ని\nకాపాడు",
+     "big": "నీ పాదాల దగ్గర\nపెడుతున్నాను",
      "small": ""
     }
    ],
    "marks": [
-    "నన్ను"
+    "ఎవరికీ"
    ]
   },
   {
    "voice": "Aoede",
-   "take": "jesus",
+   "take": "main",
+   "key": "family",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical",
+   "say": "నా పిల్లలను కాపాడు ప్రభువా. <short pause> నా ఇంటికి సమాధానం ఇవ్వు. నా వాళ్ళ కన్నీళ్లు తుడువు.",
+   "show": [
+    {
+     "mark": "నా",
+     "head": "కుటుంబం కోసం",
+     "big": "నా ఇంటిని\nకాపాడు",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "నా"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "main",
+   "key": "trust",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical",
+   "say": "నువ్వు తప్ప నాకు ఎవరూ లేరు తండ్రీ... <short pause> నా చేయి విడిచిపెట్టకు.",
+   "show": [
+    {
+     "mark": "నువ్వు",
+     "head": "నమ్మకం",
+     "big": "నా చేయి\nవిడిచిపెట్టకు",
+     "small": ""
+    }
+   ],
+   "marks": [
+    "నువ్వు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "amen",
    "key": "amen",
    "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical",
-   "say": "యేసు నామంలో అడుగుతున్నాను తండ్రీ... <short pause> ఆమేన్.",
+   "say": "యేసు నామంలో అడుగుతున్నాను తండ్రీ. <long pause> ఆమేన్... <short pause> ఆమేన్.",
    "show": [
     {
      "mark": "యేసు",

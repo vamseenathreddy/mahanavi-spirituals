@@ -26,23 +26,23 @@ from channels.stories.toon.film import FPS, Shot, ease, encode, mix, put
 STYLE = ("a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, "
          "slow, with small breaths and pauses, completely sincere, never theatrical")
 SCENES = (
-    ("hook", "ప్రభువా... <short pause> ఈ భారం ఇక నేను మోయలేకపోతున్నాను.", "అలసిన హృదయానికి", "ఒక ప్రార్థన", ""),
-    ("verse", "యేసు చెప్పాడు: <short pause> ప్రయాసపడి భారముమోయుచున్న సమస్తజనులారా, నా యొద్దకు రండి; నేను మీకు విశ్రాంతి కలుగజేతును.",
-     "మత్తయి 11:28", "నా యొద్దకు రండి;\nనేను విశ్రాంతి ఇస్తాను", ""),
-    ("pr1", "తండ్రీ... నా కన్నీళ్లు నీకు తెలుసు. <short pause> ఎవరికీ చెప్పలేని బాధ నా గుండెలో ఉంది.", "ప్రార్థన",
-     "నా కన్నీళ్లు\nనీకు తెలుసు", ""),
-    ("pr2", "నన్ను విడిచిపెట్టకు ప్రభువా. <short pause> నా కుటుంబాన్ని కాపాడు. అలసిన నా మనసుకు విశ్రాంతి ఇవ్వు.", "ప్రార్థన",
-     "నా కుటుంబాన్ని\nకాపాడు", ""),
-    ("amen", "యేసు నామంలో అడుగుతున్నాను తండ్రీ... <short pause> ఆమేన్.", "యేసు నామంలో", "ఆమేన్", ""),
+    ('hook', 'అందరూ నిద్రపోయాక... <short pause> ఒంటరిగా నేను ఏడ్చిన రాత్రులు, నీకు మాత్రమే తెలుసు ప్రభువా.', 'అందరూ నిద్రపోయాక...', 'నా ఏడుపు\nనీకు మాత్రమే\nతెలుసు', 'main'),
+    ('alone', 'పైకి నవ్వుతూ కనిపిస్తున్నాను తండ్రీ... <short pause> కానీ లోపల... పూర్తిగా విరిగిపోయాను.', 'పైకి నవ్వు', 'లోపల\nవిరిగిపోయాను', 'main'),
+    ('verse', 'యేసు చెప్పాడు: <short pause> ప్రయాసపడి భారము మోయుచున్న సమస్త జనులారా, నా యొద్దకు రండి; నేను మీకు విశ్రాంతి కలుగజేతును.', 'మత్తయి 11:28', 'నా యొద్దకు రండి;\nనేను విశ్రాంతి\nఇస్తాను', 'main'),
+    ('pr1', 'అందుకే వచ్చాను తండ్రీ... <short pause> ఈ భారం ఇక నేను ఒక్కదాన్నే మోయలేను.', 'ప్రార్థన', 'ఈ భారం\nమోయలేను', 'main'),
+    ('pr2', 'ఎవరికీ చెప్పలేని బాధ... అప్పుల భయం, అనారోగ్యం, అవమానాలు... <short pause> అన్నీ నీ పాదాల దగ్గర పెడుతున్నాను.', 'ప్రార్థన', 'నీ పాదాల దగ్గర\nపెడుతున్నాను', 'main'),
+    ('family', 'నా పిల్లలను కాపాడు ప్రభువా. <short pause> నా ఇంటికి సమాధానం ఇవ్వు. నా వాళ్ళ కన్నీళ్లు తుడువు.', 'కుటుంబం కోసం', 'నా ఇంటిని\nకాపాడు', 'main'),
+    ('trust', 'నువ్వు తప్ప నాకు ఎవరూ లేరు తండ్రీ... <short pause> నా చేయి విడిచిపెట్టకు.', 'నమ్మకం', 'నా చేయి\nవిడిచిపెట్టకు', 'main'),
+    ('amen', 'యేసు నామంలో అడుగుతున్నాను తండ్రీ. <long pause> ఆమేన్... <short pause> ఆమేన్.', 'యేసు నామంలో', 'ఆమేన్', 'amen'),
 )
 
 
 def story() -> dict:
     scenes = []
-    for key, say, head, big, small in SCENES:
+    for key, say, head, big, take in SCENES:
         mark = say.split()[0].strip(".,:!?")
-        scenes.append({"voice": "Aoede", "take": "jesus", "key": key, "style": STYLE, "say": say,
-                       "show": [{"mark": mark, "head": head, "big": big, "small": small}], "marks": [mark]})
+        scenes.append({"voice": "Aoede", "take": take, "key": key, "style": STYLE, "say": say,
+                       "show": [{"mark": mark, "head": head, "big": big, "small": ""}], "marks": [mark]})
     return {"title": "jesus prayer sample", "scenes": scenes}
 
 
@@ -121,10 +121,13 @@ class JesusFilm(sf.Film):
     def picture(self, k: int, t: float) -> np.ndarray:
         key = self.order[k]
         a = ease((t - self.cuts[k]) / max(0.1, self.cuts[k + 1] - self.cuts[k]))
-        path = {"hook": ((0.0, 1.8, 5.0), (-0.05, 1.55, 3.9), (-0.05, 1.3, -1.5), (-0.05, 1.3, -1.5)),
+        path = {"hook": ((-0.38, 1.22, 0.45), (-0.42, 1.2, 0.95), (-0.4, 1.42, -1.4), (-0.45, 1.38, -1.4)),
+                "alone": ((-0.3, 1.5, 2.6), (-0.15, 1.7, 4.0), (-0.2, 1.3, -1.5), (-0.1, 1.35, -1.6)),
                 "verse": ((0.5, 1.5, 3.7), (0.15, 1.45, 3.3), (-0.05, 1.3, -1.6), (-0.1, 1.25, -1.6)),
                 "pr1": ((-0.45, 1.2, 1.55), (-0.5, 1.15, 1.05), (-0.45, 1.32, -1.4), (-0.48, 1.3, -1.4)),
                 "pr2": ((-0.9, 1.3, 2.4), (-0.6, 1.25, 2.1), (-0.3, 1.15, -1.5), (-0.3, 1.15, -1.5)),
+                "family": ((0.55, 1.6, 3.4), (0.1, 1.4, 2.8), (-0.15, 1.25, -1.5), (-0.25, 1.2, -1.5)),
+                "trust": ((-0.55, 1.25, 1.7), (-0.45, 1.2, 1.15), (-0.45, 1.34, -1.4), (-0.45, 1.3, -1.4)),
                 "amen": ((-0.3, 1.4, 3.2), (0.0, 2.0, 5.2), (-0.1, 1.25, -1.5), (0.15, 1.6, -1.7))}
         e0, e1, t0, t1 = path[key]
         shot = Shot(mix(e0, e1, a), mix(t0, t1, a), 40, focus=(-0.4, 0.9, -1.3), reach=4.0)
@@ -133,7 +136,7 @@ class JesusFilm(sf.Film):
         shot.add(vc.sun_disc(t, (0.35, 1.98, -1.95), 0.55))
         shot.add(self.candles(t))
         she = family.woman(t, "chest", "chest", legs="kneel", outfit="married", colours=(rgb(214, 214, 226), rgb(108, 76, 140)),
-                           smile=0.0, sad=0.8, tears=1.0, closed=key in ("pr2", "amen"), nod=0.12 if key != "amen" else -0.18,
+                           smile=0.0, sad=0.8, tears=1.0, closed=key in ("pr2", "trust", "amen"), nod=0.12 if key != "amen" else -0.18,
                            sindoor=False, bindi=False)
         shot.add(put(she, SPOT, YAW))
         shot.add(put(saree_over_head(), SPOT, YAW))
