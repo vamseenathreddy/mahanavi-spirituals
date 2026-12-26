@@ -27,7 +27,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install mypy
+          pip install mypy pyyaml  # tests read the workflow files
 
       - name: Create placeholder Images/ folders
         # Settings validation requires images_root to exist. CI has no real
