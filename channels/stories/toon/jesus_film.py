@@ -122,6 +122,7 @@ class JesusFilm(sf.Film):
         key = self.order[k]
         a = ease((t - self.cuts[k]) / max(0.1, self.cuts[k + 1] - self.cuts[k]))
         path = {"hook": ((-0.38, 1.22, 0.45), (-0.42, 1.2, 0.95), (-0.4, 1.42, -1.4), (-0.45, 1.38, -1.4)),
+                "join": ((-0.55, 1.3, 2.2), (-0.45, 1.25, 1.8), (-0.35, 1.3, -1.45), (-0.4, 1.28, -1.45)),
                 "alone": ((-0.3, 1.5, 2.6), (-0.15, 1.7, 4.0), (-0.2, 1.3, -1.5), (-0.1, 1.35, -1.6)),
                 "verse": ((0.5, 1.5, 3.7), (0.15, 1.45, 3.3), (-0.05, 1.3, -1.6), (-0.1, 1.25, -1.6)),
                 "pr1": ((-0.45, 1.2, 1.55), (-0.5, 1.15, 1.05), (-0.45, 1.32, -1.4), (-0.48, 1.3, -1.4)),
@@ -136,7 +137,7 @@ class JesusFilm(sf.Film):
         shot.add(vc.sun_disc(t, (0.35, 1.98, -1.95), 0.55))
         shot.add(self.candles(t))
         she = family.woman(t, "chest", "chest", legs="kneel", outfit="married", colours=(rgb(214, 214, 226), rgb(108, 76, 140)),
-                           smile=0.0, sad=0.8, tears=1.0, closed=key in ("pr2", "trust", "amen"), nod=0.12 if key != "amen" else -0.18,
+                           smile=0.0, sad=0.8, tears=1.0, closed=key in ("join", "pr2", "trust", "amen"), nod=0.12 if key != "amen" else -0.18,
                            sindoor=False, bindi=False)
         shot.add(put(she, SPOT, YAW))
         shot.add(put(saree_over_head(), SPOT, YAW))
@@ -164,7 +165,8 @@ def main() -> int:
         args.story.write_text(json.dumps(story(), ensure_ascii=False, indent=1), encoding="utf-8")
         return 0
     voice, rate = narration.read(str(args.wav))
-    film = JesusFilm("jesus", voice, rate, json.loads(args.cues.read_text(encoding="utf-8")), story()["scenes"])
+    film = JesusFilm("jesus", voice, rate, json.loads(args.cues.read_text(encoding="utf-8")),
+                     json.loads(args.story.read_text(encoding="utf-8"))["scenes"])
     if args.stills:
         args.stills.mkdir(parents=True, exist_ok=True)
         for t in (float(v) for v in args.at.split(",")):

@@ -1,0 +1,62 @@
+"""Which daily animation is due now. Every ping picks the first one past its random minute and not yet posted today.
+The windows start about ten minutes before the owner's posting times, which is how long the voice and video take.
+
+    python3 -m channels.stories.daily.gate [--kind rasi] [--now 2026-12-27T04:30:00]
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import os
+import sys
+
+from channels.engine import gate, state
+
+FIRST_DAY = dt.date(2026, 12, 27)
+TRIES = 3  # a failing build stops after this, so it cannot use up the day's voice requests
+WINDOWS = {  # kind: (window start, minutes, latest) in IST
+    "rasi": (dt.time(3, 48), 50, dt.time(9, 0)),
+    "muhurta": (dt.time(4, 50), 48, dt.time(9, 0)),
+    "jesus": (dt.time(8, 48), 18, dt.time(11, 30)),
+    "gita": (dt.time(14, 48), 6, dt.time(18, 0)),
+    "maata": (dt.time(19, 48), 6, dt.time(23, 0)),
+}
+
+
+def due(now: dt.datetime, data: dict, only: str = "") -> str:
+    for kind, (start, minutes, latest) in WINDOWS.items():
+        if only and kind != only:
+            continue
+        os.environ["POST_SLOT"] = f"anim_{kind}"
+        if not only and (now.date() < FIRST_DAY or data.get("attempts", {}).get(state.slot_key(now.date().isoformat()), 0) >= TRIES):
+            continue
+        post, message, _ = gate.decide(f"anim_{kind}", now, data, start, minutes, latest, force=bool(only))
+        print(f"{kind}: {message}")
+        if post:
+            return kind
+    return ""
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--kind", default="", choices=("", *WINDOWS))
+    ap.add_argument("--now")
+    a = ap.parse_args()
+    now = dt.datetime.fromisoformat(a.now).replace(tzinfo=gate.IST) if a.now else dt.datetime.now(gate.IST)
+    data = state.load()
+    kind = due(now, data, a.kind)
+    if kind:  # counted before the work starts, so a run that dies still counts
+        os.environ["POST_SLOT"] = f"anim_{kind}"
+        key = state.slot_key(now.date().isoformat())
+        data.setdefault("attempts", {})[key] = data.get("attempts", {}).get(key, 0) + 1
+        if not a.now:
+            state.save(data)
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(f"kind={kind}\ndate={now.date().isoformat()}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

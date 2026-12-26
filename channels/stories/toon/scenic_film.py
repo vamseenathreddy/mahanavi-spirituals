@@ -189,7 +189,8 @@ class Film(vf.Film):
     def periods(self) -> None:
         """from the script: each scene's period, and where the sun is (it only goes forward)"""
         self.period, last = {}, None
-        rise = space.minutes(self.parts["varjyam1"]["from"]) if "varjyam1" in self.parts else 6 * 60
+        # sunrise, or earlier when a period starts before it
+        rise = min([6 * 60] + [space.minutes(p["from"]) for p in self.parts.values() if "from" in p])
         self.track, last = [], rise - 40
         for name in self.order:
             p = self.parts[name]

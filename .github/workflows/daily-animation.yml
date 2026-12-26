@@ -1,0 +1,171 @@
+name: Daily animations | rasi, muhurta, Gita, manchi maata, Jesus prayer
+
+# Owner 2026-12-26: voiced animations every day, on their own. Rasi and muhurta on YouTube, Facebook and Instagram at
+# the old text Shorts' times, Gita at 3 PM, manchi maata at 8 PM; one Jesus prayer at 9-9:30 AM on the Jesus channel only.
+# Each ping (GitHub's schedule and cron-job.org) makes whichever one is due: channels/stories/daily/gate.py.
+on:
+  schedule:
+    - cron: "7,17,27,37,47,57 22-23 * * *"
+    - cron: "7,17,27,37,47,57 0-5 * * *"
+    - cron: "7,17,27,37,47,57 9-17 * * *"
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "Make this one now. Blank: whichever is due."
+        required: false
+        type: choice
+        default: ""
+        options: ["", rasi, muhurta, jesus, gita, maata]
+      date:
+        description: "Date to make it for. Blank: today."
+        required: false
+        default: ""
+      post:
+        description: "Post it. Untick to only build (the files are kept on the run)."
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: daily-animation
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      STATE_FILE: data/daily_anim_state.json
+      PYTHONPATH: src:.
+      MAHANAVI_IMAGES_ROOT: ./Images
+      MAHANAVI_ASSETS_DIR: ./assets
+      MAHANAVI_OUTPUT_DIR: ./data/generated
+      MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+      MAHANAVI_LOG_DIR: ./data/logs
+      MAHANAVI_TIMEZONE: Asia/Kolkata
+      MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token.json
+      MAHANAVI_JESUS_YOUTUBE_TOKEN_FILE: ./data/youtube_token_jesus.json
+      MAHANAVI_TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      MAHANAVI_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install minimal deps for state sync and gate
+        run: pip install google-auth google-api-python-client
+
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+
+      - name: What was already posted today
+        run: bash scripts/ci/daily_state.sh pull
+
+      - name: What is due
+        id: gate
+        env:
+          KIND: ${{ inputs.kind }}
+          DATE: ${{ inputs.date }}
+        run: |
+          ARGS=()
+          if [ -n "$KIND" ]; then ARGS+=(--kind "$KIND"); fi
+          python3 -m channels.stories.daily.gate "${ARGS[@]}"
+          if [ -n "$DATE" ]; then echo "date=$DATE" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Keep the try count
+        if: steps.gate.outputs.kind != ''
+        run: bash scripts/ci/daily_state.sh push
+
+      - name: Install ffmpeg, text shaping and fonts
+        if: steps.gate.outputs.kind != ''
+        run: bash scripts/ci/apt_install.sh ffmpeg libraqm0 libfribidi0 libharfbuzz0b fonts-dejavu-core
+
+      - name: Install Python dependencies
+        if: steps.gate.outputs.kind != ''
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt scipy
+          pip install -e .
+
+      - name: Make the video
+        if: steps.gate.outputs.kind != ''
+        env:
+          KIND: ${{ steps.gate.outputs.kind }}
+          DAY: ${{ steps.gate.outputs.date }}
+          MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
+          MAHANAVI_PANCHANG_PROVIDER: prokerala
+          MAHANAVI_PROKERALA_CLIENT_ID: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_ID }}
+          MAHANAVI_PROKERALA_CLIENT_SECRET: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_SECRET }}
+          MAHANAVI_PROKERALA_CLIENT_ID_2: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_ID_2 }}
+          MAHANAVI_PROKERALA_CLIENT_SECRET_2: ${{ secrets.MAHANAVI_PROKERALA_CLIENT_SECRET_2 }}
+        run: python3 -m channels.stories.daily.build --kind "$KIND" --date "$DAY" --dir data/generated/post
+
+      - name: Keep the files on the run
+        if: steps.gate.outputs.kind != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-${{ steps.gate.outputs.kind }}-${{ steps.gate.outputs.date }}
+          path: |
+            data/generated/post/*.mp4
+            data/generated/post/thumb.jpg
+            data/generated/post/spec.json
+          retention-days: 7
+
+      - name: Post
+        id: post
+        if: steps.gate.outputs.kind != '' && (github.event_name != 'workflow_dispatch' || inputs.post)
+        env:
+          KIND: ${{ steps.gate.outputs.kind }}
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+          MAHANAVI_JESUS_PLAYLIST_ID: ${{ secrets.MAHANAVI_JESUS_PLAYLIST_ID }}
+        run: |
+          DIR=data/generated/post
+          if [ "$KIND" = "jesus" ]; then
+            python3 -m channels.jesus.scripts.post_prayer --spec "$DIR/spec.json" --dir "$DIR"
+            exit 0
+          fi
+          # Instagram may fetch the video from a public address, so it also goes on a media branch.
+          tree=$( (printf '100644 blob %s\tmeta.mp4\n' "$(git hash-object -w "$DIR/meta.mp4")") | git mktree )
+          sha=$(git -c user.name=ci -c user.email=ci@users.noreply.github.com commit-tree "$tree" -m "media")
+          git push --quiet --force origin "$sha:refs/heads/daily-anim-$KIND-media"
+          if [ "$(stat -c %s "$DIR/meta.mp4")" -gt 20000000 ]; then
+            url="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$sha/meta.mp4"
+          else
+            url="https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$sha/meta.mp4"
+          fi
+          python3 -m channels.post_all --spec "$DIR/spec.json" --dir "$DIR" --to all --meta-url "$url"
+
+      # Marked after any attempt to post, so a half-finished one is never posted twice; a failure is reported below.
+      - name: Mark as done for today
+        if: always() && steps.post.outcome != 'skipped' && steps.post.outcome != ''
+        env:
+          KIND: ${{ steps.gate.outputs.kind }}
+          DAY: ${{ steps.gate.outputs.date }}
+          RESULT: ${{ steps.post.outcome }}
+        run: |
+          python3 -m channels.stories.daily.mark --kind "$KIND" --date "$DAY" --result "$RESULT"
+          bash scripts/ci/daily_state.sh push
+
+      - name: Push state to Drive
+        if: always() && steps.post.outcome != 'skipped' && steps.post.outcome != ''
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/ci/notify_failure.py "Daily animation ${{ steps.gate.outputs.kind }}"

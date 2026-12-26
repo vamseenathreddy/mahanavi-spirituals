@@ -1,0 +1,169 @@
+"""The day's scripts for the daily voiced animations. Each scene: what is said, and what is shown while it is said."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+from pathlib import Path
+
+from channels.stories.daily.words import clock, number
+from mahanavi.content import rashi_daily as rd
+
+HERE = Path(__file__).resolve().parent
+WARM = ("a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile")
+ELDER = ("a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with "
+         "devotion, a little slow but never dull")
+TEARS = ("a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, "
+         "slow, with small breaths and pauses, completely sincere, never theatrical")
+
+
+def scene(key: str, say: str, shows: list[dict], voice: str = "Aoede", style: str = WARM, take: str = "main") -> dict:
+    for show in shows:
+        show.setdefault("small", "")
+        show.setdefault("mark", re.sub(r"<[^>]*>", "", say).split()[0].strip(".,:!?"))
+    return {"voice": voice, "take": take, "key": key, "style": style, "say": say, "show": shows, "marks": [s["mark"] for s in shows]}
+
+
+def _date_words(day: dt.date) -> str:
+    return f"{rd.weekday(day)}, {rd.TE_MONTHS[day.month]} {number(day.day)}"
+
+
+def _date_head(day: dt.date) -> str:
+    return f"{day.day} {rd.TE_MONTHS[day.month]} · {rd.weekday(day)}"
+
+
+def rasi(day: dt.date) -> dict:
+    rows = rd.rows(day)
+    moon = rows[rd.moon(day)[0]][1]
+    scenes = [scene("hook", f"ఈ రోజు {_date_words(day)}. చంద్రుడు {moon.rstrip('ం')} రాశిలో ఉన్నాడు. మీ రాశి ఫలం వినండి.",
+                    [{"head": _date_head(day), "big": "నేటి\nరాశి ఫలాలు", "small": f"చంద్రుడు {moon.rstrip('ం')} రాశిలో"}])]
+    for i, (_, name, text) in enumerate(rows):
+        scenes.append(scene(f"r{i}", f"{name} రాశి. {text}", [{"head": f"{i + 1} / 12", "big": name, "small": text.rstrip(".")}]))
+    scenes.append(scene("close", "అందరికీ శుభం కలగాలి!", [{"head": "ఆశీస్సులు", "big": "శుభం\nభూయాత్!", "small": rd.NOTE}]))
+    return {"title": "rasi", "scenes": scenes}
+
+
+BAD = {
+    "rahu": ("రాహు కాలం", "కొత్త ఒప్పందాలు, పెట్టుబడులు, ఇంటర్వ్యూ ప్రయత్నాలు మొదలుపెట్టకండి. రోజువారీ పని చేసుకోవచ్చు.",
+             "వద్దు: కొత్త ఒప్పందం, పెట్టుబడి\nరోజువారీ పని చేసుకోవచ్చు"),
+    "yama": ("యమగండం", "ప్రయాణం, కొత్త చికిత్స, కొత్త పని మొదలుపెట్టకండి.", "వద్దు: ప్రయాణం, కొత్త చికిత్స,\nకొత్త పని"),
+    "gulika": ("గుళిక కాలం", "ఇప్పుడు చేసిన పని మళ్లీ జరుగుతుందని నమ్మకం. అప్పు తీసుకోవడం, అంత్యక్రియల పనులు చేయకండి.",
+               "చేయవద్దు: అప్పు తీసుకోవడం,\nఅంత్యక్రియల పనులు"),
+    "durm": ("దుర్ముహూర్తం", "ముఖ్యమైన పనులు కాసేపు ఆపండి.", "ముఖ్యమైన పనులు కాసేపు ఆపండి"),
+    "varjyam": ("వర్జ్యం", "శుభ పనులు మొదలుపెట్టకండి.", "శుభ పనులు మొదలుపెట్టకండి"),
+}
+GOOD_ADVICE = {
+    "అభిజిత్ ముహూర్తం": ("ఉద్యోగులు ముఖ్యమైన అభ్యర్థనలకు, వ్యాపారులు ఒప్పందాలకు వాడుకోండి.", "ఉద్యోగులు: ముఖ్య అభ్యర్థనలు\nవ్యాపారులు: ఒప్పందాలు"),
+}
+GOOD_OTHER = ("కొత్త కొనుగోళ్లు, శుభకార్యాలు మొదలుపెట్టండి.", "మంచిది:\nకొనుగోళ్లు, శుభకార్యాలు")
+
+
+def _spans(text: str) -> list[tuple[int, int]]:
+    def minutes(x: str) -> int:
+        h, m, half = re.match(r"\s*(\d+):(\d+)\s*([AP]M)", x).groups()
+        return (int(h) % 12 + (12 if half == "PM" else 0)) * 60 + int(m)
+
+    return [(minutes(a), minutes(b)) for a, b in (part.split(" - ") for part in text.split(",") if " - " in part)]
+
+
+def muhurta(day: dt.date, facts: dict) -> dict:
+    periods = []  # (start, end, key, good, name, spoken advice, shown advice)
+    bad = []
+    for key, (name, say, show) in BAD.items():
+        for a, b in _spans(facts.get(key) or ""):
+            periods.append((a, b, key, False, name, say, show))
+            bad.append((a, b, name))
+    for name, raw in facts["good"]:
+        for a, b in _spans(raw):
+            say, show = GOOD_ADVICE.get(name, GOOD_OTHER)
+            clash = next((n for x, y, n in bad if a < y and x < b), None)
+            if clash:
+                say = f"ఇందులో {clash} కలిసిన సమయాన్ని వదిలేయండి. {say}"
+                show = f"{clash} సమయం వదిలి\n{show}"
+            periods.append((a, b, "good", True, name, say, show))
+    periods.sort()
+    scenes = [scene("hook", f"శుభమస్తు! {_date_words(day)}. ఉదయం నుంచి సాయంత్రం వరకు, ఏ సమయంలో ఏం చేయాలో చూద్దాం.",
+                    [{"head": _date_head(day), "big": "నేటి\nముహూర్తాలు", "small": "ఏ సమయంలో ఏం చేయాలి?"}])]
+    seen: dict[str, int] = {}
+    for a, b, key, good, name, say, show in periods:
+        seen[key] = seen.get(key, 0) + 1
+        unique = key if key not in ("good", "varjyam", "durm") else f"{key}{seen[key]}"
+        short = lambda m: f"{(m // 60) % 12 or 12}:{m % 60:02d}"  # noqa: E731
+        scenes.append(scene(unique, f"{clock(a)} నుంచి {clock(b)} వరకు {name}. {say}",
+                            [{"head": name, "big": f"{short(a)} - {short(b)}", "small": show,
+                              "from": f"{a // 60:02d}:{a % 60:02d}", "to": f"{b // 60:02d}:{b % 60:02d}", "good": good}]))
+    if day.weekday() >= 5:
+        say, big, small = ("ఈ రోజు స్టాక్ మార్కెట్ సెలవు. వచ్చే వారం ప్రణాళిక వేసుకోండి.", "సెలవు", "వచ్చే వారం ప్రణాళిక వేయండి")
+    else:
+        say, big, small = ("స్టాక్ మార్కెట్ చూసేవారు రాహు కాలంలో తొందరపడకండి.", "జాగ్రత్త", "రాహు కాలంలో తొందర వద్దు")
+    scenes.append(scene("close", f"{say} పెట్టుబడి నిర్ణయం మీ పరిశీలనతోనే. శుభం భూయాత్!",
+                        [{"head": "స్టాక్ మార్కెట్", "big": big, "small": f"{small}\nపెట్టుబడి మీ పరిశీలనతోనే"}]))
+    return {"title": "muhurta", "scenes": scenes}
+
+
+ORDINAL = {1: "మొదటి", 2: "రెండవ", 3: "మూడవ", 4: "నాలుగవ", 5: "ఐదవ", 6: "ఆరవ", 7: "ఏడవ", 8: "ఎనిమిదవ", 9: "తొమ్మిదవ", 10: "పదవ",
+           11: "పదకొండవ", 12: "పన్నెండవ", 13: "పదమూడవ", 14: "పద్నాలుగవ", 15: "పదిహేనవ"}
+
+
+def gita(day: dt.date) -> tuple[dict, dict]:
+    verses = json.loads((HERE / "gita.json").read_text(encoding="utf-8"))["verses"]
+    i = (day - dt.date(2026, 12, 27)).days
+    if not 0 <= i < len(verses):
+        raise SystemExit("::error::No Gita verse is ready for this date: add more to channels/stories/daily/gita.json")
+    v = verses[i]
+    where = f"{v['chapter']}వ అధ్యాయం · {v['verse']}వ శ్లోకం"
+
+    def elder(key, say, shows, feel):
+        return scene(key, say, shows, voice="Algenib", style=f"{ELDER}, {feel}")
+
+    scenes = [
+        elder("hook", f"భగవద్గీత. {ORDINAL[v['chapter']]} అధ్యాయం, అర్జున విషాద యోగం. {ORDINAL[v['verse']]} శ్లోకం.",
+              [{"head": where, "big": "భగవద్గీత", "small": "అర్జున విషాద యోగం"}], "reverent"),
+        elder("sloka", f"{v['first']} । <short pause> {v['second']} ॥",
+              [{"head": "శ్లోకం", "big": v["first"]}, {"head": "శ్లోకం", "big": v["second"], "mark": v["second"].split()[0]}],
+              "chanting the Sanskrit verse slowly and clearly in traditional style"),
+        elder("meaning", f"అర్థం. {v['meaning']}", [{"head": "అర్థం", "big": v["meaning_head"]}], "explaining gently"),
+        elder("lesson", f"ఈ రోజు పాఠం. {v['lesson']}", [{"head": "ఈ రోజు పాఠం", "big": v["lesson_head"]}], "wise and thoughtful"),
+    ]
+    return {"title": "gita", "scenes": scenes}, v
+
+
+def maata(day: dt.date) -> tuple[dict, dict]:
+    topics = json.loads((HERE.parent / "manchi_maata.json").read_text(encoding="utf-8"))["topics"]
+    topic = topics[(day - dt.date(2026, 12, 26)).days % len(topics)]
+    head = topic["title"]
+    scenes = [scene("hook", f"మంచి మాట. {head.replace(' - ', ', ')}. ఇల్లు ప్రేమగా ఉండాలంటే నాలుగు మాటలు.",
+                    [{"head": head, "big": "ఇల్లు ప్రేమగా\nఉండాలంటే..."}])]
+    for i, point in enumerate(topic["points"]):
+        first, _, rest = point.partition(". ")
+        scenes.append(scene(f"p{i + 1}", point, [{"head": head, "big": first.rstrip("."), "small": rest.rstrip(".")}]))
+    end = topic["end"]
+    scenes.append(scene("om", end, [{"head": head, "big": end.partition(".")[0]}]))
+    return {"title": "maata", "scenes": scenes}, topic
+
+
+def jesus(day: dt.date) -> tuple[dict, dict]:
+    """one verse and one prayer a day; the lines of each part turn over at different speeds, so no two days match"""
+    bank = json.loads((HERE / "prayers.json").read_text(encoding="utf-8"))
+    verses = json.loads((HERE.parents[1] / "jesus" / "data" / "verses.json").read_text(encoding="utf-8"))["verses"]
+    n = (day - dt.date(2026, 12, 26)).days
+    verse = verses[(n + 30) % len(verses)]
+
+    def pick(part):
+        return bank[part][n % len(bank[part])]
+
+    def pray(key, say, head, big, take="main"):
+        return scene(key, say, [{"head": head, "big": big}], style=TEARS, take=take)
+
+    hook, alone, burden, family, trust = (pick(p) for p in ("hook", "alone", "burden", "family", "trust"))
+    scenes = [
+        pray("hook", hook["say"], hook["head"], hook["big"]),
+        pray("join", "నాతో కలిసి ప్రార్థన చేయండి.", "రండి", "నాతో కలిసి\nప్రార్థన చేయండి"),
+        pray("alone", alone["say"], alone["head"], alone["big"]),
+        pray("verse", f"బైబిల్ వాక్యం: <short pause> {verse['text_te']}", verse["ref_te"], verse["text_te"]),
+        pray("pr1", burden["say"], burden["head"], burden["big"]),
+        pray("family", family["say"], family["head"], family["big"]),
+        pray("trust", trust["say"], trust["head"], trust["big"]),
+        pray("amen", "యేసు నామంలో అడుగుతున్నాను తండ్రీ. <long pause> ఆమేన్... <short pause> ఆమేన్.", "యేసు నామంలో", "ఆమేన్", take="amen"),
+    ]
+    return {"title": "jesus", "scenes": scenes}, {"verse": verse, "hook": hook}
