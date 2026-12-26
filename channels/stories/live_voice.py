@@ -43,7 +43,8 @@ def passes(script: str, words: str) -> tuple[bool, float]:
     score = match(script, words)
     good = score >= 0.85 and not re.search(r"\d", words)
     if good and "వరకు" in script:
-        good = match(script.split("వరకు")[0], words.split("వరకు")[0]) >= 0.93
+        said = letters(words.split("వరకు")[0])  # every word of the time itself must be there
+        good = all(letters(word) in said for word in script.split("వరకు")[0].split())
     return good, score
 
 
