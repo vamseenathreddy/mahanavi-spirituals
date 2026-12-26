@@ -46,13 +46,16 @@ def story() -> dict:
     return {"title": "jesus prayer sample", "scenes": scenes}
 
 
+SPOT, YAW = (-0.62, 0.11, -1.35), 1.72  # beside the cross and facing it: the camera sees her face from the side
+
+
 def saree_over_head() -> Soup:
     """the pallu drawn over her head, falling over her shoulders and spreading on the ground as she kneels:
     one smooth cloth, open only at the face and the joined hands, with a gold border"""
     rows = np.array((  # height, half width, half depth, centre front to back, half opening in degrees
-        (1.262, .015, .015, .060, 0), (1.240, .105, .110, .070, 30), (1.170, .172, .180, .072, 58),
-        (1.060, .190, .197, .068, 62), (0.950, .175, .235, .020, 55), (0.850, .232, .240, .010, 48),
-        (0.700, .250, .272, -.005, 52), (0.540, .240, .285, -.020, 46), (0.400, .285, .340, -.015, 14),
+        (1.262, .015, .015, .060, 0), (1.240, .105, .110, .070, 55), (1.170, .172, .180, .072, 88),
+        (1.060, .225, .205, .068, 100), (0.950, .230, .245, .020, 86), (0.850, .292, .262, .010, 60),
+        (0.700, .295, .292, -.005, 52), (0.540, .295, .305, -.020, 46), (0.400, .320, .350, -.015, 14),
         (0.200, .350, .430, .015, 0), (0.015, .430, .540, .020, 0)), dtype=np.float32)
     fine = np.linspace(0, len(rows) - 1, 4 * len(rows) - 3)
     rows = np.stack([np.interp(fine, np.arange(len(rows)), rows[:, c]) for c in range(5)], axis=1).astype(np.float32)
@@ -109,7 +112,7 @@ class JesusFilm(sf.Film):
 
     def candles(self, t: float) -> Soup:
         s = Soup()
-        for i, (x, z, h) in enumerate(((0.45, 0.35, 0.26), (0.66, 0.2, 0.19), (0.84, 0.4, 0.14))):
+        for i, (x, z, h) in enumerate(((0.20, -0.95, 0.42), (0.42, -1.1, 0.34), (0.60, -0.9, 0.28))):
             s.add(capsule((x, 0.02, z), (x, h, z), 0.045, 0.045, sides=12), rgb(245, 236, 214))
             flick = 1 + 0.12 * math.sin(t * 11 + i * 2) + 0.07 * math.sin(t * 17 + i)
             s.add(ball((x + 0.006 * math.sin(t * 9 + i), h + 0.09, z), (0.028, 0.062 * flick, 0.028), detail=(12, 10)), rgb(255, 190, 60))
@@ -118,13 +121,13 @@ class JesusFilm(sf.Film):
     def picture(self, k: int, t: float) -> np.ndarray:
         key = self.order[k]
         a = ease((t - self.cuts[k]) / max(0.1, self.cuts[k + 1] - self.cuts[k]))
-        path = {"hook": ((-0.9, 1.9, 6.4), (-0.8, 1.6, 5.3), (0.0, 1.35, 0), (0.0, 1.35, 0)),
-                "verse": ((-1.7, 1.55, 4.8), (-1.2, 1.5, 4.5), (0.0, 1.35, -0.3), (0.0, 1.3, -0.3)),
-                "pr1": ((0.9, 1.3, 3.2), (0.8, 1.25, 2.8), (-0.2, 1.1, 0.2), (-0.25, 1.08, 0.2)),
-                "pr2": ((-1.3, 1.4, 3.7), (-0.9, 1.3, 3.4), (-0.15, 1.1, 0.1), (-0.15, 1.1, 0.1)),
-                "amen": ((-0.6, 1.4, 4.4), (-0.4, 2.1, 6.4), (0.0, 1.25, 0), (0.2, 1.6, -0.8))}
+        path = {"hook": ((0.0, 1.8, 5.0), (-0.05, 1.55, 3.9), (-0.05, 1.3, -1.5), (-0.05, 1.3, -1.5)),
+                "verse": ((0.5, 1.5, 3.7), (0.15, 1.45, 3.3), (-0.05, 1.3, -1.6), (-0.1, 1.25, -1.6)),
+                "pr1": ((-0.45, 1.2, 1.55), (-0.5, 1.15, 1.05), (-0.45, 1.32, -1.4), (-0.48, 1.3, -1.4)),
+                "pr2": ((-0.9, 1.3, 2.4), (-0.6, 1.25, 2.1), (-0.3, 1.15, -1.5), (-0.3, 1.15, -1.5)),
+                "amen": ((-0.3, 1.4, 3.2), (0.0, 2.0, 5.2), (-0.1, 1.25, -1.5), (0.15, 1.6, -1.7))}
         e0, e1, t0, t1 = path[key]
-        shot = Shot(mix(e0, e1, a), mix(t0, t1, a), 40, focus=(-0.2, 0.9, 0.2), reach=4.0)
+        shot = Shot(mix(e0, e1, a), mix(t0, t1, a), 40, focus=(-0.4, 0.9, -1.3), reach=4.0)
         shot.look = sf.EVENING
         shot.add(self.hill())
         shot.add(vc.sun_disc(t, (0.35, 1.98, -1.95), 0.55))
@@ -132,8 +135,8 @@ class JesusFilm(sf.Film):
         she = family.woman(t, "chest", "chest", legs="kneel", outfit="married", colours=(rgb(214, 214, 226), rgb(108, 76, 140)),
                            smile=0.0, sad=0.8, tears=1.0, closed=key in ("pr2", "amen"), nod=0.12 if key != "amen" else -0.18,
                            sindoor=False, bindi=False)
-        shot.add(put(she, (-0.42, 0.0, 0.45), 2.30))
-        shot.add(put(saree_over_head(), (-0.42, 0.0, 0.45), 2.30))
+        shot.add(put(she, SPOT, YAW))
+        shot.add(put(saree_over_head(), SPOT, YAW))
         vp = camera(shot.eye, shot.target, shot.fov)
         image = self.renderer.render([s.arrays() for s in shot.soups if s.items], vp, shot.eye, shot.focus, shot.reach, shot.look)
         self.shine(image, vp, shot)
