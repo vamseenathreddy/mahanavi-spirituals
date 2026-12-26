@@ -320,6 +320,13 @@ def soundtrack(kind: str, film: Film) -> tuple[np.ndarray, int]:
     return track.astype(np.float32), rate
 
 
+def video_args(kind: str) -> list[str]:
+    """the Gita moves everywhere, so it is held under 20 MB, the most the address Instagram reads from can serve"""
+    if kind != "kuru":
+        return ["-c:v", "copy"]
+    return ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "2500k", "-bufsize", "5M", "-pix_fmt", "yuv420p"]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--kind", required=True, choices=("pond", "maata", "kuru", "rasi"))
@@ -351,7 +358,7 @@ def main() -> int:
     wav = args.out.with_suffix(".track.wav")
     vf.write_stereo(wav, track, out_rate)
     tmp = args.out.with_name(f"part_{args.out.name}")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav), "-c:v", "copy", "-af",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav), *video_args(args.kind), "-af",
                     "loudnorm=I=-16:TP=-2:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
                     "-shortest", str(tmp)], check=True)
     tmp.replace(args.out)
