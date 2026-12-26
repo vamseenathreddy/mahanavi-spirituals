@@ -17,8 +17,9 @@ import numpy as np
 
 from channels.stories import narration
 
-# tried in this order; each was heard to read Telugu from a script on 26 Dec 2026
-MODELS = ("gemini-3.8-live",)
+# tried in this order; each read a female and a male line that passed the script check on 26 Dec 2026
+MODELS = ("gemini-3.8-live", "gemini-3.1-flash-live-preview", "gemini-4-live",
+          "gemini-2.5-flash-native-audio-preview-12-2025")
 CHECKERS = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash")
 RATE, BETWEEN = 24000, 0.9
 RULE = ("You are a voice actor recording a script. Read the user's text aloud exactly as written, every word once, "

@@ -18,11 +18,15 @@ from pathlib import Path
 
 import numpy as np
 
-from channels.stories import daily_spec, narration
+from channels.stories import daily_spec, live_voice, narration
 from channels.stories.daily import stories
 from mahanavi.content import muhurta_today as muhurta_facts
 
-MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
+# Tried in this order: the two main speech models, then the Live models (free without a daily limit, checked against
+# the script; owner, 26 Dec 2026), and last the older speech model, which takes no speaking style.
+SPEECH = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
+OLDER = ("gemini-3.1-flash-tts-preview",)
+MODELS = (*SPEECH, *live_voice.MODELS, *OLDER)
 FACEBOOK_LIMIT = 89.8
 FILM = {"rasi": "rasi", "muhurta": "pond", "gita": "kuru", "maata": "maata"}
 
@@ -63,20 +67,33 @@ def record(story: dict, out: Path, key: str) -> dict[str, tuple[np.ndarray, int,
     sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts" / "ci"))
     from voice_sample import joined, speak
 
-    takes = {}
-    for n, take in enumerate(dict.fromkeys(s["take"] for s in story["scenes"])):
-        if n > 1:
-            time.sleep(21)  # the free tier takes only a few requests a minute
+    takes, used_up = {}, set()
+    live_only = os.environ.get("MAHANAVI_VOICE", "").strip() == "live"  # to try the backup on purpose
+    asked = 0
+    for take in dict.fromkeys(s["take"] for s in story["scenes"]):
         scenes = [s for s in story["scenes"] if s["take"] == take]
         problems = []
-        for model in MODELS:
+        for model in live_voice.MODELS if live_only else MODELS:
+            if model in used_up:
+                continue
             path = out / f"{take}.wav"
             try:
-                path.write_bytes(speak(key, joined(scenes), scenes[0]["voice"], model))
-                x, rate = narration.read(str(path))
-                takes[take] = (x, rate, split(x, rate, scenes))
+                if model in live_voice.MODELS:
+                    takes[take] = live_voice.take(key, scenes, model)
+                else:
+                    if asked > 1:
+                        time.sleep(21)  # the free tier takes only a few requests a minute
+                    asked += 1
+                    older = model in OLDER
+                    parts = [(say, "") for say, _ in joined(scenes, False)] if older else joined(scenes)
+                    path.write_bytes(speak(key, parts, scenes[0]["voice"], model, wait=25))
+                    x, rate = narration.read(str(path))
+                    takes[take] = (x, rate, split(x, rate, scenes))
+                print(f"voice for {take}: {model}")
                 break
             except Exception as exc:  # noqa: BLE001
+                if "HTTP 429" in str(exc):
+                    used_up.add(model)  # no more requests today: not asked again for the other takes
                 problems.append(f"{model}: {str(exc)[:200]}")
                 print(f"::warning::{problems[-1]}")
         else:
