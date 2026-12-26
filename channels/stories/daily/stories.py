@@ -89,7 +89,7 @@ def muhurta(day: dt.date, facts: dict) -> dict:
     for a, b, key, good, name, say, show in periods:
         seen[key] = seen.get(key, 0) + 1
         unique = key if key not in ("good", "varjyam", "durm") else f"{key}{seen[key]}"
-        short = lambda m: f"{(m // 60) % 12 or 12}:{m % 60:02d}"  # noqa: E731
+        short = lambda m: f"{m // 60:02d}:{m % 60:02d}"  # noqa: E731  24-hour times on screen (owner, 26 Dec 2026)
         scenes.append(scene(unique, f"{clock(a)} నుంచి {clock(b)} వరకు {name}. {say}",
                             [{"head": name, "big": f"{short(a)} - {short(b)}", "small": show,
                               "from": f"{a // 60:02d}:{a % 60:02d}", "to": f"{b // 60:02d}:{b % 60:02d}", "good": good}]))

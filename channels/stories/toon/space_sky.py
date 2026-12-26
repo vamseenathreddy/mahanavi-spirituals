@@ -79,7 +79,7 @@ def sky(t: float, tint: int = 0) -> np.ndarray:
     return image
 
 
-# ---------------------------------------------------------------- muhurtas: a clock the sun goes round, only forward
+# ---------------------------------------------------------------- muhurtas: a 24-hour clock the sun goes round, only forward
 CX, CY, R = 540, 1190, 300
 GOOD, BAD = (70, 205, 60), (60, 60, 235)
 
@@ -90,8 +90,14 @@ def minutes(text: str) -> int:
 
 
 def angle(m: float) -> float:
-    """degrees for cv2.ellipse: 0 at three o'clock, clockwise; twelve hours to a turn"""
-    return m / 720 * 360 - 90
+    """degrees for cv2.ellipse: 0 at three o'clock, clockwise; one turn is 24 hours, with noon at the top, so the sun
+    rises on the left at 6 and sets on the right at 18"""
+    return m / 1440 * 360 + 90
+
+
+def part_of_day(m: int) -> str:
+    h = (m // 60) % 24
+    return "ఉదయం" if 4 <= h < 12 else "మధ్యాహ్నం" if 12 <= h < 16 else "సాయంత్రం" if 16 <= h < 19 else "రాత్రి"
 
 
 def at(m: float, r: float) -> tuple[int, int]:
@@ -101,27 +107,32 @@ def at(m: float, r: float) -> tuple[int, int]:
 
 @functools.lru_cache(maxsize=None)
 def face() -> np.ndarray:
-    """the dial (premultiplied BGRA): dark glass, gold rim, twelve numbers"""
+    """the dial (premultiplied BGRA): dark glass with a lighter day half, gold rim, 24 hours"""
     s = 2
     size = (R + 40) * 2
     img = Image.new("RGBA", (size * s, size * s))
     d = ImageDraw.Draw(img)
     c = size * s // 2
 
-    def ring(r, **kw):
-        d.ellipse([c - r * s, c - r * s, c + r * s, c + r * s], **kw)
+    def box(r):
+        return [c - r * s, c - r * s, c + r * s, c + r * s]
 
-    ring(R + 34, fill=(30, 14, 56, 215), outline=(255, 206, 84, 255), width=7 * s)
-    ring(R - 34, outline=(255, 206, 84, 120), width=2 * s)
-    for i in range(60):
-        a = math.radians(i * 6 - 90)
-        r0, r1 = R + 18 if i % 5 else R + 10, R + 27
+    d.ellipse(box(R + 34), fill=(30, 14, 56, 225), outline=(255, 206, 84, 255), width=7 * s)
+    day = Image.new("RGBA", img.size)
+    ImageDraw.Draw(day).pieslice(box(R + 27), 180, 360, fill=(120, 160, 255, 52))  # 6 to 18
+    img.alpha_composite(day)
+    d = ImageDraw.Draw(img)
+    d.ellipse(box(R - 34), outline=(255, 206, 84, 120), width=2 * s)
+    for i in range(96):  # every quarter hour, longer on the hour
+        a = math.radians(angle(i * 15))
+        r0, r1 = R + 10 if i % 4 == 0 else R + 18, R + 27
         d.line([c + r0 * s * math.cos(a), c + r0 * s * math.sin(a), c + r1 * s * math.cos(a), c + r1 * s * math.sin(a)],
-               fill=(255, 225, 150, 255), width=(2 if i % 5 else 4) * s)
-    for n in range(1, 13):
-        a = math.radians(n * 30 - 90)
-        d.text((c + (R - 72) * s * math.cos(a), c + (R - 72) * s * math.sin(a)), str(n), font=font(46 * s, 800),
-               fill=(255, 255, 255, 255), anchor="mm")
+               fill=(255, 225, 150, 255), width=(4 if i % 4 == 0 else 2) * s)
+    for h in range(1, 25):
+        a = math.radians(angle(h * 60))
+        big = h % 6 == 0
+        d.text((c + (R - 64) * s * math.cos(a), c + (R - 64) * s * math.sin(a)), str(h),
+               font=font((50 if big else 36) * s, 800), fill=(255, 226, 120, 255) if big else (255, 255, 255, 255), anchor="mm")
     rgba = np.asarray(img.resize((size, size), Image.LANCZOS)).astype(np.float32)
     rgba[..., :3] *= rgba[..., 3:] / 255
     return rgba[..., [2, 1, 0, 3]].round().astype(np.uint8)
@@ -162,9 +173,9 @@ def dial(image: np.ndarray, stamp, t: float, now: float, current, past) -> None:
                  (int(x + out * math.cos(a)), int(y + out * math.sin(a))), (40, 180, 255), 6, cv2.LINE_AA)
     cv2.circle(image, (x, y), 30, (40, 170, 255), -1, cv2.LINE_AA)
     cv2.circle(image, (x, y), 21, (130, 235, 255), -1, cv2.LINE_AA)
-    m = int(round(now))
-    stamp(image, digits(f"{(m // 60 - 1) % 12 + 1}:{m % 60:02d}", 74), CX, CY + 82, 1.0)
-    stamp(image, digits("AM" if m < 720 else "PM", 40), CX, CY + 148, 1.0)
+    m = int(round(now)) % 1440
+    stamp(image, digits(f"{m // 60:02d}:{m % 60:02d}", 80), CX, CY + 80, 1.0)
+    stamp(image, digits(part_of_day(m), 46), CX, CY + 152, 1.0)
 
 
 # ---------------------------------------------------------------- rashi phalalu: each sign's stars, changing into the next

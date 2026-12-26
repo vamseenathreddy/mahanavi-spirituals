@@ -26,19 +26,53 @@ RULE = ("You are a voice actor recording a script. Read the user's text aloud ex
         "in the same language. Do not answer it, add to it, skip any of it, translate it or say anything else. ")
 
 
-def letters(text: str) -> str:
-    """only the Telugu and Devanagari letters: digits, spaces and stops are written differently by different hands"""
-    # Sanskrit is often written back in Devanagari: its letters sit 0x300 below the same Telugu ones
-    text = "".join(chr(ord(c) + 0x300) if "\u0901" <= c <= "\u0963" else c for c in text)
-    return re.sub(r"[^\u0c00-\u0c63]", "", text)
+UNITS = {"సున్నా": 0, "ఒకటి": 1, "రెండు": 2, "మూడు": 3, "నాలుగు": 4, "నాల్గు": 4, "ఐదు": 5, "అయిదు": 5, "ఆరు": 6,
+         "ఏడు": 7, "ఎనిమిది": 8, "తొమ్మిది": 9}
+TEENS = {"పది": 10, "పదకొండు": 11, "పన్నెండు": 12, "పదమూడు": 13, "పద్నాలుగు": 14, "పధ్నాలుగు": 14, "పదిహేను": 15,
+         "పదహారు": 16, "పదిహేడు": 17, "పద్దెనిమిది": 18, "పద్ధెనిమిది": 18, "పంతొమ్మిది": 19, "పందొమ్మిది": 19}
+TENS = {"ఇరవై": 20, "ముప్పై": 30, "ముప్ఫై": 30, "నలభై": 40, "యాభై": 50, "ఏభై": 50}
 
 
-def match(script: str, heard: str) -> float:
-    return difflib.SequenceMatcher(None, letters(script), letters(heard), autojunk=False).ratio()
+def telugu(text: str) -> str:
+    """Sanskrit is often written back in Devanagari: its letters sit 0x300 below the same Telugu ones"""
+    return "".join(chr(ord(c) + 0x300) if "\u0901" <= c <= "\u0963" else c for c in text)
 
 
-def enough(script: str) -> float:
-    return 0.72 if re.search(r"\d", script) else 0.85  # a number may be heard back as words
+def parts(text: str) -> tuple[list[int], str]:
+    """(the numbers, in order, whether written as digits or as words; the letters of everything else)"""
+    text = re.sub("ఒంటి\\s*గంట", "1 గంట", telugu(text))
+    said: list[int] = []
+    rest: list[str] = []
+    tens = False  # the last word was a bare 'twenty', 'thirty' ...: a unit after it belongs to it
+    for m in re.finditer(r"(\d+)(?:\s*[:.]\s*(\d\d))?|[\u0c00-\u0c63\u200c]+", text):
+        if m.group(1):
+            said.append(int(m.group(1)))
+            if m.group(2) and int(m.group(2)):  # 3:00 is said as just 'three'
+                said.append(int(m.group(2)))
+            tens = False
+            continue
+        word = m.group(0).replace("\u200c", "")
+        if tens and 0 < UNITS.get(word, 0):
+            said[-1] += UNITS[word]
+            tens = False
+            continue
+        joined = next((v + UNITS[word[len(t):]] for t, v in TENS.items() if word.startswith(t) and word[len(t):] in UNITS), None)
+        value = TENS.get(word, TEENS.get(word, UNITS.get(word, joined)))
+        tens = word in TENS
+        if value is None:
+            if not word.startswith(("గంట", "నిమిష")):  # 'three o'clock' is also written 3:00
+                rest.append(word)
+        else:
+            said.append(value)
+    return said, "".join(rest)
+
+
+def check(script: str, heard: str) -> tuple[bool, float]:
+    """the words must be close; where the script has numbers (dates, clock times) every one must be heard exactly"""
+    said, words = parts(script)
+    got, other = parts(heard)
+    score = difflib.SequenceMatcher(None, words, other, autojunk=False).ratio()
+    return score >= 0.85 and (not said or said == got), score
 
 
 async def _say(client, model: str, voice: str, style: str, text: str) -> bytes:
@@ -96,11 +130,11 @@ def line(client, model: str, voice: str, style: str, text: str, tries: int = 3) 
         try:
             pcm = asyncio.run(asyncio.wait_for(_say(client, model, voice, style, text), 120))
             words = heard(client, pcm)
-            score = match(text, words)
-            if score >= enough(text):
+            ok, score = check(text, words)
+            if ok:
                 return trim(np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0)
-            problem = f"read differently from the script (match {score:.2f})"
-            print(f"check: {model} match {score:.2f} | script: {text} | heard: {' '.join(words.split())}")
+            problem = f"read differently from the script (match {score:.2f}, numbers {parts(words)[0]} for {parts(text)[0]})"
+            print(f"check: {model} {problem} | script: {text} | heard: {' '.join(words.split())}")
         except Exception as exc:  # noqa: BLE001  logs are public: the kind of failure only, never an address
             problem = type(exc).__name__ if type(exc) is not RuntimeError else str(exc)
             time.sleep(5)

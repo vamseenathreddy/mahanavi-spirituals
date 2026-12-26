@@ -198,6 +198,7 @@ class Film(vf.Film):
             p = self.parts[name]
             if "from" in p:
                 a, b = space.minutes(p["from"]), space.minutes(p["to"])
+                b += 1440 if b < a else 0  # a period that runs past midnight
                 self.period[name] = (a, b, p["good"])
                 end = max(last, b)
             else:

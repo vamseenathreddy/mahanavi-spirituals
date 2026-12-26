@@ -22,13 +22,12 @@ from channels.stories import daily_spec, live_voice, narration
 from channels.stories.daily import stories
 from mahanavi.content import muhurta_today as muhurta_facts
 
-# Tried in this order: the two main speech models, then the Live models (free without a daily limit, checked against
-# the script; owner, 26 Dec 2026), and last the older speech model, which takes no speaking style.
+# Tried in this order (owner, 26 Dec 2026): the two main speech models, which take a speaking style; then the Live
+# models, which also take one and have no daily limit (every line is checked against the script, numbers exactly); and
+# only if all of those fail, the older speech model, which takes no style.
 SPEECH = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
 OLDER = ("gemini-3.1-flash-tts-preview",)
-MODELS = (*SPEECH, *OLDER, *live_voice.MODELS)
-# A muhurta video is all clock times, which cannot be reliably checked in a Live reading, so it never uses one.
-NO_LIVE = {"muhurta"}
+MODELS = (*SPEECH, *live_voice.MODELS, *OLDER)
 FACEBOOK_LIMIT = 89.8
 FILM = {"rasi": "rasi", "muhurta": "pond", "gita": "kuru", "maata": "maata"}
 
@@ -72,8 +71,6 @@ def record(story: dict, out: Path, key: str) -> dict[str, tuple[np.ndarray, int,
     takes, used_up = {}, set()
     # to try one kind of backup on purpose
     models = {"live": live_voice.MODELS, "older": OLDER}.get(os.environ.get("MAHANAVI_VOICE", "").strip(), MODELS)
-    if story["title"] in NO_LIVE:
-        models = tuple(m for m in models if m not in live_voice.MODELS)
     asked = 0
     for take in dict.fromkeys(s["take"] for s in story["scenes"]):
         scenes = [s for s in story["scenes"] if s["take"] == take]
