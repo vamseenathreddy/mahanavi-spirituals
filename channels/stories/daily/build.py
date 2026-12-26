@@ -132,13 +132,13 @@ def words(kind: str, day: dt.date, story: dict, about) -> dict:
                                about["meaning"], about["lesson"], about["hook"])
     if kind == "maata":
         return daily_spec.maata(about)
-    verse, hook = about["verse"], about["hook"]
+    verse = about["verse"]
     needle = f"కన్నీటి ప్రార్థన | {verse['ref_te']}"
-    ask = hook["big"].replace("\n", " ")
     return {
-        "title": f"యేసయ్యా, {ask} | {needle}"[:100], "needle": needle,
-        "description": [f"{hook['head']}. నాతో కలిసి ప్రార్థన చేయండి 🙏", "", f"\"{verse['text_te']}\" - {verse['ref_te']}", "",
-                        f"A heartfelt Telugu Christian prayer. {verse['ref_en']}.", "", "ప్రతిరోజూ ప్రార్థన కోసం ఛానెల్‌ను సబ్స్క్రైబ్ చేయండి."],
+        "title": f"ఈ మాట ఈ రోజు మీ కోసమే 🙏 {needle}"[:100], "needle": needle,
+        "description": [f"\"{verse['text_te']}\" - {verse['ref_te']}", "", "నాతో కలిసి ప్రార్థన చేయండి 🙏", "",
+                        f"A heartfelt Telugu Christian prayer from {verse['ref_en']}.", "",
+                        "ప్రతిరోజూ ప్రార్థన కోసం ఛానెల్‌ను సబ్స్క్రైబ్ చేసి, బెల్ గుర్తు నొక్కి All ఎంచుకోండి 🔔"],
         "hashtags": ["#Shorts", "#TeluguChristianPrayer", "#యేసయ్య", "#ప్రార్థన", "#తెలుగుబైబిల్", "#Jesus", "#JesusWorshipWaves"],
         "tags": ["telugu christian prayer", "jesus prayer telugu", "కన్నీటి ప్రార్థన", "యేసు ప్రార్థన", "telugu bible verse",
                  verse["ref_en"].lower(), "telugu christian shorts", "yesayya prarthana"],

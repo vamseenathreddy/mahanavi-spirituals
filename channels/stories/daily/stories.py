@@ -164,28 +164,50 @@ def maata(day: dt.date) -> tuple[dict, dict]:
     return {"title": "maata", "scenes": scenes}, topic
 
 
+BLESSING = {  # the line of prayer that answers the day's verse, by its theme
+    "Love": "నీ ప్రేమతో నా గుండెను నింపు.", "Prayer": "నేను మొరపెట్టినప్పుడు నా ప్రార్థన ఆలకించు.",
+    "Hope": "నిరాశలో ఉన్న నాకు కొత్త ఆశ ఇవ్వు.", "Faith": "నా విశ్వాసాన్ని బలపరచు.", "Peace": "కలవరంగా ఉన్న నా మనసుకు నీ శాంతి ఇవ్వు.",
+    "Trust": "పూర్తిగా నిన్నే నమ్మే హృదయం ఇవ్వు.", "Courage": "నాలో భయం తీసేసి ధైర్యం నింపు.", "Strength": "అలసిపోయిన నన్ను బలపరచు.",
+    "Forgiveness": "నా తప్పులు క్షమించి, క్షమించే మనసు ఇవ్వు.", "Provision": "నా ఇంటి ప్రతి అవసరాన్ని నీవే తీర్చు.",
+    "Guidance": "నేను వెళ్లవలసిన దారి నాకు చూపించు.", "Gratitude": "నీవు చేసిన మేలులకు కృతజ్ఞతతో నింపు.",
+    "Wisdom": "సరైన నిర్ణయం తీసుకునే జ్ఞానం ఇవ్వు.", "Family": "నా కుటుంబాన్ని ప్రేమలో నిలబెట్టు.",
+    "Joy": "కన్నీటి బదులు సంతోషం ఇవ్వు.", "Health": "నా శరీరానికి, మనసుకు స్వస్థత ఇవ్వు.",
+    "Healing": "నా శరీరానికి, మనసుకు స్వస్థత ఇవ్వు.", "Protection": "నన్ను, నా వాళ్ళను ప్రతి కీడు నుండి కాపాడు.",
+}
+
+
+def plain(say: str) -> str:
+    return " ".join(re.sub(r"<[^>]*>", " ", say).split())
+
+
 def jesus(day: dt.date) -> tuple[dict, dict]:
-    """one verse and one prayer a day; the lines of each part turn over at different speeds, so no two days match"""
+    """the day's verse first, to hold the listener and set God's word; then a prayer that grows out of it; then the
+    ask to subscribe with all notifications (owner, 26 Dec 2026). No sound marks: each part is one reading."""
     bank = json.loads((HERE / "prayers.json").read_text(encoding="utf-8"))
     verses = json.loads((HERE.parents[1] / "jesus" / "data" / "verses.json").read_text(encoding="utf-8"))["verses"]
     n = (day - dt.date(2026, 12, 26)).days
     verse = verses[(n + 30) % len(verses)]
+    burden, family, trust = (plain(bank[p][n % len(bank[p])]["say"]) for p in ("burden", "family", "trust"))
 
-    def pick(part):
-        return bank[part][n % len(bank[part])]
+    def part(key, pieces, style):
+        show = [{"head": head, "big": line, **extra} for head, text, extra in pieces for line in lines(text)]
+        say = " ".join(text for _, text, _ in pieces)
+        return scene(key, say, show, style=style, take=key)
 
-    def pray(key, say, head, big, take="main"):
-        return scene(key, say, [{"head": head, "big": big}], style=TEARS, take=take)
-
-    hook, alone, burden, family, trust = (pick(p) for p in ("hook", "alone", "burden", "family", "trust"))
+    ref = f"{verse['book_te']} {verse['chapter']}వ అధ్యాయం, {verse['verse']}వ వచనం."
+    answer = BLESSING.get(verse["theme"], "నీవు ఇచ్చిన మాట నా జీవితంలో నెరవేర్చు.")
     scenes = [
-        pray("hook", hook["say"], hook["head"], hook["big"]),
-        pray("join", "నాతో కలిసి ప్రార్థన చేయండి.", "రండి", "నాతో కలిసి\nప్రార్థన చేయండి"),
-        pray("alone", alone["say"], alone["head"], alone["big"]),
-        pray("verse", f"బైబిల్ వాక్యం: <short pause> {verse['text_te']}", verse["ref_te"], verse["text_te"]),
-        pray("pr1", burden["say"], burden["head"], burden["big"]),
-        pray("family", family["say"], family["head"], family["big"]),
-        pray("trust", trust["say"], trust["head"], trust["big"]),
-        pray("amen", "యేసు నామంలో అడుగుతున్నాను తండ్రీ. <long pause> ఆమేన్... <short pause> ఆమేన్.", "యేసు నామంలో", "ఆమేన్", take="amen"),
+        part("word", [("ఆగండి", "ఒక్క నిమిషం ఆగండి... ఈ మాట ఈ రోజు మీ కోసమే.", {}),
+                      (verse["ref_te"], ref, {}), (verse["ref_te"], verse["text_te"], {}),
+                      ("దీని భావం", verse["apply_te"], {}),
+                      ("దేవుని వాక్యం", "ఇది మనుషుల మాట కాదు, దేవుని వాక్యం. ఆయన ఇచ్చిన మాట ఎన్నడూ తప్పిపోదు.", {})],
+             "a warm, sincere Telugu woman speaking God's word with wonder and conviction, gripping from the first word"),
+        part("pray", [("రండి", "నాతో కలిసి ప్రార్థన చేయండి.", {}),
+                      ("ప్రార్థన", f"తండ్రీ, నీవు ఇచ్చిన ఈ వాక్యాన్ని పట్టుకుని నీ దగ్గరకు వచ్చాను. {answer}", {}),
+                      ("ప్రార్థన", burden, {}), ("కుటుంబం కోసం", family, {}), ("నమ్మకం", trust, {})], TEARS),
+        part("bless", [("యేసు నామంలో", "యేసు నామంలో అడుగుతున్నాను తండ్రీ. ఆమేన్... ఆమేన్.", {}),
+                       ("", "ప్రతిరోజూ దేవుని వాక్యం కోసం ఛానెల్‌ను సబ్స్క్రైబ్ చేయండి.", {"cta": True}),
+                       ("", "బెల్ గుర్తు నొక్కి, ఆల్ అని ఎంచుకోండి.", {"cta": True})],
+             "the same woman, at peace now, gentle and grateful"),
     ]
-    return {"title": "jesus", "scenes": scenes}, {"verse": verse, "hook": hook}
+    return {"title": "jesus", "scenes": scenes}, {"verse": verse}

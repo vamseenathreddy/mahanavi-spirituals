@@ -94,7 +94,69 @@ def saree_over_head() -> Soup:
     return s
 
 
+VIEWS = ("hook", "verse", "alone", "pr1", "family", "trust", "join", "pr2")
+
+
+def subscribe_card():
+    """Subscribe, the bell and All, drawn so the ask can be seen as well as heard"""
+    def paint(d):
+        d.rounded_rectangle([150, 1150, 930, 1420], 40, fill=(18, 8, 26, 215), outline=(240, 190, 70, 255), width=5)
+        d.rounded_rectangle([200, 1195, 650, 1300], 24, fill=(204, 24, 24, 255))
+        d.text((425, 1247), "SUBSCRIBE", font=sf.font(58, 800), fill=(255, 255, 255, 255), anchor="mm")
+        gold = (255, 205, 80, 255)
+        d.pieslice([730, 1190, 830, 1290], 180, 360, fill=gold)
+        d.rectangle([730, 1240, 830, 1280], fill=gold)
+        d.rounded_rectangle([712, 1274, 848, 1292], 9, fill=gold)
+        d.ellipse([765, 1292, 795, 1318], fill=gold)
+        d.ellipse([771, 1176, 789, 1196], fill=gold)
+        d.text((540, 1364), "బెల్ 🔔 నొక్కి  ALL ఎంచుకోండి".replace("🔔 ", ""), font=sf.font(52, 800), fill=(255, 235, 150, 255), anchor="mm")
+
+    return vf.layer(paint)
+
+
 class JesusFilm(sf.Film):
+    def __init__(self, voice, rate, cues, scenes):
+        super().__init__("jesus", voice, rate, cues, scenes)
+        marks = [0.0]
+        for name in self.order:
+            marks += [t for t in cues[name] if t - marks[-1] >= 4.0]
+        amen = cues[self.order[-1]][0]
+        marks = [m for m in marks if m < amen - 2.0] + [amen]
+        self.plan = [(a, b, VIEWS[i % len(VIEWS)]) for i, (a, b) in enumerate(zip(marks, marks[1:]))]
+        self.plan.append((amen, self.length, "amen"))
+        asks = [t for part, t in zip(scenes[-1]["show"], cues[self.order[-1]]) if part.get("cta")]
+        if asks:
+            self.words.append((asks[0], self.length + 1, subscribe_card(), 0.35))
+
+    def heavens(self, image, vp, t: float) -> np.ndarray:
+        """light streaming from the cross, a dove crossing, petals falling"""
+        p = vp @ np.array((0.35, 1.98, -1.75, 1.0), np.float32)
+        if p[3] > 0:
+            cx, cy = (p[0] / p[3] + 1) * 540 / 4, (1 - p[1] / p[3]) * 960 / 4
+            y, x = np.mgrid[0:480, 0:270].astype(np.float32)
+            angle, dist = np.arctan2(y - cy, x - cx), np.hypot(x - cx, y - cy)
+            rays = np.clip(np.sin(angle * 13 + t * 0.35) + 0.5 * np.sin(angle * 7 - t * 0.5), 0, 1.5)
+            light = rays * np.exp(-(dist / 190) ** 2) * np.clip(dist / 40, 0, 1) * 0.20
+            light = cv2.resize(light.astype(np.float32), (1080, 1920))
+            image = cv2.add(image, cv2.merge([(light * 120).astype(np.uint8), (light * 200).astype(np.uint8),
+                                              (light * 255).astype(np.uint8)]))
+        fly = (t % 16.0) / 16.0
+        x, y, flap = -120 + 1320 * fly, 1010 - 190 * math.sin(fly * math.pi) + 14 * math.sin(t * 2.2), math.sin(t * 8.0)
+        dove = lambda pts: np.array([(x + a, y + b) for a, b in pts], np.int32)  # noqa: E731
+        white, shade = (250, 250, 252), (222, 222, 232)
+        cv2.fillPoly(image, [dove([(-6, -4), (-44, -52 * flap - 14), (-18, -46 * flap - 18), (20, -6)])], shade, cv2.LINE_AA)
+        cv2.ellipse(image, (int(x), int(y)), (34, 13), -8, 0, 360, white, -1, cv2.LINE_AA)
+        cv2.fillPoly(image, [dove([(-28, 0), (-62, -10), (-60, 14)])], white, cv2.LINE_AA)
+        cv2.circle(image, (int(x + 32), int(y - 9)), 11, white, -1, cv2.LINE_AA)
+        cv2.fillPoly(image, [dove([(41, -11), (53, -7), (41, -4)])], (60, 170, 240), cv2.LINE_AA)
+        cv2.fillPoly(image, [dove([(-12, -2), (-20, -70 * flap - 8), (6, -58 * flap - 14), (18, 0)])], white, cv2.LINE_AA)
+        for i in range(22):
+            px = (i * 173 + 70 * math.sin(t * 0.7 + i)) % 1080
+            py = (i * 263 + t * (70 + i % 5 * 18)) % 1980 - 30
+            cv2.ellipse(image, (int(px), int(py)), (11, max(3, int(7 * abs(math.sin(t * 2.4 + i))))), t * 90 + i * 40, 0, 360,
+                        (226, 214, 250) if i % 2 else (245, 242, 250), -1, cv2.LINE_AA)
+        return image
+
     def hill(self) -> Soup:
         def build():
             s = homes.ground(rgb(92, 74, 62), rgb(70, 58, 56), zs=(-30.0, 8.0), seed=11)
@@ -119,8 +181,8 @@ class JesusFilm(sf.Film):
         return s
 
     def picture(self, k: int, t: float) -> np.ndarray:
-        key = self.order[k]
-        a = ease((t - self.cuts[k]) / max(0.1, self.cuts[k + 1] - self.cuts[k]))
+        start, end, key = [v for v in self.plan if t >= v[0]][-1] if t >= self.plan[0][0] else self.plan[0]
+        a = ease((t - start) / max(0.1, end - start))
         path = {"hook": ((-0.38, 1.22, 0.45), (-0.42, 1.2, 0.95), (-0.4, 1.42, -1.4), (-0.45, 1.38, -1.4)),
                 "join": ((-0.55, 1.3, 2.2), (-0.45, 1.25, 1.8), (-0.35, 1.3, -1.45), (-0.4, 1.28, -1.45)),
                 "alone": ((-0.3, 1.5, 2.6), (-0.15, 1.7, 4.0), (-0.2, 1.3, -1.5), (-0.1, 1.35, -1.6)),
@@ -144,6 +206,7 @@ class JesusFilm(sf.Film):
         vp = camera(shot.eye, shot.target, shot.fov)
         image = self.renderer.render([s.arrays() for s in shot.soups if s.items], vp, shot.eye, shot.focus, shot.reach, shot.look)
         self.shine(image, vp, shot)
+        image = self.heavens(image, vp, t)
         for i in range(40):  # motes of light rising
             x = int((i * 137.5 + 30 * math.sin(t * 0.5 + i)) % 1080)
             y = int(1900 - ((i * 211 + t * (30 + i % 7 * 9)) % 1900))
@@ -165,7 +228,7 @@ def main() -> int:
         args.story.write_text(json.dumps(story(), ensure_ascii=False, indent=1), encoding="utf-8")
         return 0
     voice, rate = narration.read(str(args.wav))
-    film = JesusFilm("jesus", voice, rate, json.loads(args.cues.read_text(encoding="utf-8")),
+    film = JesusFilm(voice, rate, json.loads(args.cues.read_text(encoding="utf-8")),
                      json.loads(args.story.read_text(encoding="utf-8"))["scenes"])
     if args.stills:
         args.stills.mkdir(parents=True, exist_ok=True)
