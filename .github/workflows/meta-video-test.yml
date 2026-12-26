@@ -1,0 +1,26 @@
+name: Meta | test a long Page video (unpublished, then deleted)
+
+# Dispatch only. Nothing becomes public: the video is uploaded unpublished and removed again.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "public address of the mp4 to test with"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload unpublished, try the AI label, delete
+        env:
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+          URL: ${{ inputs.url }}
+        run: python3 -m channels.engine.meta_video_test "$URL"
