@@ -9,8 +9,12 @@ Mercury, Mars, Rahu; extra for the 10th and 11th). General by Moon sign, never a
 """
 import datetime as dt
 import json
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
+
+from PIL import Image
 
 from channels.stories import rashi_2027_film as rf
 from mahanavi.content import rashi_monthly as rm
@@ -172,7 +176,50 @@ class Film(rf.Film):
         self.question = [rf.mf.words("కొత్త ఉద్యోగమా?", 122, rf.mf.GOLD, 790), rf.mf.words("ప్రమోషన్ ఎప్పుడు?", 122, rf.mf.AMBER, 790)]
 
 
+def both(slug: str, audio: Path, out: Path) -> None:
+    """youtube.mp4 (asks to subscribe), meta.mp4 (asks to follow) and thumb.jpg; the frames up to the closing
+    scene are the same in both, so they are drawn once"""
+    mf = rf.mf
+    d = json.loads((OUT / f"{slug}.json").read_text(encoding="utf-8"))
+    cuts = {n: json.loads((audio / f"cues{x}.json").read_text(encoding="utf-8")) for n, x in (("youtube", "_yt"), ("meta", ""))}
+    films = {"youtube": Film(d, cuts["youtube"], "subscribe"), "meta": Film(d, cuts["meta"], "follow")}
+    split = int((films["meta"].edges[6] - 0.5) * mf.FPS)
+    out.mkdir(parents=True, exist_ok=True)
+
+    def encode(film, first, last, path):
+        enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{mf.W}x{mf.H}", "-r", str(mf.FPS), "-i", "-",
+                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", str(path)],
+                               stdin=subprocess.PIPE)
+        hidden = set()
+        for i in range(first, last):
+            f = film.draw(i / mf.FPS)
+            hidden.update(mf.unsafe(f.boxes))
+            enc.stdin.write(f.img.data)
+        enc.stdin.close()
+        if enc.wait():
+            raise SystemExit("ffmpeg failed")
+        if hidden:
+            print("outside the safe area:", list(hidden)[:4])
+
+    Image.fromarray(films["youtube"].draw(2.3).img).save(out / "thumb.jpg", quality=92)
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        encode(films["youtube"], 0, split, work / "head.mp4")
+        for name, x in (("youtube", "_yt"), ("meta", "")):
+            film = films[name]
+            encode(film, split, round(film.total * mf.FPS), work / f"tail_{name}.mp4")
+            (work / "list.txt").write_text(f"file 'head.mp4'\nfile 'tail_{name}.mp4'\n")
+            mf.soundtrack(audio / f"voice{x}.wav", cuts[name], work / f"{name}.wav", work)
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(work / "list.txt"), "-i", str(work / f"{name}.wav"),
+                            "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", str(rf.SR), "-shortest",
+                            "-movflags", "+faststart", str(out / f"{name}.mp4")], check=True)
+    print(f"{slug}: {films['youtube'].total:.1f} s / {films['meta'].total:.1f} s")
+
+
 def main() -> int:
+    if sys.argv[1:2] == ["both"]:
+        both(sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4]))
+        return 0
     if sys.argv[1:] == ["write"]:
         OUT.mkdir(exist_ok=True)
         for r, slug in enumerate(SLUGS):

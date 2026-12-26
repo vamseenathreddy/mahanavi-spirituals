@@ -1,0 +1,85 @@
+name: Channel A | 2027 job Shorts, 12 rashis to all three, one after another
+
+# Owner 2026-12-26 (he saw the Mesha example first): post all 12 to YouTube, Facebook and Instagram,
+# 10 to 15 minutes apart. Dispatch only. Takes each rashi's files from branch job2027-media/<slug>/
+# (waits for a folder that is not there yet). channels/post_all.py skips what is already up, so a re-run is safe.
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        description: "Rashi slugs to post, in order"
+        required: true
+        type: string
+        default: "mesha vrishabha mithuna karka simha kanya tula vrischika dhanu makara kumbha meena"
+
+concurrency:
+  group: post-job-2027
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install google-auth google-api-python-client
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Post one after another
+        env:
+          ORDER: ${{ inputs.order }}
+          PYTHONPATH: src:.
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+          MAHANAVI_IMAGES_ROOT: ./Images
+          MAHANAVI_ASSETS_DIR: ./assets
+          MAHANAVI_OUTPUT_DIR: ./data/generated
+          MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+          MAHANAVI_LOG_DIR: ./data/logs
+          MAHANAVI_TIMEZONE: Asia/Kolkata
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token.json
+          MAHANAVI_TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MAHANAVI_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+        run: |
+          set -o pipefail
+          failed=""; first=1
+          for slug in $ORDER; do
+            case "$slug" in *[!a-z]*) echo "::error::bad slug"; exit 1;; esac
+            [ $first = 1 ] || { gap=$((600 + RANDOM % 301)); echo "waiting $gap s"; sleep $gap; }
+            first=0
+            ready=0
+            for i in $(seq 100); do
+              if git fetch --quiet --depth=1 origin job2027-media && git cat-file -e "FETCH_HEAD:$slug/youtube.mp4" 2>/dev/null; then ready=1; break; fi
+              echo "waiting for $slug"; sleep 120
+            done
+            [ $ready = 1 ] || { echo "::error::no files for $slug"; failed="$failed $slug"; continue; }
+            dir=data/generated/post/$slug; mkdir -p $dir
+            for f in youtube.mp4 meta.mp4 facebook.mp4 thumb.jpg; do git show "FETCH_HEAD:$slug/$f" > $dir/$f; done
+            url="https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$(git rev-parse FETCH_HEAD)/$slug/meta.mp4"
+            git pull --quiet --rebase origin main || true
+            python scripts/ci/drive_state_sync.py pull
+            echo "=== $slug $(TZ=Asia/Kolkata date +%H:%M)"
+            python3 -m channels.post_all --spec channels/stories/job2027/${slug}_post.json --dir $dir --meta-url "$url" || failed="$failed $slug"
+            python scripts/ci/drive_state_sync.py push || echo "::warning::state push failed after $slug"
+          done
+          echo "failed:${failed:- none}"
+          [ -z "$failed" ]
+      - name: Notify
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STATUS: ${{ job.status }}
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=Job 2027 Shorts (12 rasis): run finished, ${STATUS}." || true
