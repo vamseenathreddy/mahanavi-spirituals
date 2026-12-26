@@ -41,10 +41,10 @@ async def read(client, model, name, text):
 async def main():
     client = genai.Client(api_key=os.environ["MAHANAVI_GEMINI_API_KEY"].strip())
     OUT.mkdir(exist_ok=True)
-    models = [m.name.removeprefix("models/") for m in client.models.list()
-              if "bidiGenerateContent" in (m.supported_actions or [])]
-    print("live models:", ", ".join(models))
-    wanted = [m for m in models if re.search(r"^gemini-.*(live|native-audio)", m) and not re.search("translat|transcri", m)]
+    every = [m.name.removeprefix("models/") for m in client.models.list(config={"page_size": 1000})]
+    models = [m for m in every if re.search("live|native-audio", m)]
+    print("live models:", ", ".join(models) or f"none among {len(every)}")
+    wanted = [m for m in models if not re.search("translat|transcri|extended", m)]
     for model in sorted(wanted, reverse=True)[:4]:
         for name, text in LINES.items():
             try:
