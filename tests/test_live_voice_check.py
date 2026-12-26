@@ -47,3 +47,9 @@ def test_lines_without_numbers_still_need_the_words():
 
 def test_sanskrit_written_back_in_devanagari():
     assert lv.check("కర్మణ్యేవాధికారస్తే మా ఫలేషు కదాచన", "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन")[0]
+
+
+def test_a_slurred_opening_is_refused():
+    line = "మేష రాశి. ఉద్యోగంలో మంచి గుర్తింపు, ఖర్చులు కాస్త జాగ్రత్తగా చూసుకోండి, ఆరోగ్యం బాగుంటుంది."
+    assert lv.check(line, line)[0]
+    assert not lv.check(line, line.replace("మేష", "ఏష", 1))[0]

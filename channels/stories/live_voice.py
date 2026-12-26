@@ -72,7 +72,9 @@ def check(script: str, heard: str) -> tuple[bool, float]:
     said, words = parts(script)
     got, other = parts(heard)
     score = difflib.SequenceMatcher(None, words, other, autojunk=False).ratio()
-    return score >= 0.85 and (not said or said == got), score
+    # a Live voice sometimes slurs how a line begins, which the score of a whole line hides: the opening is checked too
+    opening = difflib.SequenceMatcher(None, words[:4], other[:4], autojunk=False).ratio() >= 0.6
+    return score >= 0.85 and opening and (not said or said == got), score
 
 
 async def _say(client, model: str, voice: str, style: str, text: str) -> bytes:
