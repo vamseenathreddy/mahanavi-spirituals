@@ -45,7 +45,7 @@ async def main():
     models = [m for m in every if re.search("live|native-audio", m)]
     print("live models:", ", ".join(models) or f"none among {len(every)}")
     wanted = [m for m in models if not re.search("translat|transcri|extended", m)]
-    for model in sorted(wanted, reverse=True)[:4]:
+    for model in wanted or ["gemini-3.8-live"]:
         for name, text in LINES.items():
             try:
                 await asyncio.wait_for(read(client, model, name, text), 90)
