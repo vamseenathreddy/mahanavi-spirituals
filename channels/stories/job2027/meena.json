@@ -1,0 +1,200 @@
+{
+ "title": "మీన రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "మీన రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "పూర్వాభాద్ర నాలుగో పాదం, ఉత్తరాభాద్ర, రేవతి నక్షత్రాల్లో పుట్టినవారిది మీన రాశి.",
+   "marks": [
+    "పూర్వాభాద్ర",
+    "ఉత్తరాభాద్ర",
+    "రేవతి",
+    "మీన"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని రెండో ఇంట్లోకి వస్తాడు. జూన్ చివర్లో గురువు ఆరో ఇంట్లో ఉంటాడు. ఏలినాటి శని చివరి దశ. క్రమశిక్షణ ఉంటే పని నిలుస్తుంది.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "ఏలినాటి"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> జనవరి, ఫిబ్రవరి, మే, జూన్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. పనిలో స్థిరత్వం, కొత్త పిలుపు, ఆదాయం, శిక్షణ.",
+   "marks": [
+    "జనవరి",
+    "ఫిబ్రవరి",
+    "మే",
+    "జూన్",
+    "పనిలో స్థిరత్వం",
+    "కొత్త పిలుపు",
+    "ఆదాయం",
+    "శిక్షణ"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. ఏలినాటి శని చివరి దశ. ఆఫీసుకు సమయానికి వెళ్ళండి. ఆఫీసు రాజకీయాలకు దూరంగా ఉండండి. కొత్త అప్పులు చేయకండి. సెప్టెంబర్, అక్టోబర్, నవంబర్ నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "ఏలినాటి",
+    "ఆఫీసుకు",
+    "ఆఫీసు",
+    "కొత్త",
+    "సెప్టెంబర్"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "గురువారం సాయిబాబాను దర్శించండి. శనివారం నువ్వుల నూనెతో దీపం పెట్టండి. ఓం శ్రీ సాయినాథాయ నమః.",
+   "marks": [
+    "గురువారం",
+    "శనివారం",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_guru",
+  "hero_crop": [
+   10,
+   4,
+   539,
+   282
+  ],
+  "good": [
+   "క్రమశిక్షణే",
+   "రక్ష!"
+  ],
+  "stars": [
+   [
+    "పూర్వాభాద్ర",
+    "4వ పాదం"
+   ],
+   [
+    "ఉత్తరాభాద్ర",
+    "4 పాదాలు"
+   ],
+   [
+    "రేవతి",
+    "4 పాదాలు"
+   ]
+  ],
+  "yours": "మీది మీన రాశి!",
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని రెండో ఇంట్లోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు ఆరో ఇంట్లో"
+   ]
+  ],
+  "balam": "ఓర్పే బలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "జనవరి–ఫిబ్రవరి · మే–జూన్",
+  "lucky_months": [
+   1,
+   2,
+   5,
+   6
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "work",
+    "పనిలో స్థిరత్వం"
+   ],
+   [
+    "news",
+    "కొత్త పిలుపు"
+   ],
+   [
+    "money",
+    "ఆదాయం"
+   ],
+   [
+    "book",
+    "శిక్షణ"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "ఏలినాటి శని చివరి దశ",
+  "rows": [
+   [
+    "work",
+    "సమయపాలన",
+    "ఆలస్యం వద్దు"
+   ],
+   [
+    "speech",
+    "వాదనలు",
+    "దూరంగా ఉండండి"
+   ],
+   [
+    "loan",
+    "అప్పులు",
+    "కొత్తవి వద్దు"
+   ]
+  ],
+  "patience": "సెప్టెంబర్–నవంబర్: ఓపిక",
+  "care_months": [
+   9,
+   10,
+   11
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "remedy_picture": "Images/Thursday_Sai/1.jpg",
+  "remedy_crop": [
+   0,
+   40,
+   455,
+   405
+  ],
+  "remedy_lines": [
+   "గురువారం: సాయిబాబా దర్శనం",
+   "శనివారం: నువ్వుల నూనె దీపం"
+  ],
+  "mantra": [
+   "ఓం శ్రీ",
+   "సాయినాథాయ నమః"
+  ],
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}

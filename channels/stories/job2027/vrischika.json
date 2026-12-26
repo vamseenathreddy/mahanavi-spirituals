@@ -1,0 +1,200 @@
+{
+ "title": "వృశ్చిక రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "వృశ్చిక రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "విశాఖ నాలుగో పాదం, అనూరాధ, జ్యేష్ఠ నక్షత్రాల్లో పుట్టినవారిది వృశ్చిక రాశి.",
+   "marks": [
+    "విశాఖ",
+    "అనూరాధ",
+    "జ్యేష్ఠ",
+    "వృశ్చిక"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని ఆరో ఇంట్లోకి వస్తాడు. జూన్ చివర్లో గురువు పదో ఇంట్లో ఉంటాడు. పోటీలు, ఇంటర్వ్యూలలో శని మీకు బలం ఇస్తాడు.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "పోటీలు,"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> జూన్, జూలై, ఆగస్టు, సెప్టెంబర్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. కొత్త ఉద్యోగం, పోటీ పరీక్షలు, ప్రమోషన్, ఆదాయం.",
+   "marks": [
+    "జూన్",
+    "జూలై",
+    "ఆగస్టు",
+    "సెప్టెంబర్",
+    "కొత్త ఉద్యోగం",
+    "పోటీ పరీక్షలు",
+    "ప్రమోషన్",
+    "ఆదాయం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. తొందరపాటు వద్దు. ఆఫీసులో కోపం అదుపులో ఉంచండి. ఇచ్చిన బాధ్యత తప్పించుకోకండి. ఎవరి అప్పుకూ హామీ ఉండకండి. జనవరి, మార్చి, నవంబర్ నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "తొందరపాటు",
+    "ఆఫీసులో",
+    "ఇచ్చిన",
+    "ఎవరి",
+    "జనవరి"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "మంగళవారం సుబ్రహ్మణ్య స్వామిని పూజించండి. శనివారం దీపారాధన చేయండి. ఓం శరవణభవ.",
+   "marks": [
+    "మంగళవారం",
+    "శనివారం",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_mangala",
+  "hero_crop": [
+   10,
+   4,
+   539,
+   282
+  ],
+  "good": [
+   "పోటీలో",
+   "మీరే!"
+  ],
+  "stars": [
+   [
+    "విశాఖ",
+    "4వ పాదం"
+   ],
+   [
+    "అనూరాధ",
+    "4 పాదాలు"
+   ],
+   [
+    "జ్యేష్ఠ",
+    "4 పాదాలు"
+   ]
+  ],
+  "yours": "మీది వృశ్చిక రాశి!",
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని ఆరో ఇంట్లోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు పదో ఇంట్లో"
+   ]
+  ],
+  "balam": "శని బలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "జూన్–సెప్టెంబర్",
+  "lucky_months": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "work",
+    "కొత్త ఉద్యోగం"
+   ],
+   [
+    "book",
+    "పోటీ పరీక్షలు"
+   ],
+   [
+    "work",
+    "ప్రమోషన్"
+   ],
+   [
+    "money",
+    "ఆదాయం"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "తొందరపాటు వద్దు",
+  "rows": [
+   [
+    "speech",
+    "కోపం",
+    "అదుపులో ఉంచండి"
+   ],
+   [
+    "work",
+    "బాధ్యత",
+    "తప్పించుకోకండి"
+   ],
+   [
+    "loan",
+    "అప్పులు",
+    "హామీ ఉండకండి"
+   ]
+  ],
+  "patience": "జనవరి · మార్చి · నవంబర్: ఓపిక",
+  "care_months": [
+   1,
+   3,
+   11
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "remedy_picture": "deities/murugan_1.jpg",
+  "remedy_crop": [
+   150,
+   60,
+   1050,
+   782
+  ],
+  "remedy_lines": [
+   "మంగళవారం: సుబ్రహ్మణ్య పూజ",
+   "శనివారం: దీపారాధన"
+  ],
+  "mantra": [
+   "ఓం",
+   "శరవణభవ"
+  ],
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}

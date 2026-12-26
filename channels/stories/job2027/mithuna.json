@@ -1,0 +1,200 @@
+{
+ "title": "మిథున రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "మిథున రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "మృగశిర మూడు, నాలుగు పాదాలు, ఆర్ద్ర, పునర్వసు ఒకటి, రెండు, మూడు పాదాల్లో పుట్టినవారిది మిథున రాశి.",
+   "marks": [
+    "మృగశిర",
+    "ఆర్ద్ర",
+    "పునర్వసు",
+    "మిథున"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని పదకొండో ఇంట్లోకి వస్తాడు. జూన్ చివర్లో గురువు మూడో ఇంట్లో ఉంటాడు. లాభ స్థానంలో శని ఉద్యోగులకు మంచి మార్పు.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "లాభ"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> ఏప్రిల్, మే, జూన్, సెప్టెంబర్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. జీతం పెరుగుదల, ప్రమోషన్, మంచి ఆఫర్, పరీక్షలో విజయం.",
+   "marks": [
+    "ఏప్రిల్",
+    "మే",
+    "జూన్",
+    "సెప్టెంబర్",
+    "జీతం పెరుగుదల",
+    "ప్రమోషన్",
+    "మంచి ఆఫర్",
+    "పరీక్షలో విజయం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. తొందరపాటు వద్దు. పాత పనులు పెండింగ్ ఉంచకండి. సహోద్యోగులకు మీ ప్రణాళికలు ముందే చెప్పకండి. సమయానికి భోజనం చేయండి. జనవరి, నవంబర్, డిసెంబర్ నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "తొందరపాటు",
+    "పాత",
+    "సహోద్యోగులకు",
+    "సమయానికి",
+    "జనవరి"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "బుధవారం గణపతిని పూజించండి. శుక్రవారం దుర్గాదేవిని దర్శించండి. ఓం గం గణపతయే నమః.",
+   "marks": [
+    "బుధవారం",
+    "శుక్రవారం",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_budha",
+  "hero_crop": [
+   10,
+   4,
+   539,
+   282
+  ],
+  "good": [
+   "లాభాల",
+   "కాలం!"
+  ],
+  "stars": [
+   [
+    "మృగశిర",
+    "3,4 పాదాలు"
+   ],
+   [
+    "ఆర్ద్ర",
+    "4 పాదాలు"
+   ],
+   [
+    "పునర్వసు",
+    "1,2,3 పాదాలు"
+   ]
+  ],
+  "yours": "మీది మిథున రాశి!",
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని పదకొండో ఇంట్లోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు మూడో ఇంట్లో"
+   ]
+  ],
+  "balam": "శని బలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "ఏప్రిల్–జూన్ · సెప్టెంబర్",
+  "lucky_months": [
+   4,
+   5,
+   6,
+   9
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "money",
+    "జీతం పెరుగుదల"
+   ],
+   [
+    "work",
+    "ప్రమోషన్"
+   ],
+   [
+    "news",
+    "మంచి ఆఫర్"
+   ],
+   [
+    "book",
+    "పరీక్షలో విజయం"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "తొందరపాటు వద్దు",
+  "rows": [
+   [
+    "work",
+    "పాత పనులు",
+    "పెండింగ్ ఉంచకండి"
+   ],
+   [
+    "speech",
+    "సహోద్యోగులు",
+    "రహస్యాలు చెప్పకండి"
+   ],
+   [
+    "health",
+    "ఆరోగ్యం",
+    "భోజనం సమయానికి"
+   ]
+  ],
+  "patience": "జనవరి · నవంబర్–డిసెంబర్: ఓపిక",
+  "care_months": [
+   1,
+   11,
+   12
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "remedy_picture": "Images/Wednesday_Ganesha/1.png",
+  "remedy_crop": [
+   0,
+   20,
+   452,
+   383
+  ],
+  "remedy_lines": [
+   "బుధవారం: గణపతి పూజ",
+   "శుక్రవారం: దుర్గాదేవి దర్శనం"
+  ],
+  "mantra": [
+   "ఓం గం",
+   "గణపతయే నమః"
+  ],
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}

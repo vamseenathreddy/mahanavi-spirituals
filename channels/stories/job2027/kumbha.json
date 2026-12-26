@@ -1,0 +1,200 @@
+{
+ "title": "కుంభ రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "కుంభ రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "ధనిష్ఠ మూడు, నాలుగు పాదాలు, శతభిషం, పూర్వాభాద్ర ఒకటి, రెండు, మూడు పాదాల్లో పుట్టినవారిది కుంభ రాశి.",
+   "marks": [
+    "ధనిష్ఠ",
+    "శతభిషం",
+    "పూర్వాభాద్ర",
+    "కుంభ"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని మూడో ఇంట్లోకి వస్తాడు. జూన్ చివర్లో గురువు ఏడో ఇంట్లో ఉంటాడు. ఏలినాటి శని పూర్తవుతుంది. శని మూడో ఇంట్లోకి రావడం గొప్ప ఊరట.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "ఏలినాటి"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> జూలై, ఆగస్టు, సెప్టెంబర్, డిసెంబర్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. కొత్త ఉద్యోగం, ఇంటర్వ్యూ విజయం, ఆదాయం, కొత్త నైపుణ్యం.",
+   "marks": [
+    "జూలై",
+    "ఆగస్టు",
+    "సెప్టెంబర్",
+    "డిసెంబర్",
+    "కొత్త ఉద్యోగం",
+    "ఇంటర్వ్యూ విజయం",
+    "ఆదాయం",
+    "కొత్త నైపుణ్యం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. తొందరపాటు వద్దు. ప్రయత్నం మధ్యలో ఆపకండి. మీ పని గురించి స్పష్టంగా చెప్పండి. ఖర్చులకు లెక్క రాయండి. ఫిబ్రవరి, మార్చి, మే నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "తొందరపాటు",
+    "ప్రయత్నం",
+    "మీ",
+    "ఖర్చులకు",
+    "ఫిబ్రవరి"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "శనివారం శని దేవునికి తైలాభిషేకం చేయండి. పేదలకు అన్నదానం చేయండి. ఓం శం శనైశ్చరాయ నమః.",
+   "marks": [
+    "శనివారం",
+    "పేదలకు",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_shani",
+  "hero_crop": [
+   10,
+   4,
+   539,
+   282
+  ],
+  "good": [
+   "ధైర్యంగా",
+   "అడుగు!"
+  ],
+  "stars": [
+   [
+    "ధనిష్ఠ",
+    "3,4 పాదాలు"
+   ],
+   [
+    "శతభిషం",
+    "4 పాదాలు"
+   ],
+   [
+    "పూర్వాభాద్ర",
+    "1,2,3 పాదాలు"
+   ]
+  ],
+  "yours": "మీది కుంభ రాశి!",
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని మూడో ఇంట్లోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు ఏడో ఇంట్లో"
+   ]
+  ],
+  "balam": "గురుబలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "జూలై–సెప్టెంబర్ · డిసెంబర్",
+  "lucky_months": [
+   7,
+   8,
+   9,
+   12
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "work",
+    "కొత్త ఉద్యోగం"
+   ],
+   [
+    "news",
+    "ఇంటర్వ్యూ విజయం"
+   ],
+   [
+    "money",
+    "ఆదాయం"
+   ],
+   [
+    "book",
+    "కొత్త నైపుణ్యం"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "తొందరపాటు వద్దు",
+  "rows": [
+   [
+    "work",
+    "ప్రయత్నం",
+    "ఆపకండి"
+   ],
+   [
+    "speech",
+    "మాట",
+    "స్పష్టంగా చెప్పండి"
+   ],
+   [
+    "money",
+    "ఖర్చులు",
+    "లెక్క రాయండి"
+   ]
+  ],
+  "patience": "ఫిబ్రవరి–మార్చి · మే: ఓపిక",
+  "care_months": [
+   2,
+   3,
+   5
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "remedy_picture": "deities/graha_shani.jpg",
+  "remedy_crop": [
+   90,
+   4,
+   459,
+   300
+  ],
+  "remedy_lines": [
+   "శనివారం: శని తైలాభిషేకం",
+   "పేదలకు అన్నదానం"
+  ],
+  "mantra": [
+   "ఓం శం",
+   "శనైశ్చరాయ నమః"
+  ],
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}

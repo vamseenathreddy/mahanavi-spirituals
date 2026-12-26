@@ -1,0 +1,200 @@
+{
+ "title": "మేష రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "మేష రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "అశ్విని, భరణి, కృత్తిక మొదటి పాదంలో పుట్టినవారిది మేష రాశి.",
+   "marks": [
+    "అశ్విని",
+    "భరణి",
+    "కృత్తిక",
+    "మేష"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని మీ రాశిలోకి వస్తాడు. జూన్ చివర్లో గురువు ఐదో ఇంట్లో ఉంటాడు. కొత్త బాధ్యతలు ధైర్యంగా తీసుకుంటే పేరు వస్తుంది.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "కొత్త"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> జనవరి, జూలై, ఆగస్టు, సెప్టెంబర్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. కొత్త ఉద్యోగం, ఇంటర్వ్యూ విజయం, కొత్త నైపుణ్యం, అదనపు ఆదాయం.",
+   "marks": [
+    "జనవరి",
+    "జూలై",
+    "ఆగస్టు",
+    "సెప్టెంబర్",
+    "కొత్త ఉద్యోగం",
+    "ఇంటర్వ్యూ విజయం",
+    "కొత్త నైపుణ్యం",
+    "అదనపు ఆదాయం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. ఏలినాటి శని నడుస్తోంది. కొత్త ఉద్యోగం ఖాయమయ్యాకే పాతది వదలండి. పై అధికారులతో వాదనలు వద్దు. పని ఒత్తిడిలో విశ్రాంతి మరవకండి. ఏప్రిల్, మే, డిసెంబర్ నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "ఏలినాటి",
+    "కొత్త",
+    "పై",
+    "పని",
+    "ఏప్రిల్"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "మంగళవారం హనుమాన్ చాలీసా చదవండి. శనివారం నువ్వుల నూనెతో దీపం పెట్టండి. ఓం హనుమతే నమః.",
+   "marks": [
+    "మంగళవారం",
+    "శనివారం",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_mangala",
+  "hero_crop": [
+   0,
+   0,
+   549,
+   288
+  ],
+  "stars": [
+   [
+    "అశ్విని",
+    "4 పాదాలు"
+   ],
+   [
+    "భరణి",
+    "4 పాదాలు"
+   ],
+   [
+    "కృత్తిక",
+    "1వ పాదం"
+   ]
+  ],
+  "yours": "మీది మేష రాశి!",
+  "remedy_picture": "deities/hanuman_1.jpg",
+  "remedy_crop": [
+   0,
+   0,
+   1254,
+   1040
+  ],
+  "remedy_lines": [
+   "మంగళవారం: హనుమాన్ చాలీసా",
+   "శనివారం: నువ్వుల నూనె దీపం"
+  ],
+  "mantra": [
+   "ఓం",
+   "హనుమతే నమః"
+  ],
+  "good": [
+   "కష్టానికి",
+   "ఫలితం!"
+  ],
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని మీ రాశిలోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు ఐదో ఇంట్లో"
+   ]
+  ],
+  "balam": "గురుబలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "జనవరి · జూలై–సెప్టెంబర్",
+  "lucky_months": [
+   1,
+   7,
+   8,
+   9
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "work",
+    "కొత్త ఉద్యోగం"
+   ],
+   [
+    "news",
+    "ఇంటర్వ్యూ విజయం"
+   ],
+   [
+    "book",
+    "కొత్త నైపుణ్యం"
+   ],
+   [
+    "money",
+    "అదనపు ఆదాయం"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "ఏలినాటి శని నడుస్తోంది",
+  "rows": [
+   [
+    "work",
+    "ఉద్యోగ మార్పు",
+    "కొత్తది ఖాయమయ్యాకే"
+   ],
+   [
+    "speech",
+    "పై అధికారులు",
+    "వాదనలు వద్దు"
+   ],
+   [
+    "health",
+    "విశ్రాంతి",
+    "అలసట పెంచుకోకండి"
+   ]
+  ],
+  "patience": "ఏప్రిల్–మే · డిసెంబర్: ఓపిక",
+  "care_months": [
+   4,
+   5,
+   12
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}

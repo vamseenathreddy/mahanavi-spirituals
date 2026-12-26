@@ -1,0 +1,200 @@
+{
+ "title": "తుల రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "తుల రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "చిత్త మూడు, నాలుగు పాదాలు, స్వాతి, విశాఖ ఒకటి, రెండు, మూడు పాదాల్లో పుట్టినవారిది తుల రాశి.",
+   "marks": [
+    "చిత్త",
+    "స్వాతి",
+    "విశాఖ",
+    "తుల"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని ఏడో ఇంట్లోకి వస్తాడు. జూన్ చివర్లో గురువు పదకొండో ఇంట్లో ఉంటాడు. గురువు లాభ స్థానంలోకి రావడం ప్రమోషన్లకు మంచి సూచన.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "గురువు"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> జనవరి, ఆగస్టు, నవంబర్, డిసెంబర్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. ప్రమోషన్, జీతం పెరుగుదల, మంచి ఆఫర్, విదేశీ ప్రయత్నం.",
+   "marks": [
+    "జనవరి",
+    "ఆగస్టు",
+    "నవంబర్",
+    "డిసెంబర్",
+    "ప్రమోషన్",
+    "జీతం పెరుగుదల",
+    "మంచి ఆఫర్",
+    "విదేశీ ప్రయత్నం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. నిలకడే ముఖ్యం. చేయలేని హామీలు ఇవ్వకండి. కొత్త భాగస్వామ్యంలో జాగ్రత్తగా ఉండండి. వారంలో ఒక రోజు విశ్రాంతి తీసుకోండి. జూన్, జూలై, అక్టోబర్ నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "నిలకడే",
+    "చేయలేని",
+    "కొత్త",
+    "వారంలో",
+    "జూన్"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "శుక్రవారం దుర్గాదేవిని పూజించండి. శనివారం నువ్వుల నూనెతో దీపం పెట్టండి. ఓం దుం దుర్గాయై నమః.",
+   "marks": [
+    "శుక్రవారం",
+    "శనివారం",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_shukra",
+  "hero_crop": [
+   10,
+   4,
+   539,
+   282
+  ],
+  "good": [
+   "గురుబలంతో",
+   "ముందుకు!"
+  ],
+  "stars": [
+   [
+    "చిత్త",
+    "3,4 పాదాలు"
+   ],
+   [
+    "స్వాతి",
+    "4 పాదాలు"
+   ],
+   [
+    "విశాఖ",
+    "1,2,3 పాదాలు"
+   ]
+  ],
+  "yours": "మీది తుల రాశి!",
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని ఏడో ఇంట్లోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు పదకొండో ఇంట్లో"
+   ]
+  ],
+  "balam": "గురుబలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "జనవరి · ఆగస్టు · నవంబర్–డిసెంబర్",
+  "lucky_months": [
+   1,
+   8,
+   11,
+   12
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "work",
+    "ప్రమోషన్"
+   ],
+   [
+    "money",
+    "జీతం పెరుగుదల"
+   ],
+   [
+    "news",
+    "మంచి ఆఫర్"
+   ],
+   [
+    "book",
+    "విదేశీ ప్రయత్నం"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "నిలకడే ముఖ్యం",
+  "rows": [
+   [
+    "speech",
+    "హామీలు",
+    "ఆలోచించి ఇవ్వండి"
+   ],
+   [
+    "work",
+    "భాగస్వామ్యం",
+    "జాగ్రత్తగా ఉండండి"
+   ],
+   [
+    "health",
+    "విశ్రాంతి",
+    "వారానికి ఒక రోజు"
+   ]
+  ],
+  "patience": "జూన్–జూలై · అక్టోబర్: ఓపిక",
+  "care_months": [
+   6,
+   7,
+   10
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "remedy_picture": "durga_kanakadurga.jpg",
+  "remedy_crop": [
+   60,
+   330,
+   676,
+   824
+  ],
+  "remedy_lines": [
+   "శుక్రవారం: దుర్గాదేవి పూజ",
+   "శనివారం: నువ్వుల నూనె దీపం"
+  ],
+  "mantra": [
+   "ఓం దుం",
+   "దుర్గాయై నమః"
+  ],
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}

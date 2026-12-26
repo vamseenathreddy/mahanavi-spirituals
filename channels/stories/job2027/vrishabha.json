@@ -1,0 +1,200 @@
+{
+ "title": "వృషభ రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "వృషభ రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "కృత్తిక రెండు, మూడు, నాలుగు పాదాలు, రోహిణి, మృగశిర ఒకటి, రెండు పాదాల్లో పుట్టినవారిది వృషభ రాశి.",
+   "marks": [
+    "కృత్తిక",
+    "రోహిణి",
+    "మృగశిర",
+    "వృషభ"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని పన్నెండో ఇంట్లోకి వస్తాడు. జూన్ చివర్లో గురువు నాలుగో ఇంట్లో ఉంటాడు. ఏడాది మొదట్లోనే మీ పనులు ముందుకు కదులుతాయి.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "ఏడాది"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> ఫిబ్రవరి, మార్చి, ఏప్రిల్, డిసెంబర్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. జీతం పెరుగుదల, కొత్త అవకాశం, శుభవార్త, కోర్సు పూర్తి.",
+   "marks": [
+    "ఫిబ్రవరి",
+    "మార్చి",
+    "ఏప్రిల్",
+    "డిసెంబర్",
+    "జీతం పెరుగుదల",
+    "కొత్త అవకాశం",
+    "శుభవార్త",
+    "కోర్సు పూర్తి"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. ఏలినాటి శని మొదలు. జీతం నమ్ముకుని కొత్త అప్పులు చేయకండి. తొందరపడి రాజీనామా చేయకండి. నిద్ర తగ్గకుండా చూసుకోండి. జూన్, ఆగస్టు, సెప్టెంబర్ నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "ఏలినాటి",
+    "జీతం",
+    "తొందరపడి",
+    "నిద్ర",
+    "జూన్"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "శుక్రవారం లక్ష్మీదేవిని పూజించండి. శనివారం నువ్వుల నూనెతో దీపం పెట్టండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః.",
+   "marks": [
+    "శుక్రవారం",
+    "శనివారం",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_shukra",
+  "hero_crop": [
+   10,
+   4,
+   539,
+   282
+  ],
+  "good": [
+   "తొలి సగం",
+   "బంగారం!"
+  ],
+  "stars": [
+   [
+    "కృత్తిక",
+    "2,3,4 పాదాలు"
+   ],
+   [
+    "రోహిణి",
+    "4 పాదాలు"
+   ],
+   [
+    "మృగశిర",
+    "1,2 పాదాలు"
+   ]
+  ],
+  "yours": "మీది వృషభ రాశి!",
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని పన్నెండో ఇంట్లోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు నాలుగో ఇంట్లో"
+   ]
+  ],
+  "balam": "ఓర్పే బలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "ఫిబ్రవరి–ఏప్రిల్ · డిసెంబర్",
+  "lucky_months": [
+   2,
+   3,
+   4,
+   12
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "money",
+    "జీతం పెరుగుదల"
+   ],
+   [
+    "work",
+    "కొత్త అవకాశం"
+   ],
+   [
+    "news",
+    "శుభవార్త"
+   ],
+   [
+    "book",
+    "కోర్సు పూర్తి"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "ఏలినాటి శని మొదలు",
+  "rows": [
+   [
+    "loan",
+    "ఖర్చులు",
+    "అప్పులు చేయకండి"
+   ],
+   [
+    "work",
+    "రాజీనామా",
+    "తొందర వద్దు"
+   ],
+   [
+    "health",
+    "నిద్ర",
+    "సమయానికి పడుకోండి"
+   ]
+  ],
+  "patience": "జూన్ · ఆగస్టు–సెప్టెంబర్: ఓపిక",
+  "care_months": [
+   6,
+   8,
+   9
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "remedy_picture": "lakshmi108/lakshmi_09.png",
+  "remedy_crop": [
+   0,
+   60,
+   720,
+   640
+  ],
+  "remedy_lines": [
+   "శుక్రవారం: లక్ష్మీదేవి పూజ",
+   "శనివారం: నువ్వుల నూనె దీపం"
+  ],
+  "mantra": [
+   "ఓం శ్రీ",
+   "మహాలక్ష్మ్యై నమః"
+  ],
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}

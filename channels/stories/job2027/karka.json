@@ -1,0 +1,200 @@
+{
+ "title": "కర్కాటక రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "కర్కాటక రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "పునర్వసు నాలుగో పాదం, పుష్యమి, ఆశ్లేష నక్షత్రాల్లో పుట్టినవారిది కర్కాటక రాశి.",
+   "marks": [
+    "పునర్వసు",
+    "పుష్యమి",
+    "ఆశ్లేష",
+    "కర్కాటక"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని పదో ఇంట్లోకి వస్తాడు. జూన్ చివర్లో గురువు రెండో ఇంట్లో ఉంటాడు. కర్మ స్థానంలో శని పని భారం పెంచినా, నిలబడితే గుర్తింపు ఇస్తాడు.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "కర్మ"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> ఆగస్టు, సెప్టెంబర్, అక్టోబర్, నవంబర్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. స్థిరమైన పని, ఆదాయం, మంచి పేరు, కొత్త నైపుణ్యం.",
+   "marks": [
+    "ఆగస్టు",
+    "సెప్టెంబర్",
+    "అక్టోబర్",
+    "నవంబర్",
+    "స్థిరమైన పని",
+    "ఆదాయం",
+    "మంచి పేరు",
+    "కొత్త నైపుణ్యం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. కర్మ స్థానంలో శని. పని పెరిగినా ప్లాన్ ప్రకారం చేయండి. ఆఫీసులో సహనంగా మాట్లాడండి. ఒత్తిడి తగ్గడానికి రోజూ నడవండి. ఫిబ్రవరి, మార్చి, జూన్ నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "కర్మ",
+    "పని",
+    "ఆఫీసులో",
+    "ఒత్తిడి",
+    "ఫిబ్రవరి"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "సోమవారం శివునికి అభిషేకం చేయండి. శనివారం నువ్వుల నూనెతో దీపం పెట్టండి. ఓం నమః శివాయ.",
+   "marks": [
+    "సోమవారం",
+    "శనివారం",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_chandra",
+  "hero_crop": [
+   10,
+   4,
+   539,
+   282
+  ],
+  "good": [
+   "రెండో సగం",
+   "మీదే!"
+  ],
+  "stars": [
+   [
+    "పునర్వసు",
+    "4వ పాదం"
+   ],
+   [
+    "పుష్యమి",
+    "4 పాదాలు"
+   ],
+   [
+    "ఆశ్లేష",
+    "4 పాదాలు"
+   ]
+  ],
+  "yours": "మీది కర్కాటక రాశి!",
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని పదో ఇంట్లోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు రెండో ఇంట్లో"
+   ]
+  ],
+  "balam": "గురుబలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "ఆగస్టు–నవంబర్",
+  "lucky_months": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "work",
+    "స్థిరమైన పని"
+   ],
+   [
+    "money",
+    "ఆదాయం"
+   ],
+   [
+    "news",
+    "మంచి పేరు"
+   ],
+   [
+    "book",
+    "కొత్త నైపుణ్యం"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "కర్మ స్థానంలో శని",
+  "rows": [
+   [
+    "work",
+    "పని భారం",
+    "ప్లాన్ ప్రకారం చేయండి"
+   ],
+   [
+    "speech",
+    "మాట",
+    "సహనంగా ఉండండి"
+   ],
+   [
+    "health",
+    "ఒత్తిడి",
+    "రోజూ నడవండి"
+   ]
+  ],
+  "patience": "ఫిబ్రవరి–మార్చి · జూన్: ఓపిక",
+  "care_months": [
+   2,
+   3,
+   6
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "remedy_picture": "Images/Monday_Shiva/4.jpg",
+  "remedy_crop": [
+   0,
+   470,
+   1248,
+   1472
+  ],
+  "remedy_lines": [
+   "సోమవారం: శివాభిషేకం",
+   "శనివారం: నువ్వుల నూనె దీపం"
+  ],
+  "mantra": [
+   "ఓం",
+   "నమః శివాయ"
+  ],
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}

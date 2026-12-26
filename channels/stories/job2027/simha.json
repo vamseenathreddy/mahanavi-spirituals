@@ -1,0 +1,200 @@
+{
+ "title": "సింహ రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "సింహ రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "మఖ, పుబ్బ, ఉత్తర ఒకటో పాదంలో పుట్టినవారిది సింహ రాశి.",
+   "marks": [
+    "మఖ",
+    "పుబ్బ",
+    "ఉత్తర",
+    "సింహ"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని తొమ్మిదో ఇంట్లోకి వస్తాడు. జూన్ చివర్లో గురువు మీ రాశిలో ఉంటాడు. అష్టమ శని వెళ్ళిపోతాడు. పెద్ద భారం తగ్గుతుంది.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "అష్టమ"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> మే, జూన్, జూలై, డిసెంబర్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. కొత్త అవకాశం, పిలుపులు, ఆదాయం, పరీక్షల ఫలితం.",
+   "marks": [
+    "మే",
+    "జూన్",
+    "జూలై",
+    "డిసెంబర్",
+    "కొత్త అవకాశం",
+    "పిలుపులు",
+    "ఆదాయం",
+    "పరీక్షల ఫలితం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. నిలకడే ముఖ్యం. ఉద్యోగ మార్పు బాగా ఆలోచించి చేయండి. అహం పక్కన పెట్టి అందరితో కలిసి పనిచేయండి. ప్రతి నెలా కొంత దాచండి. మార్చి, ఏప్రిల్, ఆగస్టు నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "నిలకడే",
+    "ఉద్యోగ",
+    "అహం",
+    "ప్రతి",
+    "మార్చి"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "ఆదివారం సూర్యునికి అర్ఘ్యం ఇవ్వండి. శనివారం నువ్వుల నూనెతో దీపం పెట్టండి. ఓం ఘృణిః సూర్యాయ నమః.",
+   "marks": [
+    "ఆదివారం",
+    "శనివారం",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_surya",
+  "hero_crop": [
+   10,
+   4,
+   539,
+   282
+  ],
+  "good": [
+   "ఓర్పుతో",
+   "విజయం!"
+  ],
+  "stars": [
+   [
+    "మఖ",
+    "4 పాదాలు"
+   ],
+   [
+    "పుబ్బ",
+    "4 పాదాలు"
+   ],
+   [
+    "ఉత్తర",
+    "1వ పాదం"
+   ]
+  ],
+  "yours": "మీది సింహ రాశి!",
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని తొమ్మిదో ఇంట్లోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు మీ రాశిలో"
+   ]
+  ],
+  "balam": "ఓర్పే బలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "మే–జూలై · డిసెంబర్",
+  "lucky_months": [
+   5,
+   6,
+   7,
+   12
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "work",
+    "కొత్త అవకాశం"
+   ],
+   [
+    "news",
+    "పిలుపులు"
+   ],
+   [
+    "money",
+    "ఆదాయం"
+   ],
+   [
+    "book",
+    "పరీక్షల ఫలితం"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "నిలకడే ముఖ్యం",
+  "rows": [
+   [
+    "work",
+    "మార్పు",
+    "ఆలోచించి చేయండి"
+   ],
+   [
+    "speech",
+    "అహం",
+    "పక్కన పెట్టండి"
+   ],
+   [
+    "money",
+    "పొదుపు",
+    "కొంత దాచండి"
+   ]
+  ],
+  "patience": "మార్చి–ఏప్రిల్ · ఆగస్టు: ఓపిక",
+  "care_months": [
+   3,
+   4,
+   8
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "remedy_picture": "Images/Sunday_Surya/10.jpg",
+  "remedy_crop": [
+   0,
+   60,
+   740,
+   654
+  ],
+  "remedy_lines": [
+   "ఆదివారం: సూర్యునికి అర్ఘ్యం",
+   "శనివారం: నువ్వుల నూనె దీపం"
+  ],
+  "mantra": [
+   "ఓం ఘృణిః",
+   "సూర్యాయ నమః"
+  ],
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}

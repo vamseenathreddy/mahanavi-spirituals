@@ -1,0 +1,200 @@
+{
+ "title": "మకర రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "మకర రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "ఉత్తరాషాఢ రెండు, మూడు, నాలుగు పాదాలు, శ్రవణం, ధనిష్ఠ ఒకటి, రెండు పాదాల్లో పుట్టినవారిది మకర రాశి.",
+   "marks": [
+    "ఉత్తరాషాఢ",
+    "శ్రవణం",
+    "ధనిష్ఠ",
+    "మకర"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని నాలుగో ఇంట్లోకి వస్తాడు. జూన్ చివర్లో గురువు ఎనిమిదో ఇంట్లో ఉంటాడు. అర్ధాష్టమ శని మొదలవుతుంది. ఇంటినీ పనినీ సమతుల్యం చేసుకోండి.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "అర్ధాష్టమ"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> మార్చి, ఏప్రిల్, నవంబర్, డిసెంబర్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. ప్రమోషన్, జీతం పెరుగుదల, మంచి పేరు, అనుకూల బదిలీ.",
+   "marks": [
+    "మార్చి",
+    "ఏప్రిల్",
+    "నవంబర్",
+    "డిసెంబర్",
+    "ప్రమోషన్",
+    "జీతం పెరుగుదల",
+    "మంచి పేరు",
+    "అనుకూల బదిలీ"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. అర్ధాష్టమ శని. ఇంటికీ పనికీ సమయం పంచండి. తొందరపడి ఉద్యోగం మారకండి. ఆరోగ్యం మీద శ్రద్ధ పెట్టండి. జూలై, ఆగస్టు, సెప్టెంబర్ నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "అర్ధాష్టమ",
+    "ఇంటికీ",
+    "తొందరపడి",
+    "ఆరోగ్యం",
+    "జూలై"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "శనివారం వేంకటేశ్వర స్వామిని దర్శించండి. నువ్వుల నూనెతో దీపం పెట్టండి. ఓం నమో వేంకటేశాయ.",
+   "marks": [
+    "శనివారం",
+    "నువ్వుల",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_shani",
+  "hero_crop": [
+   10,
+   4,
+   539,
+   282
+  ],
+  "good": [
+   "నిలకడే",
+   "గెలుపు!"
+  ],
+  "stars": [
+   [
+    "ఉత్తరాషాఢ",
+    "2,3,4 పాదాలు"
+   ],
+   [
+    "శ్రవణం",
+    "4 పాదాలు"
+   ],
+   [
+    "ధనిష్ఠ",
+    "1,2 పాదాలు"
+   ]
+  ],
+  "yours": "మీది మకర రాశి!",
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని నాలుగో ఇంట్లోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు ఎనిమిదో ఇంట్లో"
+   ]
+  ],
+  "balam": "ఓర్పే బలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "మార్చి–ఏప్రిల్ · నవంబర్–డిసెంబర్",
+  "lucky_months": [
+   3,
+   4,
+   11,
+   12
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "work",
+    "ప్రమోషన్"
+   ],
+   [
+    "money",
+    "జీతం పెరుగుదల"
+   ],
+   [
+    "news",
+    "మంచి పేరు"
+   ],
+   [
+    "home",
+    "అనుకూల బదిలీ"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "అర్ధాష్టమ శని",
+  "rows": [
+   [
+    "home",
+    "ఇల్లు, పని",
+    "సమయం పంచండి"
+   ],
+   [
+    "work",
+    "ఉద్యోగ మార్పు",
+    "తొందర వద్దు"
+   ],
+   [
+    "health",
+    "ఆరోగ్యం",
+    "శ్రద్ధ పెట్టండి"
+   ]
+  ],
+  "patience": "జూలై–సెప్టెంబర్: ఓపిక",
+  "care_months": [
+   7,
+   8,
+   9
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "remedy_picture": "deities/venkateswara_g2.jpg",
+  "remedy_crop": [
+   20,
+   60,
+   640,
+   558
+  ],
+  "remedy_lines": [
+   "శనివారం: వేంకటేశ్వర దర్శనం",
+   "నువ్వుల నూనె దీపం"
+  ],
+  "mantra": [
+   "ఓం నమో",
+   "వేంకటేశాయ"
+  ],
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}

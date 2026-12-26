@@ -1,0 +1,200 @@
+{
+ "title": "ధనుస్సు రాశి ఉద్యోగం 2027",
+ "note": "Owner approves before anything posts.",
+ "scenes": [
+  {
+   "key": "hook",
+   "say": "ధనుస్సు రాశి వారూ! రెండు వేల ఇరవై ఏడులో మీ ఉద్యోగం ఎలా ఉంటుంది?",
+   "marks": [
+    "రెండు",
+    "ఉద్యోగం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "who",
+   "say": "మూల, పూర్వాషాఢ, ఉత్తరాషాఢ ఒకటో పాదంలో పుట్టినవారిది ధనుస్సు రాశి.",
+   "marks": [
+    "మూల",
+    "పూర్వాషాఢ",
+    "ఉత్తరాషాఢ",
+    "ధనుస్సు"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "sky",
+   "say": "జూన్ మూడున శని ఐదో ఇంట్లోకి వస్తాడు. జూన్ చివర్లో గురువు తొమ్మిదో ఇంట్లో ఉంటాడు. భాగ్య స్థానంలో గురువు ఆగిన పనులు కదిలిస్తాడు.",
+   "marks": [
+    "శని",
+    "గురువు",
+    "భాగ్య"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "lucky",
+   "say": "<breath> ఆగస్టు, సెప్టెంబర్, అక్టోబర్, నవంబర్ నెలలు ఉద్యోగానికి బాగా కలిసొస్తాయి. కొత్త ఉద్యోగం, శుభవార్త, ఉన్నత చదువు, ఆదాయం.",
+   "marks": [
+    "ఆగస్టు",
+    "సెప్టెంబర్",
+    "అక్టోబర్",
+    "నవంబర్",
+    "కొత్త ఉద్యోగం",
+    "శుభవార్త",
+    "ఉన్నత చదువు",
+    "ఆదాయం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "careful",
+   "say": "ఇక జాగ్రత్త. నిలకడే ముఖ్యం. గడువుకు ముందే పని పూర్తి చేయండి. చిన్న విమర్శలకు బాధపడకండి. తెలియని చోట డబ్బు పెట్టకండి. ఏప్రిల్, జూన్, డిసెంబర్ నెలల్లో ఓపిక పట్టండి.",
+   "marks": [
+    "నిలకడే",
+    "గడువుకు",
+    "చిన్న",
+    "తెలియని",
+    "ఏప్రిల్"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "remedy",
+   "say": "గురువారం దక్షిణామూర్తిని పూజించండి. శనివారం నువ్వుల నూనెతో దీపం పెట్టండి. ఓం శ్రీ గురుభ్యో నమః.",
+   "marks": [
+    "గురువారం",
+    "శనివారం",
+    "ఓం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "close",
+   "say": "ప్రయత్నం ఆపకండి. శుభం!",
+   "marks": [
+    "ప్రయత్నం",
+    "శుభం"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  },
+  {
+   "key": "subscribe",
+   "say": "మరిన్ని రాశి ఫలితాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "style": "warm, confident, energetic Telugu woman speaking to one person with a smile, clear and unhurried"
+  }
+ ],
+ "screen": {
+  "hero": "graha_guru",
+  "hero_crop": [
+   10,
+   4,
+   539,
+   282
+  ],
+  "good": [
+   "భాగ్యం",
+   "తోడు!"
+  ],
+  "stars": [
+   [
+    "మూల",
+    "4 పాదాలు"
+   ],
+   [
+    "పూర్వాషాఢ",
+    "4 పాదాలు"
+   ],
+   [
+    "ఉత్తరాషాఢ",
+    "1వ పాదం"
+   ]
+  ],
+  "yours": "మీది ధనుస్సు రాశి!",
+  "sky_head": "ఉద్యోగంపై గ్రహాలు",
+  "planets": [
+   [
+    "graha_shani",
+    "జూన్ 3 · శని ఐదో ఇంట్లోకి"
+   ],
+   [
+    "graha_guru",
+    "జూన్ 26 నుంచి · గురువు తొమ్మిదో ఇంట్లో"
+   ]
+  ],
+  "balam": "గురుబలం!",
+  "lucky_head": "ఉద్యోగానికి మంచివి",
+  "lucky_range": "ఆగస్టు–నవంబర్",
+  "lucky_months": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "lucky_peek": "graha_guru",
+  "cards": [
+   [
+    "work",
+    "కొత్త ఉద్యోగం"
+   ],
+   [
+    "news",
+    "శుభవార్త"
+   ],
+   [
+    "book",
+    "ఉన్నత చదువు"
+   ],
+   [
+    "money",
+    "ఆదాయం"
+   ]
+  ],
+  "care_head": "జాగ్రత్త!",
+  "care_sub": "నిలకడే ముఖ్యం",
+  "rows": [
+   [
+    "work",
+    "గడువులు",
+    "ముందే పూర్తి చేయండి"
+   ],
+   [
+    "speech",
+    "విమర్శలు",
+    "పట్టించుకోకండి"
+   ],
+   [
+    "money",
+    "పెట్టుబడి",
+    "తొందర వద్దు"
+   ]
+  ],
+  "patience": "ఏప్రిల్ · జూన్ · డిసెంబర్: ఓపిక",
+  "care_months": [
+   4,
+   6,
+   12
+  ],
+  "remedy_head": "ఇలా చేయండి",
+  "remedy_picture": "deities/puranic_dakshinamurthy.jpg",
+  "remedy_crop": [
+   182,
+   0,
+   574,
+   315
+  ],
+  "remedy_lines": [
+   "గురువారం: దక్షిణామూర్తి పూజ",
+   "శనివారం: నువ్వుల నూనె దీపం"
+  ],
+  "mantra": [
+   "ఓం శ్రీ",
+   "గురుభ్యో నమః"
+  ],
+  "blessing": "శుభం!",
+  "brave": "ప్రయత్నం ఆపకండి"
+ }
+}
