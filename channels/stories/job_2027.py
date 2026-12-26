@@ -171,9 +171,32 @@ def story(r: int) -> dict:
 
 
 class Film(rf.Film):
+    """opens on the cover itself: big words from the very first frame, so every app's thumbnail shows them"""
+
+    def header(self, f, t: float) -> None:
+        if t >= self.edges[1] - 0.1:
+            super().header(f, t)
+
+    def hook(self, f, t: float, out: float) -> None:
+        mf = rf.mf
+        f.put(self.cover_name, 540, 405, 1.0, out)
+        self.hero.put(f, 540, 782, t / self.edges[1], out)
+        beat = 1 + 0.02 * mf.bump(t, self.cue["hook"][1], 0.7)
+        for line, y in zip(self.cover_big, (1160, 1308), strict=True):
+            f.put(line, 540, y, beat, out)
+        f.put(self.cover_year, 540, 1425, beat, out)
+
     def build(self) -> None:
         super().build()
+        _cover_words(self)
         self.question = [rf.mf.words("కొత్త ఉద్యోగమా?", 122, rf.mf.GOLD, 790), rf.mf.words("ప్రమోషన్ ఎప్పుడు?", 122, rf.mf.AMBER, 790)]
+
+
+def _cover_words(self) -> None:
+    mf = rf.mf
+    self.cover_name = mf.words(self.name.replace(" ఉద్యోగం 2027", ""), 150, mf.CREAM, 860)
+    self.cover_big = [mf.words("ఉద్యోగంలో", 180, mf.GOLD, 770), mf.words("ఎలా ఉంటుంది?", 170, mf.GOLD, 770)]
+    self.cover_year = mf.words("2027", 112, mf.AMBER, 400)
 
 
 def both(slug: str, audio: Path, out: Path) -> None:
@@ -201,7 +224,7 @@ def both(slug: str, audio: Path, out: Path) -> None:
         if hidden:
             print("outside the safe area:", list(hidden)[:4])
 
-    Image.fromarray(films["youtube"].draw(2.3).img).save(out / "thumb.jpg", quality=92)
+    Image.fromarray(films["youtube"].draw(0.0).img).save(out / "thumb.jpg", quality=92)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         encode(films["youtube"], 0, split, work / "head.mp4")

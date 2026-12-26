@@ -11,6 +11,11 @@ on:
         required: true
         type: string
         default: "mesha vrishabha mithuna karka simha kanya tula vrischika dhanu makara kumbha meena"
+      recover:
+        description: "Optional video id:slug whose YouTube cover is replaced first"
+        required: false
+        type: string
+        default: ""
 
 concurrency:
   group: post-job-2027
@@ -38,6 +43,7 @@ jobs:
       - name: Post one after another
         env:
           ORDER: ${{ inputs.order }}
+          RECOVER: ${{ inputs.recover }}
           PYTHONPATH: src:.
           GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
@@ -54,7 +60,15 @@ jobs:
         run: |
           set -o pipefail
           failed=""; first=1
-          for slug in $ORDER; do
+          if [ -n "$RECOVER" ]; then
+            git fetch --quiet --depth=1 origin job2027-media
+            git show "FETCH_HEAD:${RECOVER#*:}/thumb.jpg" > cover.jpg
+            python scripts/ci/drive_state_sync.py pull
+            VIDEO="${RECOVER%%:*}" python3 -c 'import os; from pathlib import Path; from mahanavi.config import get_settings; from mahanavi.publishers.youtube_shorts_uploader import YouTubeShortsUploader as U; from mahanavi.scripts.post_rashi_topics_short import set_thumbnail; print("cover replaced:", set_thumbnail(U(get_settings())._build_service(), os.environ["VIDEO"], Path("cover.jpg")))' || echo "::warning::cover not replaced"
+          fi
+          for item in $ORDER; do
+            slug=${item%%:*}; to=all; [ "$item" = "$slug" ] || to=${item#*:}
+            case "$to" in all|youtube|meta|instagram) ;; *) echo "::error::bad target"; exit 1;; esac
             case "$slug" in *[!a-z]*) echo "::error::bad slug"; exit 1;; esac
             [ $first = 1 ] || { gap=$((600 + RANDOM % 301)); echo "waiting $gap s"; sleep $gap; }
             first=0
@@ -70,7 +84,7 @@ jobs:
             git pull --quiet --rebase origin main || true
             python scripts/ci/drive_state_sync.py pull
             echo "=== $slug $(TZ=Asia/Kolkata date +%H:%M)"
-            python3 -m channels.post_all --spec channels/stories/job2027/${slug}_post.json --dir $dir --meta-url "$url" || failed="$failed $slug"
+            python3 -m channels.post_all --spec channels/stories/job2027/${slug}_post.json --dir $dir --to $to --meta-url "$url" || failed="$failed $slug"
             python scripts/ci/drive_state_sync.py push || echo "::warning::state push failed after $slug"
           done
           echo "failed:${failed:- none}"
