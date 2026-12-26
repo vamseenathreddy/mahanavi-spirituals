@@ -120,6 +120,18 @@ jobs:
             data/generated/post/spec.json
           retention-days: 7
 
+      - name: Keep a build-only run's files on a branch too
+        if: steps.gate.outputs.kind != '' && github.event_name == 'workflow_dispatch' && !inputs.post
+        run: |
+          DIR=data/generated/post
+          list=""
+          for f in youtube.mp4 facebook.mp4 thumb.jpg spec.json; do
+            if [ -f "$DIR/$f" ]; then list+=$(printf '100644 blob %s\t%s' "$(git hash-object -w "$DIR/$f")" "$f")$'\n'; fi
+          done
+          tree=$(printf '%s' "$list" | git mktree)
+          sha=$(git -c user.name=ci -c user.email=ci@users.noreply.github.com commit-tree "$tree" -m "preview")
+          git push --quiet --force origin "$sha:refs/heads/daily-anim-preview"
+
       - name: Post
         id: post
         if: steps.gate.outputs.kind != '' && (github.event_name != 'workflow_dispatch' || inputs.post)
