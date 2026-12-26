@@ -1,0 +1,91 @@
+name: Jesus | One animated prayer Short (YouTube only)
+
+# Owner 2026-12-26: one animated prayer Short a day on the Jesus channel, in place of the three text quote Shorts.
+# Dispatch only; nothing is rendered here.
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "JSON file with the title, description and tags."
+        required: true
+        type: string
+      media:
+        description: "Branch that holds youtube.mp4 and thumb.jpg."
+        required: true
+        type: string
+      dry_run:
+        description: "Only show the title and description. Untick to post."
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: post-jesus-prayer
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Take the approved files
+        env:
+          MEDIA: ${{ inputs.media }}
+        run: |
+          case "$MEDIA" in ""|-*|*[!A-Za-z0-9._-]*) echo "::error::bad branch name"; exit 1;; esac
+          git fetch --quiet --depth=1 origin "refs/heads/$MEDIA"
+          mkdir -p data/generated/post
+          for f in youtube.mp4 thumb.jpg; do git show "FETCH_HEAD:$f" > "data/generated/post/$f"; done
+          sha256sum data/generated/post/*
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install minimal deps for state sync
+        run: pip install google-auth google-api-python-client
+
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Post
+        env:
+          PYTHONPATH: src:.
+          MAHANAVI_JESUS_YOUTUBE_TOKEN_FILE: ./data/youtube_token_jesus.json
+          MAHANAVI_JESUS_PLAYLIST_ID: ${{ secrets.MAHANAVI_JESUS_PLAYLIST_ID }}
+          SPEC: ${{ inputs.spec }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=(--spec "$SPEC" --dir data/generated/post)
+          if [ "$DRY_RUN" != "false" ]; then ARGS+=(--dry-run); fi
+          python3 -m channels.jesus.scripts.post_prayer "${ARGS[@]}"
+
+      - name: Push state to Drive
+        if: always() && inputs.dry_run == false
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/ci/notify_failure.py "Jesus | One animated prayer Short"
