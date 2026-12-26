@@ -16,6 +16,7 @@ from mahanavi.content import rashi_daily as rd
 
 FOLLOW = "మరిన్ని వీడియోల కోసం ఫాలో అవ్వండి 🙏"
 SUBSCRIBE = "ప్రతి రోజూ వీడియోల కోసం సబ్‌స్క్రైబ్ చేయండి 🔔"
+COMMENT = "🙏 ఇలాంటి వీడియోల కోసం సబ్‌స్క్రైబ్ చేసి, బెల్ నొక్కి ALL ఎంచుకోండి 🔔"  # the channel's first comment on YouTube
 FOOT = "© Mahanavi Spirituals. All Rights Reserved. | mahanavispirituals@gmail.com"
 GITA_PLAYLIST = ["భగవద్గీత రోజుకో శ్లోకం | Bhagavad Gita in Telugu", "రోజుకో భగవద్గీత శ్లోకం, తెలుగు అర్థంతో."]
 
@@ -30,7 +31,7 @@ def spec(title: str, needle: str, body: list[str], tags: list[str], meta: list[s
 
     out = {"title": title, "needle": needle, "description": words(SUBSCRIBE), "facebook_description": words(FOLLOW),
            "instagram_description": words(FOLLOW), "facebook_title": facebook, "instagram_title": instagram,
-           "hashtags": ["#Shorts"] + meta, "meta_tags": meta, "tags": tags, "ai_voice": True}
+           "hashtags": ["#Shorts"] + meta, "meta_tags": meta, "tags": tags, "ai_voice": True, "comment": COMMENT}
     if playlist:
         out["playlist"] = playlist
     return out

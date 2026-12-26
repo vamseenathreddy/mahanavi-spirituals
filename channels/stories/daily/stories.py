@@ -69,6 +69,10 @@ def _spans(text: str) -> list[tuple[int, int]]:
     return [(minutes(a), minutes(b)) for a, b in (part.split(" - ") for part in text.split(",") if " - " in part)]
 
 
+FREE_TIME = ("మిగతా సమయం సాధారణ సమయం. ఉద్యోగం, వ్యాపారం, చదువు, ఇంటి పనులు, ప్రయాణాలు మామూలుగా చేసుకోవచ్చు. "
+             "కొత్త పనులు మాత్రం శుభ సమయంలో మొదలు పెట్టండి.")
+
+
 def muhurta(day: dt.date, facts: dict) -> dict:
     periods = []  # (start, end, key, good, name, spoken advice, shown advice)
     bad = []
@@ -103,8 +107,10 @@ def muhurta(day: dt.date, facts: dict) -> dict:
         say, big, small = ("ఈ రోజు స్టాక్ మార్కెట్ సెలవు. వచ్చే వారం ప్రణాళిక వేసుకోండి.", "సెలవు", "వచ్చే వారం ప్రణాళిక వేయండి")
     else:
         say, big, small = ("స్టాక్ మార్కెట్ చూసేవారు రాహు కాలంలో తొందరపడకండి.", "జాగ్రత్త", "రాహు కాలంలో తొందర వద్దు")
-    scenes.append(scene("close", f"{say} పెట్టుబడి నిర్ణయం మీ పరిశీలనతోనే. శుభం భూయాత్!",
+    scenes.append(scene("close", f"{say} పెట్టుబడి నిర్ణయం మీ పరిశీలనతోనే.",
                         [{"head": "స్టాక్ మార్కెట్", "big": big, "small": f"{small}\nపెట్టుబడి మీ పరిశీలనతోనే"}]))
+    scenes.append(scene("free", f"{FREE_TIME} శుభం భూయాత్!",  # what to do in the hours no list names (owner, 27 Dec 2026)
+                        [{"head": "మిగతా సమయం", "big": "సాధారణ\nసమయం", "small": "రోజువారీ పనులు చేసుకోవచ్చు\nకొత్త పనులు శుభ సమయంలో"}]))
     return {"title": "muhurta", "scenes": scenes}
 
 
@@ -198,10 +204,10 @@ def jesus(day: dt.date) -> tuple[dict, dict]:
     verse = verses[(n + 30) % len(verses)]
     burden, family, trust = (plain(bank[p][n % len(bank[p])]["say"]) for p in ("burden", "family", "trust"))
 
-    def part(key, pieces, style):
+    def part(key, pieces, style, take=""):
         show = [{"head": head, "big": line, **extra} for head, text, extra in pieces for line in lines(text)]
         say = " ".join(text for _, text, _ in pieces)
-        return scene(key, say, show, style=style, take=key)
+        return scene(key, say, show, style=style, take=take or key)
 
     ref = f"{verse['book_te']} {verse['chapter']}వ అధ్యాయం, {verse['verse']}వ వచనం."
     answer = BLESSING.get(verse["theme"], "నీవు ఇచ్చిన మాట నా జీవితంలో నెరవేర్చు.")
@@ -214,9 +220,40 @@ def jesus(day: dt.date) -> tuple[dict, dict]:
         part("pray", [("రండి", "నాతో కలిసి ప్రార్థన చేయండి.", {}),
                       ("ప్రార్థన", f"తండ్రీ, నీవు ఇచ్చిన ఈ వాక్యాన్ని పట్టుకుని నీ దగ్గరకు వచ్చాను. {answer}", {}),
                       ("ప్రార్థన", burden, {}), ("కుటుంబం కోసం", family, {}), ("నమ్మకం", trust, {})], TEARS),
-        part("bless", [("యేసు నామంలో", "యేసు నామంలో అడుగుతున్నాను తండ్రీ. ఆమేన్... ఆమేన్.", {}),
-                       ("", "ప్రతిరోజూ దేవుని వాక్యం కోసం ఛానెల్‌ను సబ్స్క్రైబ్ చేయండి.", {"cta": True}),
+        part("bless", [("యేసు నామంలో", "యేసు నామంలో అడుగుతున్నాను తండ్రీ. ఆమేన్... ఆమేన్.", {})],
+             "the same woman, at peace now, gentle and grateful", take="bless"),
+        part("ask", [("", "ప్రతిరోజూ దేవుని వాక్యం కోసం ఛానెల్‌ను సబ్స్క్రైబ్ చేయండి.", {"cta": True}),
                        ("", "బెల్ గుర్తు నొక్కి, ఆల్ అని ఎంచుకోండి.", {"cta": True})],
-             "the same woman, at peace now, gentle and grateful"),
+             "the same woman, at peace now, gentle and grateful", take="bless"),  # one reading with the Amen
     ]
     return {"title": "jesus", "scenes": scenes}, {"verse": verse}
+
+
+# ------------------------------------------------ the last words, different for each platform (owner, 27 Dec 2026):
+# YouTube asks to subscribe, Facebook and Instagram only to follow. Recorded once, so they cost no daily voice request.
+def _asks(female_or_male: str) -> dict:
+    return {
+        "youtube": (f"ask_youtube_{female_or_male}", "ఇలాంటి వీడియోల కోసం సబ్‌స్క్రైబ్ చేసి, బెల్ నొక్కి ఆల్ ఎంచుకోండి.",
+                    {"head": "", "big": "సబ్‌స్క్రైబ్\nచేయండి", "small": "బెల్ నొక్కి ALL ఎంచుకోండి"}),
+        "meta": (f"ask_follow_{female_or_male}", "మరిన్ని వీడియోల కోసం ఫాలో అవ్వండి.",
+                 {"head": "", "big": "ఫాలో\nఅవ్వండి", "small": "మరిన్ని వీడియోల కోసం"}),
+    }
+
+
+def for_platform(story: dict, platform: str) -> dict:
+    """the story as YouTube ("youtube") or Facebook and Instagram ("meta") get it"""
+    kind, scenes = story["title"], list(story["scenes"])
+    if kind == "jesus":
+        if platform == "youtube":
+            return story  # the prayer already ends with the subscribe ask
+        scenes = [s for s in scenes if s["key"] != "ask"]
+        name, say, show = ("follow_jesus", "ప్రతిరోజూ దేవుని వాక్యం కోసం ఫాలో అవ్వండి.",
+                           {"head": "", "big": "ప్రతిరోజూ దేవుని వాక్యం కోసం ఫాలో అవ్వండి.", "follow": True})
+        name = f"ask_{name}"
+    else:
+        name, say, show = _asks("male" if kind == "gita" else "female")[platform]
+        if kind == "gita":  # the Gita's painting has one block of words, under the sloka
+            show = {"head": "", "big": f"{show['big'].replace(chr(10), ' ')}\n{show['small']}"}
+    last = scene("ask", say, [dict(show)], take=name)
+    last["recorded"] = str(HERE / "voice" / f"{name}.wav")
+    return {**story, "scenes": [*scenes, last]}

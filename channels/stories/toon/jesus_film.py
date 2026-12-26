@@ -114,19 +114,30 @@ def subscribe_card():
     return vf.layer(paint)
 
 
+def follow_card():
+    """the Facebook and Instagram ending: follow only"""
+    def paint(d):
+        d.rounded_rectangle([150, 1150, 930, 1330], 40, fill=(18, 8, 26, 215), outline=(240, 190, 70, 255), width=5)
+        d.rounded_rectangle([290, 1188, 790, 1292], 24, fill=(36, 104, 230, 255))
+        d.text((540, 1240), "+ FOLLOW", font=sf.font(58, 800), fill=(255, 255, 255, 255), anchor="mm")
+
+    return vf.layer(paint)
+
+
 class JesusFilm(sf.Film):
     def __init__(self, voice, rate, cues, scenes):
         super().__init__("jesus", voice, rate, cues, scenes)
         marks = [0.0]
         for name in self.order:
             marks += [t for t in cues[name] if t - marks[-1] >= 4.0]
-        amen = cues[self.order[-1]][0]
+        amen = cues["bless" if "bless" in self.order else self.order[-1]][0]
         marks = [m for m in marks if m < amen - 2.0] + [amen]
         self.plan = [(a, b, VIEWS[i % len(VIEWS)]) for i, (a, b) in enumerate(zip(marks, marks[1:]))]
         self.plan.append((amen, self.length, "amen"))
-        asks = [t for part, t in zip(scenes[-1]["show"], cues[self.order[-1]]) if part.get("cta")]
-        if asks:
-            self.words.append((asks[0], self.length + 1, subscribe_card(), 0.35))
+        for mark, card in (("cta", subscribe_card), ("follow", follow_card)):
+            asks = [t for part, t in zip(scenes[-1]["show"], cues[self.order[-1]]) if part.get(mark)]
+            if asks:
+                self.words.append((asks[0], self.length + 1, card(), 0.35))
 
     def heavens(self, image, vp, t: float) -> np.ndarray:
         """light streaming from the cross, a dove crossing, petals falling"""

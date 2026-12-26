@@ -340,8 +340,8 @@ def soundtrack(kind: str, film: Film) -> tuple[np.ndarray, int]:
         piece = piece[: n - i]
         both[i: i + len(piece)] += piece * gain
     track = tune + np.stack([both + 0.10 * room(voice, rate, 41), both + 0.10 * room(voice, rate, 42)], axis=1)
-    edge = int(0.8 * rate)
-    track[-edge:] *= (np.linspace(1, 0, edge, dtype=np.float32) ** 1.5)[:, None]
+    edge = int(0.03 * rate)  # no fade-out at the end (owner, 6 Nov 2026): only enough that the cut does not click
+    track[-edge:] *= np.linspace(1, 0, edge, dtype=np.float32)[:, None]
     track *= min(1.0, 0.95 / (float(np.abs(track).max()) or 1.0))
     return track.astype(np.float32), rate
 
@@ -367,7 +367,8 @@ def main() -> int:
     args = ap.parse_args()
 
     story = json.loads(args.story.read_text(encoding="utf-8"))
-    scenes = [s for s in story["scenes"] if args.kind == "kuru" or s["take"] == args.take]
+    # a recorded ending (subscribe or follow) is its own reading and belongs to every film
+    scenes = [s for s in story["scenes"] if args.kind == "kuru" or s["take"] == args.take or s.get("recorded")]
     voice, rate = narration.read(str(args.wav))
     film = Film(args.kind, voice, rate, json.loads(args.cues.read_text(encoding="utf-8")), scenes,
                 sloka=story.get("sloka", ()))

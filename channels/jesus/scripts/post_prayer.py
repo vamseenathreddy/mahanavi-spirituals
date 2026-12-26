@@ -53,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
         ("playlist", lambda: yt.playlistItems().insert(part="snippet", body={"snippet": {
             "playlistId": bank.playlist_id("quotes", settings.jesus_playlist_id),
             "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()),
+        *([("comment", lambda: upload.add_comment(yt, video_id, spec["comment"]))] if spec.get("comment") else []),
     ):
         try:
             step()

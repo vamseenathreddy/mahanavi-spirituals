@@ -33,8 +33,8 @@ NO_FLAT = {"gita", "jesus"}
 FACEBOOK_LIMIT = 89.8
 # A video too long for a Facebook Reel (90 s) has whole scenes left out of that copy only, in this order. The closing
 # mantra of the Gita and of manchi maata stays; Rahu Kalam and Brahma muhurtam are never left out.
-SPARE = {"rasi": ("close", "hook"), "gita": ("hook",), "maata": ("hook",),
-         "muhurta": ("close", "hook", "varjyam2", "durm2", "varjyam1", "good2", "durm1", "gulika", "good1", "yama")}
+SPARE = {"rasi": ("close", "hook", "ask"), "gita": ("hook", "ask"), "maata": ("hook", "ask"),
+         "muhurta": ("close", "hook", "free", "ask", "varjyam2", "durm2", "varjyam1", "good2", "durm1", "gulika", "good1", "yama")}
 FILM = {"rasi": "rasi", "muhurta": "pond", "gita": "kuru", "maata": "maata"}
 
 
@@ -174,7 +174,12 @@ def words(kind: str, day: dt.date, story: dict, about) -> dict:
                         f"A heartfelt Telugu Christian prayer from {verse['ref_en']}.", "",
                         "ప్రతిరోజూ ప్రార్థన కోసం ఛానెల్‌ను సబ్స్క్రైబ్ చేసి, బెల్ గుర్తు నొక్కి All ఎంచుకోండి 🔔"],
         "instagram_description": [f"\"{verse['text_te']}\" - {verse['ref_te']}", "", "నాతో కలిసి ప్రార్థన చేయండి 🙏", "",
-                                  f"A heartfelt Telugu Christian prayer from {verse['ref_en']}."],
+                                  f"A heartfelt Telugu Christian prayer from {verse['ref_en']}.", "",
+                                  "ప్రతిరోజూ దేవుని వాక్యం కోసం ఫాలో అవ్వండి 🙏"],
+        "facebook_description": [f"\"{verse['text_te']}\" - {verse['ref_te']}", "", "నాతో కలిసి ప్రార్థన చేయండి 🙏", "",
+                                 f"A heartfelt Telugu Christian prayer from {verse['ref_en']}.", "",
+                                 "ప్రతిరోజూ దేవుని వాక్యం కోసం ఫాలో అవ్వండి 🙏"],
+        "comment": "🙏 ఆమేన్. ప్రతిరోజూ దేవుని వాక్యం కోసం సబ్‌స్క్రైబ్ చేసి, బెల్ గుర్తు నొక్కి All ఎంచుకోండి 🔔",
         "meta_tags": ["#TeluguChristianPrayer", "#యేసయ్య", "#ప్రార్థన", "#JesusWorshipWaves"],
         "ai_voice": True,
         "hashtags": ["#Shorts", "#TeluguChristianPrayer", "#యేసయ్య", "#ప్రార్థన", "#తెలుగుబైబిల్", "#Jesus", "#JesusWorshipWaves"],
@@ -188,19 +193,39 @@ def seconds(path: Path) -> float:
                                 check=True, capture_output=True, text=True).stdout)
 
 
-def follow_end(story: dict, cues: dict) -> float:
-    """when the first subscribe card of the prayer comes up, less a breath"""
-    for scene in story["scenes"]:
-        for n, card in enumerate(scene["show"]):
-            if card.get("cta"):
-                return cues[scene["key"]][n] - 0.2
-    raise SystemExit("::error::no subscribe card found, so the Facebook and Instagram cut was not made")
+def platform_takes(story: dict, takes: dict, full: dict, out: Path, key: str) -> dict:
+    """the takes in the order of one platform's scenes: the day's readings, less any scene that platform leaves out, and
+    the recorded last words brought to the loudness of the day's voice"""
+    wanted = lambda s: any(s is f for f in full["scenes"])  # noqa: E731
+    mine, loud = {}, 0.0
+    for take in dict.fromkeys(s["take"] for s in full["scenes"]):
+        if take in takes:
+            x, rate, spans = takes[take]
+            read = [s for s in story["scenes"] if s["take"] == take]
+            mine[take] = (x, rate, [span for s, span in zip(read, spans, strict=True) if wanted(s)])
+            loud = level(x)
+        else:
+            x, rate, spans = record({"title": story["title"], "scenes": [s for s in full["scenes"] if s["take"] == take]},
+                                    out, key)[take]
+            if loud:
+                x = x * float(np.clip(loud / (level(x) or loud), 0.6, 1.8))
+            mine[take] = (np.clip(x, -1.0, 1.0), rate, spans)
+    return mine
 
 
-def cut(video: Path, to: Path, end: float) -> None:
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-t", f"{end:.2f}", "-c:v", "libx264", "-crf", "20",
-                    "-preset", "veryfast", "-af", f"afade=t=out:st={end - 0.6:.2f}:d=0.6", "-c:a", "aac", "-b:a", "160k",
-                    "-movflags", "+faststart", str(to)], check=True)
+def level(x: np.ndarray) -> float:
+    """how loud the speaking is, leaving the silences out"""
+    said = x[np.abs(x) > 0.02]
+    return float(np.sqrt(np.mean(said**2))) if said.size else 0.0
+
+
+def fit_prayer(story: dict, cues: dict, total: float, limit: float) -> list[tuple[float, float]]:
+    """for Facebook: the prayer stops at the last sentence that leaves room, and the Amen and the last words stay"""
+    keys = [s["key"] for s in story["scenes"]]
+    pray, amen = story["scenes"][keys.index("pray")], cues["starts"][keys.index("bless")] - 0.1
+    ends = [t - 0.1 for card, t in zip(pray["show"], cues["pray"][1:]) if card["big"].rstrip()[-1:] in ".!?"]
+    fits = [t for t in ends if t + (total - amen) <= limit]
+    return [(0.0, max(fits) if fits else cues["starts"][keys.index("pray")] - 0.1), (amen, total)]
 
 
 def fit_parts(keys: list[str], starts: list[float], total: float, limit: float, spare: tuple) -> list[tuple[float, float]]:
@@ -224,7 +249,7 @@ def keep_parts(video: Path, to: Path, parts: list[tuple[float, float]], limit: f
     graph = [f"[0:v]trim=start={a:.2f}:end={b:.2f},setpts=PTS-STARTPTS[v{i}];"
              f"[0:a]atrim=start={a:.2f}:end={b:.2f},asetpts=PTS-STARTPTS[a{i}]" for i, (a, b) in enumerate(parts)]
     joined_ = "".join(f"[v{i}][a{i}]" for i in range(len(parts)))
-    graph.append(f"{joined_}concat=n={len(parts)}:v=1:a=1[v][c];[c]afade=t=out:st={end - 0.6:.2f}:d=0.6[a]")
+    graph.append(f"{joined_}concat=n={len(parts)}:v=1:a=1[v][a]")  # no fade at the end (owner, 6 Nov 2026)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-filter_complex", ";".join(graph), "-map", "[v]",
                     "-map", "[a]", "-t", f"{end:.2f}", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt",
                     "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(to)], check=True)
@@ -244,23 +269,31 @@ def main(argv: list[str] | None = None) -> int:
 
     story, about = script(a.kind, day)
     takes = record(story, a.dir, key)
-    voice, rate, cues = put_together(story, takes, gap=0.4, tail=1.6)
-    if a.kind != "jesus" and len(voice) / rate > FACEBOOK_LIMIT:  # tighter gaps, never a faster voice
-        voice, rate, cues = put_together(story, takes, gap=0.2, tail=0.9)
-    narration.write(str(a.dir / "voice.wav"), voice, rate)
-    (a.dir / "cues.json").write_text(json.dumps(cues), encoding="utf-8")
-    video = render(a.kind, story, day, a.dir)
+    made = {}
+    for platform in ("youtube", "meta"):  # the same film, ending in each platform's own ask
+        full = stories.for_platform(story, platform)
+        mine = platform_takes(story, takes, full, a.dir, key)
+        voice, rate, cues = put_together(full, mine, gap=0.4, tail=1.6)
+        if a.kind != "jesus" and len(voice) / rate > FACEBOOK_LIMIT:  # tighter gaps, never a faster voice
+            voice, rate, cues = put_together(full, mine, gap=0.2, tail=0.9)
+        work = a.dir / platform
+        work.mkdir(parents=True, exist_ok=True)
+        narration.write(str(work / "voice.wav"), voice, rate)
+        (work / "cues.json").write_text(json.dumps(cues), encoding="utf-8")
+        video = a.dir / f"{platform}.mp4"
+        shutil.move(render(a.kind, full, day, work), video)
+        made[platform] = (video, full, cues)
 
-    if a.kind == "jesus":  # Facebook and Instagram are follow-only: they end at Amen, before the subscribe ask
-        end = min(follow_end(story, cues), FACEBOOK_LIMIT)
-        cut(video, a.dir / "meta.mp4", end)
-    else:
-        shutil.copy(video, a.dir / "meta.mp4")
-        length = seconds(video)
-        if length > FACEBOOK_LIMIT:
-            parts = fit_parts([s["key"] for s in story["scenes"]], cues["starts"], length, FACEBOOK_LIMIT, SPARE[a.kind])
-            keep_parts(video, a.dir / "facebook.mp4", parts, FACEBOOK_LIMIT)
-            print(f"Facebook copy: {seconds(a.dir / 'facebook.mp4'):.1f} s, from {[(round(x, 1), round(y, 1)) for x, y in parts]}")
+    video, full, cues = made["meta"]
+    length = seconds(video)
+    if length > FACEBOOK_LIMIT:
+        if a.kind == "jesus":
+            parts = fit_prayer(full, cues, length, FACEBOOK_LIMIT)
+        else:
+            parts = fit_parts([s["key"] for s in full["scenes"]], cues["starts"], length, FACEBOOK_LIMIT, SPARE[a.kind])
+        keep_parts(video, a.dir / "facebook.mp4", parts, FACEBOOK_LIMIT)
+        print(f"Facebook copy: {seconds(a.dir / 'facebook.mp4'):.1f} s, from {[(round(x, 1), round(y, 1)) for x, y in parts]}")
+    video = made["youtube"][0]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i", str(video), "-frames:v", "1", "-q:v", "3",
                     str(a.dir / "thumb.jpg")], check=True)
     spec = words(a.kind, day, story, about)
