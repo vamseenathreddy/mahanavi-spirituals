@@ -13,6 +13,9 @@ HERE = Path(__file__).resolve().parent
 WARM = ("a warm, kind Telugu woman, gentle and motherly, clear and calm, unhurried but not dull, speaking with a smile")
 ELDER = ("a wise old Telugu grandfather, about seventy years old, deep aged voice, calm, warm and clear, speaking with "
          "devotion, a little slow but never dull")
+PADYAM = ("a Telugu scholar singing a Sanskrit shloka the way a Telugu padyam is sung: a melodious raga tune that rises and "
+          "falls, the last syllable of each quarter drawn out long, a slow steady rhythm, deep devotional male voice, sung "
+          "and never spoken like ordinary talk")  # the sloka only (owner, 26 Dec 2026)
 TEARS = ("a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, "
          "slow, with small breaths and pauses, completely sincere, never theatrical")
 
@@ -129,8 +132,8 @@ def gita(day: dt.date) -> tuple[dict, dict]:
     meaning = f"దీని అర్థం ఏంటంటే, {v['meaning']}"
     scenes = [
         elder("hook", hook, said(hook), "reverent"),
-        elder("sloka", f"{v['first']} । {v['second']} ॥", [{"head": "", "big": v[k], "hide": True} for k in ("first", "second")],
-              "chanting the Sanskrit verse slowly and clearly in traditional style, resting between the two halves"),
+        scene("sloka", f"{v['first']} । {v['second']} ॥", [{"head": "", "big": v[k], "hide": True} for k in ("first", "second")],
+              voice="Algenib", style=PADYAM),
         elder("meaning", meaning, said(meaning, hide=True), "explaining gently"),
         elder("lesson", f"ఈ రోజు పాఠం. {v['lesson']}", said(f"ఈ రోజు పాఠం. {v['lesson']}"), "wise and thoughtful"),
         elder("close", "జై శ్రీకృష్ణ! ఓం నమో భగవతే వాసుదేవాయ!",

@@ -28,7 +28,13 @@ from mahanavi.content import muhurta_today as muhurta_facts
 SPEECH = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
 OLDER = ("gemini-3.1-flash-tts-preview",)
 MODELS = (*SPEECH, *live_voice.MODELS, *OLDER)
+# The prayer's emotion and the sloka's padyam chanting need a voice that takes a style (owner, 26 Dec 2026).
+NO_FLAT = {"gita", "jesus"}
 FACEBOOK_LIMIT = 89.8
+# A video too long for a Facebook Reel (90 s) has whole scenes left out of that copy only, in this order. The closing
+# mantra of the Gita and of manchi maata stays; Rahu Kalam and Brahma muhurtam are never left out.
+SPARE = {"rasi": ("close", "hook"), "gita": ("hook",), "maata": ("hook",),
+         "muhurta": ("close", "hook", "varjyam2", "durm2", "varjyam1", "good2", "durm1", "gulika", "good1", "yama")}
 FILM = {"rasi": "rasi", "muhurta": "pond", "gita": "kuru", "maata": "maata"}
 
 
@@ -73,6 +79,8 @@ def record(story: dict, out: Path, key: str) -> dict[str, tuple[np.ndarray, int,
     takes, used_up = {}, set()
     # to try one kind of backup on purpose
     models = {"live": live_voice.MODELS, "older": OLDER}.get(os.environ.get("MAHANAVI_VOICE", "").strip(), MODELS)
+    if story["title"] in NO_FLAT:
+        models = tuple(m for m in models if m not in OLDER)
     asked = 0
     for take in dict.fromkeys(s["take"] for s in story["scenes"]):
         scenes = [s for s in story["scenes"] if s["take"] == take]
@@ -190,6 +198,33 @@ def cut(video: Path, to: Path, end: float) -> None:
                     "-movflags", "+faststart", str(to)], check=True)
 
 
+def fit_parts(keys: list[str], starts: list[float], total: float, limit: float, spare: tuple) -> list[tuple[float, float]]:
+    """the (from, to) stretches of the video to keep, so that it lasts no longer than limit where the spares allow"""
+    edges = [0.0, *[s - 0.1 for s in starts[1:]], total]
+    keep = dict(zip(keys, zip(edges[:-1], edges[1:], strict=True), strict=True))
+    for key in spare:
+        if sum(b - a for a, b in keep.values()) <= limit:
+            break
+        keep.pop(key, None)
+    parts: list[tuple[float, float]] = []
+    for a, b in keep.values():
+        if parts and abs(parts[-1][1] - a) < 1e-6:
+            a = parts.pop()[0]
+        parts.append((a, b))
+    return parts
+
+
+def keep_parts(video: Path, to: Path, parts: list[tuple[float, float]], limit: float) -> None:
+    end = min(limit, sum(b - a for a, b in parts))
+    graph = [f"[0:v]trim=start={a:.2f}:end={b:.2f},setpts=PTS-STARTPTS[v{i}];"
+             f"[0:a]atrim=start={a:.2f}:end={b:.2f},asetpts=PTS-STARTPTS[a{i}]" for i, (a, b) in enumerate(parts)]
+    joined_ = "".join(f"[v{i}][a{i}]" for i in range(len(parts)))
+    graph.append(f"{joined_}concat=n={len(parts)}:v=1:a=1[v][c];[c]afade=t=out:st={end - 0.6:.2f}:d=0.6[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-filter_complex", ";".join(graph), "-map", "[v]",
+                    "-map", "[a]", "-t", f"{end:.2f}", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt",
+                    "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(to)], check=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--kind", required=True, choices=("rasi", "muhurta", "gita", "maata", "jesus"))
@@ -216,8 +251,11 @@ def main(argv: list[str] | None = None) -> int:
         cut(video, a.dir / "meta.mp4", end)
     else:
         shutil.copy(video, a.dir / "meta.mp4")
-        if seconds(video) > FACEBOOK_LIMIT:  # Facebook Reels stop at 90 s: leave out the closing line there
-            cut(video, a.dir / "facebook.mp4", min(FACEBOOK_LIMIT, cues["starts"][-1] - 0.2))
+        length = seconds(video)
+        if length > FACEBOOK_LIMIT:
+            parts = fit_parts([s["key"] for s in story["scenes"]], cues["starts"], length, FACEBOOK_LIMIT, SPARE[a.kind])
+            keep_parts(video, a.dir / "facebook.mp4", parts, FACEBOOK_LIMIT)
+            print(f"Facebook copy: {seconds(a.dir / 'facebook.mp4'):.1f} s, from {[(round(x, 1), round(y, 1)) for x, y in parts]}")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i", str(video), "-frames:v", "1", "-q:v", "3",
                     str(a.dir / "thumb.jpg")], check=True)
     spec = words(a.kind, day, story, about)

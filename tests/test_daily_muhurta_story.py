@@ -3,7 +3,7 @@ import datetime as dt
 
 import pytest
 
-from channels.stories.daily import stories
+from channels.stories.daily import build, stories
 from mahanavi.content import muhurta_today as mf
 from mahanavi.core.models import PanchangData
 
@@ -36,3 +36,10 @@ def test_screen_times_are_24_hour(cleared):
     mf.use_prokerala(DAY, data(""))
     shown = {s["key"]: s["show"][0]["big"] for s in stories.muhurta(DAY, mf.facts(DAY))["scenes"]}
     assert shown["rahu"] == "16:26 - 17:49" and shown["yama"] == "12:16 - 13:40"
+
+
+def test_a_long_video_loses_whole_spare_scenes_for_facebook():
+    keys = ["hook", "brahma", "varjyam1", "varjyam2", "good1", "yama", "good2", "gulika", "durm1", "rahu", "close"]
+    starts = [0.25, 8, 17, 26, 35, 45, 55, 65, 76, 86, 96]
+    assert build.fit_parts(keys, starts, 106.0, 89.8, build.SPARE["muhurta"]) == [(7.9, 95.9)]  # the opening and closing go
+    assert build.fit_parts(keys, starts, 106.0, 70.0, build.SPARE["muhurta"]) == [(7.9, 16.9), (34.9, 95.9)]
