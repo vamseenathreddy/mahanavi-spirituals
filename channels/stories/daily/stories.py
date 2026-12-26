@@ -79,7 +79,8 @@ def muhurta(day: dt.date, facts: dict) -> dict:
             clash = next((n for x, y, n in bad if a < y and x < b), None)
             if clash:
                 say = f"ఇందులో {clash} కలిసిన సమయాన్ని వదిలేయండి. {say}"
-                show = f"{clash} సమయం వదిలి\n{show}"
+                advice = "ముఖ్య పనులు, ఒప్పందాలు" if name in GOOD_ADVICE else "కొనుగోళ్లు, శుభకార్యాలు"
+                show = f"{clash} సమయం వదిలి\n{advice}"
             periods.append((a, b, "good", True, name, say, show))
     periods.sort()
     scenes = [scene("hook", f"శుభమస్తు! {_date_words(day)}. ఉదయం నుంచి సాయంత్రం వరకు, ఏ సమయంలో ఏం చేయాలో చూద్దాం.",
