@@ -100,6 +100,7 @@ def line(client, model: str, voice: str, style: str, text: str, tries: int = 3) 
             if score >= enough(text):
                 return trim(np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0)
             problem = f"read differently from the script (match {score:.2f})"
+            print(f"check: {model} match {score:.2f} | script: {text} | heard: {' '.join(words.split())}")
         except Exception as exc:  # noqa: BLE001  logs are public: the kind of failure only, never an address
             problem = type(exc).__name__ if type(exc) is not RuntimeError else str(exc)
             time.sleep(5)
