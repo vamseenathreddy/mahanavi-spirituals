@@ -37,15 +37,20 @@ def match(script: str, heard: str) -> float:
     return difflib.SequenceMatcher(None, letters(script), letters(heard), autojunk=False).ratio()
 
 
-def passes(script: str, words: str) -> tuple[bool, float]:
-    """the whole line must match, and a time period ("... వరకు") must match more closely still: a wrong time
-    in a muhurta is worse than a missing video"""
-    score = match(script, words)
-    good = score >= 0.85 and not re.search(r"\d", words)
-    if good and "వరకు" in script:
-        said = letters(words.split("వరకు")[0])  # every word of the time itself must be there
-        good = all(letters(word) in said for word in script.split("వరకు")[0].split())
-    return good, score
+def clock(hhmm: str) -> str:
+    hour, minute = hhmm.split(":")
+    return f"{int(hour) % 12 or 12}:{int(minute):02d}"
+
+
+def passes(script: str, words: str, times: tuple[str, ...] = ()) -> tuple[bool, float]:
+    """times ("05:18", "06:48") of a muhurta period: each must be heard exactly, written as digits, and then the
+    words after "వరకు". Every other line is matched whole."""
+    if not times:
+        score = match(script, words)
+        return score >= 0.85, score
+    heard_at = [f"{int(h) % 12 or 12}:{m}" for h, m in re.findall(r"(\d{1,2})[:.](\d\d)", words)]
+    score = match(script.split("వరకు", 1)[-1], words.split("వరకు", 1)[-1])
+    return heard_at == [clock(t) for t in times] and score >= 0.85, score
 
 
 async def _say(client, model: str, voice: str, style: str, text: str) -> bytes:
@@ -72,7 +77,7 @@ def as_wav(pcm: bytes) -> bytes:
     return buf.getvalue()
 
 
-def heard(client, pcm: bytes) -> str:
+def heard(client, pcm: bytes, digits: bool = False) -> str:
     from google.genai import types
 
     clip = types.Part.from_bytes(data=as_wav(pcm), mime_type="audio/wav")
@@ -81,8 +86,9 @@ def heard(client, pcm: bytes) -> str:
         for model in CHECKERS:
             try:
                 return client.models.generate_content(model=model, contents=[
-                    clip, "Write exactly what is spoken, in Telugu script, word for word. Write every number and time as Telugu words exactly as spoken, "
-                    "never as digits. Nothing else."
+                    clip, "Write exactly what is spoken, in Telugu script, word for word. " +
+                    ("Write clock times as digits, like 5:18." if digits else
+                     "Write every number as Telugu words, never as digits.") + " Nothing else."
                 ]).text or ""
             except Exception as exc:  # noqa: BLE001
                 problem = type(exc).__name__
@@ -98,13 +104,14 @@ def trim(x: np.ndarray) -> np.ndarray:
     return x[max(0, loud[0] - RATE // 12): loud[-1] + RATE // 6]
 
 
-def line(client, model: str, voice: str, style: str, text: str, tries: int = 3) -> np.ndarray:
+def line(client, model: str, voice: str, style: str, text: str, tries: int = 3,
+         times: tuple[str, ...] = ()) -> np.ndarray:
     problem = ""
     for _ in range(tries):
         try:
             pcm = asyncio.run(asyncio.wait_for(_say(client, model, voice, style, text), 120))
-            words = heard(client, pcm)
-            good, score = passes(text, words)
+            words = heard(client, pcm, bool(times))
+            good, score = passes(text, words, times)
             if good:
                 return trim(np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0)
             problem = f"read differently from the script (match {score:.2f})"
@@ -122,7 +129,9 @@ def take(key: str, scenes: list[dict], model: str) -> tuple[np.ndarray, int, lis
     client = genai.Client(api_key=key, http_options={"api_version": "v1beta"})
     pieces, spans, at = [], [], 0
     for i, scene in enumerate(scenes):
-        x = line(client, model, scene["voice"], scene.get("style", ""), narration.words_only(scene["say"]))
+        card = scene["show"][0]
+        times = (card["from"], card["to"]) if "from" in card else ()
+        x = line(client, model, scene["voice"], scene.get("style", ""), narration.words_only(scene["say"]), times=times)
         if i:
             pieces.append(np.zeros(int(BETWEEN * RATE), np.float32))
             at += len(pieces[-1])
