@@ -1,0 +1,21 @@
+name: JWW | check the Facebook and Instagram key (read-only)
+
+# Dispatch only and posts nothing. The logs are public: names and permission names only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the key
+        env:
+          META_SYSTEM_TOKEN: ${{ secrets.JWW_META_SYSTEM_TOKEN }}
+          META_PAGE_NAME: Jesus Worship Waves
+        run: python3 -m channels.engine.meta check

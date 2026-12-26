@@ -34,11 +34,13 @@ HASHTAGS = ("#MahanaviSpirituals", "#Telugu")
 POLLS, POLL_SECONDS = 20, 15  # five minutes for Meta to process a video
 TRIES, RETRY_SECONDS = 3, 30  # Instagram uploads: tries, and the wait after a failed one
 TOKEN_ENV = "META_SYSTEM_TOKEN"
-PAGE_NAME = "Mahanavi Spirituals"
+PAGE_NAME = os.environ.get("META_PAGE_NAME") or "Mahanavi Spirituals"
 NEEDED = (
     "pages_show_list", "pages_read_engagement", "pages_manage_posts",
     "instagram_basic", "instagram_content_publish", "ads_read", "business_management",
 )
+if os.environ.get("META_PAGE_NAME"):  # another Page's key: posting only, no ad reading
+    NEEDED = tuple(p for p in NEEDED if p != "ads_read")
 IST = timezone(timedelta(hours=5, minutes=30))
 PAGE_FIELDS = "id,name,tasks,instagram_business_account{id,username}"
 
