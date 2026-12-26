@@ -98,7 +98,10 @@ def put_together(story: dict, takes: dict, gap: float, tail: float) -> tuple[np.
         pauses = [(p + q) / 2 for p, q in narration.quiet_runs(voice[int(a * rate): int(b * rate)], rate, -38, 0.15)]
         for n in range(1, len(scene["show"])):  # a second card comes at the pause nearest its share of the scene
             want = (b - a) * sum(sizes[:n]) / sum(sizes)
-            times.append(a + min(pauses, key=lambda p: abs(p - want), default=want))
+            at_ = a + min(pauses, key=lambda p: abs(p - want), default=want)
+            if abs(at_ - a - want) > 0.8 or at_ <= times[-1] + 0.4:  # no pause near: go by the share of the words
+                at_ = max(a + want, times[-1] + 0.4)
+            times.append(at_)
         cues[scene["key"]] = times
     return voice, rate, cues
 

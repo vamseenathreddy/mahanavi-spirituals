@@ -32,6 +32,7 @@ from mahanavi.content import rashi_daily
 from mahanavi.video.rashi_2027_table import font
 
 W, H = 1080, 1920
+MUSIC = Path(__file__).resolve().parents[3] / "assets" / "music" / "alert_bgm.mp3"
 WHITE, YELLOW, INK = (255, 255, 255, 255), (255, 220, 70, 255), (34, 8, 6, 255)
 
 DAWN = vf.look((86, 112, 200), (255, 196, 150), (250, 196, 170), sun=(0.60, 0.50, 0.36), sky=(0.68, 0.64, 0.74),
@@ -119,7 +120,21 @@ class Film(vf.Film):
                 extra = {"big_max": 136, "bottom": 900} if kind == "rasi" else {}
                 if kind == "kuru":  # over the sky and the banner, clear of the faces
                     extra = {"big_max": 108, "bottom": 735, "top": 295, "shade": (180, 810)}
-                self.say(name, times[i], until, words(part["head"], part["big"], part.get("small", ""), **extra), 0.35)
+                fade = 0.12 if kind == "kuru" else 0.35
+                self.say(name, times[i], until, words(part["head"], part["big"], part.get("small", ""), **extra), fade)
+        if kind == "kuru":
+            self.shots = self.camera_plan(cues)
+
+    def camera_plan(self, cues: dict) -> list:
+        """a new framing with each new line of words, but never more often than every 2.6 seconds"""
+        marks = [0.0]
+        last = self.cut(self.order[-1])
+        for name in self.order[:-1]:
+            marks += [t - 0.15 for t in cues[name] if t - 0.15 - marks[-1] >= 2.6 and last - t >= 2.0]
+        marks.append(last)
+        shots = [(a, b, gita_art.WIDE if i == 0 else gita_art.TOUR[(i - 1) % len(gita_art.TOUR)])
+                 for i, (a, b) in enumerate(zip(marks, marks[1:]))]
+        return shots + [(last, self.length, gita_art.PULL)]
 
     # -------------------------------------------- rasi phalalu: the words people look for
     def signs(self, date: dt.date) -> None:
@@ -243,7 +258,7 @@ class Film(vf.Film):
         u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
         if self.kind == "kuru":
             self.painting = getattr(self, "painting", None) or gita_art.Painting()
-            return self.painting.frame(self.order[k], t, min(1.0, u / max(d, 0.1)))
+            return self.painting.frame(t, self.shots)
         shot = getattr(self, self.kind)(k, t, u, d)
         vp = camera(shot.eye, shot.target, shot.fov)
         image = self.renderer.render([s.arrays() for s in shot.soups if s.items], vp, shot.eye, shot.focus, shot.reach, shot.look)
@@ -263,26 +278,35 @@ class Film(vf.Film):
         return image
 
 
+def channel_music(rate: int, n: int) -> np.ndarray:
+    """the bed every Mahanavi Short uses, repeated to length with soft joins; stereo"""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(MUSIC), "-f", "f32le", "-ac", "2", "-ar", str(rate), "-"],
+                         check=True, capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+    fade = min(int(0.6 * rate), len(x) // 4)
+    ramp = np.linspace(0, 1, fade, dtype=np.float32)[:, None]
+    x[:fade] *= ramp
+    x[-fade:] *= ramp[::-1]
+    out = np.zeros((n + len(x), 2), np.float32)
+    for at in range(0, n, len(x) - fade):
+        out[at: at + len(x)] += x[: len(out) - at]
+    return out[:n]
+
+
 def soundtrack(kind: str, film: Film) -> tuple[np.ndarray, int]:
     rate = trance.RATE
     voice = resample_poly(film.voice, rate, film.rate).astype(np.float32)
     n = len(voice)
     end, part = n / rate, trance.Part
-    if kind == "kuru":  # war drums under a dark, rising bed
-        a, b = film.cuts[1], film.cuts[-2]
-        parts = [part(0.0, a, ("Dm",), pad=1.2, bright=(0.2, 0.5), kick=1.0, beat="build", bass=0.6),
-                 part(a, b, ("Dm", "Bb", "Gm", "A"), pad=1.0, bright=(0.3, 0.7), kick=0.85, beat="half", bass=0.7,
-                      tune=trance.THEME, lead=0.35),
-                 part(b, end, ("Dm", "Bb", "F", "C"), pad=1.3, bright=(0.5, 0.8), kick=0.6, beat="half", bass=0.5,
-                      tune=trance.LIFT, lead=0.45)]
-        hits, level = [("impact", 0.05, 1.0), ("riser", max(0.0, a - 2.0), 2.0), ("crash", a, 1.0), ("swell", b - 2.0, 2.0)], -21.0
+    if kind == "kuru":  # the channel's own music, soft
+        parts, hits, level = [], [], -26.0
     else:
         parts = [part(0.0, end, ("F", "C", "Dm", "Bb"), pad=1.0, bright=(0.35, 0.55), arp=0.45, step=2)]
         hits, level = [], -25.0
-    tune = trance.render(end, parts, hits)[:n]
+    tune = channel_music(rate, n) if kind == "kuru" else trance.render(end, parts, hits)[:n]
     tune = np.pad(tune, ((0, n - len(tune)), (0, 0)))
     tune *= 10 ** (level / 20) / (float(np.sqrt(np.mean(tune**2))) or 1.0)
-    tune *= ducking(tune, voice, rate, under=9.0)[:, None]
+    tune *= ducking(tune, voice, rate, under=5.0 if kind == "kuru" else 9.0)[:, None]
     both = voice.copy()
     for pitch, at, gain in ((880.0, 0.02, 0.09), (587.33, max(0.0, end - 2.4), 0.13)):
         piece = vf.chime(rate, pitch)
@@ -309,7 +333,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
 
-    scenes = [s for s in json.loads(args.story.read_text(encoding="utf-8"))["scenes"] if s["take"] == args.take]
+    scenes = [s for s in json.loads(args.story.read_text(encoding="utf-8"))["scenes"] if s["take"] == args.take or (args.kind == "kuru" and s["take"] == "close")]
     voice, rate = narration.read(str(args.wav))
     film = Film(args.kind, voice, rate, json.loads(args.cues.read_text(encoding="utf-8")), scenes)
     if args.kind == "pond":
