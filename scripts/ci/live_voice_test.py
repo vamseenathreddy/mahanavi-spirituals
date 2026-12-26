@@ -6,6 +6,7 @@ import wave
 from pathlib import Path
 
 from google import genai
+from google.genai import types
 
 LINES = {
     "rasi": "మేష రాశి. ఈ రోజు మీ మాటకు విలువ పెరుగుతుంది. పాత బాకీ ఒకటి తిరిగి వచ్చే అవకాశం ఉంది.",
@@ -35,7 +36,14 @@ async def read(client, model, name, text):
         w.setsampwidth(2)
         w.setframerate(24000)
         w.writeframes(bytes(audio))
-    print(f"{model} {name}: {len(audio) / 48000:.1f} s | heard: {''.join(heard)}")
+    words = "".join(heard)
+    try:
+        clip = types.Part.from_bytes(data=(OUT / f"{model}_{name}.wav").read_bytes(), mime_type="audio/wav")
+        words = client.models.generate_content(model="gemini-3.8-flash", contents=[
+            clip, "Write exactly what is spoken, in Telugu script, word for word. Nothing else."]).text
+    except Exception as exc:  # noqa: BLE001
+        words += f" (not transcribed: {type(exc).__name__})"
+    print(f"{model} {name}: {len(audio) / 48000:.1f} s | heard: {' '.join((words or '').split())}")
 
 
 async def main():
