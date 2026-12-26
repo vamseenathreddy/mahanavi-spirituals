@@ -39,18 +39,27 @@ async def read(client, model, name, text):
 
 
 async def main():
-    client = genai.Client(api_key=os.environ["MAHANAVI_GEMINI_API_KEY"].strip())
+    key = os.environ["MAHANAVI_GEMINI_API_KEY"].strip()
+    client = genai.Client(api_key=key)
+    print("sdk", genai.__version__)
     OUT.mkdir(exist_ok=True)
     every = [m.name.removeprefix("models/") for m in client.models.list(config={"page_size": 1000})]
     models = [m for m in every if re.search("live|native-audio", m)]
     print("live models:", ", ".join(models) or f"none among {len(every)}")
     wanted = [m for m in models if not re.search("translat|transcri|extended", m)]
-    for model in wanted or ["gemini-3.8-live"]:
-        for name, text in LINES.items():
-            try:
-                await asyncio.wait_for(read(client, model, name, text), 90)
-            except Exception as exc:  # noqa: BLE001  logs are public: no addresses
-                print(f"{model} {name}: failed ({type(exc).__name__}: {re.sub(r'(https?|wss?)://\\S+|key=\\S+', '', str(exc))[:200]})")
+    for version in ("v1beta", "v1alpha"):
+        live = genai.Client(api_key=key, http_options={"api_version": version})
+        for model in ("gemini-3.8-live", "gemini-2.5-flash-native-audio-preview-12-2025"):
+            worked = False
+            for name, text in LINES.items():
+                try:
+                    await asyncio.wait_for(read(live, model, name, text), 90)
+                    worked = True
+                except Exception as exc:  # noqa: BLE001  logs are public: no addresses
+                    print(f"{version} {model} {name}: failed ({type(exc).__name__}: {re.sub(r'(https?|wss?)://\S+|key=\S+', '', str(exc))[:200]})")
+                    break
+            if worked:
+                return
 
 
 asyncio.run(main())
