@@ -26,7 +26,9 @@ from mahanavi.content import muhurta_today as muhurta_facts
 # the script; owner, 26 Dec 2026), and last the older speech model, which takes no speaking style.
 SPEECH = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
 OLDER = ("gemini-3.1-flash-tts-preview",)
-MODELS = (*SPEECH, *live_voice.MODELS, *OLDER)
+MODELS = (*SPEECH, *OLDER, *live_voice.MODELS)
+# A muhurta video is all clock times, which cannot be reliably checked in a Live reading, so it never uses one.
+NO_LIVE = {"muhurta"}
 FACEBOOK_LIMIT = 89.8
 FILM = {"rasi": "rasi", "muhurta": "pond", "gita": "kuru", "maata": "maata"}
 
@@ -68,12 +70,15 @@ def record(story: dict, out: Path, key: str) -> dict[str, tuple[np.ndarray, int,
     from voice_sample import joined, speak
 
     takes, used_up = {}, set()
-    live_only = os.environ.get("MAHANAVI_VOICE", "").strip() == "live"  # to try the backup on purpose
+    # to try one kind of backup on purpose
+    models = {"live": live_voice.MODELS, "older": OLDER}.get(os.environ.get("MAHANAVI_VOICE", "").strip(), MODELS)
+    if story["title"] in NO_LIVE:
+        models = tuple(m for m in models if m not in live_voice.MODELS)
     asked = 0
     for take in dict.fromkeys(s["take"] for s in story["scenes"]):
         scenes = [s for s in story["scenes"] if s["take"] == take]
         problems = []
-        for model in live_voice.MODELS if live_only else MODELS:
+        for model in models:
             if model in used_up:
                 continue
             path = out / f"{take}.wav"

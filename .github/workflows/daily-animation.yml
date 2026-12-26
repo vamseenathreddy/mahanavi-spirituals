@@ -21,11 +21,11 @@ on:
         required: false
         default: ""
       voice:
-        description: "live: use the backup voice on purpose, to check it."
+        description: "live or older: use that backup voice on purpose, to check it."
         required: false
         type: choice
         default: ""
-        options: ["", live]
+        options: ["", live, older]
       post:
         description: "Post it. Untick to only build (the files are kept on the run)."
         required: false
