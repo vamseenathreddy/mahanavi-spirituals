@@ -28,7 +28,7 @@ print("RESULT speech models:", ", ".join(tts))
 for model in tts:
     for who, (voice, style, text) in LINES.items():
         try:
-            clip = speak(key, [(text, style)], voice, model, wait=25)
+            clip = speak(key, [(text, "")], voice, model, wait=25)
             (OUT / f"{model}_{who}.wav").write_bytes(clip)
             print(f"RESULT {model} {who}: made, {len(clip) / 48000:.1f} s")
         except Exception as exc:  # noqa: BLE001

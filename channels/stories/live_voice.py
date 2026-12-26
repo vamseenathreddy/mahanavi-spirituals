@@ -27,7 +27,9 @@ RULE = ("You are a voice actor recording a script. Read the user's text aloud ex
 
 def letters(text: str) -> str:
     """only the Telugu and Devanagari letters: digits, spaces and stops are written differently by different hands"""
-    return re.sub(r"[^\u0900-\u0963\u0971-\u097f\u0c00-\u0c65]", "", text)
+    # Sanskrit is often written back in Devanagari: its letters sit 0x300 below the same Telugu ones
+    text = "".join(chr(ord(c) + 0x300) if "\u0901" <= c <= "\u0963" else c for c in text)
+    return re.sub(r"[^\u0c00-\u0c63]", "", text)
 
 
 def match(script: str, heard: str) -> float:
