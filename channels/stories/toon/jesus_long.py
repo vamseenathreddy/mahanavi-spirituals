@@ -31,7 +31,7 @@ from mahanavi.video.rashi_2027_table import font
 
 W, H, FPS = 1920, 1080, 24
 LOOP, LOOP_FPS = 36, 12  # each camera view is drawn once as a short loop, played forward and back
-MINUTES = 10.5
+GAP = 0.35  # sentences run back to back (owner, 26 Dec); length comes from the words, not from silence
 
 NIGHT = vf.look((10, 14, 46), (58, 52, 110), (48, 44, 96), sun=(0.46, 0.42, 0.52), sky=(0.52, 0.54, 0.80),
                 ground=(0.44, 0.38, 0.52), start=14.0)
@@ -234,28 +234,28 @@ class Long:
         if self.scenes[k].get("cta"):
             paste(image, self.card, 1.0 if self.scenes[k - 1].get("cta") else min(1.0, u / 0.5))
         left = self.cuts[k + 1] - t
-        paste(image, self.words[k], max(0.0, min(1.0, u / 0.5, left / 0.4 if k < len(self.scenes) - 1 else 1.0)))
+        paste(image, self.words[k], max(0.0, min(1.0, u / 0.25, left / 0.2 if k < len(self.scenes) - 1 else 1.0)))
         return image
 
 
 def voice_of(episode: dict, folder: Path) -> tuple[np.ndarray, int, list[float]]:
-    """every scene's speech from its take, with a quiet moment after each long enough to make the whole ten minutes"""
+    """every scene's speech from its take, one right after the other"""
     scenes = episode["scenes"]
     pieces, rate = [], 0
     for take in dict.fromkeys(s["take"] for s in scenes):
         x, rate = narration.read(str(folder / f"aoede_{take}.wav"))
         for a, b in narration.scene_spans(x, rate, [s["say"] for s in scenes if s["take"] == take]):
-            piece = narration.shorten_silence(x[max(0, int((a - 0.06) * rate)): int((b + 0.12) * rate)], rate, keep=0.7).copy()
+            piece = narration.shorten_silence(x[max(0, int((a - 0.06) * rate)): int((b + 0.12) * rate)], rate, keep=0.35).copy()
             fade = int(0.015 * rate)
             piece[:fade] *= np.linspace(0, 1, fade)
             piece[-fade:] *= np.linspace(1, 0, fade)
             pieces.append(piece)
     spoken = sum(len(p) for p in pieces) / rate
-    gap = min(4.5, max(1.6, (MINUTES * 60 - spoken) / len(pieces)))
+    gap = GAP
     out, cuts, at = [np.zeros(int(1.0 * rate), np.float32)], [], 1.0
     for i, piece in enumerate(pieces):
-        cuts.append(0.0 if i == 0 else at - 0.4)
-        silence = np.zeros(int((gap if i < len(pieces) - 1 else 6.0) * rate), np.float32)
+        cuts.append(0.0 if i == 0 else at - 0.2)
+        silence = np.zeros(int((gap if i < len(pieces) - 1 else 5.0) * rate), np.float32)
         out += [piece, silence]
         at += (len(piece) + len(silence)) / rate
     print(f"speech {spoken:.0f} s, gap {gap:.1f} s, total {at / 60:.1f} min")
