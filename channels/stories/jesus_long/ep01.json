@@ -1,0 +1,517 @@
+{
+ "title": "అలసిన హృదయానికి విశ్రాంతి ప్రార్థన 🙏 కుటుంబం, ఆరోగ్యం, శాంతి కోసం | Telugu Christian Prayer",
+ "needle": "అలసిన హృదయానికి విశ్రాంతి ప్రార్థన",
+ "intro": "మనసు భారంగా ఉన్నప్పుడు వినండి. వాక్యాలతో కూడిన కన్నీటి ప్రార్థన: కుటుంబం, ఆరోగ్యం, అప్పులు, ఉద్యోగం, భయం, శాంతి కోసం. నాతో కలిసి ప్రార్థన చేయండి.",
+ "scenes": [
+  {
+   "key": "t0s0",
+   "take": "take0",
+   "shot": "wide",
+   "head": "అలసిన హృదయానికి",
+   "big": "విశ్రాంతి\nప్రార్థన",
+   "say": "ప్రభువా... <short pause> ఈ రోజు అలసిపోయిన మనసుతో నీ దగ్గరకు వచ్చాను.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t0s1",
+   "take": "take0",
+   "shot": "close",
+   "head": "మీ కోసం",
+   "big": "ఈ ప్రార్థన\nమీ కోసమే",
+   "say": "మీ గుండె బరువుగా ఉందా? <short pause> ఎవరికీ చెప్పలేని బాధ మోస్తున్నారా? <short pause> అయితే ఈ ప్రార్థన మీ కోసమే.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t0s2",
+   "take": "take0",
+   "shot": "cross",
+   "head": "రండి",
+   "big": "నాతో కలిసి\nప్రార్థన చేయండి",
+   "say": "నాతో కలిసి ప్రార్థన చేయండి. <short pause> కళ్ళు మూసుకోండి. మీ భారాన్ని యేసయ్య పాదాల దగ్గర పెట్టండి.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t0s3",
+   "take": "take0",
+   "shot": "bible",
+   "head": "మత్తయి 11:28",
+   "big": "ప్రయాసపడి భారముమోయుచున్న సమస్తజనులారా, నా యొద్దకు రండి; నేను మీకు విశ్రాంతి కలుగజేతును.",
+   "say": "యేసు చెప్పాడు: <short pause> ప్రయాసపడి భారముమోయుచున్న సమస్తజనులారా, నా యొద్దకు రండి; నేను మీకు విశ్రాంతి కలుగజేతును.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t0s4",
+   "take": "take0",
+   "shot": "close",
+   "head": "ఆయన పిలుస్తున్నాడు",
+   "big": "రండి...\nఅని పిలుస్తున్నాడు",
+   "say": "ఆయన బలవంతులను మాత్రమే పిలవలేదు. <short pause> అలసిపోయిన వారిని, భారం మోస్తున్న వారిని పిలుస్తున్నాడు. అంటే... నిన్నూ, నన్నూ.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t0s5",
+   "take": "take0",
+   "shot": "open",
+   "head": "ప్రార్థన",
+   "big": "ఇదిగో\nనేను వచ్చాను",
+   "say": "తండ్రీ... <short pause> ఇదిగో నేను వచ్చాను. నా చేతులు ఖాళీగా ఉన్నాయి. నా హృదయం నిండా బాధ ఉంది.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t0s6",
+   "take": "take0",
+   "shot": "night",
+   "head": "ప్రార్థన",
+   "big": "నువ్వు\nఅంగీకరించు",
+   "say": "నేను మంచిగా లేకపోయినా, బలంగా లేకపోయినా, <short pause> నన్ను ఉన్నది ఉన్నట్టుగా అంగీకరించు ప్రభువా.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t1s0",
+   "take": "take1",
+   "shot": "bible",
+   "head": "కీర్తనలు 34:18",
+   "big": "గుండె పగిలినవారికి యెహోవా సమీపముగా ఉన్నాడు నలిగిన మనస్సుగలవారిని ఆయన రక్షించును.",
+   "say": "బైబిల్ వాక్యం: <short pause> గుండె పగిలినవారికి యెహోవా సమీపముగా ఉన్నాడు నలిగిన మనస్సుగలవారిని ఆయన రక్షించును.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t1s1",
+   "take": "take1",
+   "shot": "close",
+   "head": "విరిగిన హృదయం",
+   "big": "ఆయన\nదగ్గరగా ఉన్నాడు",
+   "say": "లోకం విరిగిపోయిన వాటిని పక్కన పడేస్తుంది. <short pause> కానీ దేవుడు విరిగిన హృదయానికి దగ్గరగా వస్తాడు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t1s2",
+   "take": "take1",
+   "shot": "night",
+   "head": "రాత్రి కన్నీళ్లు",
+   "big": "దిండు తడిసిన\nరాత్రులు",
+   "say": "యేసయ్యా... <short pause> అందరూ నిద్రపోయాక నేను ఏడ్చిన రాత్రులు నీకు తెలుసు. దిండు తడిసిన ప్రతి కన్నీటి బొట్టు నువ్వు చూశావు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t1s3",
+   "take": "take1",
+   "shot": "kneel",
+   "head": "పైకి నవ్వు",
+   "big": "లోపల\nవిరిగిపోయాను",
+   "say": "పైకి నవ్వుతూ కనిపిస్తున్నాను. అందరికీ ధైర్యం చెబుతున్నాను. <short pause> కానీ లోపల... పూర్తిగా విరిగిపోయాను తండ్రీ.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t1s4",
+   "take": "take1",
+   "shot": "close",
+   "head": "ప్రార్థన",
+   "big": "నన్ను\nబాగుచేయి",
+   "say": "విరిగిన ఈ మనసును నీ చేతుల్లోకి తీసుకో. <short pause> ముక్కలను ఒక్కొక్కటిగా చేర్చి, మళ్ళీ బాగుచేయి ప్రభువా.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t1s5",
+   "take": "take1",
+   "shot": "bible",
+   "head": "కీర్తనలు 30:5",
+   "big": "సాయంకాలమున ఏడుపు కలుగును ఉదయమున ఆనందము కలుగును.",
+   "say": "బైబిల్ వాక్యం: <short pause> సాయంకాలమున ఏడుపు కలుగును ఉదయమున ఆనందము కలుగును.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t1s6",
+   "take": "take1",
+   "shot": "dawn",
+   "head": "ఉదయం వస్తుంది",
+   "big": "రాత్రి\nశాశ్వతం కాదు",
+   "say": "ఈ చీకటి శాశ్వతం కాదు. <short pause> నీ కన్నీటి రాత్రి తర్వాత, ఆనందపు ఉదయం తప్పకుండా వస్తుంది.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t1s7",
+   "take": "take1",
+   "shot": "open",
+   "head": "ప్రార్థన",
+   "big": "ఆ ఉదయం\nచూపించు",
+   "say": "తండ్రీ, ఆ ఉదయం కోసం ఎదురుచూసే ఓపిక నాకు ఇవ్వు. <short pause> ఆశ పోగొట్టుకోకుండా నన్ను నిలబెట్టు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t2s0",
+   "take": "take2",
+   "shot": "bible",
+   "head": "కీర్తనలు 55:22",
+   "big": "నీ భారము యెహోవామీద మోపుము ఆయన నిన్ను ఆదుకొనును నీతిమంతులను ఆయన ఎన్నడును కదలనియ్యడు.",
+   "say": "బైబిల్ వాక్యం: <short pause> నీ భారము యెహోవామీద మోపుము ఆయన నిన్ను ఆదుకొనును నీతిమంతులను ఆయన ఎన్నడును కదలనియ్యడు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t2s1",
+   "take": "take2",
+   "shot": "cross",
+   "head": "భారం",
+   "big": "ఆయనమీద\nమోపు",
+   "say": "నీ భారం నువ్వే మోయాలని ఎవరు చెప్పారు? <short pause> దానిని యెహోవా మీద మోపమని వాక్యం చెబుతోంది.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t2s2",
+   "take": "take2",
+   "shot": "kneel",
+   "head": "అప్పుల బాధ",
+   "big": "అప్పుల భయం\nతీసేయి",
+   "say": "ప్రభువా... <short pause> అప్పుల భయం నన్ను నిద్రపోనివ్వడం లేదు. ఫోన్ మోగితే గుండె దడ పుడుతోంది. నువ్వే ఒక దారి చూపించు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t2s3",
+   "take": "take2",
+   "shot": "close",
+   "head": "ఉద్యోగం కోసం",
+   "big": "ఒక తలుపు\nతెరువు",
+   "say": "ఉద్యోగం లేక, ఉన్న ఉద్యోగంలో శాంతి లేక అలసిపోయిన వారి కోసం ప్రార్థిస్తున్నాను తండ్రీ. <short pause> మూసుకున్న చోట ఒక తలుపు తెరువు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t2s4",
+   "take": "take2",
+   "shot": "open",
+   "head": "అవసరాలు",
+   "big": "నువ్వే\nతీర్చాలి",
+   "say": "ఇంటి అద్దె, పిల్లల ఫీజులు, మందుల ఖర్చులు... <short pause> అన్నీ నీకు తెలుసు. మా ప్రతి అవసరాన్ని నీ మహిమ చొప్పున తీర్చు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t2s5",
+   "take": "take2",
+   "shot": "bible",
+   "head": "ఫిలిప్పీయులకు 4:19",
+   "big": "నా దేవుడు క్రీస్తుయేసునందు తన మహిమైశ్వర్యముకొలది మీ ప్రతి అవసరమును తీర్చును.",
+   "say": "బైబిల్ వాక్యం: <short pause> నా దేవుడు క్రీస్తుయేసునందు తన మహిమైశ్వర్యముకొలది మీ ప్రతి అవసరమును తీర్చును.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t2s6",
+   "take": "take2",
+   "shot": "dawn",
+   "head": "విశ్వాసం",
+   "big": "నువ్వే\nపోషిస్తావు",
+   "say": "రేపటి గురించిన భయం విడిచిపెడుతున్నాను. <short pause> నన్ను సృష్టించిన నువ్వు, నన్ను పోషించకుండా ఉండవు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t2s7",
+   "take": "take2",
+   "shot": "cross",
+   "head": "ఆరోగ్యం కోసం",
+   "big": "స్వస్థత\nఇవ్వు",
+   "say": "యేసయ్యా, నొప్పితో బాధపడుతున్న ప్రతి శరీరాన్ని ముట్టుకో. <short pause> ఆసుపత్రి పడకమీద ఉన్నవారికి, రిపోర్టుల కోసం భయంతో ఎదురుచూస్తున్నవారికి స్వస్థత ఇవ్వు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t3s0",
+   "take": "take3",
+   "shot": "family",
+   "head": "కుటుంబం కోసం",
+   "big": "నా ఇంటిని\nకాపాడు",
+   "say": "ఇప్పుడు మీ కుటుంబాన్ని గుర్తు చేసుకోండి. <short pause> నాతో కలిసి ప్రార్థన చేయండి.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t3s1",
+   "take": "take3",
+   "shot": "bible",
+   "head": "ద్వితీయోపదేశకాండము 31:8",
+   "big": "యెహోవా నీ ముందర నడచువాడు ఆయన నీకు తోడైయుండును ఆయన నిన్ను విడువడు నిన్ను చెయ్యి విడువడు భయపడకుము దిగులుపడకుము.",
+   "say": "బైబిల్ వాక్యం: <short pause> యెహోవా నీ ముందర నడచువాడు ఆయన నీకు తోడైయుండును ఆయన నిన్ను విడువడు నిన్ను చెయ్యి విడువడు భయపడకుము దిగులుపడకుము.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t3s2",
+   "take": "take3",
+   "shot": "family",
+   "head": "పిల్లల కోసం",
+   "big": "నా పిల్లలను\nనడిపించు",
+   "say": "తండ్రీ, నా పిల్లలను నీ చేతిలో పెడుతున్నాను. <short pause> చెడు స్నేహాల నుంచి, చెడు అలవాట్ల నుంచి కాపాడు. చదువులో, జీవితంలో వారిని నడిపించు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t3s3",
+   "take": "take3",
+   "shot": "family",
+   "head": "తల్లిదండ్రుల కోసం",
+   "big": "వారికి\nఆరోగ్యం ఇవ్వు",
+   "say": "మా అమ్మా నాన్నలకు ఆరోగ్యం ఇవ్వు ప్రభువా. <short pause> వారి వృద్ధాప్యం ఒంటరితనంతో కాకుండా, ప్రేమతో నిండాలి.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t3s4",
+   "take": "take3",
+   "shot": "family",
+   "head": "దాంపత్యం కోసం",
+   "big": "మా బంధాన్ని\nనిలబెట్టు",
+   "say": "భార్యాభర్తల మధ్య మౌనం పెరిగిన ఇళ్లలో, మళ్ళీ మాటలు పుట్టించు. <short pause> కోపం పోయి, క్షమించే మనసు రావాలి.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t3s5",
+   "take": "take3",
+   "shot": "bible",
+   "head": "ఎఫెసీయులకు 4:32",
+   "big": "ఒకనియెడల ఒకడు దయగలిగి, కరుణా హృదయులై, దేవుడు క్రీస్తునందు మిమ్మును క్షమించినట్లు ఒకని నొకడు క్షమించుడి.",
+   "say": "బైబిల్ వాక్యం: <short pause> ఒకనియెడల ఒకడు దయగలిగి, కరుణా హృదయులై, దేవుడు క్రీస్తునందు మిమ్మును క్షమించినట్లు ఒకని నొకడు క్షమించుడి.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t3s6",
+   "take": "take3",
+   "shot": "close",
+   "head": "క్షమాపణ",
+   "big": "నన్ను\nక్షమించు",
+   "say": "తండ్రీ... <short pause> నా మాటలతో ఎవరినైనా గాయపరిస్తే క్షమించు. నన్ను గాయపరిచినవారిని క్షమించే శక్తి కూడా ఇవ్వు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t3s7",
+   "take": "take3",
+   "shot": "bible",
+   "head": "1 యోహాను 1:9",
+   "big": "మన పాపములను మనము ఒప్పుకొనిన యెడల, ఆయన నమ్మదగినవాడును నీతిమంతుడునై యుండి, మన పాపములను క్షమించి, సమస్త దుర్నీతిని పోగొట్టి మనలను పవిత్రులనుగా చేయును.",
+   "say": "బైబిల్ వాక్యం: <short pause> మన పాపములను మనము ఒప్పుకొనిన యెడల, ఆయన నమ్మదగినవాడును నీతిమంతుడునై యుండి, మన పాపములను క్షమించి, సమస్త దుర్నీతిని పోగొట్టి మనలను పవిత్రులనుగా చేయును.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t3s8",
+   "take": "take3",
+   "shot": "kneel",
+   "head": "ప్రార్థన",
+   "big": "నన్ను\nకొత్తగా మార్చు",
+   "say": "దాచుకున్న ప్రతి తప్పునూ నీ ముందు ఒప్పుకుంటున్నాను. <short pause> నన్ను కడిగి, కొత్త హృదయం ఇవ్వు ప్రభువా.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t4s0",
+   "take": "take4",
+   "shot": "bible",
+   "head": "యెషయా 41:10",
+   "big": "నీవు భయపడకుము నేను నీకు తోడైయున్నాను దిగులుపడకుము నేను నీ దేవుడను నిన్ను బలపరచి నీకు సహాయము చేయుదును.",
+   "say": "బైబిల్ వాక్యం: <short pause> నీవు భయపడకుము నేను నీకు తోడైయున్నాను దిగులుపడకుము నేను నీ దేవుడను నిన్ను బలపరచి నీకు సహాయము చేయుదును.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t4s1",
+   "take": "take4",
+   "shot": "night",
+   "head": "భయంలో ఉన్నారా?",
+   "big": "భయపడకు\nనేను తోడున్నాను",
+   "say": "భయపడకు అని ఆయన చెబుతున్నాడు. <short pause> ఎందుకంటే సమస్య చిన్నదని కాదు. ఆయన నీతో ఉన్నాడు కాబట్టి.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t4s2",
+   "take": "take4",
+   "shot": "close",
+   "head": "ఒంటరితనం",
+   "big": "నాకు\nఎవరూ లేరా?",
+   "say": "నన్ను అర్థం చేసుకునేవారు ఎవరూ లేరనిపించే ఈ క్షణంలో, <short pause> నువ్వు నా పక్కనే ఉన్నావని నాకు అనిపించనివ్వు యేసయ్యా.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t4s3",
+   "take": "take4",
+   "shot": "bible",
+   "head": "కీర్తనలు 23:4",
+   "big": "మరణాంధకారపు లోయలో నేను నడిచినను ఏ అపాయమునకు భయపడను నీవు నాకు తోడైయున్నావు.",
+   "say": "బైబిల్ వాక్యం: <short pause> మరణాంధకారపు లోయలో నేను నడిచినను ఏ అపాయమునకు భయపడను నీవు నాకు తోడైయున్నావు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t4s4",
+   "take": "take4",
+   "shot": "cross",
+   "head": "లోయలో కూడా",
+   "big": "నువ్వు\nతోడున్నావు",
+   "say": "లోయ ఎంత చీకటిగా ఉన్నా, నేను ఒంటరిగా నడవడం లేదు. <short pause> నీ చేయి పట్టుకుని నడుస్తున్నాను.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t4s5",
+   "take": "take4",
+   "shot": "bible",
+   "head": "యెషయా 40:31",
+   "big": "యెహోవా కొరకు కనిపెట్టువారు నూతన బలము పొందుదురు వారు గరుడపక్షులవలె రెక్కలు చాచి పైకి ఎగురుదురు.",
+   "say": "బైబిల్ వాక్యం: <short pause> యెహోవా కొరకు కనిపెట్టువారు నూతన బలము పొందుదురు వారు గరుడపక్షులవలె రెక్కలు చాచి పైకి ఎగురుదురు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t4s6",
+   "take": "take4",
+   "shot": "dawn",
+   "head": "నూతన బలం",
+   "big": "మళ్ళీ\nలేస్తాను",
+   "say": "ప్రభువా, అలసిన నా కాళ్ళకు, అలసిన నా మనసుకు కొత్త బలం ఇవ్వు. <short pause> పడిపోయిన చోటునుంచే మళ్ళీ లేపు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t4s7",
+   "take": "take4",
+   "shot": "bible",
+   "head": "ఫిలిప్పీయులకు 4:7",
+   "big": "అప్పుడు సకల వివేకమునకు మించిన దేవుని సమాధానము క్రీస్తుయేసువలన మీ హృదయములకును మీ తలంపులకును కావలియుండును.",
+   "say": "బైబిల్ వాక్యం: <short pause> అప్పుడు సకల వివేకమునకు మించిన దేవుని సమాధానము క్రీస్తుయేసువలన మీ హృదయములకును మీ తలంపులకును కావలియుండును.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t4s8",
+   "take": "take4",
+   "shot": "open",
+   "head": "శాంతి",
+   "big": "నీ సమాధానం\nఇవ్వు",
+   "say": "లోకం ఇవ్వలేని శాంతి నాకు కావాలి తండ్రీ. <short pause> పరిస్థితులు మారకముందే, నా హృదయాన్ని నెమ్మదిపరచు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t5s0",
+   "take": "take5",
+   "shot": "wide",
+   "head": "కృతజ్ఞత",
+   "big": "ధన్యవాదాలు\nప్రభువా",
+   "say": "ఇప్పుడు కృతజ్ఞత చెబుదాం. <short pause> ఈ ఊపిరి కోసం, ఈ రోజు కోసం, ఇంతవరకు నడిపించినందుకు ధన్యవాదాలు తండ్రీ.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t5s1",
+   "take": "take5",
+   "shot": "open",
+   "head": "కృతజ్ఞత",
+   "big": "నువ్వు\nవదల్లేదు",
+   "say": "నేను నిన్ను మరచిపోయిన రోజుల్లో కూడా, నువ్వు నన్ను మరచిపోలేదు. <short pause> అందుకు వందనాలు యేసయ్యా.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t5s2",
+   "take": "take5",
+   "shot": "bible",
+   "head": "కీర్తనలు 23:1",
+   "big": "యెహోవా నా కాపరి నాకు లేమి కలుగదు.",
+   "say": "బైబిల్ వాక్యం: <short pause> యెహోవా నా కాపరి నాకు లేమి కలుగదు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t5s3",
+   "take": "take5",
+   "shot": "cross",
+   "head": "అప్పగింత",
+   "big": "నా భారం\nనీది",
+   "say": "ఈ రోజు నుంచి నా చింత, నా భయం, నా భవిష్యత్తు నీ చేతుల్లో పెడుతున్నాను.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t5s4",
+   "take": "take5",
+   "shot": "kneel",
+   "head": "చివరి ప్రార్థన",
+   "big": "నాతో కలిసి\nప్రార్థన చేయండి",
+   "say": "చివరిగా, నాతో కలిసి ప్రార్థన చేయండి. <short pause> ప్రభువా, ఈ ప్రార్థన వింటున్న ప్రతి ఒక్కరి కన్నీరు తుడువు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t5s5",
+   "take": "take5",
+   "shot": "family",
+   "head": "ఆశీర్వాదం",
+   "big": "ప్రతి ఇంటికీ\nసమాధానం",
+   "say": "వారి ఇంటికి సమాధానం, వారి శరీరానికి స్వస్థత, వారి చేతుల పనికి ఆశీర్వాదం దయచేయి.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t5s6",
+   "take": "take5",
+   "shot": "bible",
+   "head": "1 పేతురు 5:7",
+   "big": "ఆయన మిమ్మునుగూర్చి చింతించుచున్నాడు గనుక మీ చింత యావత్తు ఆయనమీద వేయుడి.",
+   "say": "బైబిల్ వాక్యం: <short pause> ఆయన మిమ్మునుగూర్చి చింతించుచున్నాడు గనుక మీ చింత యావత్తు ఆయనమీద వేయుడి.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t5s7",
+   "take": "take5",
+   "shot": "close",
+   "head": "నమ్మకం",
+   "big": "నా చేయి\nవిడిచిపెట్టకు",
+   "say": "నువ్వు తప్ప నాకు ఎవరూ లేరు తండ్రీ... <short pause> నా చేయి విడిచిపెట్టకు.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t5s8",
+   "take": "take5",
+   "shot": "cross",
+   "head": "యేసు నామంలో",
+   "big": "ఆమేన్",
+   "say": "యేసు నామంలో అడిగి వేడుకుంటున్నాను తండ్రీ. <long pause> ఆమేన్... <short pause> ఆమేన్.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  },
+  {
+   "key": "t5s9",
+   "take": "take5",
+   "shot": "wide",
+   "head": "దేవుడు మిమ్మల్ని దీవించును గాక",
+   "big": "ఆమేన్\nఅని రాయండి",
+   "say": "దేవుడు మిమ్మల్ని దీవించును గాక. <short pause> ప్రతి ఆదివారం, బుధవారం ఉదయం మాతో కలిసి ప్రార్థించడానికి సబ్స్క్రైబ్ చేయండి.",
+   "voice": "Aoede",
+   "style": "a Telugu woman praying to God with tears in her eyes, her voice soft, trembling and choked with emotion, slow, with small breaths and pauses, completely sincere, never theatrical"
+  }
+ ]
+}
