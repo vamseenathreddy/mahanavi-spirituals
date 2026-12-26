@@ -139,6 +139,10 @@ def words(kind: str, day: dt.date, story: dict, about) -> dict:
         "description": [f"\"{verse['text_te']}\" - {verse['ref_te']}", "", "నాతో కలిసి ప్రార్థన చేయండి 🙏", "",
                         f"A heartfelt Telugu Christian prayer from {verse['ref_en']}.", "",
                         "ప్రతిరోజూ ప్రార్థన కోసం ఛానెల్‌ను సబ్స్క్రైబ్ చేసి, బెల్ గుర్తు నొక్కి All ఎంచుకోండి 🔔"],
+        "instagram_description": [f"\"{verse['text_te']}\" - {verse['ref_te']}", "", "నాతో కలిసి ప్రార్థన చేయండి 🙏", "",
+                                  f"A heartfelt Telugu Christian prayer from {verse['ref_en']}."],
+        "meta_tags": ["#TeluguChristianPrayer", "#యేసయ్య", "#ప్రార్థన", "#JesusWorshipWaves"],
+        "ai_voice": True,
         "hashtags": ["#Shorts", "#TeluguChristianPrayer", "#యేసయ్య", "#ప్రార్థన", "#తెలుగుబైబిల్", "#Jesus", "#JesusWorshipWaves"],
         "tags": ["telugu christian prayer", "jesus prayer telugu", "కన్నీటి ప్రార్థన", "యేసు ప్రార్థన", "telugu bible verse",
                  verse["ref_en"].lower(), "telugu christian shorts", "yesayya prarthana"],
@@ -148,6 +152,15 @@ def words(kind: str, day: dt.date, story: dict, about) -> dict:
 def seconds(path: Path) -> float:
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                                 check=True, capture_output=True, text=True).stdout)
+
+
+def follow_end(story: dict, cues: dict) -> float:
+    """when the first subscribe card of the prayer comes up, less a breath"""
+    for scene in story["scenes"]:
+        for n, card in enumerate(scene["show"]):
+            if card.get("cta"):
+                return cues[scene["key"]][n] - 0.2
+    raise SystemExit("::error::no subscribe card found, so the Facebook and Instagram cut was not made")
 
 
 def cut(video: Path, to: Path, end: float) -> None:
@@ -177,7 +190,10 @@ def main(argv: list[str] | None = None) -> int:
     (a.dir / "cues.json").write_text(json.dumps(cues), encoding="utf-8")
     video = render(a.kind, story, day, a.dir)
 
-    if a.kind != "jesus":
+    if a.kind == "jesus":  # Facebook and Instagram are follow-only: they end at Amen, before the subscribe ask
+        end = min(follow_end(story, cues), FACEBOOK_LIMIT)
+        cut(video, a.dir / "meta.mp4", end)
+    else:
         shutil.copy(video, a.dir / "meta.mp4")
         if seconds(video) > FACEBOOK_LIMIT:  # Facebook Reels stop at 90 s: leave out the closing line there
             cut(video, a.dir / "facebook.mp4", min(FACEBOOK_LIMIT, cues["starts"][-1] - 0.2))
