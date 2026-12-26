@@ -22,6 +22,7 @@ from mahanavi.content.rashi_luck import LuckSeo
 
 YOUTUBE_FILE, META_FILE, THUMB_FILE = "youtube.mp4", "meta.mp4", "thumb.jpg"
 # Optional: a shorter cut for Facebook, whose Reels upload stops at 90 seconds. Without it Facebook gets META_FILE.
+# With "facebook_full" in the spec Facebook gets the whole META_FILE as a Page video, and the cut only if refused.
 FACEBOOK_FILE = "facebook.mp4"
 
 
@@ -131,7 +132,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"::error::{meta.TOKEN_ENV} is not set")
             ok = False
         elif split:
-            failed = 0 if only else meta.post(a.dir / FACEBOOK_FILE, caption_for(spec, "facebook"), token, to=("facebook",), ai=ai)
+            failed = 0
+            if not only:
+                words = caption_for(spec, "facebook")
+                # The whole video first where the spec allows it: the shorter cut is for when that is refused.
+                whole = bool(spec.get("facebook_full") and a.meta_url) and meta.post_full(a.meta_url, words, token, ai=ai)
+                if not whole:
+                    failed = meta.post(a.dir / FACEBOOK_FILE, words, token, to=("facebook",), ai=ai)
             failed += meta.post(a.dir / META_FILE, caption, token, to=("instagram",), ai=ai, url=a.meta_url, **extra)
             ok = ok and not failed
         elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url, **only, **extra):

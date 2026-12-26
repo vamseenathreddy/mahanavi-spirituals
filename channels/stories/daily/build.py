@@ -297,6 +297,8 @@ def main(argv: list[str] | None = None) -> int:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i", str(video), "-frames:v", "1", "-q:v", "3",
                     str(a.dir / "thumb.jpg")], check=True)
     spec = words(a.kind, day, story, about)
+    if length > FACEBOOK_LIMIT:  # Facebook gets all of it; facebook.mp4 is only the fallback
+        spec["facebook_full"] = True
     (a.dir / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{a.kind} {day}: {seconds(video):.1f} s, {spec['title']}")
     return 0

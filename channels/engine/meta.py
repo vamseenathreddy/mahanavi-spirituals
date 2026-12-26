@@ -28,6 +28,8 @@ from channels.engine.reels import ASK
 VERSION = "v25.0"
 GRAPH = f"https://graph.facebook.com/{VERSION}"
 RUPLOAD = "https://rupload.facebook.com"
+VIDEO_GRAPH = f"https://graph-video.facebook.com/{VERSION}"  # Page videos of any length are published here
+EDIT_GRAPH = "https://graph.facebook.com/v27.0"  # from v27.0 a post can be given the "AI info" label afterwards
 CAPTION_LIMIT = 2200  # Instagram's limit; Facebook takes more
 MAX_HASHTAGS = 5
 HASHTAGS = ("#MahanaviSpirituals", "#Telugu")
@@ -294,6 +296,97 @@ def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=ca
             return link
         sleep(POLL_SECONDS)
     return f"{link} (still processing)"
+
+
+def among_page_videos(page_id: str, posting: str, title: str, call=call) -> bool:
+    """Is a video with this first line already on the Page, as a Reel or as a longer video?"""
+    read = 0
+    for edge in ("video_reels", "videos"):
+        try:
+            rows = call("GET", f"{GRAPH}/{page_id}/{edge}", posting,
+                        {"fields": "description", "limit": "25"}).get("data") or []
+        except MetaError:
+            continue
+        read += 1
+        if any((row.get("description") or "").split("\n")[0].strip() == title for row in rows):
+            return True
+    if not read:
+        raise MetaError("the Page's videos could not be read")
+    return False
+
+
+def facebook_video(url: str, caption: str, page_id: str, posting: str, call=call, sleep=time.sleep,
+                   ai: bool = False, say=print) -> str:
+    """Publish a Page video of any length from its public address (Facebook shows it as a Reel); returns its link.
+
+    The Reels upload stops at 90 seconds. This way gets the "AI info" label only afterwards, on the post.
+    """
+    made = call("POST", f"{VIDEO_GRAPH}/{page_id}/videos", posting, {"file_url": url, "description": caption},
+                timeout=600)
+    video_id = made.get("id")
+    if not video_id:
+        raise MetaError("Facebook did not take the video")
+    link = f"https://www.facebook.com/reel/{video_id}"
+    labelled, state = not ai, ""
+    for _ in range(POLLS):
+        try:
+            info = call("GET", f"{GRAPH}/{video_id}", posting, {"fields": "status,post_id"})
+        except MetaError:  # a new video is not always readable at once; it is already sent
+            sleep(POLL_SECONDS)
+            continue
+        state = (info.get("status") or {}).get("video_status") or ""
+        if state == "error":
+            try:
+                call("DELETE", f"{GRAPH}/{video_id}", posting)
+            except MetaError as err:
+                say(f"facebook: the failed upload could not be removed: {err}")
+            raise MetaError("Facebook could not process the video")
+        post = str(info.get("post_id") or "")
+        if not labelled and post:
+            target = post if "_" in post else f"{page_id}_{post}"
+            try:
+                labelled = bool(call("POST", f"{EDIT_GRAPH}/{target}", posting,
+                                     {"is_ai_generated": "true"}).get("success"))
+            except MetaError as err:
+                say(f"facebook: the AI label was not taken yet: {err}")
+        if state == "ready" and labelled:
+            break
+        sleep(POLL_SECONDS)
+    if not labelled:
+        say(f'::warning::facebook: posted without the "AI info" label, switch it on by hand: {link}')
+    return link if state == "ready" else f"{link} (still processing)"
+
+
+def post_full(url: str, caption: str, token: str, say=print, get=get, call=call, sleep=time.sleep,
+              ai: bool = False) -> bool:
+    """The whole video on the Page, past the 90 seconds a Reel upload allows.
+
+    True: it is there (or may be, so nothing else should be posted). False: nothing was published.
+    """
+    title = caption.split("\n")[0].strip()
+    try:
+        where = targets(token, get)
+    except MetaError as err:
+        say(f"::warning::facebook, the whole video: {err}")
+        return False
+    page, posting = where["page"], where["token"]
+    try:
+        if among_page_videos(page, posting, title, call):
+            say("facebook: already posted, skipped")
+            return True
+    except MetaError as err:
+        say(f"facebook: could not read the newest posts ({err}); posting anyway")
+    try:
+        say(f"facebook: posted {facebook_video(url, caption, page, posting, call, sleep, ai, say)}")
+        return True
+    except MetaError as err:
+        say(f"::warning::facebook would not take the whole video: {err}")
+        if str(err).startswith("no usable answer"):  # the request may have arrived all the same
+            try:
+                return among_page_videos(page, posting, title, call)
+            except MetaError:
+                return True
+        return False
 
 
 def _ready_container(video: Path, caption: str, ig_id: str, posting: str, call, sleep, ai: bool, url: str,

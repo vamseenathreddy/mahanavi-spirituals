@@ -1,6 +1,7 @@
 """The words that go to YouTube, Facebook and Instagram for a finished Short."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from channels import post_all
@@ -77,3 +78,19 @@ def test_instagram_alone_leaves_youtube_and_facebook_alone(tmp_path, monkeypatch
     (tmp_path / "facebook.mp4").write_bytes(b"1")
     assert post_all.main(["--spec", spec, "--dir", str(tmp_path), "--to", "instagram"]) == 0
     assert sent == [("meta.mp4", ("instagram",))] * 2
+
+
+def test_facebook_gets_the_whole_video_and_the_cut_only_if_refused(tmp_path, monkeypatch):
+    sent, taken = [], [True]
+    monkeypatch.setenv(meta.TOKEN_ENV, "k")
+    monkeypatch.setattr(meta, "post", lambda video, caption, token, **k: sent.append(video.name) or 0)
+    monkeypatch.setattr(meta, "post_full", lambda url, caption, token, ai=False: sent.append(url) or taken[0])
+    for name in ("meta.mp4", "facebook.mp4"):
+        (tmp_path / name).write_bytes(b"1")
+    spec = post_all.load(SPEC.with_name("rama_vamsha_post.json")) | {"facebook_full": True}
+    (tmp_path / "s.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+    args = ["--spec", str(tmp_path / "s.json"), "--dir", str(tmp_path), "--to", "meta", "--meta-url", "https://c/v.mp4"]
+    assert post_all.main(args) == 0 and sent == ["https://c/v.mp4", "meta.mp4"]
+    sent.clear()
+    taken[0] = False
+    assert post_all.main(args) == 0 and sent == ["https://c/v.mp4", "facebook.mp4", "meta.mp4"]

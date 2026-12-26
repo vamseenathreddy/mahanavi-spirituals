@@ -226,3 +226,62 @@ def test_instagram_gets_the_cover_and_drops_it_only_as_a_last_resort(tmp_path):
     assert meta.instagram_reel(video, "Title", "22", POSTING, sleep=lambda s: None, cover=cover,
                                call=fake_call(log, ig_status=("ERROR",) * meta.TRIES + ("FINISHED",)))
     assert [e[2].get("cover_url") for e in log if e[1].endswith("/22/media")] == [cover] * meta.TRIES + [None]
+
+
+def whole_call(log, state="ready", refuse="", listed="", label=True):
+    def call(method, url, token, params=None, body=None, headers=None, timeout=60):
+        log.append((method, url, params or {}))
+        if url.startswith(meta.VIDEO_GRAPH):
+            if refuse:
+                raise meta.MetaError(refuse)
+            return {"id": "v9"}
+        if url.endswith(("/video_reels", "/videos")):
+            return {"data": [{"description": listed}]}
+        if url.startswith(meta.EDIT_GRAPH):
+            if not label:
+                raise meta.MetaError("HTTP 400 no")
+            return {"success": True}
+        if url.endswith("/v9"):
+            return {"success": True} if method == "DELETE" else {"status": {"video_status": state}, "post_id": "77"}
+        raise AssertionError(url)
+
+    return call
+
+
+def run_full(**kwargs):
+    log, said = [], []
+    done = meta.post_full("https://x/v.mp4", "Title\n\nBody", KEY, get=fake_get(), call=whole_call(log, **kwargs),
+                          say=said.append, sleep=lambda s: None, ai=True)
+    return done, log, "\n".join(said)
+
+
+def test_the_whole_video_is_posted_and_labelled_on_its_post():
+    done, log, said = run_full()
+    assert done and "facebook: posted https://www.facebook.com/reel/v9" in said
+    labelled = [e for e in log if e[2].get("is_ai_generated") == "true"]
+    assert [e[1] for e in labelled] == [f"{meta.EDIT_GRAPH}/11_77"]
+    assert KEY not in said and POSTING not in said
+
+
+def test_a_refused_upload_leaves_the_shorter_cut_to_be_posted():
+    assert run_full(refuse="HTTP 403 200: not allowed")[0] is False
+    done, log, _ = run_full(state="error")
+    assert done is False and any(e[0] == "DELETE" for e in log)
+
+
+def test_no_second_post_when_the_upload_may_have_arrived():
+    assert run_full(listed="Title\n\nold")[0] is True
+    log, seen = [], {"posted": False}
+
+    def call(method, url, token, params=None, body=None, headers=None, timeout=60):
+        if url.startswith(meta.VIDEO_GRAPH):
+            seen["posted"] = True
+            raise meta.MetaError("no usable answer: timed out")
+        return {"data": [{"description": "Title" if seen["posted"] else ""}]}
+
+    assert meta.post_full("https://x/v.mp4", "Title", KEY, get=fake_get(), call=call, say=log.append, sleep=lambda s: None)
+
+
+def test_a_missing_label_is_said_out_loud():
+    done, _, said = run_full(label=False)
+    assert done and '"AI info" label' in said and "::warning::" in said
