@@ -76,6 +76,9 @@ def glow(c, x, y, r, rgb, a=1.0):
     c.fill()
 
 
+RINGS = True  # the two wedding rings under the stars; other series turn them off
+
+
 def constellation(pts, t: float, u: float) -> mf.Sprite:
     """the rasi's stars light one by one and join"""
     s, c = surface(820, 640)
@@ -95,6 +98,8 @@ def constellation(pts, t: float, u: float) -> mf.Sprite:
             r = (24 if k == 1 else 18) * on * (1 + 0.14 * math.sin(t * 6 + k * 2))
             glow(c, x, y, r * 4.2, (1.0, 0.82, 0.4), 0.9)
             dot(c, x, y, r, (1.0, 0.97, 0.85))
+    if not RINGS:
+        return mf.Sprite.of(s)
     for x, rgb in ((350, (1.0, 0.80, 0.28)), (470, (1.0, 0.92, 0.6))):  # the two rings
         c.arc(x, 500, 82, 0, TAU)
         c.set_source_rgb(*rgb)

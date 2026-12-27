@@ -1,0 +1,74 @@
+name: Mahanavi | 2027 draw a take again (manual, posts nothing)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run of render-y2027 whose voice files to reuse"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: split
+          path: out/split
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - id: names
+        run: echo "names=$(cd out/split && ls -d */ | tr -d / | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.list.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev libraqm0 >/dev/null
+          pip install -r requirements.txt cairocffi pyswisseph && pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          name: split
+          path: out/split
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Render
+        env:
+          PYTHONPATH: src:.
+          NAME: ${{ matrix.name }}
+        run: |
+          find out/split -maxdepth 2
+          python3 -m channels.stories.y2027_film build --name "$NAME" --dir "out/split/$NAME"
+      - name: Put the files on the media branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NAME: ${{ matrix.name }}
+        run: |
+          set -e
+          D=$(mktemp -d)
+          cp out/split/$NAME/{youtube.mp4,meta.mp4,thumb.jpg} "$D/"
+          cd "$D"
+          B="y27-${NAME//_/-}-media"
+          git init -q -b "$B"
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A; git commit -qm "$NAME"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$B"

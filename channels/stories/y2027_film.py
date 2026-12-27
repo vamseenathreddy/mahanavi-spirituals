@@ -104,16 +104,16 @@ def speak_live(d: Path, cat: str, take: int) -> None:
         narration.write(str(out / "voice_raw.wav"), np.concatenate([p for x in parts for p in (x, quiet)]), live_voice.RATE)
 
 
-def art(cat: str):
+def art(cat: str, size: float = 1.0, cy: int = 350):
     """the closing picture: a drawing of the subject in a ring of light with fireworks"""
     def draw(t: float, u: float) -> mf.Sprite:
         s, c = surface(1000, 700)
         m = pf.ease(u / 0.8)
         beat = 1 + 0.04 * math.sin(t * 5)
-        pf.glow(c, 500, 370, 360 * m, (1.0, 0.75, 0.3), 0.75)
+        pf.glow(c, 500, cy, 360 * size * m, (1.0, 0.75, 0.3), 0.75)
         c.save()
-        c.translate(500, 370)
-        c.scale(m * beat * 1.15, m * beat * 1.15)
+        c.translate(500, cy)
+        c.scale(m * beat * 1.15 * size, m * beat * 1.15 * size)
         c.arc(0, 0, 210, 0, TAU)
         c.set_source_rgba(0.35, 0.03, 0.14, 0.95)
         c.fill_preserve()
@@ -196,6 +196,7 @@ class Film(pf.Film):
         self.bless1 = mf.words(c["bless"][0], 130, mf.GOLD, 900)
         self.bless2 = mf.words(c["bless"][1], 100, mf.GOLD, 900)
         self.brave = mf.words(c["brave"], 100, mf.CREAM, 900)
+        self.mandap = art(st["cat"], 0.8)(1.0, 1.0)  # the closing screen: this subject, not the wedding canopy
 
 
 def cover(d: Path, st: dict) -> None:
@@ -214,7 +215,8 @@ def cover(d: Path, st: dict) -> None:
 
 def build(d: Path, name: str) -> None:
     st = load_story(name)
-    pf.Film, pf.union, pf.GAP, pf.TAIL = Film, art(st["cat"]), 0.25, 1.6
+    pf.Film, pf.union, pf.GAP, pf.TAIL = Film, art(st["cat"], 0.72, 320), 0.25, 1.6
+    pf.RINGS = False
     pf.HOLD = {"time": 0.3, "dates": 0.6, "finale": 1.2}
     pf.timing(d, st)
     pf.render(d, st)
