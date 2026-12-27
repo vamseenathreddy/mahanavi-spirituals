@@ -231,9 +231,10 @@ def row_cards(rows):
     for month, days in rows:
         days = days.split()
         line = ("  " if len(days) > 4 else "   ").join(days)
-        h = 72
+        big = len(rows) <= 7
+        h = 96 if big else 78
         panel = mf.panel(866, h, (0.09, 0.01, 0.05, 0.90), 26, 3)
-        bits = [(mf.words(month, 42, mf.GOLD, 230), -300, 0), (mf.words(line, 50, mf.CREAM, 570), 122, 0)]
+        bits = [(mf.words(month, 54 if big else 48, mf.GOLD, 240), -298, 0), (mf.words(line, 68 if big else 60, mf.CREAM, 590), 122, 0)]
         out.append((h, panel, bits))
     return out
 
@@ -275,7 +276,7 @@ def planets(t: float, u: float) -> mf.Sprite:
     for side, rgb, r in ((-1, (0.98, 0.72, 0.30), 54), (1, (0.92, 0.94, 1.0), 40)):
         x, y = 410 + side * (300 - 170 * p), 300 + 10 * math.sin(t * 2 + side)
         c.arc(x, y, r, 0, TAU)
-        c.set_source_rgba(*rgb, 1 - 0.75 * p)
+        c.set_source_rgba(*rgb, 1 - 0.5 * p)
         c.fill()
         if side < 0:
             c.save()
@@ -283,7 +284,7 @@ def planets(t: float, u: float) -> mf.Sprite:
             c.scale(1.0, 0.32)
             c.arc(0, 0, r + 24, 0, TAU)
             c.restore()
-            c.set_source_rgba(1, 0.85, 0.5, 1 - 0.75 * p)
+            c.set_source_rgba(1, 0.85, 0.5, 1 - 0.5 * p)
             c.set_line_width(7)
             c.stroke()
     return mf.Sprite.of(s)
@@ -430,11 +431,12 @@ class Film:
             ("milk", "సిరి సంపదలు పొంగాలని"))}
         self.note = {k: mf.words(v, 36, mf.CREAM, 830) for k, v in (
             ("wed", "ఆషాఢం, పుష్యం తీసేశాం · ఆధారం: ప్రోకేరళ"), ("home", "ఆషాఢం, భాద్రపదం, పుష్యం తీసేశాం · ఆధారం: ప్రోకేరళ"))}
-                self.year = mf.words("2027", 240, mf.GOLD, 800)
+        self.year = mf.words("2027", 240, mf.GOLD, 800)
         self.what = mf.words("ముహూర్తం రహస్యం", 92, mf.CREAM, 880)
         self.none = mf.words("అన్ని నెలల్లో ఎందుకు ఉండదు?", 72, mf.CREAM, 830)
         self.red = mf.panel(866, 140, (0.62, 0.02, 0.04, 0.96), 40, 5)
         self.guru, self.shukra = mf.words("గురు", 52, mf.GOLD, 200), mf.words("శుక్ర", 52, mf.CREAM, 200)
+        self.eleven = mf.words("11", 220, mf.GOLD, 400)
         self.shubham = mf.words("శుభమస్తు!", 170, mf.GOLD, 880)
         self.ask = mf.words("మీ పురోహితుడిని అడగండి", 60, mf.CREAM, 820)
         self.button = mf.subscribe_button()
@@ -475,14 +477,14 @@ class Film:
             f.put(self.head[key], 540, 345, *self._pop(t, begin + 0.02, 0.0, out))
             if key in self.cards:
                 cards = self.cards[key]
-                y = 420.0 + (10 - len(cards)) * 18
+                y = 415.0 + (12 if len(cards) <= 7 else 0)
                 for i, (h, panel, bits) in enumerate(cards):
                     s, a = mf.pop(t, begin + 0.2 + i * 0.16)
                     cy = y + h / 2
                     f.put(panel, 505, cy, s, a * out)
                     for sprite, dx, dy in bits:
                         f.put(sprite, 505 + dx, cy + dy, s, a * out)
-                    y += h + 12
+                    y += h + (12 if len(cards) <= 7 else 8)
                 f.put(self.note[key], 500, 1238, 1.0, out)
             else:
                 u = t - begin
@@ -491,7 +493,9 @@ class Film:
                 f.put(art, 540, 770, breathe, out)
                 if key == "guru":
                     for sprite, x in ((self.guru, 230), (self.shukra, 850)):
-                        f.put(sprite, x, 910, 1.0, out * (1 - 0.6 * ease((u - 2.2) / 2.0)))
+                        f.put(sprite, x, 910, 1.0, out * (1 - 0.3 * ease((u - 2.2) / 2.0)))
+                if key == "star":
+                    f.put(self.eleven, 540, 770, *self._pop(t, begin + 2.8, 0.0, out))
                 f.put(self.label[key], 500, 1170, *self._pop(t, begin + 0.8, 0.0, out))
         for k in range(22):  # flowers falling at the sides
             x = (30 + (k * 53) % 90) if k % 2 else (W - 30 - (k * 41) % 90)
