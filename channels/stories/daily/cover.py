@@ -1,7 +1,8 @@
 """The cover of a daily video: a god picture with big Telugu words, so people want to tap it.
 
 One 1080x1920 JPEG serves the YouTube thumbnail, the Instagram cover and the Facebook thumbnail. All words sit
-between y 300 and 1600, which the profile grids and the feeds do not crop away.
+inside the middle square (y 420 to 1500), which every profile grid, shelf and feed shows
+(owner, 2026-12-27).
 """
 from __future__ import annotations
 
@@ -68,7 +69,19 @@ def _from_still(still: Path) -> Image.Image:
     for y in range(140):  # soft top and bottom edges
         d.line([(0, y), (1080, y)], fill=round(255 * y / 140))
         d.line([(0, 815 - y), (1080, 815 - y)], fill=round(255 * y / 140))
-    base.paste(part, (0, 600), mask)
+    base.paste(part, (0, 640), mask)
+    return base
+
+
+def _lowered(source: Image.Image, down: int = 400) -> Image.Image:
+    """The god's picture moved down, so the face shows below the two big lines and not behind them."""
+    full = _background(source)
+    base = full.filter(ImageFilter.GaussianBlur(30))
+    mask = Image.new("L", full.size, 255)
+    d = ImageDraw.Draw(mask)
+    for y in range(160):
+        d.line([(0, y), (1080, y)], fill=round(255 * y / 160))
+    base.paste(full, (0, down), mask)
     return base
 
 
@@ -77,19 +90,35 @@ def make(kind: str, day: dt.date, out: Path, frame: Path | None = None, top: lis
     """Draw the cover. frame: a still of the video to use as the picture (Gita and the prayer)."""
     lines, band = WORDS[kind]
     lines, band = top if top and len(top) == 2 else lines, below or band
-    im = (_from_still(frame) if frame else _background(Image.open(picture(kind, day)))).convert("RGBA")
+    im = (_from_still(frame) if frame else _lowered(Image.open(picture(kind, day)), 560 if picture(kind, day).stem in ("hanuman_1", "murugan_1") else 400)).convert("RGBA")
     shade = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(shade)
-    for y in range(760):  # dark at the top so the words stand out
-        d.line([(0, y), (1080, y)], fill=(20, 4, 8, int(215 * min(1.0, (760 - y) / 330))))
+    for y in range(820):  # dark at the top so the words stand out
+        d.line([(0, y), (1080, y)], fill=(20, 4, 8, int(200 * min(1.0, (820 - y) / 140))))
     for y in range(1230, 1920):
         d.line([(0, y), (1080, y)], fill=(20, 4, 8, int(225 * min(1.0, (y - 1230) / 220))))
     im.alpha_composite(shade)
     d = ImageDraw.Draw(im)
-    _line(d, 390, lines[0], 150, WHITE)
-    _line(d, 570, lines[1], 150, GOLD)
-    d.rounded_rectangle([50, 1330, 1030, 1480], 36, fill=MAROON, outline=GOLD, width=6)
-    _line(d, 1403, band, 82, WHITE, 920)
-    _line(d, 1556, f"{day.day} {MONTHS[day.month - 1]} · {DAYS[day.weekday()]}", 68, GOLD)
+    _line(d, 515, lines[0], 150, WHITE)
+    _line(d, 680, lines[1], 150, GOLD)
+    d.rounded_rectangle([50, 1240, 1030, 1380], 36, fill=MAROON, outline=GOLD, width=6)
+    _line(d, 1308, band, 82, WHITE, 920)
+    _line(d, 1447, f"{day.day} {MONTHS[day.month - 1]} · {DAYS[day.weekday()]}", 68, GOLD)
     im.convert("RGB").save(out, quality=92)
+    return out
+
+
+def prayer(still: Path, night: bool, out: Path) -> Path:
+    """The Jesus prayer's cover: a big hook above the picture in the window, all inside the middle square."""
+    shot = Image.open(still).convert("RGB")
+    im = shot.filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.45))
+    box = (184, 716, 896, 1486)  # the arched window with its border
+    mask = Image.new("L", (box[2] - box[0], box[3] - box[1]), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, mask.width - 1, mask.height - 1], 40, fill=255)
+    im.paste(shot.crop(box), (box[0], 735), mask.filter(ImageFilter.GaussianBlur(6)))
+    d = ImageDraw.Draw(im)
+    _line(d, 455, "రాత్రి ప్రార్థన" if night else "ఉదయ ప్రార్థన", 62, GOLD)
+    _line(d, 560, "నిద్రపోయే ముందు" if night else "రోజు మొదలయ్యే ముందు", 132, WHITE)
+    _line(d, 690, "ఇది వినండి", 132, GOLD)
+    im.save(out, quality=92)
     return out
