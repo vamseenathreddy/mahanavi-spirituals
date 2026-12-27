@@ -2,10 +2,10 @@
  "title": "2026 recap",
  "scenes": [
   {
-   "voice": "Charon",
+   "voice": "Aoede",
    "take": "1",
    "key": "hook",
-   "style": "an energetic, warm Telugu man narrating a proud year-end story, excited hook, clear and lively, never slow",
+   "style": "an energetic, warm Telugu woman narrating a proud year-end story, excited hook, clear and lively, never slow",
    "say": "2026లో చంద్రుడు ఎర్రగా మారాడు. సూర్యుడే వచ్చి తిలకం దిద్దాడు. విదేశాల నుంచి మన దేవుళ్ళు ఇంటికి తిరిగొచ్చారు! ఇవన్నీ నిజంగా జరిగాయి.",
    "marks": [
     "2026లో",
@@ -15,10 +15,10 @@
    ]
   },
   {
-   "voice": "Charon",
+   "voice": "Aoede",
    "take": "1",
    "key": "moon",
-   "style": "an energetic, warm Telugu man narrating a proud year-end story, excited hook, clear and lively, never slow",
+   "style": "an energetic, warm Telugu woman narrating a proud year-end story, excited hook, clear and lively, never slow",
    "say": "మార్చి మూడు. హోలీ వేళ సంపూర్ణ చంద్రగ్రహణం. పురాణం రాహువు అంటుంది, సైన్స్ భూమి నీడ అంటుంది.",
    "marks": [
     "మార్చి",
@@ -27,10 +27,10 @@
    ]
   },
   {
-   "voice": "Charon",
+   "voice": "Aoede",
    "take": "1",
    "key": "surya",
-   "style": "an energetic, warm Telugu man narrating a proud year-end story, excited hook, clear and lively, never slow",
+   "style": "an energetic, warm Telugu woman narrating a proud year-end story, excited hook, clear and lively, never slow",
    "say": "రామ నవమి రోజు మధ్యాహ్నం, అద్దాలు, కటకాల గుండా వచ్చిన సూర్యకిరణం అయోధ్య బాలరాముడి నుదుట తిలకమైంది. ఇది మన శాస్త్రవేత్తల అద్భుతం.",
    "marks": [
     "రామ",
@@ -39,10 +39,10 @@
    ]
   },
   {
-   "voice": "Charon",
+   "voice": "Aoede",
    "take": "1",
    "key": "idols",
-   "style": "an energetic, warm Telugu man narrating a proud year-end story, excited hook, clear and lively, never slow",
+   "style": "an energetic, warm Telugu woman narrating a proud year-end story, excited hook, clear and lively, never slow",
    "say": "ఒకప్పుడు తమిళ ఆలయాలు దాటిపోయిన కాంస్య విగ్రహాలు, ఆక్స్‌ఫర్డ్, అమెరికా మ్యూజియంల నుంచి భారత్‌కు తిరిగొచ్చాయి.",
    "marks": [
     "ఒకప్పుడు",
@@ -51,10 +51,10 @@
    ]
   },
   {
-   "voice": "Charon",
+   "voice": "Aoede",
    "take": "1",
    "key": "plates",
-   "style": "an energetic, warm Telugu man narrating a proud year-end story, excited hook, clear and lively, never slow",
+   "style": "an energetic, warm Telugu woman narrating a proud year-end story, excited hook, clear and lively, never slow",
    "say": "నెదర్లాండ్స్ నుంచి వెయ్యేళ్ల నాటి చోళుల రాగి శాసనాలు కూడా వచ్చాయి. మన చరిత్రకు లోహంపై చెక్కిన సాక్ష్యం.",
    "marks": [
     "నెదర్లాండ్స్",
@@ -63,10 +63,10 @@
    ]
   },
   {
-   "voice": "Charon",
+   "voice": "Aoede",
    "take": "1",
    "key": "sarnath",
-   "style": "an energetic, warm Telugu man narrating a proud year-end story, excited hook, clear and lively, never slow",
+   "style": "an energetic, warm Telugu woman narrating a proud year-end story, excited hook, clear and lively, never slow",
    "say": "బుద్ధుడు తొలి బోధ చేసిన సారనాథ్‌ను యునెస్కో ప్రపంచ వారసత్వ సంపదగా గుర్తించింది. భారత్‌లో ఇది నలభై ఐదవది.",
    "marks": [
     "బుద్ధుడు",
@@ -75,10 +75,10 @@
    ]
   },
   {
-   "voice": "Charon",
+   "voice": "Aoede",
    "take": "1",
    "key": "end",
-   "style": "an energetic, warm Telugu man narrating a proud year-end story, excited hook, clear and lively, never slow",
+   "style": "an energetic, warm Telugu woman narrating a proud year-end story, excited hook, clear and lively, never slow",
    "say": "కాలం మారినా మన సంస్కృతి వెలుగు తగ్గలేదు. ఇది మన భారతదేశం. మరిన్ని విశేషాల కోసం ఫాలో అవ్వండి.",
    "marks": [
     "కాలం",
