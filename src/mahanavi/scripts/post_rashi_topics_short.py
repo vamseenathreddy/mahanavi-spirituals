@@ -56,14 +56,24 @@ def parse_topics(text: str) -> list[str]:
     return [k for k in ORDER if k in out] or list(ORDER)
 
 
-def set_thumbnail(yt, video_id: str, thumb) -> None:
-    try:
-        from googleapiclient.http import MediaFileUpload
+def set_thumbnail(yt, video_id: str, thumb, waits=(0, 60, 120, 180), sleep=None) -> None:
+    """YouTube can refuse a Short's cover (403) while it is still processing, so a 403 is tried again."""
+    import time
 
-        yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
-        print("Custom thumbnail set.")
-    except Exception as exc:  # noqa: BLE001  the Short is already uploaded; a thumbnail problem must not fail the run
-        print(f"Note: custom thumbnail skipped ({type(exc).__name__}: {str(exc)[:160]}).")
+    for n, wait in enumerate(waits):
+        if wait:
+            (sleep or time.sleep)(wait)
+        try:
+            from googleapiclient.http import MediaFileUpload
+
+            yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
+            print("Custom thumbnail set.")
+            return
+        except Exception as exc:  # noqa: BLE001  the Short is already uploaded; a thumbnail problem must not fail the run
+            if getattr(getattr(exc, "resp", None), "status", None) == 403 and n + 1 < len(waits):
+                continue
+            print(f"::warning::custom thumbnail skipped ({type(exc).__name__}: {str(exc)[-200:]}).")
+            return
 
 
 def sync(uploader: YouTubeShortsUploader, yt, say=print, max_pages: int = 6) -> int:
