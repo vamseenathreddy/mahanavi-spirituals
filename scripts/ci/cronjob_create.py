@@ -128,6 +128,7 @@ TARGETS = [
     # Daily "నేటి రాశి ఫలాలు" Short: GitHub's own schedule never fired on the night of 22 to 23 Dec 2026 (no run at all), so the Short was missing at 7 AM. The gate picks a random minute between 4:00 and 4:55.
     ("post-rashi-daily.yml", "Mahanavi - Daily Rashi Phalalu Short (3:30-5:50 AM)", *_every_10(3, 30, 14)),
     # Sangam Top-search mantra Short (23-29 Dec 2026): GitHub's own schedule did not fire on the first day, 23 Dec. The gate picks a random minute between 8:00 and 8:50.
+    ("post-mantra-anim.yml", "Mantra Sangam - Animated mantra (every 6 hours)", [0, 5, 6, 7, 11, 12, 13, 17, 18, 19, 23], [2, 12, 22, 32, 42, 52]),
     ("post-sangam-top-hindi.yml", "Mantra Sangam - Top Search Mantra Short (8 AM)", *_every_10(8, 0, 6)),
     # Queued 2027 rashi Shorts (owner 2026-12-25): one a day at a random minute from 8:00 to 8:22 IST, 26 Dec to 3 Jan.
     # The workflow turns this job off after the last one.
