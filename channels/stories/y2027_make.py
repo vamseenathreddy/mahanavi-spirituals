@@ -157,7 +157,7 @@ def story(cat: str, i: int) -> dict:
     third = end[:-1].split(". ")[-1].split()[0] if ". " in end[end.index("!") + 2:] else end.split()[-2]
     return {
         "title": f"{name} {c['name']} 2027", "cat": cat,
-        "rasi": {"name": name, "index": i, "house": h, "guru_line": short, "stars": STARS[i], "timeline": rows, "rows_at": "marks",
+        "rasi": {"name": name, "index": i, "house": h, "guru_line": short, "stars": STARS[i] or [[150, 420], [330, 230], [560, 200], [680, 290]], "timeline": rows, "rows_at": "marks",
                  "dates": dates, "months": months, "month": months[0], "times": times,
                  "next": None if i == 11 else f"{NAMES[i + 1]} రాశి"},
         "scenes": [
