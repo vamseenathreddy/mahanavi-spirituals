@@ -10,9 +10,7 @@ import argparse
 import json
 import math
 import random
-import re
 import subprocess
-import wave
 from pathlib import Path
 
 import numpy as np
@@ -21,14 +19,13 @@ from PIL import Image
 from channels.stories import letgo_film as lf
 from channels.stories import mesha_2027_film as mf
 from channels.stories import narration
-from channels.stories.mangala_vadyam import vadyam
 from channels.stories.muhurta_2027_film import mandapam, petal, surface, toran
 from channels.stories.ramlalla import ORANGE, RED, YELLOW, dot, gold
 from channels.stories.rashi_2027_film import mark_times
 from mahanavi.video.rashi_business_anim import SR
 
 GAP, LEAD, TAIL = 0.3, 0.2, 2.0
-HOLD = {"time": 0.5, "dates": 1.0, "finale": 2.4}
+HOLD = {"time": 0.5, "dates": 1.0, "finale": 1.8}
 W, H, FPS = mf.W, mf.H, mf.FPS
 TAU = 2 * math.pi
 ease, clamp = mf.ease, mf.clamp
@@ -137,31 +134,6 @@ def wheel(t: float, u: float, house: int) -> mf.Sprite:
     return mf.Sprite.of(s)
 
 
-def lamp(t: float) -> mf.Sprite:
-    """a big deepam in a ring of flowers"""
-    s, c = surface(820, 640)
-    glow(c, 410, 280, 390, (1.0, 0.65, 0.15), 0.8)
-    for k in range(28):
-        a = k * TAU / 28 + t * 0.25
-        dot(c, 410 + 300 * math.cos(a), 320 + 260 * math.sin(a), 22, ORANGE if k % 2 else YELLOW)
-    sway = 10 * math.sin(t * 6)
-    for size, rgb in ((1.0, (1.0, 0.45, 0.05)), (0.66, (1.0, 0.8, 0.2)), (0.34, (1.0, 0.98, 0.86))):
-        top = 370 - 260 * size * (1 + 0.05 * math.sin(t * 9))
-        c.move_to(410, 375)
-        c.curve_to(410 - 110 * size, 350, 410 - 80 * size, 370 - 140 * size, 410 + sway * size, top)
-        c.curve_to(410 + 80 * size, 370 - 140 * size, 410 + 110 * size, 350, 410, 375)
-        c.set_source_rgb(*rgb)
-        c.fill()
-    c.move_to(220, 385)
-    c.curve_to(270, 540, 550, 540, 600, 385)
-    c.curve_to(490, 420, 330, 420, 220, 385)
-    c.set_source(gold(220, 385, 600, 520))
-    c.fill()
-    for k in range(-4, 5):
-        dot(c, 410 + k * 30, 455, 8, RED)
-    return mf.Sprite.of(s)
-
-
 def heart(c, x, y, k):
     c.new_path()
     c.move_to(x, y + 92 * k)
@@ -254,8 +226,17 @@ def union(t: float, u: float) -> mf.Sprite:
         dot(c, x, y, 22, (1, 0.98, 0.92))
     m = ease((u - 2.8) / 0.7)
     if m > 0:
-        glow(c, 500, 370, 340 * m, (1.0, 0.42, 0.55), 0.8)
-        glass_heart(c, 500, 385, 1.62 * m * (1 + 0.04 * math.sin(t * 6)), t)
+        p2 = (u - 3.5) % 0.9  # a heartbeat: lub, then a softer dub
+        beat = 0.0 if u < 3.5 else math.exp(-((p2 - 0.09) / 0.055) ** 2) + 0.6 * math.exp(-((p2 - 0.33) / 0.065) ** 2)
+        glow(c, 500, 370, (320 + 60 * beat) * m, (1.0, 0.42, 0.55), 0.7 + 0.25 * beat)
+        if u >= 3.5:  # a ring leaves the heart on every beat
+            q = clamp((p2 - 0.09) / 0.6)
+            if p2 > 0.09 and q < 1:
+                heart(c, 500, 385, 1.52 * (1.1 + 0.55 * q))
+                c.set_source_rgba(1, 0.72, 0.82, 0.75 * (1 - q))
+                c.set_line_width(6)
+                c.stroke()
+        glass_heart(c, 500, 385, 1.52 * m * (1 + 0.13 * beat), t)
     rnd = random.Random(12)
     for b in range(6):  # fireworks
         bx, by = rnd.randrange(130, 870), rnd.randrange(90, 560)
@@ -293,7 +274,7 @@ class Film:
         self.red = mf.panel(866, 140, (0.66, 0.02, 0.10, 0.96), 40, 5)
         self.ques = mf.words("పెళ్లి బాజాలు మోగేనా?", 84, mf.CREAM, 830)
         self.head = {k: mf.words(v, 92, mf.GOLD, 880) for k, v in (
-            ("guru", "గురు బలం!"), ("time", "శుభ సమయం ఎప్పుడు?"), ("dates", "గురుబల ముహూర్తాలు"), ("care", "ఒక జాగ్రత్త"), ("remedy", "శుక్రవారం దీపం"))}
+            ("guru", "గురు బలం!"), ("time", "శుభ సమయం ఎప్పుడు?"), ("dates", "గురుబల ముహూర్తాలు"), ("care", "ఒక జాగ్రత్త"), ("remedy", "పార్వతీ పరమేశ్వరులు"))}
         self.label = {"guru": mf.words(r["guru_line"], 60, mf.CREAM, 830), "care": mf.words("తొందర వద్దు, నిదానం ముద్దు", 60, mf.CREAM, 830),
                       "remedy": mf.words("ఓం ఉమామహేశ్వరాభ్యాం నమః", 56, mf.CREAM, 840)}
         fills = {"plain": (0.13, 0.05, 0.22, 0.94), "stop": (0.50, 0.03, 0.08, 0.96), "gold": (0.98, 0.72, 0.16, 1.0)}
@@ -308,7 +289,7 @@ class Film:
         self.month = mf.words(r["month"], 66, mf.CREAM, 340)
         self.days = [mf.plain(x, 220, (150, 12, 30), 360) for x in r["dates"]]
         self.confirm = mf.words("జాతకం చూసి పురోహితుడు ఖరారు చేయాలి", 46, mf.CREAM, 840)
-        self.hearts = union(0.0, 9.0)
+        self.shiva = mf.Picture("shivafamily_n1", 640, 600, (6, 22, 264, 318))
         self.bless1 = mf.words("శీఘ్రమేవ", 130, mf.GOLD, 900)
         self.bless2 = mf.words("కళ్యాణ ప్రాప్తిరస్తు!", 100, mf.GOLD, 900)
         self.brave = mf.words("ధైర్యంగా ఉండండి!", 100, mf.CREAM, 900)
@@ -379,7 +360,7 @@ class Film:
             elif key == "care":
                 f.put(constellation(self.r["stars"], t, 9.0), 540, 800, breathe, out)
             elif key == "remedy":
-                f.put(lamp(t), 540, 815, breathe, out)
+                self.shiva.put(f, 540, 825, u / (end - begin), out)
             elif key == "finale":
                 f.put(self.brave, 540, 440, *pop(m[0]))
                 f.put(union(t, u), 540, 800, 1.0, out)
@@ -438,39 +419,9 @@ def render(d: Path, st: dict) -> None:
         keys = cues["keys"]
         bells = {"total": film.total, "remedy": [0, 0, cues[keys[5]][1]], "close": [0, cues["finale"][2]]}
         loud = mf.soundtrack(d / f"voice_{end}.wav", bells, mix, work)
-        loud = add_vadyam(mix, work / "voice_hi.wav", cues["starts"][keys.index("finale")] + 2.6, film.total)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                         "-c:a", "aac", "-b:a", "128k", "-ar", str(SR), "-shortest", "-movflags", "+faststart", str(d / name)], check=True)
         print(name, round(film.total, 1), "s", f"{loud:.1f} LUFS")
-
-
-def add_vadyam(mix: Path, voice: Path, at: float, total: float) -> float:
-    """mangala vadyam from the moment the heart forms; it stays under the voice and rises when the voice stops"""
-    with wave.open(str(mix)) as w:
-        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, 2) / 32768
-    with wave.open(str(voice)) as w:
-        v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-    i = int(at * SR)
-    m = vadyam(len(x) / SR - i / SR)[: len(x) - i]
-    v = np.pad(v[: len(x)], (0, max(0, len(x) - len(v))))
-    k = int(0.3 * SR)
-    talking = _smooth(np.abs(v), k)
-    gain = 0.30 - 0.21 * np.clip(talking / 0.04, 0, 1)
-    x[i:i + len(m)] += (m * gain[i:i + len(m)])[:, None]
-    x = np.where(np.abs(x) > 0.7, np.sign(x) * (0.7 + 0.19 * np.tanh((np.abs(x) - 0.7) / 0.19)), x)
-    with wave.open(str(mix), "wb") as w:
-        w.setnchannels(2)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes((x * 32767).astype("<i2").tobytes())
-    report = subprocess.run(["ffmpeg", "-nostats", "-i", str(mix), "-af", "ebur128", "-f", "null", "-"],
-                            capture_output=True, text=True, check=True).stderr
-    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
-
-
-def _smooth(a: np.ndarray, k: int) -> np.ndarray:
-    total = np.cumsum(np.concatenate([[0.0], np.pad(a, (k // 2, k - k // 2 - 1))]))
-    return ((total[k:] - total[:-k]) / k).astype(np.float32)
 
 
 def cover(d: Path, st: dict) -> None:
