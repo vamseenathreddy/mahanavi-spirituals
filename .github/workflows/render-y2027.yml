@@ -1,0 +1,101 @@
+name: Mahanavi | 2027 by-rasi render (manual, posts nothing)
+
+on:
+  workflow_dispatch:
+    inputs:
+      cat:
+        required: true
+        type: string
+      take:
+        required: true
+        type: string
+      model:
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install
+        run: pip install -r requirements.txt && pip install -e .
+      - name: Speak
+        env:
+          MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
+          STORY: channels/stories/y2027/take_${{ inputs.cat }}_${{ inputs.take }}.json
+          MODEL: ${{ inputs.model }}
+        run: |
+          python3 scripts/ci/voice_sample.py --voice Aoede --story "$STORY" --model "$MODEL" --out out/v
+          mkdir -p out/split && cp out/v/aoede.wav out/split/take.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: take
+          path: out/split/take.wav
+          retention-days: 3
+      - name: Cut into rasis
+        env:
+          PYTHONPATH: src:.
+        run: python3 -m channels.stories.y2027_film split --cat "${{ inputs.cat }}" --take "${{ inputs.take }}" --dir out/split
+      - uses: actions/upload-artifact@v4
+        with:
+          name: split
+          path: out/split/*/voice_raw.wav
+          retention-days: 3
+      - id: names
+        run: echo "names=$(cd out/split && ls -d */ | tr -d / | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: voice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.voice.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev libraqm0 >/dev/null
+          pip install -r requirements.txt cairocffi pyswisseph && pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          name: split
+          path: out/split
+      - name: Render
+        env:
+          PYTHONPATH: src:.
+          NAME: ${{ matrix.name }}
+        run: |
+          find out/split -maxdepth 2
+          python3 -m channels.stories.y2027_film build --name "$NAME" --dir "out/split/$NAME"
+      - name: Put the files on the media branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NAME: ${{ matrix.name }}
+        run: |
+          set -e
+          D=$(mktemp -d)
+          cp out/split/$NAME/{youtube.mp4,meta.mp4,thumb.jpg} "$D/"
+          cd "$D"
+          B="y27-${NAME//_/-}-media"
+          git init -q -b "$B"
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A; git commit -qm "$NAME"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$B"
