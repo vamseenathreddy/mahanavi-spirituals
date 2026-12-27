@@ -455,7 +455,7 @@ def cover(d: Path) -> None:
     c.paint()
     ramlalla.tilak(c, 1.0, 0.0)
     f.put(mf.Sprite.of(s), 540, 1000, 1.05)
-    f.put(mf.words("భక్తి · సైన్స్ · గర్వం", 80, mf.CREAM, 880), 540, 1390)
+    f.put(mf.words("భక్తి · సైన్స్ · గర్వం", 80, mf.CREAM, 880), 540, 1440)
     Image.fromarray(f.img).save(d / "thumb.jpg", quality=93)
 
 
