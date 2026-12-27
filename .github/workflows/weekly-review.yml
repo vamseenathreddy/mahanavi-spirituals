@@ -48,7 +48,8 @@ jobs:
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: |
           mkdir -p reports
-          python scripts/ci/fetch_drive_asset.py weekly_history.json reports/history.json > /dev/null
+          python scripts/ci/fetch_drive_asset.py weekly_history.json > /dev/null
+          cp data/weekly_history.json reports/history.json
 
       - name: Build the weekly review
         run: python scripts/ci/weekly_review.py --only "${{ inputs.only }}" > /dev/null 2>&1
