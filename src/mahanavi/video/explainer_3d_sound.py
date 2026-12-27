@@ -82,7 +82,7 @@ def music(total: float, energy: Callable[[float], float], seed: int = 7, fade: t
     pad, pluck, low, tick = (np.zeros(n + 6 * SR, np.float32) for _ in range(4))
 
     def put(buf: np.ndarray, x: np.ndarray, t0: float) -> None:
-        i = int(t0 * SR)
+        i = max(0, int(t0 * SR))      # the arpeggio's timing jitter can fall a few ms before 0 on the first note
         if i < len(buf):
             k = min(len(x), len(buf) - i)
             buf[i:i + k] += x[:k]
