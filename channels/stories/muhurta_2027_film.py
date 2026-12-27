@@ -14,6 +14,7 @@ import random
 import subprocess
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 from channels.stories import letgo_film as lf
@@ -27,6 +28,7 @@ STORY = json.loads((Path(__file__).parent / "muhurta_2027.json").read_text(encod
 SC = {s["key"]: s for s in STORY["scenes"]}
 BODY = ["hook", "m1", "m2", "m3", "g1", "g2"]
 GAP, LEAD, TAIL = 0.35, 0.2, 1.3
+HOLD = {"m1": 1.4, "m2": 1.3, "m3": 0.7, "g1": 2.4, "g2": 1.0}  # extra seconds to read a table
 W, H, FPS = mf.W, mf.H, mf.FPS
 TAU = 2 * math.pi
 ease, clamp = mf.ease, mf.clamp
@@ -47,6 +49,16 @@ def timing(d: Path) -> None:
     for end, last in (("yt", 6), ("meta", 7)):
         keep = [*range(6), last]
         voice, starts = narration.assemble(x, rate, [spans[i] for i in keep], gap=GAP, lead=LEAD, tail=TAIL)
+        extra, parts, last_at = 0, [], 0
+        for k, i in enumerate(keep[:-1]):
+            cut = int((starts[k + 1] - GAP / 2) * rate)
+            hold = int(HOLD.get(scenes[i]["key"], 0) * rate)
+            parts += [voice[last_at:cut], np.zeros(hold, np.float32)]
+            last_at = cut
+        voice = np.concatenate([*parts, voice[last_at:]])
+        for k in range(1, len(starts)):
+            extra += HOLD.get(scenes[keep[k - 1]]["key"], 0)
+            starts[k] += extra
         total = len(voice) / rate
         ends = [s - GAP for s in starts[1:]] + [total - TAIL]
         cues = {"total": round(total, 3), "keys": [scenes[i]["key"] for i in keep], "starts": [round(s, 3) for s in starts]}
@@ -225,14 +237,14 @@ def row_cards(rows):
             bits = [(mf.words(month, 66, mf.CREAM, 800), 0, -42), (mf.words("పెళ్లి ముహూర్తాలు లేవు!", 70, mf.GOLD, 800), 0, 44)]
             out.append((190, panel, bits))
             continue
-        lines = ["   ".join(days[i:i + 4]) for i in range(0, len(days), 4)] if len(days) > 5 else ["   ".join(days)]
+        lines = ["   ".join(days[i:i + 4]) for i in range(0, len(days), 4)] if len(days) > 5 else [("  " if len(days) == 5 else "   ").join(days)]
         size = 60 if len(rows) >= 6 else 70
         h = 108 if len(rows) >= 6 else (222 if len(lines) > 1 else 150)
         panel = mf.panel(866, h, (0.09, 0.01, 0.05, 0.88), 30, 3)
         name = mf.words(month, size - 8, mf.GOLD, 260)
         bits = [(name, -286, 0)]
         for k, line in enumerate(lines):
-            bits.append((mf.words(line, size + 6, mf.CREAM, 540), 130, (k - (len(lines) - 1) / 2) * 92))
+            bits.append((mf.words(line, size + 6, mf.CREAM, 580), 125, (k - (len(lines) - 1) / 2) * 92))
         out.append((h, panel, bits))
     return out
 
