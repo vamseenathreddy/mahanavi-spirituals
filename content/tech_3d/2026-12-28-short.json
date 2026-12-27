@@ -139,14 +139,14 @@
       "clock"
      ]
     ],
-    "lift": 0.17
+    "lift": 0.145
    },
    "beats": [
     {
      "say": "Why? That timer restarts on every chunk, even an empty keepalive ping.",
      "shot": {
       "view": "front",
-      "dist": 1.2,
+      "dist": 1.27,
       "angle": -7
      },
      "do": [
@@ -257,14 +257,14 @@
       "quick"
      ]
     ],
-    "lift": 0.17
+    "lift": 0.145
    },
    "beats": [
     {
      "say": "Miss it, and LiteLLM raises a timeout, retries, then falls back to another model.",
      "shot": {
       "view": "front",
-      "dist": 1.2,
+      "dist": 1.27,
       "angle": 7
      },
      "do": [
