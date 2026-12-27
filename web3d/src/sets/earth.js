@@ -1,6 +1,6 @@
 // Realistic Earth from NASA imagery: day and night sides, city lights, clouds, sun glint, atmosphere. Dots, arcs and pins sit on true coordinates.
 import * as THREE from 'three';
-import { V, loadTex, prog, outCubic, smooth, smoother, lerp, clamp01, rng } from '../util.js';
+import { W as VW, H as VH, V, loadTex, prog, outCubic, smooth, smoother, lerp, clamp01, rng } from '../util.js';
 import { pose } from '../cam.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { canvas, tex } from '../util.js';
@@ -80,7 +80,7 @@ export default class Earth {
     if (s.sat) { const p = this.pts[s.sat], c = this.satPos(p, b ? (b.start + b.end) / 2 : 0), up = c.clone().normalize(), side = V(0, 1, 0).cross(up).normalize(), fw = up.clone().cross(side), a = (s.angle ?? 35) * Math.PI / 180, e = (s.up ?? 24) * Math.PI / 180, D = (s.dist ?? 1) * 3.6 * (p.size || 1); return pose(c.clone().addScaledVector(side, Math.sin(a) * Math.cos(e) * D).addScaledVector(fw, -Math.cos(a) * Math.cos(e) * D).addScaledVector(up, Math.sin(e) * D), c, s.fov ?? 34, { shift: s.shift ?? [0, 0], dolly: s.dolly ?? .06, az: s.az ?? .08, move: s.move ?? 2.8, cut: s.cut }); }
     if (s.fit) { const c = V(); s.fit.forEach(i => c.add(this.pts[i].dir)); c.normalize(); let m = 0; s.fit.forEach(i => m = Math.max(m, c.angleTo(this.pts[i].dir))); s = { lat: Math.asin(c.y) * 180 / Math.PI + (s.tilt ?? 0), lon: Math.atan2(-c.z, c.x) * 180 / Math.PI, dlat: 0, alt: Math.max(.62, Math.sin(m) / Math.tan(.15) * .92 + Math.cos(m) - 1 + (s.pad ?? .25)), ...s }; } let lat = s.lat ?? 18, lon = s.lon ?? 60; if (s.on && this.pts[s.on]) { lat = this.pts[s.on].lat; lon = this.pts[s.on].lon; }
     const alt = s.alt ?? 2.1, D = dir(lat, lon), side = s.side ?? 0; const c = dir(lat + (s.dlat ?? -8), lon + (s.dlon ?? 0)).multiplyScalar(R * (1 + alt));
-    const look = s.look === 'surface' ? D.clone().multiplyScalar(R * (s.depth ?? .96)) : V(); return pose(c, look, s.fov ?? 30, { shift: s.shift ?? [side * .18, 0], dolly: s.dolly ?? .05, az: s.az ?? .10, el: s.el ?? 0, move: s.move ?? 2.6, cut: s.cut });
+    const look = s.look === 'surface' ? D.clone().multiplyScalar(R * (s.depth ?? .96)) : V(); if (VH > VW) c.sub(look).multiplyScalar(1.5).add(look); return pose(c, look, s.fov ?? 30, { shift: s.shift ?? [VH > VW ? 0 : side * .18, 0], dolly: s.dolly ?? .05, az: s.az ?? .10, el: s.el ?? 0, move: s.move ?? 2.6, cut: s.cut });
   }
   anchor(id) { const p = this.pts[id]; return p ? p.sat ? p.sat.position : p.dir.clone().multiplyScalar(R * 1.01) : null; }
   visible(id, cam) { const p = this.pts[id]; if (!p || p.sat) return true; const w = p.dir.clone().multiplyScalar(R); return cam.position.clone().sub(w).normalize().dot(p.dir) > .12; }

@@ -1,8 +1,8 @@
 # 3D explainer videos (Reddy Linux)
 
-One JSON file = one video, 1920x1080, English voice, original music. Files named `sample*` are never posted by a push.
-ONE video a day (owner, 23 Dec 2026), 4 to 5 minutes. No 2D videos and no Shorts on this channel.
-Name it `YYYY-MM-DD.json`, with the date on which it goes public. Model to copy: `sample-dns.json`.
+One JSON file = one video, English voice, original music: 1920x1080, or a vertical 1080x1920 Short (see "Shorts" below). Files named `sample*` are never posted by a push.
+Since 27 Dec 2026 the daily video is ONE Short (instructions: `SHORT_TASK.md`). The daily long video is off since 23 Dec 2026 (make one when the owner asks). No 2D videos.
+Name a long video `YYYY-MM-DD.json` and a Short `YYYY-MM-DD-short.json`, with the date on which it goes public. Models to copy: `sample-dns.json`, `2026-12-27-short.json`.
 Program: `src/mahanavi/video/explainer_3d.py`. Scenes: `web3d/src/sets/`. Workflow: `.github/workflows/post-tech-3d.yml`.
 Write names normally ("Reddy Linux"). Where the voice gets a name wrong, `SAY_AS` in the program gives the voice another spelling.
 `replaces` (optional): the id of a not yet public video that this one corrects; it becomes private with no publish time.
@@ -78,6 +78,16 @@ Texts leave when the beat ends (`hold`: "scene" keeps them, `until`: "words" end
 - A photo must show exactly what is said in that moment. Say "machines like these", not "this is the server", unless it is.
 - Vary the scenes: a video about chips lives in `chip`, `layers` and `compare`, one about networks in `datacenter` and `earth`, one about apps in `desk` and `cards`.
 - Numbers on screen and in the voice must be the same number.
+
+## Shorts (vertical, `length`: `reel`)
+A 1080x1920 video of 26 to 60 seconds with captions that light up word by word, a quicker voice and a hard cut at the end.
+- 100 to 140 words. The most surprising true thing comes first. One idea per scene, 5 to 9 seconds each.
+- `check` asks for: headline lines of 14 characters, 3 different sets, 3 scenes with real material, 2 photos, exactly one `subscribe` act, beats of 4 to 40 words. No chapter titles.
+- `say_as` {"uname": "you name", "-r": "dash r"}: another spelling for the voice only, captions keep the real one.
+- photo scene `data.fit` "card": the whole picture as a framed card (wide product photos). Without it the photo fills the screen.
+- desk scene with a phone: `data.device` "phone" and the page with `"device": "phone"`.
+- Captions sit a little below two thirds of the height: nothing important there. `data.lift` (default 0.07) moves a scene's subject up.
+- The title ends with #Shorts. No line about the voice and no AI label (owner). The upload goes into the playlist "Linux and Tech News Shorts | Reddy Linux".
 
 ## Before publishing
 1. `PYTHONPATH=src python -m mahanavi.video.explainer_3d check content/tech_3d/NAME.json`

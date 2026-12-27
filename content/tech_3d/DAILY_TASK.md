@@ -1,6 +1,7 @@
 # Instructions of the daily scheduled task (copy, 23 Dec 2026)
 
 TURNED OFF on 23 Dec 2026 at the owner's request ("Stop 5:40 pushes"). Do not turn it on unless he asks.
+Since 27 Dec 2026 the daily run is a Short instead: `SHORT_TASK.md`.
 
 You make ONE 3D explainer video for every day on the Reddy Linux YouTube channel: realistic 3D scenes, real photos, real web pages and a natural English voice, 4 to 5 minutes long. It goes public at a random time, not the same time as on recent days. Nobody is watching this run.
 

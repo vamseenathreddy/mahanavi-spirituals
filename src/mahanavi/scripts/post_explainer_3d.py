@@ -21,6 +21,12 @@ from mahanavi.video import explainer_3d as E
 
 PLAYLIST = ("Technology in 3D: How It Really Works | Reddy Linux",
             "Realistic 3D explainers with real photos and an English voice: how the internet, chips, AI, phones and space technology really work.")
+SHORTS_PLAYLIST = ("Linux and Tech News Shorts | Reddy Linux",
+                   "New Linux kernels, chips, AI and other technology news, explained in under a minute with 3D animation and real photos.")
+
+
+def is_short(g: dict) -> bool:
+    return g.get("length") == "reel"
 
 
 def stamp(sec: float) -> str:
@@ -28,25 +34,36 @@ def stamp(sec: float) -> str:
     return f"{sec // 60}:{sec % 60:02d}"
 
 
+def title_of(g: dict) -> str:
+    """the YouTube title: "youtube_title" when the file has one. The music is drawn from "title", so a better title must not change that field"""
+    return (g.get("youtube_title") or g["title"])[:100]
+
+
 def metadata(g: dict, chapters: list, photos: dict | None = None, pages: dict | None = None) -> tuple[str, str, list[str]]:
     """title, description (no web links, as on all channels; photo credits stay complete) and tags"""
     host = lambda u: u.split("/")[2].removeprefix("www.")  # noqa: E731
     credit = [f"{p['file'].removeprefix('File:').rsplit('.', 1)[0]}: {p['credit'].removeprefix('Photo: ')}" for p in (photos or {}).values()]
+    short = is_short(g)      # no chapter list and no line about the voice on a Short (owner: no AI labels on Shorts)
+    nasa = any(s.get("set") == "earth" for s in g.get("scenes", []))
+    names = g.get("chapter_names") or []
+    if len(names) == len(chapters):      # search-friendly chapter names, one for each chapter of the video
+        chapters = [(t, n) for (t, _), n in zip(chapters, names)]
+    hashtags = g.get("hashtags") or [f"#{g['category'].replace(' ', '')}", "#Technology", "#3D", "#Explained"]
     lines = [g["sub"], "", *([g["about"], ""] if g.get("about") else []),
              "Subscribe to Reddy Linux for technology explained in 3D, and tap the bell.", "",
-             "Chapters:", *[f"{stamp(t)} {name}" for t, name in chapters], "", g["ask"], "",
+             *([] if short else ["Chapters:", *[f"{stamp(t)} {name}" for t, name in chapters], ""]), *([*g["more"], ""] if g.get("more") else []), g["ask"], "",
              "Sources: " + ", ".join(dict.fromkeys(host(s["url"]) for s in g["sources"])) + ".",
              *(["Websites shown belong to their owners: " + ", ".join(dict.fromkeys(host(p["url"]) for p in pages.values())) + "."] if pages else []),
              *(["Photos, cropped and animated for this video: " + "; ".join(credit) + "."] if credit else []),
-             "Earth images: NASA. The voice is computer generated. 3D scenes, music and sound were made for this video.", "",
-             f"#{g['category'].replace(' ', '')} #Technology #3D #Explained"]
+             ("Earth images: NASA. " if nasa else "") + ("" if short else "The voice is computer generated. ") + "3D scenes, music and sound were made for this video.", "",
+             " ".join(hashtags)]
     tags, used = [], 0
     for t in dict.fromkeys(g["tags"]):
         cost = len(t) + (2 if " " in t else 0) + 1
         if used + cost <= 450:
             tags.append(t)
             used += cost
-    return g["title"][:100], "\n".join(lines).replace("<", "").replace(">", "")[:4900], tags
+    return title_of(g), "\n".join(lines).replace("<", "").replace(">", "")[:4900], tags
 
 
 def visibility(public: bool, publish_at: str | None, now: datetime | None = None) -> dict:
@@ -58,11 +75,11 @@ def visibility(public: bool, publish_at: str | None, now: datetime | None = None
     return status
 
 
-def add_to_playlist(youtube: Any, video_id: str) -> None:
+def add_to_playlist(youtube: Any, video_id: str, short: bool = False) -> None:
     from channels.beej import playlists as pl
     from channels.engine import upload
 
-    pid = upload.find_or_create_playlist(youtube, PLAYLIST[0], PLAYLIST[1], "en")
+    pid = upload.find_or_create_playlist(youtube, *(SHORTS_PLAYLIST if short else PLAYLIST), "en")
     for k in range(5):      # YouTube needs a moment before a new playlist can be read
         try:
             print(f"Playlist: {'added' if pl.add_once(youtube, video_id, pid) else 'already listed'}")
@@ -97,7 +114,7 @@ def release(settings: Any, g: dict, video_id: str, at: str | None) -> int:
     """approved sample: public now or at the given time, counted as posted, added to the playlist"""
     youtube = _service(settings)
     items = youtube.videos().list(part="snippet,status", id=video_id).execute().get("items", [])
-    if not items or items[0]["snippet"]["title"] != g["title"][:100]:
+    if not items or items[0]["snippet"]["title"] != title_of(g):
         print(f"FAILED: {video_id} is not the video '{g['title']}' (found: {[i['snippet']['title'] for i in items]})", file=sys.stderr)
         return 1
     status, keep = visibility(True, at), {"license": "youtube", "embeddable": True, "publicStatsViewable": True}
@@ -109,9 +126,9 @@ def release(settings: Any, g: dict, video_id: str, at: str | None) -> int:
         if bool(now.get("publishAt")) == bool(status.get("publishAt")):
             break
     print(f"Released: {video_id} is {now['privacyStatus']}, goes public at {now.get('publishAt', 'once')}")
-    post_ledger.record(settings.youtube_token_file, g["title"][:100], items[0]["snippet"]["description"], video_id)
+    post_ledger.record(settings.youtube_token_file, title_of(g), items[0]["snippet"]["description"], video_id)
     try:
-        add_to_playlist(youtube, video_id)
+        add_to_playlist(youtube, video_id, is_short(g))
     except Exception as exc:  # noqa: BLE001
         print(f"WARNING: could not add to the playlist: {type(exc).__name__}: {exc}", file=sys.stderr)
     return 0 if now["privacyStatus"] == status["privacyStatus"] and bool(now.get("publishAt")) == bool(status.get("publishAt")) else 1
@@ -135,6 +152,9 @@ def main(argv: list[str] | None = None) -> int:
         video = out / f"{a.name}.mp4"
         if not video.exists():
             E.join(a.work, video)
+        if js.get("thumb") != g["thumb"]:      # the thumbnail words may be sharpened after the video was drawn
+            js["thumb"] = g["thumb"]
+            (a.work / "timeline.json").write_text(json.dumps(js, ensure_ascii=False), encoding="utf-8")
         thumb = E.thumbnail(a.work, out / f"{a.name}.jpg")
         title, desc, tags = metadata(g, js["chapters"], m.get("photos"), m.get("pages"))
         secs, (lo, hi) = E.duration(video), E.SECONDS[g["length"]]
@@ -185,9 +205,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"WARNING: thumbnail not set: {type(exc).__name__}: {exc}", file=sys.stderr)
         if a.public:
             try:
-                add_to_playlist(youtube, video_id)
+                add_to_playlist(youtube, video_id, is_short(g))
             except Exception as exc:  # noqa: BLE001
                 print(f"WARNING: could not add to the playlist: {type(exc).__name__}: {exc}", file=sys.stderr)
+            if g.get("comment"):      # a first comment from the channel; YouTube has no way to pin it from here
+                try:
+                    youtube.commentThreads().insert(part="snippet", body={"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": g["comment"]}}}}).execute()
+                    print("Comment: posted")
+                except Exception as exc:  # noqa: BLE001
+                    print(f"WARNING: comment not posted: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 0
     except post_ledger.DuplicatePost as dup:
         print(f"SKIP: {dup}")

@@ -75,7 +75,7 @@ BPM = 84
 CHORDS = [(53, (0, 4, 7, 11, 14)), (57, (0, 3, 7, 10, 14)), (50, (0, 3, 7, 10, 14)), (55, (0, 5, 7, 10, 14)), (53, (0, 4, 7, 11, 14)), (52, (0, 3, 7, 10, 15)), (50, (0, 3, 7, 10, 17)), (48, (0, 4, 7, 14, 16))]      # F maj9, A m9, D m9, G sus, F maj9, E m, D m11, C add9
 
 
-def music(total: float, energy: Callable[[float], float], seed: int = 7) -> np.ndarray:
+def music(total: float, energy: Callable[[float], float], seed: int = 7, fade: tuple[float, float] = (2.2, 3.5)) -> np.ndarray:
     """energy(t) 0..1 opens the filter and brings in the soft pulse"""
     n, B = int(total * SR), 60 / BPM
     bar, r = 4 * B, np.random.default_rng(seed)
@@ -124,9 +124,9 @@ def music(total: float, energy: Callable[[float], float], seed: int = 7) -> np.n
     pad, tick = _filt(pad, 90, 1500, 2), _filt(tick, 5200, 11000, 2)
     x = _reverb(pad, 3.4, .5, 2) * 1.0 + _reverb(pluck, 2.8, .42, 3) * 1.05 + low[:, None] * .75 + _reverb(tick, .9, .25, 4)
     x = x[:n]
-    f = int(2.2 * SR)
+    f = min(n, int(fade[0] * SR))
     x[:f] *= np.linspace(0, 1, f)[:, None] ** 1.5
-    g = int(3.5 * SR)
+    g = min(n, int(fade[1] * SR))
     x[-g:] *= np.linspace(1, 0, g)[:, None]
     y: np.ndarray = x / (np.sqrt((x ** 2).mean()) + 1e-9) * .1
     return y
@@ -206,7 +206,7 @@ def lufs(x: np.ndarray) -> float:
     return float(-.691 + 10 * np.log10(g.mean()))
 
 
-def mix(voice: Path, cues: list, total: float, scenes: list, out: Path, target: float = -14.0, seed: int = 7, bed: bool = True) -> dict:
+def mix(voice: Path, cues: list, total: float, scenes: list, out: Path, target: float = -14.0, seed: int = 7, bed: bool = True, fade: tuple[float, float] = (2.2, 3.5)) -> dict:
     n, r = int(total * SR), np.random.default_rng(seed)
     v = read_wav(voice)
     v = np.pad(v, (0, max(0, n - len(v))))[:n]
@@ -229,7 +229,7 @@ def mix(voice: Path, cues: list, total: float, scenes: list, out: Path, target: 
             if s0 <= t < s1:
                 return float(e)
         return .4
-    m = music(total, energy, seed) if bed else np.random.default_rng(1).standard_normal((n, 2)).astype(np.float32) * 1e-3
+    m = music(total, energy, seed, fade) if bed else np.random.default_rng(1).standard_normal((n, 2)).astype(np.float32) * 1e-3
     m = m * 10 ** ((-25 - lufs(m)) / 20)
     m *= (10 ** (-(8.5 * np.clip(talk, 0, 1)) / 20))[:, None]      # music steps back while someone speaks
     fx = np.zeros((n + 5 * SR, 2), np.float32)

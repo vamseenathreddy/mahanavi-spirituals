@@ -53,7 +53,7 @@ export class Post {
     if (dof) {
       const c = this.mCoc.uniforms; c.t.value = this.main.texture; c.d.value = this.main.depthTexture; c.px.value.set(1 / this.w, 1 / this.h);
       for (const q of [c, u]) { q.near.value = cam.near; q.far.value = cam.far; q.focus.value = look.focus; q.ap.value = look.aperture; }
-      u.d.value = this.main.depthTexture; this.run(this.mCoc, this.half); const q3 = this.mQ.uniforms; q3.t.value = this.half.texture; q3.px.value.set(1 / this.half.width, 1 / this.half.height); this.run(this.mQ, this.q1); const g = this.mDof.uniforms; g.t.value = this.q1.texture; g.px.value.set(1 / this.q1.width, 1 / this.q1.height); g.R.value = 8 * this.h / 1080; this.run(this.mDof, this.q2); u.df.value = this.q2.texture;
+      u.d.value = this.main.depthTexture; this.run(this.mCoc, this.half); const q3 = this.mQ.uniforms; q3.t.value = this.half.texture; q3.px.value.set(1 / this.half.width, 1 / this.half.height); this.run(this.mQ, this.q1); const g = this.mDof.uniforms; g.t.value = this.q1.texture; g.px.value.set(1 / this.q1.width, 1 / this.q1.height); g.R.value = 8 * Math.min(this.w, this.h) / 1080; this.run(this.mDof, this.q2); u.df.value = this.q2.texture;
     }
     u.flat_.value = look.flat ?? 0; u.t.value = this.main.texture; u.bl.value = last.texture; u.bloom.value = bl * .34; u.expo.value = look.exposure ?? 1; u.sat.value = look.sat ?? 1.06; u.con.value = look.contrast ?? 1.05; u.vig.value = look.vignette ?? .75; u.grain.value = look.grain ?? .026; u.warm.value = look.warm ?? 0;
     u.dim.value = look.dim ?? 0; u.seed.value = seed; u.lift.value.fromArray(look.lift || [0, 0, 0]); u.gain.value.fromArray(look.gain || [1, 1, 1]);

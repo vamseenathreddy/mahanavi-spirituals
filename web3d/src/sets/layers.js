@@ -1,6 +1,6 @@
 // Exploded view: a product or an idea opened up layer by layer (a battery cell, a phone screen, network layers). Materials look like the real thing.
 import * as THREE from 'three';
-import { V, canvas, tex, rng, prog, smoother, outCubic, lerp, grainTex, slab, loadTex, hash } from '../util.js';
+import { W as VW, H as VH, V, canvas, tex, rng, prog, smoother, outCubic, lerp, grainTex, slab, loadTex, hash } from '../util.js';
 import { pose } from '../cam.js';
 
 const T = {
@@ -27,7 +27,7 @@ export default class Layers {      // data: {layers: [{id, look, color, h}] top 
   at(q, o) { return q.y0 + q.i * this.gap * o; }
   anchor(id) { const q = this.L.find(x => x.id === id); return q ? V(this.w / 2 - .25, this.at(q, this.opened(this.t)), this.dp / 2 - .2) : V(0, 1, 0); }
   shot(s, b) {
-    s = typeof s === 'string' ? { view: s } : (s || {}); const end = b ? b.end : 0, o = this.opened(end), H = this.top + (this.L.length - 1) * this.gap * o, q = s.on && this.L.find(x => x.id === s.on), v = s.view || (q ? 'part' : 'whole'), P = { whole: [-32, 20, 1], wide: [-40, 14, 1.35], top: [0, 62, 1.1], part: [-24, 24, .62] }[v] || [-32, 20, 1], c = q ? V(0, this.at(q, o), 0) : V(0, H / 2, 0), D = Math.max(H * 1.35, this.w * 1.5) / Math.tan(15 * Math.PI / 180) / 2 * P[2] * (s.dist ?? 1), a = (s.angle ?? P[0]) * Math.PI / 180, e = (s.up ?? P[1]) * Math.PI / 180;
+    s = typeof s === 'string' ? { view: s } : (s || {}); const end = b ? b.end : 0, o = this.opened(end), H = this.top + (this.L.length - 1) * this.gap * o, q = s.on && this.L.find(x => x.id === s.on), v = s.view || (q ? 'part' : 'whole'), P = { whole: [-32, 20, 1], wide: [-40, 14, 1.35], top: [0, 62, 1.1], part: [-24, 24, .62] }[v] || [-32, 20, 1], c = q ? V(0, this.at(q, o), 0) : V(0, H / 2, 0), D = Math.max(H * 1.35, this.w * 1.5) / Math.tan(15 * Math.PI / 180) / 2 * P[2] * (s.dist ?? 1) * (VH > VW ? 1.3 : 1), a = (s.angle ?? P[0]) * Math.PI / 180, e = (s.up ?? P[1]) * Math.PI / 180;
     return pose(c.clone().add(V(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(D)), c, 30, { dolly: s.dolly ?? .05, az: s.az ?? .16, move: s.move ?? 2.6, shift: s.shift ?? [0, 0], aperture: s.aperture ?? .35, cut: s.cut });
   }
   update(t) { this.t = t; const o = this.opened(t); for (const q of this.L) { q.g.position.y = this.at(q, o); let l = 0; for (const a of this.lights) if ((a.on === q.id || a.on === 'all') && t >= a.t) l = Math.max(l, Math.min(prog(t, a.t, .5, outCubic), 1 - prog(t, a.until - .45, .45))); if (q.m.isMeshBasicMaterial) continue; if (q.m.emissiveMap) q.m.emissiveIntensity = q.ei * (1 + l * 1.4); else { q.m.emissive.copy(this.hot); q.m.emissiveIntensity = l * .5; } } }

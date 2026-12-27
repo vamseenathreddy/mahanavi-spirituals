@@ -1,0 +1,429 @@
+{
+ "format": 2,
+ "title": "Linux 7.4 in 45 seconds",
+ "youtube_title": "Linux 7.4 is here: 4K 120Hz on AMD, Apple M4, faster AI #Shorts",
+ "length": "reel",
+ "headline": [
+  "**4K 120 Hz**",
+  "on Linux"
+ ],
+ "sub": "Linux 7.4 is here: 4K at 120 Hz over HDMI on AMD graphics, faster local AI on some AMD laptops, early Apple M4 support and more.",
+ "about": "Linux 7.4 came out on 20 December 2026. HDMI 2.1 FRL is now on by default in AMD's open driver, so 4K at 120 Hz works with a card, screen and cable that all support HDMI 2.1. AMD PerfOpt is on by default for built-in Radeon graphics: Phoronix measured up to 23% faster local AI on one laptop chip, and often only 2 to 4% on another. Apple M4 gets early support (text console only), Switch 2 controllers get a first driver (cable only), and Binder, used by Android apps, is now written only in Rust.",
+ "category": "Linux",
+ "ask": "Which change matters most to you? Tell us in the comments.",
+ "hashtags": [
+  "#Linux",
+  "#LinuxKernel",
+  "#TechNews",
+  "#Shorts"
+ ],
+ "comment": "Which Linux 7.4 change matters most to you: HDMI 2.1, the AI boost, Apple M4 or Rust Binder?",
+ "tags": [
+  "linux 7.4",
+  "linux 7.4 release",
+  "linux kernel",
+  "linux news",
+  "linux 7.4 new features",
+  "hdmi 2.1 linux",
+  "linux 4k 120hz",
+  "amd linux",
+  "apple m4 linux",
+  "switch 2 controller linux",
+  "rust linux kernel",
+  "android binder rust",
+  "local ai linux",
+  "tech news",
+  "reddy linux",
+  "shorts"
+ ],
+ "accent": "#5ab0ff",
+ "warm": "#ffc23d",
+ "say_as": {
+  "uname": "you name",
+  "-r": "dash r"
+ },
+ "thumb": {
+  "scene": 1,
+  "beat": 1,
+  "at": 0.9,
+  "text": [
+   "LINUX 7.4",
+   "**4K 120Hz**",
+   "+ APPLE M4"
+  ],
+  "width": 900
+ },
+ "assets": {
+  "photos": {
+   "hdmi": {
+    "commons": "File:2009-265-83 The Connection (3384421358).jpg",
+    "author": "cogdogblog"
+   },
+   "mini": {
+    "commons": "File:Mac mini 2024 M4.jpg",
+    "author": "Seasider53"
+   },
+   "joycon": {
+    "commons": "File:Joy-Con 2 mit Nintendo Switch 2 und Docking Station 20250605 02.png",
+    "author": "PantheraLeo1359531",
+    "crop": [
+     0.0,
+     0.08,
+     0.43,
+     1.0
+    ]
+   }
+  },
+  "pages": {
+   "kn": {
+    "url": "https://kernelnewbies.org/Linux_7.4",
+    "device": "phone",
+    "find": [
+     "HDMI 2.1 by default on supported AMD GPUs"
+    ],
+    "show": "kernelnewbies.org/Linux_7.4",
+    "wait": 8
+   }
+  }
+ },
+ "scenes": [
+  {
+   "set": "photo",
+   "data": {
+    "image": "hdmi"
+   },
+   "beats": [
+    {
+     "say": "Linux now does 4K at 120 Hz over HDMI on AMD graphics, out of the box.",
+     "shot": {
+      "u": 0.28,
+      "v": 0.62,
+      "zoom": 1.12,
+      "slide": 0.35
+     }
+    },
+    {
+     "say": "Card, screen and cable all need HDMI 2.1.",
+     "shot": {
+      "u": 0.27,
+      "v": 0.64,
+      "zoom": 1.45,
+      "slide": 0.25
+     },
+     "do": [
+      {
+       "act": "label",
+       "on": [
+        0.25,
+        0.66
+       ],
+       "label": "HDMI 2.1",
+       "sub": "card + screen + cable",
+       "at": "Card"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "phone",
+    "page": "kn",
+    "time": "evening"
+   },
+   "beats": [
+    {
+     "say": "Meet Linux 7.4, out since December 20th. And there is more.",
+     "shot": {
+      "from": "device",
+      "hold": 0.7,
+      "mark": 0,
+      "zoom": 1.3
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "at": "7.4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "chip",
+   "data": {
+    "memory": 4,
+    "cores": 12,
+    "seed": 3
+   },
+   "beats": [
+    {
+     "say": "Running AI on an AMD laptop?",
+     "shot": "whole",
+     "do": [
+      {
+       "act": "light",
+       "on": "die",
+       "at": "AI"
+      },
+      {
+       "act": "flow",
+       "from": "memory",
+       "to": "die",
+       "at": "Running",
+       "until": "scene"
+      }
+     ]
+    },
+    {
+     "say": "A new default boost for built-in graphics tested up to 23% faster.",
+     "shot": {
+      "view": "part",
+      "on": "die",
+      "dist": 1.25
+     },
+     "do": [
+      {
+       "act": "num",
+       "value": 23,
+       "prefix": "+",
+       "suffix": "%",
+       "label": "best case for local AI, in Phoronix tests",
+       "at": "boost",
+       "hold": 1
+      }
+     ]
+    },
+    {
+     "say": "Often it's only a few percent.",
+     "shot": {
+      "view": "whole",
+      "angle": 30
+     }
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "mini",
+    "fit": "card"
+   },
+   "beats": [
+    {
+     "say": "Apple's M4 gets its first Linux support.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.1
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "**Apple M4**\nfirst Linux support",
+       "at": "Apple's"
+      }
+     ]
+    },
+    {
+     "say": "Very early: a text screen, no desktop yet.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.16
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Text console\n**no desktop yet**",
+       "at": "Very"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "joycon",
+    "fit": "card"
+   },
+   "beats": [
+    {
+     "say": "Nintendo Switch 2 controllers get a first driver. Cable only, for now.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.14
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "**Switch 2** pads\nUSB cable only",
+       "at": "Nintendo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "tree",
+    "items": [
+     {
+      "id": "apps",
+      "icon": "smartphone",
+      "title": "Android apps",
+      "sub": "talk to each other",
+      "level": 0
+     },
+     {
+      "id": "binder",
+      "icon": "shield",
+      "title": "Binder",
+      "sub": "now written in Rust",
+      "level": 1,
+      "color": "#ff8a4c"
+     }
+    ],
+    "links": [
+     [
+      "apps",
+      "binder"
+     ]
+    ],
+    "lift": 0.1
+   },
+   "beats": [
+    {
+     "say": "And Binder, which Android apps use to talk to each other, is now only in Rust.",
+     "shot": {
+      "view": "front",
+      "dist": 1.1,
+      "angle": -6
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": [
+        "apps"
+       ],
+       "at": "And"
+      },
+      {
+       "act": "show",
+       "on": [
+        "binder"
+       ],
+       "at": "Binder"
+      },
+      {
+       "act": "link",
+       "from": "apps",
+       "to": "binder",
+       "at": "Android"
+      },
+      {
+       "act": "light",
+       "on": "binder",
+       "at": "Rust"
+      },
+      {
+       "act": "tick",
+       "on": "binder",
+       "at": "Rust"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "keys",
+   "data": {
+    "items": [
+     {
+      "text": "uname",
+      "id": "u",
+      "color": "#1b2a4a"
+     },
+     {
+      "text": "-r",
+      "id": "r",
+      "color": "#2456a6"
+     }
+    ],
+    "caseText": "REDDY LINUX",
+    "exposure": 0.84,
+    "hot": "#15336e"
+   },
+   "beats": [
+    {
+     "say": "Type uname -r to check your kernel.",
+     "shot": {
+      "view": "top",
+      "up": 58,
+      "angle": -14,
+      "dist": 0.86
+     },
+     "do": [
+      {
+       "act": "drop",
+       "at": "Type",
+       "dur": 0.7
+      },
+      {
+       "act": "light",
+       "on": "u",
+       "at": "uname",
+       "stay": true
+      },
+      {
+       "act": "light",
+       "on": "r",
+       "at": "-r",
+       "stay": true
+      }
+     ]
+    },
+    {
+     "say": "Which change matters to you? Subscribe to Reddy Linux.",
+     "shot": {
+      "view": "top",
+      "dist": 0.92
+     },
+     "do": [
+      {
+       "act": "subscribe",
+       "at": "Subscribe"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "fact": "Linux 7.4 enables HDMI 2.1 Fixed Rate Link by default in the AMDGPU driver (4K at 120 Hz on compatible hardware); the C Binder driver is removed, leaving the Rust one",
+   "url": "https://kernelnewbies.org/Linux_7.4"
+  },
+  {
+   "fact": "Linux 7.4 was tagged on 20 December 2026",
+   "url": "https://github.com/torvalds/linux/releases/tag/v7.4"
+  },
+  {
+   "fact": "Card, screen and cable must all support HDMI 2.1; Apple M4 early bring-up boots only to a console; Switch 2 controller driver is preliminary and cable only",
+   "url": "https://www.omgubuntu.co.uk/2026/12/linux-7-4-kernel-features"
+  },
+  {
+   "fact": "Linux 7.4 enables AMD PerfOpt by default on integrated Radeon graphics",
+   "url": "https://www.debugpoint.com/linux-kernel-7-4-released-best-new-features/"
+  },
+  {
+   "fact": "Phoronix testing: up to 23% faster local AI on a Strix Point laptop with PerfOpt, typically 2 to 4% on Strix Halo",
+   "url": "https://www.phoronix.com/review/amd-perfopt"
+  }
+ ]
+}

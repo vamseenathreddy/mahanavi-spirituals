@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 
-export const W = 1920, H = 1080;
+// 1920x1080, or 1080x1920 for a vertical Short (setSize is called before anything is drawn)
+export let W = 1920, H = 1080;
+export function setSize(w, h) { W = w; H = h; }
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const clamp01 = x => Math.max(0, Math.min(1, x));
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
