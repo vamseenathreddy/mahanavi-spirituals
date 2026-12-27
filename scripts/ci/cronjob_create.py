@@ -36,6 +36,7 @@ def _every_10(start_h, start_m, count):
 
 # (workflow file, job title, hours, minutes)
 TARGETS = [
+    ("post-pelli-yogam-queue.yml", "Mahanavi - Pelli Yogam 2027 Short queue (6-9 AM, 28 Dec-8 Jan)", *_every_10(6, 0, 24)),
     ("daily-shorts.yml", "Mahanavi - Timing Shorts Rahu/Shubh/Durm (12-3 AM)", *_every_10(0, 0, 18)),
     # Daily voiced animations (2026-12-26): one workflow; its gate makes whichever is due (3:48 AM to 8 PM IST).
     ("daily-animation.yml", "Daily animations", [3, 4, 5, 6, 7, 8, 9, 10, 14, 15, 19, 20], [0, 10, 20, 30, 40, 50]),
