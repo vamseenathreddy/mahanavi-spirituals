@@ -1,0 +1,98 @@
+{
+ "title": "2027 wedding and house-warming muhurtas",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "1",
+   "key": "hook",
+   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
+   "say": "2027లో పెళ్లి చేయాలనుకుంటున్నారా? అయితే ఆగండి! ఏకంగా మూడు నెలలు ఒక్క పెళ్లి ముహూర్తం కూడా లేదు.",
+   "marks": [
+    "2027లో",
+    "అయితే",
+    "ఏకంగా"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "1",
+   "key": "m1",
+   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
+   "say": "ముందుగా పెళ్లి ముహూర్తాలు. జనవరి నుంచి ఏప్రిల్ వరకు ఈ తేదీలు. మీ నెల చూసుకోండి.",
+   "marks": [
+    "ముందుగా",
+    "జనవరి",
+    "మీ నెల"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "1",
+   "key": "m2",
+   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
+   "say": "మే నెలలో ఏకంగా ఎనిమిది తేదీలు! పెళ్లిళ్ల సందడి అంతా అప్పుడే. జూన్, జూలైలోనూ మంచి తేదీలు ఉన్నాయి.",
+   "marks": [
+    "మే",
+    "పెళ్లిళ్ల",
+    "జూన్"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "1",
+   "key": "m3",
+   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
+   "say": "ఆగస్టు, సెప్టెంబర్, అక్టోబర్ పూర్తిగా ఖాళీ. మళ్ళీ నవంబర్, డిసెంబర్‌లో మంగళ వాయిద్యాలు.",
+   "marks": [
+    "ఆగస్టు",
+    "మళ్ళీ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "1",
+   "key": "g1",
+   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
+   "say": "ఇప్పుడు గృహప్రవేశం. జనవరి నుంచి జూన్ వరకు ఈ శుభ తేదీలు.",
+   "marks": [
+    "ఇప్పుడు",
+    "జనవరి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "1",
+   "key": "g2",
+   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
+   "say": "ఇక్కడే అసలు విశేషం! పెళ్లికి లేని ఆగస్టు, సెప్టెంబర్, అక్టోబర్‌లో కూడా గృహప్రవేశ ముహూర్తాలు ఉన్నాయి.",
+   "marks": [
+    "ఇక్కడే",
+    "పెళ్లికి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "1",
+   "key": "end_yt",
+   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
+   "say": "ముహూర్తం ఖరారు చేసే ముందు మీ పురోహితుడిని ఒకసారి అడగండి. మీ ఇంట శుభకార్యం ఘనంగా జరగాలి! సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ముహూర్తం",
+    "మీ ఇంట",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "1",
+   "key": "end_meta",
+   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
+   "say": "ముహూర్తం ఖరారు చేసే ముందు మీ పురోహితుడిని ఒకసారి అడగండి. మీ ఇంట శుభకార్యం ఘనంగా జరగాలి! ఫాలో అవ్వండి.",
+   "marks": [
+    "ముహూర్తం",
+    "మీ ఇంట",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
