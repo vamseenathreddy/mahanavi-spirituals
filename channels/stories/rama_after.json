@@ -1,0 +1,234 @@
+{
+ "title": "శ్రీరాముడి తర్వాత వంశం",
+ "note": "Owner 2026-12-27: the generations after Rama (Bhagavata Purana 9.12; Raghuvamsha). Preview only, not approved.",
+ "scenes": [
+  {
+   "key": "intro",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, friendly and inviting, clear Telugu, lively but unhurried pace",
+   "say": "గత వీడియోలో శ్రీరాముడి వరకు వంశవృక్షం చూశాం కదా. రాముడి తర్వాతి తరాల గురించి చాలామంది అడిగారు. అందుకే ఈ వీడియో.",
+   "marks": [
+    "గత",
+    "రాముడి తర్వాతి",
+    "అందుకే"
+   ]
+  },
+  {
+   "key": "hook",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, hushed and intriguing, clear Telugu, lively but unhurried pace",
+   "say": "రాముడి వంశం ఎక్కడ ఆగింది? మహాభారత యుద్ధంలో ఆ వంశపు రాజు ఎవరి పక్షాన పోరాడాడో తెలుసా? చివరి వరకు చూడండి.",
+   "marks": [
+    "రాముడి",
+    "మహాభారత",
+    "చివరి"
+   ]
+  },
+  {
+   "key": "lavakusha",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, tender, clear Telugu, lively but unhurried pace",
+   "say": "సీతారాములకు కవల పిల్లలు లవకుశులు. వాల్మీకి ఆశ్రమంలో పెరిగి, రామాయణాన్ని గానం చేశారు. వంశం కుశుడి ద్వారా కొనసాగింది.",
+   "marks": [
+    "లవకుశులు",
+    "వాల్మీకి",
+    "కుశుడి"
+   ]
+  },
+  {
+   "key": "return",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, reverent, clear Telugu, lively but unhurried pace",
+   "say": "రాముడి అవతారం ముగిశాక అయోధ్య బోసిపోయింది. అయోధ్యా నగర దేవత కలలో కనిపించి వేడుకుంటే, కుశుడు తిరిగి వచ్చి నగరానికి మళ్ళీ వైభవం తెచ్చాడు.",
+   "marks": [
+    "అయోధ్య బోసిపోయింది",
+    "దేవత",
+    "తిరిగి"
+   ]
+  },
+  {
+   "key": "war",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, stirring, clear Telugu, lively but unhurried pace",
+   "say": "నాగకన్య కుముద్వతిని వివాహమాడాడు. ఇంద్రుడికి సహాయంగా రాక్షసుడితో పోరాడుతూ వీరమరణం పొందాడు.",
+   "marks": [
+    "నాగకన్య",
+    "ఇంద్రుడికి",
+    "వీరమరణం"
+   ]
+  },
+  {
+   "key": "atithi",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, warm and proud, clear Telugu, lively but unhurried pace",
+   "say": "కుశుడి కొడుకు అతిథి. ప్రజలను కన్నబిడ్డల్లా చూసుకున్న ధర్మప్రభువు.",
+   "marks": [
+    "అతిథి",
+    "ప్రజలను"
+   ]
+  },
+  {
+   "key": "list1",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, a clear roll call, each name distinct, clear Telugu, lively but unhurried pace",
+   "say": "తర్వాత నిషధుడు, నభుడు, పుండరీకుడు, క్షేమధన్వుడు, దేవానీకుడు, అనీహుడు, పారియాత్రుడు, బలస్థలుడు, వజ్రనాభుడు, సగణుడు, విధృతి.",
+   "marks": [
+    "నిషధుడు",
+    "నభుడు",
+    "పుండరీకుడు",
+    "క్షేమధన్వుడు",
+    "దేవానీకుడు",
+    "అనీహుడు",
+    "పారియాత్రుడు",
+    "బలస్థలుడు",
+    "వజ్రనాభుడు",
+    "సగణుడు",
+    "విధృతి"
+   ]
+  },
+  {
+   "key": "yogi",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, reverent and wise, clear Telugu, lively but unhurried pace",
+   "say": "ఆ తర్వాత హిరణ్యనాభుడు. ఈయన రాజు మాత్రమే కాదు, గొప్ప యోగాచార్యుడు. యాజ్ఞవల్క్య మహర్షి ఈయన దగ్గర యోగవిద్య నేర్చుకున్నాడు.",
+   "marks": [
+    "హిరణ్యనాభుడు",
+    "యోగాచార్యుడు",
+    "యాజ్ఞవల్క్య"
+   ]
+  },
+  {
+   "key": "child",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, bright, clear Telugu, lively but unhurried pace",
+   "say": "తర్వాత పుష్యుడు, ధ్రువసంధి, సుదర్శనుడు. సుదర్శనుడు పసితనంలోనే సింహాసనం ఎక్కి, చక్కగా పాలించాడు.",
+   "marks": [
+    "పుష్యుడు",
+    "ధ్రువసంధి",
+    "సుదర్శనుడు",
+    "పసితనంలోనే"
+   ]
+  },
+  {
+   "key": "agni",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, grave, a lesson, clear Telugu, lively but unhurried pace",
+   "say": "ఆయన కొడుకు అగ్నివర్ణుడు భోగాలలో మునిగి ప్రజలను పట్టించుకోలేదు. చివరికి రోగాల పాలై మరణించాడు. ఎంత గొప్ప వంశంలో పుట్టినా, బాధ్యత మరిస్తే పతనం తప్పదు.",
+   "marks": [
+    "అగ్నివర్ణుడు",
+    "చివరికి",
+    "ఎంత"
+   ]
+  },
+  {
+   "key": "maru",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, full of wonder, clear Telugu, lively but unhurried pace",
+   "say": "తర్వాత శీఘ్రుడు, మరువు. మరువు యోగసిద్ధి పొందాడు. ఇప్పటికీ కలాప గ్రామంలో జీవించి ఉన్నాడని, కలియుగం చివర సూర్యవంశాన్ని మళ్ళీ నిలబెడతాడని భాగవతం చెబుతోంది.",
+   "marks": [
+    "శీఘ్రుడు",
+    "మరువు",
+    "యోగసిద్ధి",
+    "ఇప్పటికీ",
+    "కలియుగం"
+   ]
+  },
+  {
+   "key": "list2",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, a clear roll call, each name distinct, clear Telugu, lively but unhurried pace",
+   "say": "తర్వాత ప్రసుశ్రుతుడు, సంధి, అమర్షణుడు, మహస్వంతుడు, విశ్వబాహువు, ప్రసేనజిత్తు, తక్షకుడు.",
+   "marks": [
+    "ప్రసుశ్రుతుడు",
+    "సంధి",
+    "అమర్షణుడు",
+    "మహస్వంతుడు",
+    "విశ్వబాహువు",
+    "ప్రసేనజిత్తు",
+    "తక్షకుడు"
+   ]
+  },
+  {
+   "key": "bala",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, heroic, clear Telugu, lively but unhurried pace",
+   "say": "ఇక బృహద్బలుడు. రాముడి తర్వాత ఇరవై ఎనిమిదో తరం. కురుక్షేత్రంలో కౌరవుల పక్షాన పోరాడాడు. అభిమన్యుడి చేతిలో వీరమరణం పొందాడు.",
+   "marks": [
+    "బృహద్బలుడు",
+    "ఇరవై",
+    "కురుక్షేత్రంలో",
+    "అభిమన్యుడి"
+   ]
+  },
+  {
+   "key": "future",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, grand, clear Telugu, lively but unhurried pace",
+   "say": "ఆ తర్వాత కలియుగంలో వచ్చే రాజుల పేర్లు కూడా శుకమహర్షి చెప్పాడు. బృహద్రణుడితో మొదలై ముప్పై తరాలు. చివరి రాజు సుమిత్రుడు.",
+   "marks": [
+    "కలియుగంలో",
+    "బృహద్రణుడితో",
+    "సుమిత్రుడు"
+   ]
+  },
+  {
+   "key": "total",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, moved and grand, clear Telugu, lively but unhurried pace",
+   "say": "అంటే భాగవతం ప్రకారం రాముడి తర్వాత యాభై ఎనిమిది తరాలు. రాజ్యాలు ముగిసినా, రామనామం మాత్రం ఎప్పటికీ నిలిచే ఉంది.",
+   "marks": [
+    "యాభై",
+    "రామనామం"
+   ]
+  },
+  {
+   "key": "source",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, calm and clear, clear Telugu, lively but unhurried pace",
+   "say": "ఈ వివరాలకు ఆధారం శ్రీమద్భాగవతం తొమ్మిదో స్కంధం, పన్నెండో అధ్యాయం. కుశుడు, అతిథి, సుదర్శనుడు, అగ్నివర్ణుల కథలు కాళిదాసు రఘువంశంలోనివి.",
+   "marks": [
+    "శ్రీమద్భాగవతం",
+    "కుశుడు"
+   ]
+  },
+  {
+   "key": "end_yt",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, joyful and devotional, inviting everyone to chant, clear Telugu, lively but unhurried pace",
+   "say": "నాతో కలిసి చెప్పండి... జై శ్రీరామ్! కామెంట్‌లో జై శ్రీరామ్ అని రాయండి. ఇలాంటి విశేషాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "నాతో",
+    "కామెంట్",
+    "ఇలాంటి"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, joyful and devotional, inviting everyone to chant, clear Telugu, lively but unhurried pace",
+   "say": "నాతో కలిసి చెప్పండి... జై శ్రీరామ్! ఇలాంటి విశేషాల కోసం దయచేసి ఫాలో అవ్వండి.",
+   "marks": [
+    "నాతో",
+    "ఇలాంటి"
+   ]
+  }
+ ]
+}
