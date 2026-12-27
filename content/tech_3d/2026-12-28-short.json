@@ -139,14 +139,14 @@
       "clock"
      ]
     ],
-    "lift": 0.1
+    "lift": 0.17
    },
    "beats": [
     {
      "say": "Why? That timer restarts on every chunk, even an empty keepalive ping.",
      "shot": {
       "view": "front",
-      "dist": 0.86,
+      "dist": 1.2,
       "angle": -7
      },
      "do": [
@@ -155,14 +155,14 @@
        "on": [
         "ai"
        ],
-       "at": "Why"
+       "at": 0.05
       },
       {
        "act": "show",
        "on": [
         "clock"
        ],
-       "at": "restarts"
+       "at": "timer"
       },
       {
        "act": "show",
@@ -257,14 +257,14 @@
       "quick"
      ]
     ],
-    "lift": 0.1
+    "lift": 0.17
    },
    "beats": [
     {
      "say": "Miss it, and LiteLLM raises a timeout, retries, then falls back to another model.",
      "shot": {
       "view": "front",
-      "dist": 0.86,
+      "dist": 1.2,
       "angle": 7
      },
      "do": [
@@ -273,20 +273,20 @@
        "on": [
         "think"
        ],
-       "at": 0.2
+       "at": 0.05
       },
       {
        "act": "show",
        "on": [
         "e"
        ],
-       "at": "timeout"
+       "at": "Miss"
       },
       {
        "act": "link",
        "from": "think",
        "to": "e",
-       "at": "timeout"
+       "at": "Miss"
       },
       {
        "act": "show",
@@ -366,9 +366,9 @@
      "say": "Set it on each model, then name a backup under fallbacks.",
      "shot": {
       "view": "screen",
-      "u": 0.29,
+      "u": 0.31,
       "v": 0.24,
-      "zoom": 2.2,
+      "zoom": 2.05,
       "angle": 0
      },
      "do": [
