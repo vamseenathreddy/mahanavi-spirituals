@@ -382,7 +382,7 @@ def cover(d: Path, st: dict) -> None:
     f.put(film.toran, 540, 150)
     f.put(mf.words(st["rasi"]["name"], 180, mf.GOLD, 960), 540, 540)
     f.put(mf.words("పెళ్లి యోగం 2027", 112, mf.CREAM, 940), 540, 730)
-    f.put(constellation(st["rasi"]["stars"], 1.0, 9.0), 540, 1055, 0.98)
+    f.put(constellation(st["rasi"]["stars"], 1.0, 9.0), 540, 1005, 0.92)
     f.put(mf.panel(920, 170, (0.70, 0.02, 0.10, 0.98), 48, 6), 540, 1380)
     f.put(mf.words("బాజాలు ఎప్పుడు?", 110, mf.CREAM, 860), 540, 1380)
     Image.fromarray(f.img).save(d / "thumb.jpg", quality=93)
