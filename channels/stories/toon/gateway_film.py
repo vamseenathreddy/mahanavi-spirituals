@@ -369,7 +369,8 @@ class Film:
         for point, text, size, fill, boxed in labels:
             x, y, dist = project(vp, point)
             if dist > 0:
-                x, y = int(round(min(max(x, 240), 780) / 4) * 4), int(round(min(max(y, 260), 1310) / 4) * 4)
+                edge = 115 if text.startswith("Model ") else 240  # the small name tags stay over their own doors
+                x, y = int(round(min(max(x, edge), 1020 - edge) / 4) * 4), int(round(min(max(y, 260), 1310) / 4) * 4)
                 words_layer(text, size, fill, y, 560, boxed, x).over(image)
         if k == 0:  # the promise, on screen from the first frame
             words_layer("Your AI hit a limit?", 74, (255, 214, 46, 255), 300, 860).over(image)
