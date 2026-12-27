@@ -286,7 +286,7 @@ class Film:
             self.rows.append((mf.panel(880, 224, fills[kind], 40, 6 if dark else 4), a, b, kind))
         self.leaf = mf.panel(392, 430, (0.99, 0.95, 0.86, 1.0), 44, 8)
         self.band = mf.panel(392, 118, (0.70, 0.03, 0.08, 1.0), 36, 0)
-        self.month = mf.words(r["month"], 66, mf.CREAM, 340)
+        self.months = [mf.words(x, 66, mf.CREAM, 340) for x in r.get("months", [r["month"]] * 2)]
         self.days = [mf.plain(x, 180, (150, 12, 30), 360) for x in r["dates"]]
         self.times = [[mf.plain(x, 46, (70, 8, 30), 350) for x in two] for two in r["times"]]
         self.confirm = mf.words("ప్రోకేరళ సమయాలు · లగ్నం పురోహితుడు ఖరారు చేయాలి", 46, mf.CREAM, 840)
@@ -294,12 +294,12 @@ class Film:
         self.bless1 = mf.words("శీఘ్రమేవ", 130, mf.GOLD, 900)
         self.bless2 = mf.words("కళ్యాణ ప్రాప్తిరస్తు!", 100, mf.GOLD, 900)
         self.brave = mf.words("ధైర్యంగా ఉండండి!", 100, mf.CREAM, 900)
-        self.next = mf.words(f"తదుపరి: {r['next']}", 110, mf.GOLD, 920)
-        self.forwhat = mf.words("తదుపరి రాశి కోసం", 66, mf.CREAM, 830)
-        self.soon = mf.words("త్వరలో వస్తుంది!", 66, mf.CREAM, 830)
+        self.next = mf.words(f"తదుపరి: {r['next']}" if r["next"] else "12 రాశులు పూర్తి!", 110, mf.GOLD, 920)
+        self.forwhat = mf.words("తదుపరి రాశి కోసం" if r["next"] else "మరిన్ని విశేషాల కోసం", 66, mf.CREAM, 830)
+        self.soon = mf.words("త్వరలో వస్తుంది!" if r["next"] else "మీ ఇంట శుభం జరగాలి", 66, mf.CREAM, 830)
         self.button = mf.subscribe_button()
         self.press = mf.plain("సబ్‌స్క్రైబ్ చేయండి", 52, (255, 255, 255), 500)
-        self.follow = mf.words("తదుపరి రాశి కోసం ఫాలో అవ్వండి", 50, mf.CREAM, 790)
+        self.follow = mf.words("తదుపరి రాశి కోసం ఫాలో అవ్వండి" if r["next"] else mf.reels.ASK, 50, mf.CREAM, 790)
         self.fplate = mf.panel(840, 100, (0.30, 0.02, 0.20, 0.95), 40, 3)
 
     def draw(self, t: float) -> mf.Frame:
@@ -341,8 +341,7 @@ class Film:
             elif key == "time":
                 y = 640
                 for i, (panel, a, b, kind) in enumerate(self.rows):
-                    at = m[i] if i < len(m) - 1 or kind != "gold" else m[1]
-                    at = [begin + 0.2, m[0], m[1]][i]
+                    at = m[i] if self.r.get("rows_at") == "marks" else [begin + 0.2, m[0], m[1]][i]
                     s, al = pop(at)
                     if kind == "gold" and t > at + 0.6:
                         s *= 1 + 0.025 * math.sin((t - at) * 6)
@@ -351,11 +350,11 @@ class Film:
                     f.put(a, 505, cy - 50, s, al)
                     f.put(b, 505, cy + 48, s, al)
             elif key == "dates":
-                for i, x in enumerate((295, 715)):
+                for i, x in enumerate((295, 715) if len(self.days) > 1 else (505,)):
                     s, a = pop(begin + 0.25 + i * 0.5)
                     f.put(self.leaf, x, 790, s, a)
                     f.put(self.band, x, 634, s, a)
-                    f.put(self.month, x, 634, s, a)
+                    f.put(self.months[i], x, 634, s, a)
                     f.put(self.days[i], x, 790, s, a)
                     for line, y in zip(self.times[i], (904, 964), strict=True):
                         f.put(line, x, y, s, a)
