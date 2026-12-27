@@ -13,7 +13,7 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageOps
 
 from channels.stories import letgo_film as lf
 from channels.stories import mesha_2027_film as mf
@@ -359,9 +359,26 @@ def end_art(c, t):
     c.stroke()
 
 
+def framed_photo(path: Path, height: int = 600) -> mf.Sprite:
+    """the owner's Surya Tilak photo in a gold frame (not committed; kept in the work folder)"""
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    w, h = im.size
+    im = im.crop((0, int(h * 0.03), w, int(h * 0.90)))
+    im = im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
+    card = Image.new("RGBA", (im.width + 24, im.height + 24), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, card.width - 1, card.height - 1), 34, fill=(236, 180, 62, 255))
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 24, fill=255)
+    card.paste(im, (12, 12), mask)
+    return mf.Sprite.pil(card)
+
+
 class Film:
-    def __init__(self, cues: dict):
+    def __init__(self, cues: dict, d: Path):
         self.c = cues
+        self.photo = framed_photo(d / "tilak.jpg")
+        self.file_photo = mf.words("అయోధ్య సూర్య తిలకం · ఫైల్ ఫోటో", 50, mf.CREAM, 800)
         self.keys, self.starts, self.total = cues["keys"], cues["starts"], cues["total"]
         self.edges = [0.0, *[s - GAP / 2 for s in self.starts[1:]], self.total]
         self.bg = lf.sky((8, 8, 40), (38, 24, 84), (104, 52, 112), (30, 18, 58), (40, 40, 100), 260, False)
@@ -372,8 +389,8 @@ class Film:
             ("moon", "ఎర్ర చంద్రుడు"), ("surya", "సూర్య తిలకం"), ("idols", "ఇంటికి వచ్చిన దేవుళ్ళు"),
             ("plates", "చోళుల రాగి శాసనాలు"), ("sarnath", "సారనాథ్"), ("end", "మన భారతదేశం"))}
         self.date = {k: mf.words(v, 50, mf.CREAM, 700) for k, v in (
-            ("moon", "3 మార్చి 2026"), ("surya", "శ్రీరామ నవమి 2026"), ("idols", "2026"), ("plates", "మే 2026"),
-            ("sarnath", "జూలై 2026"), ("end", "2026 జ్ఞాపకాలు"))}
+            ("moon", "3 మార్చి 2026"), ("surya", "27 మార్చి 2026 · శ్రీరామ నవమి"), ("idols", "2026"), ("plates", "16 మే 2026"),
+            ("sarnath", "25 జూలై 2026"), ("end", "2026 జ్ఞాపకాలు"))}
         self.year = mf.words("2026", 230, mf.GOLD, 800)
         self.true = mf.words("ఇవన్నీ నిజమే!", 104, mf.CREAM, 840)
         self.proud = mf.words("గర్వపడే క్షణాలు", 88, mf.CREAM, 840)
@@ -430,7 +447,11 @@ class Film:
         else:
             f.put(self.date[key], 540, 320, 1.0, o * out)
             f.put(self.head[key], 540, 420, pop, o * out)
-            f.put(self.art(key, t, begin, end), 540, 810, breathe, o * out)
+            swap = ease((t - m[1] - 2.3) / 0.4) if key == "surya" else 0.0  # drawing, then the real photo
+            if swap < 1:
+                f.put(self.art(key, t, begin, end), 540, 810, breathe, o * out * (1 - swap))
+            if swap > 0:
+                f.put(self.photo, 540, 815, breathe, swap * out)
         if key == "moon":
             for sprite, at, y in ((self.rahu, m[1], 1100), (self.shadow, m[2], 1195)):
                 s, a = mf.pop(t, at)
@@ -439,6 +460,8 @@ class Film:
                                  ("plates", self.count, m[1]), ("sarnath", self.no45, m[1])):
             if key == name:
                 s, a = mf.pop(t, at)
+                if name == "surya" and t >= m[1] + 2.4:
+                    sprite, s, a = self.file_photo, 1.0, ease((t - m[1] - 2.4) / 0.3)
                 f.put(sprite, 500, 1180, s, a * out)
         if key == "end":
             s, a = mf.pop(t, begin + 0.2, 0.6)
@@ -458,7 +481,7 @@ class Film:
 
 def render(d: Path) -> None:
     cues = json.loads((d / "cues.json").read_text(encoding="utf-8"))
-    film = Film(cues)
+    film = Film(cues, d)
     work = d / "work"
     work.mkdir(exist_ok=True)
     silent = work / "video.mp4"
@@ -473,7 +496,7 @@ def render(d: Path) -> None:
 
 
 def cover(d: Path) -> None:
-    film = Film(json.loads((d / "cues.json").read_text(encoding="utf-8")))
+    film = Film(json.loads((d / "cues.json").read_text(encoding="utf-8")), d)
     f = mf.Frame(film.bg)
     f.put(mf.words("2026లో", 170, mf.CREAM, 900), 540, 420)
     f.put(mf.words("ఇవన్నీ జరిగాయా?", 130, mf.GOLD, 920), 540, 590)
@@ -497,7 +520,7 @@ def main() -> None:
     elif a.what == "cover":
         cover(a.dir)
     else:
-        film = Film(json.loads((a.dir / "cues.json").read_text(encoding="utf-8")))
+        film = Film(json.loads((a.dir / "cues.json").read_text(encoding="utf-8")), a.dir)
         shots = []
         for x in a.at.split(","):
             key, _, share = x.partition(":")
