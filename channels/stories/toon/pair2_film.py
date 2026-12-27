@@ -48,7 +48,7 @@ def plate(d, text, y, size, fill, box):
     f = font(size, 800)
     w = f.getlength(text) / 2 + 44
     d.rounded_rectangle([540 - w, y - size, 540 + w, y + size], radius=size, fill=box, outline=(255, 214, 90, 255), width=5)
-    d.text((540, y), text, font=f, fill=fill, anchor="mm")
+    d.text((540, y + size * 0.14), text, font=f, fill=fill, anchor="mm")
 
 
 class Film(pf.PairFilm):
