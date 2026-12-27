@@ -313,6 +313,7 @@ class Film:
         self.bless2 = mf.words("కళ్యాణ ప్రాప్తిరస్తు!", 100, mf.GOLD, 900)
         self.brave = mf.words("ధైర్యంగా ఉండండి!", 100, mf.CREAM, 900)
         self.next = mf.words(f"తదుపరి: {r['next']}", 110, mf.GOLD, 920)
+        self.forwhat = mf.words("తదుపరి రాశి కోసం", 66, mf.CREAM, 830)
         self.soon = mf.words("త్వరలో వస్తుంది!", 66, mf.CREAM, 830)
         self.button = mf.subscribe_button()
         self.press = mf.plain("సబ్‌స్క్రైబ్ చేయండి", 52, (255, 255, 255), 500)
@@ -388,7 +389,9 @@ class Film:
             elif key.startswith("end"):
                 f.put(self.next, 540, 420, *pop(begin + 0.05))
                 f.put(self.mandap, 540, 815, breathe, out)
-                f.put(self.soon, 500, 1108, *pop(begin + 0.8))
+                f.put(self.soon, 500, 1312, *pop(m[1]))
+                if key == "end_yt":
+                    f.put(self.forwhat, 500, 1112, *pop(begin + 0.4))
                 s, a = pop(begin + 0.4)
                 if key == "end_yt":
                     f.put(self.button, 500, 1210, s * (1 + 0.04 * math.sin(t * 7)), a)
