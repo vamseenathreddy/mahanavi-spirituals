@@ -4,11 +4,12 @@ import { W as VW, H as VH, V, prog, smooth, lerp, clamp01, canvas } from '../uti
 import { pose } from '../cam.js';
 import { images } from './desk.js';
 
-// fit "card" (vertical videos): the whole picture stays visible, large, over a soft dark copy of itself
+// fit "card" (vertical videos): the whole picture stays visible, large, over a soft dark copy of itself.
+// Its size keeps it on screen under the words at the top and above the captions.
 function card(im) {
   const [c, g] = canvas(1620, 2880), q = Math.max(1620 / im.width, 2880 / im.height);
   g.filter = 'blur(48px) brightness(.40) saturate(1.15)'; g.drawImage(im, (1620 - im.width * q) / 2, (2880 - im.height * q) / 2, im.width * q, im.height * q); g.filter = 'none';
-  const k = Math.min(1300 / im.width, 1250 / im.height), w = im.width * k, h = im.height * k, x = (1620 - w) / 2, y = 1340 - h / 2;
+  const k = Math.min(1240 / im.width, 960 / im.height), w = im.width * k, h = im.height * k, x = (1620 - w) / 2, y = 1340 - h / 2;
   g.save(); g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 70; g.shadowOffsetY = 28; g.fillStyle = '#05070c'; g.beginPath(); g.roundRect(x, y, w, h, 36); g.fill(); g.restore();
   g.save(); g.beginPath(); g.roundRect(x, y, w, h, 36); g.clip(); g.drawImage(im, x, y, w, h); g.restore();
   c.box = [x / 1620, y / 2880, w / 1620, h / 2880]; return c;
@@ -16,7 +17,7 @@ function card(im) {
 export default class Photo {
   static async create(d, api) {
     const s = new Photo(); s.lift3 = 0; s.d = d; s.api = api; const sc = s.scene = new THREE.Scene(); sc.background = new THREE.Color(0x020306); api.img = await images(api, d); let im = api.img[d.image]; const A = api.assets.photos[d.image]; if (!im) throw new Error('photo missing: ' + d.image); s.box = null; if (d.fit === 'card' && VH > VW) { im = card(im); s.box = im.box; }
-    const tx = new THREE.Texture(im); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 12; tx.needsUpdate = true; const asp = im.width / im.height; s.H = 10; s.W = s.H * asp; s.rel = 0; let geo;
+    if (s.box) s.lift3 = .03; const tx = new THREE.Texture(im); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 12; tx.needsUpdate = true; const asp = im.width / im.height; s.H = 10; s.W = s.H * asp; s.rel = 0; let geo;
     if (A.depth && d.depth !== false && !s.box) {
       const di = await new Promise((ok, no) => { const q = new Image(); q.onload = () => ok(q); q.onerror = no; q.src = A.depth; }); const gw = 420, gh = Math.max(40, Math.round(gw / asp)), c = document.createElement('canvas'); c.width = gw + 1; c.height = gh + 1; const g = c.getContext('2d', { willReadFrequently: true }); g.filter = 'blur(1.1px)'; g.drawImage(di, 0, 0, gw + 1, gh + 1); const px = g.getImageData(0, 0, gw + 1, gh + 1).data; geo = new THREE.PlaneGeometry(1, 1, gw, gh); s.rel = (d.relief ?? 1) * 3.4; s.dep = (u, v) => px[(Math.round(clamp01(v) * gh) * (gw + 1) + Math.round(clamp01(u) * gw)) * 4] / 255;
       // near things come forward and are scaled so the picture looks untouched from the start position
