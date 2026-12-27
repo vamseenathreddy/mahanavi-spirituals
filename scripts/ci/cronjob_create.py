@@ -40,9 +40,7 @@ TARGETS = [
     ("daily-shorts.yml", "Mahanavi - Timing Shorts Rahu/Shubh/Durm (12-3 AM)", *_every_10(0, 0, 18)),
     # Daily voiced animations (2026-12-26): one workflow; its gate makes whichever is due (3:48 AM to 8 PM IST).
     ("daily-animation.yml", "Daily animations", [3, 4, 5, 6, 7, 8, 9, 10, 14, 15, 17, 18, 19, 20, 21], [0, 10, 20, 30, 40, 50]),
-    ("post-ramana-short.yml", "Ramana Maharshi TV - quote Short (12-2 AM)", *_every_10(0, 0, 15)),
     ("post-ramana-qa.yml", "Ramana Maharshi TV - Q&A Short (10 AM-12)", *_every_10(10, 0, 15)),
-    ("post-ramana-life.yml", "Ramana Maharshi TV - Life Short (2:30-4:30 AM)", *_every_10(2, 30, 15)),
     # Channel B (from Sat 10 Oct 2026) and Channel C (2026-10-09): static 10-minute pings.
     ("post-mantra-sangam-rahu.yml", "Mantra Sangam - Rahu Kaal Short (12 AM)", *_every_10(0, 5, 6)),
     ("post-mantra-sangam-shubh.yml", "Mantra Sangam - Shubh Muhurat Short (1 AM)", *_every_10(1, 5, 6)),
@@ -91,7 +89,6 @@ TARGETS = [
     ("post-calendar-trance-festivals.yml", "Trance Beats - Hindi Festival List (7-9 PM)", *_every_10(19, 0, 13)),
     ("post-calendar-mantra-festivals.yml", "Mantra Sangam - Hindi Festival List (7-9 PM)", *_every_10(19, 0, 13)),
     ("post-temple-secrets.yml", "Mahanavi - Temple Secrets weekly Short (Fri 5-7 PM)", *_every_10(17, 0, 12)),
-    ("post-ramana-arunachala.yml", "Ramana Maharshi TV - Arunachala Upcoming Events (8-10 PM)", *_every_10(20, 0, 13)),
     ("post-ramayana-daily.yml", "Mahanavi - Ramayana daily story (9-10 AM from 10 Nov; 3 PM pings kept for 9 Nov)", [9, 15], list(range(0, 60, 10))),
     ("post-calendar-trance-vratas.yml", "Trance Beats - Hindi Vrat Calendar (7-9 PM)", *_every_10(19, 0, 13)),
     ("post-trance-bhagavatam.yml", "Trance Beats - Bhagavatam Short (7-9 AM)", *_every_10(7, 0, 13)),
