@@ -36,7 +36,7 @@ def stamp(sec: float) -> str:
 
 def title_of(g: dict) -> str:
     """the YouTube title: "youtube_title" when the file has one. The music is drawn from "title", so a better title must not change that field"""
-    return (g.get("youtube_title") or g["title"])[:100]
+    return str(g.get("youtube_title") or g["title"])[:100]
 
 
 def metadata(g: dict, chapters: list, photos: dict | None = None, pages: dict | None = None) -> tuple[str, str, list[str]]:

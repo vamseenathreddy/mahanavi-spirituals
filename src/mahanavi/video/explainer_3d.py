@@ -73,7 +73,7 @@ def words(g: dict) -> int:
 def estimate(g: dict) -> float:
     """length of the finished video in seconds, right to about 3 percent"""
     beats, q = [b for s in g["scenes"] for b in s["beats"]], pace(g)
-    return words(g) / q["wps"] + len(g["scenes"]) * (q["scene"] + .15) + len(beats) * q["beat"] + sum(float(b.get("pause", 0)) for b in beats) + q["head"] + q["tail"]
+    return float(words(g) / q["wps"] + len(g["scenes"]) * (q["scene"] + .15) + len(beats) * q["beat"] + sum(float(b.get("pause", 0)) for b in beats) + q["head"] + q["tail"])
 
 
 _plain = lambda s: str(s or "").replace("**", "")  # noqa: E731
