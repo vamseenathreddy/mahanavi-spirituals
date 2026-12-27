@@ -1,0 +1,44 @@
+name: Mahanavi | 2027 date lists render (manual, posts nothing)
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        kind: [ekadashi, pournami, amavasya, grahanalu]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev libraqm0 >/dev/null
+          pip install -r requirements.txt cairocffi google-genai && pip install -e .
+      - name: Speak and draw
+        env:
+          MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
+          PYTHONPATH: src:.
+        run: python3 -m channels.stories.dates_2027 build --kind ${{ matrix.kind }} --dir out/t
+      - name: Put the files on the media branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          D=$(mktemp -d)
+          cp out/t/{youtube.mp4,meta.mp4,thumb.jpg} "$D/"
+          cd "$D"
+          git init -q -b y27-dates-${{ matrix.kind }}-media
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A; git commit -qm dates
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" y27-dates-${{ matrix.kind }}-media
