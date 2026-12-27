@@ -1,0 +1,283 @@
+{
+ "title": "రాశి: వదిలేయాల్సింది",
+ "traits": [
+  [
+   "మేషం",
+   "తొందర కోపం",
+   "ప్రశాంత ధైర్యం"
+  ],
+  [
+   "వృషభం",
+   "మొండితనం",
+   "దగ్గరి బంధాలు"
+  ],
+  [
+   "మిథునం",
+   "అస్థిరత",
+   "ఏకాగ్రత"
+  ],
+  [
+   "కర్కాటకం",
+   "ఆందోళన",
+   "మనశ్శాంతి"
+  ],
+  [
+   "సింహం",
+   "అహంకారం",
+   "నిజమైన గౌరవం"
+  ],
+  [
+   "కన్య",
+   "అతి ఆలోచన",
+   "సంతృప్తి"
+  ],
+  [
+   "తుల",
+   "ఊగిసలాట",
+   "స్పష్టత"
+  ],
+  [
+   "వృశ్చికం",
+   "పగ",
+   "తేలికైన మనసు"
+  ],
+  [
+   "ధనస్సు",
+   "అతి నమ్మకం",
+   "మాటకు విలువ"
+  ],
+  [
+   "మకరం",
+   "ఒంటరి భారం",
+   "తోడు, విజయం"
+  ],
+  [
+   "కుంభం",
+   "దూరంగా ఉండటం",
+   "ఆత్మీయత"
+  ],
+  [
+   "మీనం",
+   "ఊహల్లో మునగడం",
+   "నిజమయ్యే కలలు"
+  ]
+ ],
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "hook",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "మీ బలమే ఒక్కోసారి మీకు బరువు అవుతుందని తెలుసా? మీ రాశి ప్రకారం మెల్లగా వదిలేయాల్సింది ఏంటో వినండి. చివర్లో ఒక రహస్యం ఉంది.",
+   "marks": [
+    "మీ",
+    "మెల్లగా",
+    "చివర్లో"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r0",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "మేషం. మీ ధైర్యం చాలా గొప్పది. కోపం వచ్చినప్పుడు ఒక్క క్షణం ఆగండి. అప్పుడు మీ మాటే ఇంటికి ధైర్యం.",
+   "marks": [
+    "మేషం",
+    "కోపం",
+    "అప్పుడు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r1",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "వృషభం. మీ పట్టుదల అందరికీ ఆదర్శం. నేనే సరి అనే పట్టు కొంచెం సడలించండి. బంధాలు మరింత దగ్గరవుతాయి.",
+   "marks": [
+    "వృషభం",
+    "నేనే",
+    "బంధాలు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r2",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "మిథునం. మీ తెలివి చాలా చురుకు. పది దారులు ఒకేసారి చూడకండి. ఒక్క పని పూర్తి చేస్తే విజయం మీదే.",
+   "marks": [
+    "మిథునం",
+    "పది",
+    "ఒక్క"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r3",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "కర్కాటకం. మీ మనసు అమ్మ మనసు. రేపటి భయాన్ని ఈ రోజే మోయకండి. మీకూ కొంచెం విశ్రాంతి కావాలి.",
+   "marks": [
+    "కర్కాటకం",
+    "రేపటి",
+    "మీకూ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r4",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "సింహం. మీలో నడిపించే శక్తి ఉంది. నేను అనే మాటను మనం అని మార్చండి. గౌరవం అడగకుండానే వస్తుంది.",
+   "marks": [
+    "సింహం",
+    "నేను",
+    "గౌరవం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r5",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "కన్య. మీ శ్రద్ధకు సాటి లేదు. ప్రతి చిన్న తప్పును పదే పదే తలవకండి. మీరు చేసింది చాలా బాగుంది.",
+   "marks": [
+    "కన్య",
+    "ప్రతి",
+    "మీరు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "b",
+   "key": "r6",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "తుల. మీరు అందరికీ న్యాయం చూస్తారు. అందరినీ మెప్పించాలని ఆగిపోకండి. మీ మనసు మాట ఒకసారి వినండి.",
+   "marks": [
+    "తుల",
+    "అందరినీ",
+    "మీ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "b",
+   "key": "r7",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "వృశ్చికం. మీ ప్రేమ చాలా లోతైనది. పాత గాయాన్ని గుండెలో దాచకండి. క్షమిస్తే ముందు తేలికయ్యేది మీరే.",
+   "marks": [
+    "వృశ్చికం",
+    "పాత",
+    "క్షమిస్తే"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "b",
+   "key": "r8",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "ధనస్సు. మీ ఆశ అందరికీ వెలుగు. మాట ఇచ్చే ముందు ఒక్కసారి ఆలోచించండి. అప్పుడు మీ మాటకు విలువ రెట్టింపు.",
+   "marks": [
+    "ధనస్సు",
+    "మాట",
+    "అప్పుడు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "b",
+   "key": "r9",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "మకరం. మీ కష్టం ఎవరికీ తీసిపోదు. అన్ని బరువులూ ఒక్కరే మోయకండి. సాయం అడగడం ఓటమి కాదు.",
+   "marks": [
+    "మకరం",
+    "అన్ని",
+    "సాయం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "b",
+   "key": "r10",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "కుంభం. మీ ఆలోచనలు ఎప్పుడూ కొత్తవి. నాకెవరూ అక్కర్లేదని దూరం కాకండి. ప్రేమగా ఒక్క ఫోన్ చేయండి.",
+   "marks": [
+    "కుంభం",
+    "నాకెవరూ",
+    "ప్రేమగా"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "b",
+   "key": "r11",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "మీనం. మీ హృదయం నిండా కరుణ. కలల్లోనే ఉండిపోకండి. ఈ రోజే ఒక చిన్న అడుగు వేయండి.",
+   "marks": [
+    "మీనం",
+    "కలల్లోనే",
+    "ఈ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "c",
+   "key": "secret",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "ఇప్పుడు ఆ రహస్యం. మీరు వదిలేసేది చెడ్డ గుణం కాదు. అది మీ బలమే, కొంచెం ఎక్కువైంది అంతే.",
+   "marks": [
+    "ఇప్పుడు",
+    "వదిలేసేది",
+    "అది"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "c",
+   "key": "turn",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "కోపం తగ్గితే ధైర్యం మిగులుతుంది. మొండితనం తగ్గితే పట్టుదల. ఆందోళన తగ్గితే ప్రేమ మిగులుతుంది.",
+   "marks": [
+    "కోపం",
+    "మొండితనం",
+    "ఆందోళన"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "c",
+   "key": "one",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "ఇంకొక్కటి. పన్నెండు రాశులూ వదలాల్సిన మాట ఒకటే. నేను మారలేను, అనే మాట.",
+   "marks": [
+    "ఇంకొక్కటి",
+    "పన్నెండు",
+    "నేను"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "c",
+   "key": "end_yt",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "ఈ రోజు మీరు ఏది వదులుతున్నారు? కామెంట్‌లో చెప్పండి, సబ్‌స్క్రైబ్ చేయండి. మీకు శుభం కలగాలి.",
+   "marks": [
+    "ఈ",
+    "కామెంట్‌లో",
+    "మీకు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "c",
+   "key": "end_meta",
+   "style": "a warm, kind Telugu woman, gentle and motherly, soothing and clear, unhurried but not dull, speaking with a smile",
+   "say": "నాతో కలిసి మనసులో చెప్పండి. నేను ప్రశాంతంగా ఉంటాను. మరిన్ని వీడియోల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "నాతో",
+    "నేను",
+    "మరిన్ని"
+   ]
+  }
+ ]
+}
