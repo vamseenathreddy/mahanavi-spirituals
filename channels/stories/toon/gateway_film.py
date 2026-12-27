@@ -208,11 +208,11 @@ def words_layer(text: str, size: int, fill, y: int, width: int = 800, box_fill=N
 def code_card() -> Overlay:
     image = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(image)
-    d.rounded_rectangle((110, 300, 910, 610), 30, fill=(22, 24, 38, 245), outline=(255, 208, 60, 255), width=5)
+    d.rounded_rectangle((110, 210, 910, 520), 30, fill=(22, 24, 38, 245), outline=(255, 208, 60, 255), width=5)
     mono = ImageFont.truetype(FONT.replace("DejaVuSans-Bold", "DejaVuSansMono-Bold"), 36)
-    d.text((150, 335), "config.yaml", font=font(30), fill=(150, 160, 190, 255))
+    d.text((150, 245), "config.yaml", font=font(30), fill=(150, 160, 190, 255))
     for i, line in enumerate(("litellm_settings:", "  num_retries: 2", "  fallbacks:", '  - {"main": ["backup"]}')):
-        d.text((150, 395 + i * 50), line, font=mono, fill=(150, 240, 170, 255) if i > 1 else (235, 238, 250, 255))
+        d.text((150, 305 + i * 50), line, font=mono, fill=(150, 240, 170, 255) if i > 1 else (235, 238, 250, 255))
     return Overlay.from_image(image)
 
 
@@ -290,7 +290,7 @@ class Film:
                 labels.append(((doors[i], 1.0, -0.9), "?", 90, (255, 208, 60, 255), None))
             labels.append(((doors[0], 2.20, -1.0), "429", 100 + int(10 * math.sin(t * 8)), (255, 255, 255, 255), (214, 48, 44, 250)))
             soups.append(put(nanna(t, outfit="tee", glasses=True, mustache=False, towel=None, slippers=None, smile=0.0,
-                                   sad=0.9, nod=0.18), (-0.3, 0, 0.55), math.pi - 0.55, 1.0))
+                                   sad=0.9, nod=0.18), (0.35, 0, 0.7), math.pi - 0.5, 1.0))
             letter((0.1, 1.0, 0.55), (-1.05, 0.95, -0.75), (u * 1.4) % 1.6 if u < d * 0.6 else 0.55, 0.5)
             eye = mix((-0.9, 1.8, 4.2), (0.2, 2.1, 6.2), p)
             target = mix((-0.85, 1.35, -1), (0.0, 1.2, -0.6), p)
