@@ -1,0 +1,6 @@
+litellm_params:
+  model: anthropic/claude-sonnet-5-5
+  stream_ttft_timeout: 10
+router_settings:
+  fallbacks:
+    - claude-thinker: ["claude-quick"]
