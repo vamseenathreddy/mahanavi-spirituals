@@ -13,11 +13,11 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image
 
 from channels.stories import letgo_film as lf
 from channels.stories import mesha_2027_film as mf
-from channels.stories import narration
+from channels.stories import narration, ramlalla
 from channels.stories.rashi_2027_film import mark_times
 from mahanavi.video.rashi_business_anim import SR
 
@@ -27,6 +27,7 @@ GAP, LEAD, TAIL = 0.4, 0.2, 1.4
 W, H, FPS = mf.W, mf.H, mf.FPS
 TAU = 2 * math.pi
 ease, clamp = mf.ease, mf.clamp
+RAM = ramlalla.draw()
 
 
 def timing(d: Path) -> None:
@@ -85,37 +86,20 @@ def moon(c, p, r=210, x=450, y=310):
     c.restore()
 
 
-def surya(c, p):
-    """the sun's ray goes mirror to mirror and becomes the tilak"""
-    glow(c, 110, 90, 140, (1, 0.8, 0.2), 0.9)
-    disc(c, 110, 90, 55, (1.0, 0.85, 0.30))
+def surya(c, p, spin=0.0):
+    """the sun's ray goes mirror to mirror and becomes the tilak on Balak Ram"""
+    c.set_source_surface(RAM, 0, 0)
+    c.paint()
+    glow(c, 90, 85, 84, (1, 0.8, 0.2), 0.9)
+    disc(c, 90, 85, 50, (1.0, 0.85, 0.30))
     for k in range(12):
         a = k * TAU / 12 + p * 1.5
-        c.move_to(110 + 68 * math.cos(a), 90 + 68 * math.sin(a))
-        c.line_to(110 + 92 * math.cos(a), 90 + 92 * math.sin(a))
+        c.move_to(90 + 62 * math.cos(a), 85 + 62 * math.sin(a))
+        c.line_to(90 + 84 * math.cos(a), 85 + 84 * math.sin(a))
     c.set_source_rgb(1.0, 0.8, 0.25)
     c.set_line_width(7)
     c.stroke()
-    fx, fy = 450, 390
-    # arch of the sanctum
-    c.set_line_width(14)
-    c.set_source_rgb(0.95, 0.72, 0.28)
-    c.move_to(250, 610)
-    c.line_to(250, 400)
-    c.curve_to(250, 190, 650, 190, 650, 400)
-    c.line_to(650, 610)
-    c.stroke()
-    glow(c, fx, fy, 170, (1, 0.75, 0.3), 0.5)
-    disc(c, fx, fy + 30, 92, (0.20, 0.10, 0.16))
-    c.move_to(fx - 80, fy - 30)
-    for x, y in ((-95, -115), (-45, -90), (0, -160), (45, -90), (95, -115), (80, -30)):
-        c.line_to(fx + x, fy + y)
-    c.close_path()
-    c.set_source_rgb(1.0, 0.80, 0.30)
-    c.fill()
-    c.rectangle(130 + 190, 600, 260, 16)
-    c.fill()
-    pts = [(160, 120), (760, 80), (760, 250), (560, 130), (fx, fy)]
+    pts = [(150, 90), (815, 50), (815, 250), ramlalla.FOREHEAD]
     lengths = [math.dist(a, b) for a, b in zip(pts, pts[1:], strict=False)]
     left = sum(lengths) * clamp(p)
     c.move_to(*pts[0])
@@ -127,32 +111,20 @@ def surya(c, p):
             break
     c.set_line_join(mf.cairo.LINE_JOIN_ROUND)
     c.set_source_rgba(1.0, 0.85, 0.35, 0.35)
-    c.set_line_width(22)
+    c.set_line_width(18)
     c.stroke_preserve()
     c.set_source_rgb(1.0, 0.97, 0.75)
-    c.set_line_width(7)
+    c.set_line_width(5)
     c.stroke()
     for x, y in pts[1:-1]:
         c.save()
         c.translate(x, y)
-        c.rotate(0.7)
+        c.rotate(0.75 if y < 100 else -0.6)
         c.rectangle(-34, -7, 68, 14)
         c.set_source_rgb(0.75, 0.90, 1.0)
         c.fill()
         c.restore()
-    if p >= 1:
-        glow(c, fx, fy, 110, (1, 0.95, 0.6), 0.95)
-        c.set_line_width(12)
-        c.set_source_rgb(1, 1, 1)
-        for dx in (-22, 22):
-            c.move_to(fx + dx, fy - 30)
-            c.line_to(fx + dx * 0.55, fy + 32)
-        c.stroke()
-        c.set_source_rgb(0.90, 0.12, 0.08)
-        c.set_line_width(9)
-        c.move_to(fx, fy - 30)
-        c.line_to(fx, fy + 30)
-        c.stroke()
+    ramlalla.tilak(c, ease((p - 0.96) / 0.04) if p >= 0.96 else 0.0, spin)
 
 
 def gopuram(c, x, base):
@@ -359,26 +331,9 @@ def end_art(c, t):
     c.stroke()
 
 
-def framed_photo(path: Path, height: int = 600) -> mf.Sprite:
-    """the owner's Surya Tilak photo in a gold frame (not committed; kept in the work folder)"""
-    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-    w, h = im.size
-    im = im.crop((0, int(h * 0.03), w, int(h * 0.90)))
-    im = im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
-    card = Image.new("RGBA", (im.width + 24, im.height + 24), (0, 0, 0, 0))
-    d = ImageDraw.Draw(card)
-    d.rounded_rectangle((0, 0, card.width - 1, card.height - 1), 34, fill=(236, 180, 62, 255))
-    mask = Image.new("L", im.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 24, fill=255)
-    card.paste(im, (12, 12), mask)
-    return mf.Sprite.pil(card)
-
-
 class Film:
-    def __init__(self, cues: dict, d: Path):
+    def __init__(self, cues: dict):
         self.c = cues
-        self.photo = framed_photo(d / "tilak.jpg")
-        self.file_photo = mf.words("అయోధ్య సూర్య తిలకం · ఫైల్ ఫోటో", 50, mf.CREAM, 800)
         self.keys, self.starts, self.total = cues["keys"], cues["starts"], cues["total"]
         self.edges = [0.0, *[s - GAP / 2 for s in self.starts[1:]], self.total]
         self.bg = lf.sky((8, 8, 40), (38, 24, 84), (104, 52, 112), (30, 18, 58), (40, 40, 100), 260, False)
@@ -415,7 +370,7 @@ class Film:
         elif key == "moon":
             moon(c, clamp(u / (end - begin - 0.8)))
         elif key == "surya":
-            surya(c, clamp((t - begin - 0.3) / max(1.0, m[1] + 2.2 - begin)))
+            surya(c, clamp((t - begin - 0.3) / max(1.0, m[1] + 1.4 - begin)), t)
         elif key == "idols":
             idols(c, clamp((t - m[1] + 0.3) / max(1.0, m[2] - m[1] + 1.0)))
         elif key == "plates":
@@ -447,11 +402,8 @@ class Film:
         else:
             f.put(self.date[key], 540, 320, 1.0, o * out)
             f.put(self.head[key], 540, 420, pop, o * out)
-            swap = ease((t - m[1] - 2.3) / 0.4) if key == "surya" else 0.0  # drawing, then the real photo
-            if swap < 1:
-                f.put(self.art(key, t, begin, end), 540, 810, breathe, o * out * (1 - swap))
-            if swap > 0:
-                f.put(self.photo, 540, 815, breathe, swap * out)
+            zoom = 0.93 + 0.05 * ease((t - m[1] - 1.5) / 1.2) if key == "surya" else 1.0
+            f.put(self.art(key, t, begin, end), 540, 798 if key == "surya" else 810, breathe * zoom, o * out)
         if key == "moon":
             for sprite, at, y in ((self.rahu, m[1], 1100), (self.shadow, m[2], 1195)):
                 s, a = mf.pop(t, at)
@@ -460,9 +412,7 @@ class Film:
                                  ("plates", self.count, m[1]), ("sarnath", self.no45, m[1])):
             if key == name:
                 s, a = mf.pop(t, at)
-                if name == "surya" and t >= m[1] + 2.4:
-                    sprite, s, a = self.file_photo, 1.0, ease((t - m[1] - 2.4) / 0.3)
-                f.put(sprite, 500, 1180, s, a * out)
+                f.put(sprite, 500, 1196 if name == "surya" else 1180, s, a * out)
         if key == "end":
             s, a = mf.pop(t, begin + 0.2, 0.6)
             f.put(self.lotus, 540, 800, s, a)
@@ -481,7 +431,7 @@ class Film:
 
 def render(d: Path) -> None:
     cues = json.loads((d / "cues.json").read_text(encoding="utf-8"))
-    film = Film(cues, d)
+    film = Film(cues)
     work = d / "work"
     work.mkdir(exist_ok=True)
     silent = work / "video.mp4"
@@ -496,13 +446,15 @@ def render(d: Path) -> None:
 
 
 def cover(d: Path) -> None:
-    film = Film(json.loads((d / "cues.json").read_text(encoding="utf-8")), d)
+    film = Film(json.loads((d / "cues.json").read_text(encoding="utf-8")))
     f = mf.Frame(film.bg)
     f.put(mf.words("2026లో", 170, mf.CREAM, 900), 540, 420)
     f.put(mf.words("ఇవన్నీ జరిగాయా?", 130, mf.GOLD, 920), 540, 590)
     s, c = mf.canvas(900, 660)
-    hook_art(c, 20.0, [0, 0, 0])
-    f.put(mf.Sprite.of(s), 540, 990)
+    c.set_source_surface(RAM, 0, 0)
+    c.paint()
+    ramlalla.tilak(c, 1.0, 0.0)
+    f.put(mf.Sprite.of(s), 540, 1000, 1.05)
     f.put(mf.words("భక్తి · సైన్స్ · గర్వం", 80, mf.CREAM, 880), 540, 1390)
     Image.fromarray(f.img).save(d / "thumb.jpg", quality=93)
 
@@ -520,7 +472,7 @@ def main() -> None:
     elif a.what == "cover":
         cover(a.dir)
     else:
-        film = Film(json.loads((a.dir / "cues.json").read_text(encoding="utf-8")), a.dir)
+        film = Film(json.loads((a.dir / "cues.json").read_text(encoding="utf-8")))
         shots = []
         for x in a.at.split(","):
             key, _, share = x.partition(":")
