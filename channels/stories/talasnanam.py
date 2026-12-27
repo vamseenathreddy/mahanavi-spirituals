@@ -94,7 +94,7 @@ class Film:
         self.h = [mf.plain(t, 48, (60, 8, 20), 250) for t in ("వారం", "స్త్రీలు", "పురుషులు")]
         self.row = mf.panel(900, 96, (0.10, 0.03, 0.14, 0.93), 28, 3)
         self.lit = mf.panel(916, 110, (0.55, 0.08, 0.30, 0.98), 32, 6)
-        self.names = [mf.words(d[1], 46, mf.CREAM, 250) for d in DAYS]
+        self.names = [mf.words(d[1], 46, mf.CREAM, 215) for d in DAYS]
         self.planets = [planet(d[2]) for d in DAYS]
         self.marks = {k: mark(k) for k in (GOOD, BEST, NO, OK)}
         self.tags = {k: mf.words(v, 44, mf.GOLD if k == BEST else mf.CREAM, 180) for k, v in
@@ -130,7 +130,7 @@ class Film:
             s, a = mf.pop(t, 0.15 + i * 0.12, 0.4)
             f.put(self.lit if now else self.row, 520, y, s, a)
             f.put(self.planets[i], 135, y, s * (1.12 + 0.06 * math.sin(t * 6) if now else 1.0), a)
-            f.put(self.names[i], 298, y, s, a)
+            f.put(self.names[i], 305, y, s, a)
             if t >= on or done:
                 for kind, x, at in ((d[3], 560, on + 0.5), (d[4], 800, on + 1.2)):
                     s2, a2 = mf.pop(t, at, 0.4)
