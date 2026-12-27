@@ -287,8 +287,9 @@ class Film:
         self.leaf = mf.panel(392, 430, (0.99, 0.95, 0.86, 1.0), 44, 8)
         self.band = mf.panel(392, 118, (0.70, 0.03, 0.08, 1.0), 36, 0)
         self.month = mf.words(r["month"], 66, mf.CREAM, 340)
-        self.days = [mf.plain(x, 220, (150, 12, 30), 360) for x in r["dates"]]
-        self.confirm = mf.words("జాతకం చూసి పురోహితుడు ఖరారు చేయాలి", 46, mf.CREAM, 840)
+        self.days = [mf.plain(x, 180, (150, 12, 30), 360) for x in r["dates"]]
+        self.times = [[mf.plain(x, 46, (70, 8, 30), 350) for x in two] for two in r["times"]]
+        self.confirm = mf.words("ప్రోకేరళ సమయాలు · లగ్నం పురోహితుడు ఖరారు చేయాలి", 46, mf.CREAM, 840)
         self.shiva = mf.Picture("shivafamily_n1", 640, 600, (6, 22, 264, 318))
         self.bless1 = mf.words("శీఘ్రమేవ", 130, mf.GOLD, 900)
         self.bless2 = mf.words("కళ్యాణ ప్రాప్తిరస్తు!", 100, mf.GOLD, 900)
@@ -355,7 +356,9 @@ class Film:
                     f.put(self.leaf, x, 790, s, a)
                     f.put(self.band, x, 634, s, a)
                     f.put(self.month, x, 634, s, a)
-                    f.put(self.days[i], x, 850, s, a)
+                    f.put(self.days[i], x, 790, s, a)
+                    for line, y in zip(self.times[i], (904, 964), strict=True):
+                        f.put(line, x, y, s, a)
                 f.put(self.confirm, 500, 1140, *pop(begin + 1.4))
             elif key == "care":
                 f.put(constellation(self.r["stars"], t, 9.0), 540, 800, breathe, out)
