@@ -15,7 +15,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import soundfile as sf
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 FONT = ROOT / "assets" / "fonts" / "NotoSerifDevanagari.ttf"
@@ -59,6 +59,38 @@ def paste(frame: np.ndarray, rgba: np.ndarray, y: int, alpha: float = 1.0) -> No
     a = (rgba[:h, :, 3:4].astype(np.uint16) * int(alpha * 256)) >> 8
     part = frame[y:y + h]
     part[:] = ((rgba[:h, :, :3].astype(np.uint16) * a + part.astype(np.uint16) * (255 - a)) // 255).astype(np.uint8)
+
+
+def cover(spec: dict) -> np.ndarray:
+    """The thumbnail: two big lines and a band, all inside the middle square (y 420 to 1500), which every grid, shelf and
+    feed shows (owner, 27 Dec 2026). A tall picture is moved down so the face sits below the words."""
+    full = ImageOps.fit(Image.open(ROOT / spec["picture"]).convert("RGB"), (W, H), Image.LANCZOS, centering=tuple(spec["focus"]))
+    im = full.filter(ImageFilter.GaussianBlur(30))
+    mask = Image.new("L", full.size, 255)
+    md = ImageDraw.Draw(mask)
+    for y in range(160):
+        md.line([(0, y), (W, y)], fill=round(255 * y / 160))
+    im.paste(full, (0, 380), mask)
+    im = im.convert("RGBA")
+    shade = Image.new("RGBA", im.size)
+    d = ImageDraw.Draw(shade)
+    for y in range(820):
+        d.line([(0, y), (W, y)], fill=(20, 4, 8, int(200 * min(1.0, (820 - y) / 140))))
+    for y in range(1230, H):
+        d.line([(0, y), (W, y)], fill=(20, 4, 8, int(225 * min(1.0, (y - 1230) / 220))))
+    im.alpha_composite(shade)
+    d = ImageDraw.Draw(im)
+
+    def line(y, words, size, colour, width=990):
+        while font(size, 900).getlength(words) > width:
+            size -= 4
+        d.text((W // 2, y), words, font=font(size, 900), fill=colour, anchor="mm", stroke_width=max(6, size // 14), stroke_fill=(35, 8, 12))
+
+    line(525, spec["cover"][0], 150, WHITE)
+    line(705, spec["cover"][1], 150, GOLD)
+    d.rounded_rectangle([50, 1290, 1030, 1440], 36, fill=(132, 16, 30), outline=GOLD, width=6)
+    line(1363, "अर्थ सहित मंत्र", 84, WHITE, 920)
+    return np.array(im.convert("RGB"))
 
 
 def timeline(spec: dict, voice: np.ndarray, rate: int):
@@ -180,6 +212,7 @@ def render(folder: Path, out: Path | None, music: Path | None = None, stills: Pa
     audio, marks = timeline(spec, voice, rate)
     total = len(audio) / rate
     scene = Scene(spec)
+    first = cover(spec)  # the video opens on its thumbnail, for feeds that show a frame
     hop = rate // FPS
     levels = np.array([np.sqrt(np.mean(audio[i * hop:(i + 1) * hop] ** 2)) for i in range(int(total * FPS))])
     levels = np.clip(np.convolve(levels, np.ones(5) / 5, "same") / 0.18, 0, 1)
@@ -202,7 +235,7 @@ def render(folder: Path, out: Path | None, music: Path | None = None, stills: Pa
                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out)]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         for n in range(len(levels)):
-            ff.stdin.write(scene.frame(n / FPS, total, marks, float(levels[n])).tobytes())
+            ff.stdin.write((first if n < FPS // 2 else scene.frame(n / FPS, total, marks, float(levels[n]))).tobytes())
         ff.stdin.close()
         if ff.wait():
             raise SystemExit("ffmpeg failed")

@@ -11,7 +11,6 @@ import argparse
 import datetime as dt
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -65,10 +64,11 @@ def decide(force: str) -> int:
 
 def post(slot: str, item: str) -> int:
     from googleapiclient.http import MediaFileUpload
+    from PIL import Image
 
     from channels import verse_series as vs
     from channels.engine import upload
-    from channels.mantra_anim.render import render
+    from channels.mantra_anim.render import cover, render
     from mahanavi.config import get_settings
     from mahanavi.publishers.youtube_shorts_uploader import DEFAULT_CATEGORY_ID
     from mahanavi.scripts.post_beej_mantra import music_for
@@ -102,7 +102,7 @@ def post(slot: str, item: str) -> int:
     state.save(data)
     try:  # the thumbnail: the opening picture with its words
         thumb = video.with_suffix(".jpg")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(video), "-frames:v", "1", "-q:v", "2", str(thumb)], check=True)
+        Image.fromarray(cover(spec)).save(thumb, quality=92)
         youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
     except Exception as exc:  # noqa: BLE001
         print(f"WARNING: thumbnail: {type(exc).__name__}: {exc}", file=sys.stderr)
