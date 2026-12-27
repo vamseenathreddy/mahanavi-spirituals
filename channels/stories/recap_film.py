@@ -86,10 +86,11 @@ def moon(c, p, r=210, x=450, y=310):
     c.restore()
 
 
-def surya(c, p, spin=0.0):
+def surya(c, p, spin=0.0, since=0.0):
     """the sun's ray goes mirror to mirror and becomes the tilak on Balak Ram"""
     c.set_source_surface(RAM, 0, 0)
     c.paint()
+    ramlalla.bless(c, since)
     glow(c, 90, 85, 84, (1, 0.8, 0.2), 0.9)
     disc(c, 90, 85, 50, (1.0, 0.85, 0.30))
     for k in range(12):
@@ -124,6 +125,7 @@ def surya(c, p, spin=0.0):
         c.set_source_rgb(0.75, 0.90, 1.0)
         c.fill()
         c.restore()
+    ramlalla.flow(c, pts, clamp(p), spin)
     ramlalla.tilak(c, ease((p - 0.96) / 0.04) if p >= 0.96 else 0.0, spin)
 
 
@@ -370,7 +372,8 @@ class Film:
         elif key == "moon":
             moon(c, clamp(u / (end - begin - 0.8)))
         elif key == "surya":
-            surya(c, clamp((t - begin - 0.3) / max(1.0, m[1] + 1.4 - begin)), t)
+            surya(c, clamp((t - begin - 0.3) / max(1.0, m[1] + 1.4 - begin)), t,
+                  t - begin - 0.3 - max(1.0, m[1] + 1.4 - begin))
         elif key == "idols":
             idols(c, clamp((t - m[1] + 0.3) / max(1.0, m[2] - m[1] + 1.0)))
         elif key == "plates":

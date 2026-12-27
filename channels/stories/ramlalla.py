@@ -292,3 +292,66 @@ def tilak(c: cairo.Context, lit: float, spin: float) -> None:
     c.set_source_rgb(0.90, 0.10, 0.06)
     c.set_line_width(6)
     c.stroke()
+
+
+def flow(c: cairo.Context, pts: list, reach: float, t: float) -> None:
+    """beads of light running along the ray, from the sun to as far as the ray has come"""
+    lengths = [math.dist(a, b) for a, b in zip(pts, pts[1:], strict=False)]
+    end = sum(lengths) * reach
+    d = (t * 420) % 90
+    while d < end:
+        left = d
+        for a, b, n in zip(pts, pts[1:], lengths, strict=False):
+            if left <= n:
+                x, y = a[0] + (b[0] - a[0]) * left / n, a[1] + (b[1] - a[1]) * left / n
+                g = cairo.RadialGradient(x, y, 0, x, y, 17)
+                g.add_color_stop_rgba(0, 1, 1, 0.92, 1)
+                g.add_color_stop_rgba(1, 1, 0.8, 0.25, 0)
+                c.set_source(g)
+                c.arc(x, y, 17, 0, TAU)
+                c.fill()
+                break
+            left -= n
+        d += 90
+
+
+def bless(c: cairo.Context, since: float) -> None:
+    """after the ray lands: light pours down from the tilak, rings spread out and gold specks rise"""
+    if since <= 0:
+        return
+    x, y = FOREHEAD
+    on = min(1.0, since / 0.6)
+    c.save()
+    c.move_to(190, 660)  # stay inside the sanctum arch
+    c.line_to(190, 290)
+    c.curve_to(190, -55, 710, -55, 710, 290)
+    c.line_to(710, 660)
+    c.close_path()
+    c.clip()
+    c.set_operator(cairo.OPERATOR_ADD)
+    reach = 40 + 520 * min(1.0, since / 1.8)  # the glow flows down over the whole figure
+    g = cairo.RadialGradient(x, y, 0, x, y, reach)
+    g.add_color_stop_rgba(0, 1.0, 0.82, 0.35, 0.22 * on)
+    g.add_color_stop_rgba(0.7, 1.0, 0.65, 0.15, 0.09 * on)
+    g.add_color_stop_rgba(1, 1.0, 0.6, 0.1, 0)
+    c.set_source(g)
+    c.paint()
+    for k in range(3):
+        p = (since * 0.7 - k / 3) % 1.0
+        if since * 0.7 < k / 3:
+            continue
+        c.arc(x, y, 30 + 430 * p, 0, TAU)
+        c.set_source_rgba(1.0, 0.82, 0.35, 0.55 * (1 - p))
+        c.set_line_width(10 * (1 - p) + 2)
+        c.stroke()
+    c.restore()
+    for k in range(70):
+        a = k * 2.39996
+        p = (since * (0.22 + (k % 5) * 0.03) + k / 70) % 1.0
+        if since < (k % 14) * 0.08:
+            continue
+        px = x + math.cos(a) * (30 + 300 * p)
+        py = y + math.sin(a) * (20 + 190 * p) - 40 * p
+        c.arc(px, py, (2 + k % 4) * (1 - p * 0.6), 0, TAU)
+        c.set_source_rgba(1.0, 0.92, 0.55, on * (1 - p))
+        c.fill()
