@@ -22,7 +22,7 @@ from channels.stories.toon.film import FPS, ease, encode
 from channels.stories.toon.jesus_film import follow_card, subscribe_card
 
 ART = Path(__file__).resolve().parents[3] / "channels/jesus/assets/backgrounds"
-X, Y, W, H = 200, 735, 680, 760  # the window
+X, Y, W, H = 200, 730, 680, 740  # the window
 NAMES = {"portrait": "02_jesus_portrait", "cross": "01_cross_sunrise", "bible": "06_bible_candle", "hands": "09_praying_hands_bible",
          "kneel": "07_kneeling_prayer", "church": "10_church_sunset", "gate": "08_heaven_gate", "dove": "05_dove"}
 ORDER = {"word": ("portrait", "bible"), "pray": ("hands", "portrait", "kneel", "cross", "church"),
@@ -98,14 +98,14 @@ class GloryFilm(sf.Film):
                 if part.get("follow") or part.get("cta"):
                     continue
                 self.words.append((times[j], until, sf.words(part["head"], part["big"], part.get("small", ""), big_max=92,
-                                                              top=300, bottom=690, shade=(230, 720)), 0.25))
+                                                              top=430, bottom=712, shade=(360, 720)), 0.25))
         for i, scene in enumerate(scenes):
             for mark, card, line in (("cta", subscribe_card, "ప్రతిరోజూ ఉదయం, రాత్రి\nప్రార్థన కోసం"),
                                      ("follow", follow_card, "ప్రతిరోజూ ఉదయం, రాత్రి\nప్రార్థన కోసం")):
                 asks = [t for part, t in zip(scene["show"], cues[scene["key"]]) if part.get(mark)]
                 if asks:
                     self.words.append((asks[0], self.length + 1, card(), 0.3))
-                    self.words.append((asks[0], self.length + 1, sf.words("", line, big_max=72, top=420, bottom=690, shade=(300, 720)), 0.3))
+                    self.words.append((asks[0], self.length + 1, sf.words("", line, big_max=72, top=430, bottom=712, shade=(360, 720)), 0.3))
 
     def window(self, name: str, t: float, since: float) -> np.ndarray:
         art = self.arts[name]
