@@ -157,7 +157,8 @@ jobs:
             export META_SYSTEM_TOKEN="$JWW_META_SYSTEM_TOKEN" META_PAGE_NAME="Jesus Worship Waves"
           fi
           # Instagram may fetch the video from a public address, so it also goes on a media branch.
-          tree=$( (printf '100644 blob %s\tmeta.mp4\n' "$(git hash-object -w "$DIR/meta.mp4")") | git mktree )
+          tree=$( (printf '100644 blob %s\tmeta.mp4\n' "$(git hash-object -w "$DIR/meta.mp4")"
+                   printf '100644 blob %s\tthumb.jpg\n' "$(git hash-object -w "$DIR/thumb.jpg")") | git mktree )
           sha=$(git -c user.name=ci -c user.email=ci@users.noreply.github.com commit-tree "$tree" -m "media")
           git push --quiet --force origin "$sha:refs/heads/daily-anim-$KIND-media"
           if [ "$(stat -c %s "$DIR/meta.mp4")" -gt 20000000 ]; then
@@ -167,7 +168,8 @@ jobs:
           fi
           to=all
           if [ "$KIND" = "jesus" ]; then to=meta; fi
-          python3 -m channels.post_all --spec "$DIR/spec.json" --dir "$DIR" --to "$to" --meta-url "$url" || failed=1
+          python3 -m channels.post_all --spec "$DIR/spec.json" --dir "$DIR" --to "$to" --meta-url "$url" \
+            --cover-url "$([ "$KIND" = "jesus" ] || echo "https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$sha/thumb.jpg")" || failed=1
           exit "$failed"
 
       # Marked after any attempt to post, so a half-finished one is never posted twice; a failure is reported below.

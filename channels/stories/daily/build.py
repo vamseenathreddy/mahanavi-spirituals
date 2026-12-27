@@ -17,9 +17,10 @@ import time
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 from channels.stories import daily_spec, live_voice, narration
-from channels.stories.daily import stories
+from channels.stories.daily import cover, stories
 from mahanavi.content import muhurta_today as muhurta_facts
 
 # Tried in this order (owner, 26 Dec 2026): the two main speech models, which take a speaking style; then the Live
@@ -294,9 +295,21 @@ def main(argv: list[str] | None = None) -> int:
         keep_parts(video, a.dir / "facebook.mp4", parts, FACEBOOK_LIMIT)
         print(f"Facebook copy: {seconds(a.dir / 'facebook.mp4'):.1f} s, from {[(round(x, 1), round(y, 1)) for x, y in parts]}")
     video = made["youtube"][0]
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i", str(video), "-frames:v", "1", "-q:v", "3",
-                    str(a.dir / "thumb.jpg")], check=True)
+    still = a.dir / "still.png"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i", str(video), "-frames:v", "1", str(still)],
+                   check=True)
     spec = words(a.kind, day, story, about)
+    spec["cover"] = a.kind != "jesus"
+    if a.kind == "jesus":  # the prayer keeps a plain still for now
+        Image.open(still).convert("RGB").save(a.dir / "thumb.jpg", quality=90)
+    elif a.kind == "gita":
+        cover.make(a.kind, day, a.dir / "thumb.jpg", frame=still,
+                   below=f"భగవద్గీత {about['chapter']}వ అధ్యాయం · {about['verse']}వ శ్లోకం")
+    elif a.kind == "maata":
+        cover.make(a.kind, day, a.dir / "thumb.jpg", top=story["scenes"][0]["show"][0]["big"].rstrip(".").split("\n")[:2],
+                   below=f"మంచి మాట · {about['title']}")
+    else:
+        cover.make(a.kind, day, a.dir / "thumb.jpg")
     if length > FACEBOOK_LIMIT:  # Facebook gets all of it; facebook.mp4 is only the fallback
         spec["facebook_full"] = True
     (a.dir / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")

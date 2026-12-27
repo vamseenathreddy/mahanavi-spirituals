@@ -128,6 +128,8 @@ def main(argv: list[str] | None = None) -> int:
         token = os.environ.get(meta.TOKEN_ENV, "").strip()
         extra = {"cover": a.cover_url} if a.cover_url else {}
         only = {"to": ("instagram",)} if a.to == "instagram" else {}
+        # A spec with its own cover picture: Facebook is given the file, Instagram the address in --cover-url.
+        pic = {"thumb": a.dir / THUMB_FILE} if spec.get("cover") and (a.dir / THUMB_FILE).is_file() else {}
         if not token:
             print(f"::error::{meta.TOKEN_ENV} is not set")
             ok = False
@@ -136,12 +138,12 @@ def main(argv: list[str] | None = None) -> int:
             if not only:
                 words = caption_for(spec, "facebook")
                 # The whole video first where the spec allows it: the shorter cut is for when that is refused.
-                whole = bool(spec.get("facebook_full") and a.meta_url) and meta.post_full(a.meta_url, words, token, ai=ai)
+                whole = bool(spec.get("facebook_full") and a.meta_url) and meta.post_full(a.meta_url, words, token, ai=ai, **pic)
                 if not whole:
-                    failed = meta.post(a.dir / FACEBOOK_FILE, words, token, to=("facebook",), ai=ai)
+                    failed = meta.post(a.dir / FACEBOOK_FILE, words, token, to=("facebook",), ai=ai, **pic)
             failed += meta.post(a.dir / META_FILE, caption, token, to=("instagram",), ai=ai, url=a.meta_url, **extra)
             ok = ok and not failed
-        elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url, **only, **extra):
+        elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url, **only, **extra, **pic):
             ok = False
     return 0 if ok else 1
 

@@ -272,7 +272,7 @@ def _send_file(url: str, video: Path, posting: str, call=call) -> None:
 
 
 def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=call, sleep=time.sleep,
-                  ai: bool = False) -> str:
+                  ai: bool = False, thumb: Path | None = None) -> str:
     """Publish a Page Reel; returns its link. ai: put Meta's "AI info" label on it."""
     edge = f"{GRAPH}/{page_id}/video_reels"
     start = call("POST", edge, posting, {"upload_phase": "start"})
@@ -293,9 +293,25 @@ def facebook_reel(video: Path, caption: str, page_id: str, posting: str, call=ca
         if status.get("video_status") == "error" or any(p.get("status") == "error" for p in phases):
             raise MetaError("Facebook could not process the video")
         if status.get("video_status") == "ready" or phases[1].get("status") == "complete":
+            if thumb:
+                facebook_cover(video_id, thumb, posting, call)
             return link
         sleep(POLL_SECONDS)
     return f"{link} (still processing)"
+
+
+def facebook_cover(video_id: str, picture: Path, posting: str, call=call, say=print) -> None:
+    """Show our own picture as the video's thumbnail. The video is already up: a refusal is only reported."""
+    mark = "mahanavi-cover-boundary"
+    body = (f'--{mark}\r\nContent-Disposition: form-data; name="is_preferred"\r\n\r\ntrue\r\n'
+            f'--{mark}\r\nContent-Disposition: form-data; name="source"; filename="cover.jpg"\r\n'
+            "Content-Type: image/jpeg\r\n\r\n").encode() + picture.read_bytes() + f"\r\n--{mark}--\r\n".encode()
+    try:
+        call("POST", f"{GRAPH}/{video_id}/thumbnails", posting, body=body,
+             headers={"Content-Type": f"multipart/form-data; boundary={mark}"})
+        say("facebook: cover set")
+    except MetaError as err:
+        say(f"::warning::facebook: the cover was not taken: {err}")
 
 
 def among_page_videos(page_id: str, posting: str, title: str, call=call) -> bool:
@@ -316,7 +332,7 @@ def among_page_videos(page_id: str, posting: str, title: str, call=call) -> bool
 
 
 def facebook_video(url: str, caption: str, page_id: str, posting: str, call=call, sleep=time.sleep,
-                   ai: bool = False, say=print) -> str:
+                   ai: bool = False, say=print, thumb: Path | None = None) -> str:
     """Publish a Page video of any length from its public address (Facebook shows it as a Reel); returns its link.
 
     The Reels upload stops at 90 seconds. This way takes the "AI info" label only as an edit of the post, and Meta
@@ -371,11 +387,13 @@ def facebook_video(url: str, caption: str, page_id: str, posting: str, call=call
                 public = False
             if not public:
                 raise give_up(f"the labelled video could not be published: {err}") from err
+    if thumb and state == "ready":
+        facebook_cover(video_id, thumb, posting, call, say)
     return link if state == "ready" else f"{link} (still processing)"
 
 
 def post_full(url: str, caption: str, token: str, say=print, get=get, call=call, sleep=time.sleep,
-              ai: bool = False) -> bool:
+              ai: bool = False, thumb: Path | None = None) -> bool:
     """The whole video on the Page, past the 90 seconds a Reel upload allows.
 
     True: it is there (or may be, so nothing else should be posted). False: nothing was published.
@@ -394,7 +412,7 @@ def post_full(url: str, caption: str, token: str, say=print, get=get, call=call,
     except MetaError as err:
         say(f"facebook: could not read the newest posts ({err}); posting anyway")
     try:
-        say(f"facebook: posted {facebook_video(url, caption, page, posting, call, sleep, ai, say)}")
+        say(f"facebook: posted {facebook_video(url, caption, page, posting, call, sleep, ai, say, thumb)}")
         return True
     except MetaError as err:
         say(f"::warning::facebook would not take the whole video: {err}")
@@ -456,7 +474,8 @@ def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=cal
 
 
 def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook", "instagram"),
-         say=print, get=get, call=call, sleep=time.sleep, ai: bool = False, url: str = "", cover: str = "") -> int:
+         say=print, get=get, call=call, sleep=time.sleep, ai: bool = False, url: str = "", cover: str = "",
+         thumb: Path | None = None) -> int:
     """Put one video on the Page and on Instagram. Returns how many of them failed.
 
     One failing does not stop the other, and a Reel whose first line is already
@@ -486,6 +505,8 @@ def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook
             except MetaError as err:
                 say(f"{name}: could not read the newest posts ({err}); posting anyway")
             extra = {k: v for k, v in (("url", url), ("cover", cover)) if v and name == "instagram"}
+            if thumb and name == "facebook":
+                extra["thumb"] = thumb
             say(f"{name}: posted {publish(video, caption, ident, where['token'], call, sleep, ai, **extra)}")
         except MetaError as err:
             failed += 1
