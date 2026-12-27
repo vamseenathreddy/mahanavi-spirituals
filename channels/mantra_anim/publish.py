@@ -23,9 +23,8 @@ WINDOWS = {  # slot: (window start, minutes, latest) IST, six hours apart, a ran
     "evening": (dt.time(17, 20), 30, dt.time(20, 30)),
     "night": (dt.time(23, 20), 25, dt.time(23, 59, 59)),
 }
-PLAYLIST = ("दिव्य मंत्र | रोज़ सुनें | Daily Divine Mantras and Slokas",
-            "सुबह, दोपहर, शाम और रात के पवित्र मंत्र, हिंदी अर्थ के साथ। Divine mantras and slokas with meaning in Hindi.")
-TAGS = ["mantra", "divine mantras and slokas", "peaceful mantra chanting", "sanskrit shloka", "mantra with meaning", "daily mantra",
+PLAYLIST = ("दिव्य मंत्र | रोज़ सुनें", "सुबह, दोपहर, शाम और रात के पवित्र मंत्र, हिंदी अर्थ के साथ।")
+TAGS = ["मंत्र", "श्लोक", "मंत्र अर्थ सहित", "सुबह का मंत्र", "शाम का मंत्र", "mantra", "divine mantras and slokas", "peaceful mantra chanting", "sanskrit shloka", "mantra with meaning", "daily mantra",
         "bhakti mantras india", "morning mantra", "evening mantra", "vedic chant", "hindu mantra", "Shorts"]
 
 
@@ -89,8 +88,8 @@ def post(slot: str, item: str) -> int:
     youtube, channel = _youtube_for(settings, vs.SERIES["sangam_top_hi"])
     mantra = "\n".join(spec["mantra"])
     description = (f"{spec['hook']}\n\n{mantra}\n\nअर्थ: {spec['meaning']}\n\n{spec['ask']}\n\n"
-                   f"Divine mantras and slokas with meaning in Hindi. Peaceful mantra chanting for daily prayer. New every six hours.\n\n"
-                   f"#मंत्र #SanskritShloka #DivineMantras #Bhakti #Shorts")
+                   f"रोज़ के पवित्र मंत्र और श्लोक, हिंदी अर्थ के साथ। शांत मन से सुनिए और साथ में दोहराइए। हर छह घंटे में नया मंत्र।\n\n"
+                   f"#मंत्र #श्लोक #भक्ति #प्रार्थना #Shorts")
     body = {"snippet": {"title": f"{spec['title']} #Shorts"[:100], "description": description, "tags": TAGS,
                         "categoryId": DEFAULT_CATEGORY_ID, "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}

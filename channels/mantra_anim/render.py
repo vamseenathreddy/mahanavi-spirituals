@@ -20,7 +20,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 ROOT = Path(__file__).resolve().parents[2]
 FONT = ROOT / "assets" / "fonts" / "NotoSerifDevanagari.ttf"
 W, H, FPS = 1080, 1920, 30
-GAP, LEAD, TAIL = 0.45, 0.25, 1.4
+GAP, LEAD, TAIL = 0.12, 0.1, 0.5
+PAUSE = 0.35  # no silence inside a part is longer than this (owner, 28 Dec 2026: no lag)
 GOLD, CREAM, WHITE = (255, 206, 92), (255, 240, 205), (255, 255, 255)
 
 
@@ -93,6 +94,20 @@ def cover(spec: dict) -> np.ndarray:
     return np.array(im.convert("RGB"))
 
 
+def tighten(x: np.ndarray, rate: int, mark: float | None = None) -> tuple[np.ndarray, float | None]:
+    """long silences cut to PAUSE seconds, breaths kept; `mark` (seconds into x) is moved along with the sound"""
+    hop = int(0.02 * rate)
+    quiet = [np.sqrt(np.mean(x[i:i + hop] ** 2)) < 0.01 for i in range(0, len(x), hop)]
+    keep, run = np.ones(len(x), bool), 0
+    for i, q in enumerate(quiet):
+        run = run + 1 if q else 0
+        if run * 0.02 > PAUSE:
+            keep[i * hop:(i + 1) * hop] = False
+    if mark is not None:
+        mark = float(keep[:max(0, int(mark * rate))].sum()) / rate
+    return x[keep], mark
+
+
 def timeline(spec: dict, voice: np.ndarray, rate: int):
     """the audio in the order heard and, for each part, (kind, start, seconds)"""
     cut = [0.0, *spec["cuts"], len(voice) / rate]
@@ -103,15 +118,13 @@ def timeline(spec: dict, voice: np.ndarray, rate: int):
         x = parts["mantra" if key == "again" else key]
         loud = np.flatnonzero(np.abs(x) > 0.012)
         lo, hi = max(0, loud[0] - int(0.1 * rate)), min(len(x), loud[-1] + int(0.25 * rate))
-        x = x[lo:hi].copy()
+        second = spec["line2"] - spec["cuts"][0] - lo / rate if key in ("mantra", "again") else None
+        x, second = tighten(x[lo:hi].copy(), rate, second)
         if key in ("mantra", "again"):  # a little temple echo on the chant only
-            x = np.concatenate([x, np.zeros(int(0.5 * rate), np.float32)])
-            for delay, level in ((0.11, 0.22), (0.23, 0.12)):
+            x = np.concatenate([x, np.zeros(int(0.2 * rate), np.float32)])
+            for delay, level in ((0.11, 0.22), (0.19, 0.12)):
                 n = int(delay * rate)
                 x[n:] += level * x[:-n].copy()
-        second = None
-        if key in ("mantra", "again"):
-            second = spec["line2"] - spec["cuts"][0] - lo / rate
         marks.append((key, t, len(x) / rate, second))
         audio += [x, np.zeros(int(GAP * rate), np.float32)]
         t += len(x) / rate + GAP

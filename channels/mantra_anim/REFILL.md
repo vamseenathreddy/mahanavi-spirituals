@@ -23,3 +23,6 @@ does not read Hindi, so nobody else checks them. Thumbnails must be readable on 
    short lines). Pictures: large ones from Images/ and assets/images/ that fit the deity.
 7. Look at stills: `python3 -m channels.mantra_anim.render QUEUE_DIR --stills DIR --at 0.1,10,28` (fonts and layout), then
    commit only the queue folders and push.
+8. Owner, 28 Dec 2026: "It should be in hindi, make breaths and other emotion. Don't lag". All spoken and on-screen words,
+   title and description in Hindi (the mantra stays Sanskrit). Write `...` and `<breath>` tags in the script and ask for a
+   deeply felt, devotional voice with audible breaths at a lively pace. Never speed the voice up; the render trims dead air.
