@@ -319,15 +319,25 @@ def facebook_video(url: str, caption: str, page_id: str, posting: str, call=call
                    ai: bool = False, say=print) -> str:
     """Publish a Page video of any length from its public address (Facebook shows it as a Reel); returns its link.
 
-    The Reels upload stops at 90 seconds. This way gets the "AI info" label only afterwards, on the post.
+    The Reels upload stops at 90 seconds. This way takes the "AI info" label only as an edit of the post, and Meta
+    refused that edit on a public post (27 Dec 2026) but took it on an unpublished one. So an AI video goes up
+    unpublished, is labelled, and only then published; if either step fails it is removed again.
     """
-    made = call("POST", f"{VIDEO_GRAPH}/{page_id}/videos", posting, {"file_url": url, "description": caption},
-                timeout=600)
+    params = {"file_url": url, "description": caption} | ({"published": "false"} if ai else {})
+    made = call("POST", f"{VIDEO_GRAPH}/{page_id}/videos", posting, params, timeout=600)
     video_id = made.get("id")
     if not video_id:
         raise MetaError("Facebook did not take the video")
     link = f"https://www.facebook.com/reel/{video_id}"
-    labelled, state = not ai, ""
+
+    def give_up(why: str) -> MetaError:
+        try:
+            call("DELETE", f"{GRAPH}/{video_id}", posting)
+        except MetaError as err:
+            say(f"facebook: the unused upload could not be removed: {err}")
+        return MetaError(why)
+
+    labelled, state, post = not ai, "", ""
     for _ in range(POLLS):
         try:
             info = call("GET", f"{GRAPH}/{video_id}", posting, {"fields": "status,post_id"})
@@ -336,24 +346,31 @@ def facebook_video(url: str, caption: str, page_id: str, posting: str, call=call
             continue
         state = (info.get("status") or {}).get("video_status") or ""
         if state == "error":
-            try:
-                call("DELETE", f"{GRAPH}/{video_id}", posting)
-            except MetaError as err:
-                say(f"facebook: the failed upload could not be removed: {err}")
-            raise MetaError("Facebook could not process the video")
-        post = str(info.get("post_id") or "")
+            raise give_up("Facebook could not process the video")
+        found = str(info.get("post_id") or "")
+        if found:
+            post = found if "_" in found else f"{page_id}_{found}"
         if not labelled and post:
-            target = post if "_" in post else f"{page_id}_{post}"
             try:
-                labelled = bool(call("POST", f"{EDIT_GRAPH}/{target}", posting,
+                labelled = bool(call("POST", f"{EDIT_GRAPH}/{post}", posting,
                                      {"is_ai_generated": "true"}).get("success"))
             except MetaError as err:
                 say(f"facebook: the AI label was not taken yet: {err}")
         if state == "ready" and labelled:
             break
         sleep(POLL_SECONDS)
-    if not labelled:
-        say(f'::warning::facebook: posted without the "AI info" label, switch it on by hand: {link}')
+    if ai:
+        if not labelled:
+            raise give_up('the "AI info" label could not be set')
+        try:
+            call("POST", f"{EDIT_GRAPH}/{post}", posting, {"is_published": "true"})
+        except MetaError as err:
+            try:
+                public = call("GET", f"{GRAPH}/{video_id}", posting, {"fields": "published"}).get("published")
+            except MetaError:
+                public = False
+            if not public:
+                raise give_up(f"the labelled video could not be published: {err}") from err
     return link if state == "ready" else f"{link} (still processing)"
 
 

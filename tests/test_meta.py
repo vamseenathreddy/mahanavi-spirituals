@@ -282,6 +282,14 @@ def test_no_second_post_when_the_upload_may_have_arrived():
     assert meta.post_full("https://x/v.mp4", "Title", KEY, get=fake_get(), call=call, say=log.append, sleep=lambda s: None)
 
 
-def test_a_missing_label_is_said_out_loud():
-    done, _, said = run_full(label=False)
-    assert done and '"AI info" label' in said and "::warning::" in said
+def test_an_ai_video_is_never_published_without_its_label():
+    done, log, said = run_full(label=False)
+    assert done is False and any(e[0] == "DELETE" for e in log)
+    assert not any(e[2].get("is_published") for e in log)
+
+
+def test_it_is_published_only_after_the_label():
+    _, log, _ = run_full()
+    assert next(e for e in log if e[1].startswith(meta.VIDEO_GRAPH))[2]["published"] == "false"
+    edits = [next(iter(e[2])) for e in log if e[1].startswith(meta.EDIT_GRAPH)]
+    assert edits == ["is_ai_generated", "is_published"]
