@@ -2,7 +2,9 @@
 
     PYTHONPATH=src:. python3 -m channels.stories.muhurta_2027_film timing|stills|render|cover --dir DIR [--at m1:0.8,...]
 
-Dates are the start dates listed by prokerala.com (marriage-muhurat-2027, griha-pravesh-muhurat-2027).
+Dates are the start dates listed by prokerala.com (marriage-muhurat-2027, griha-pravesh-muhurat-2027), less the
+ones that fall in months Telugu families avoid: Pushya (8 Jan-6 Feb, from 28 Dec), Ashadha (5 Jul-2 Aug) and, for
+house-warming, Bhadrapada (1-30 Sep).
 DIR holds voice_raw.wav. "render" writes muhurta_youtube.mp4 and muhurta_meta.mp4.
 """
 from __future__ import annotations
@@ -26,28 +28,24 @@ from mahanavi.video.rashi_business_anim import SR
 
 STORY = json.loads((Path(__file__).parent / "muhurta_2027.json").read_text(encoding="utf-8"))
 SC = {s["key"]: s for s in STORY["scenes"]}
-BODY = ["hook", "m1", "m2", "m3", "g1", "g2"]
 GAP, LEAD, TAIL = 0.35, 0.2, 1.3
-HOLD = {"m1": 1.4, "m2": 1.3, "m3": 0.7, "g1": 2.4, "g2": 1.0}  # extra seconds to read a table
+HOLD = {"star": 0.5, "sleep": 0.5, "wed": 3.6, "home": 4.2}  # extra seconds to read a table
 W, H, FPS = mf.W, mf.H, mf.FPS
 TAU = 2 * math.pi
 ease, clamp = mf.ease, mf.clamp
 
-WEDDING = {"m1": [("జనవరి", "14 18 24 31"), ("ఫిబ్రవరి", "3 11 22 25"), ("మార్చి", "2 4 10 14"), ("ఏప్రిల్", "18 22 23 25 28")],
-           "m2": [("మే", "3 7 9 16 23 24 30 31"), ("జూన్", "10 13 16 21"), ("జూలై", "7 9 12 14 16")],
-           "m3": [("ఆగస్టు – అక్టోబర్", ""), ("నవంబర్", "22 24 29"), ("డిసెంబర్", "2 8 9")]}
-HOUSE = {"g1": [("జనవరి", "9 14 18 20"), ("ఫిబ్రవరి", "11 15"), ("మార్చి", "10 15 22"), ("ఏప్రిల్", "20"), ("మే", "7 17 20"),
-                ("జూన్", "14 16")],
-         "g2": [("జూలై", "9 14"), ("ఆగస్టు", "6 11"), ("సెప్టెంబర్", "1 6 10"), ("అక్టోబర్", "1 4 14"), ("నవంబర్", "1 4 10"),
-                ("డిసెంబర్", "2 8 13 29")]}
+WEDDING = [("ఫిబ్రవరి", "11 22 25"), ("మార్చి", "2 4 10 14"), ("ఏప్రిల్", "18 22 23 25 28"), ("మే", "3 7 9 16 23 24 30 31"),
+           ("జూన్", "10 13 16 21"), ("నవంబర్", "22 24 29"), ("డిసెంబర్", "2 8 9")]
+HOUSE = [("ఫిబ్రవరి", "11 15"), ("మార్చి", "10 15 22"), ("ఏప్రిల్", "20"), ("మే", "7 17 20"), ("జూన్", "14 16"), ("ఆగస్టు", "6 11"),
+         ("అక్టోబర్", "1 4 14"), ("నవంబర్", "1 4 10"), ("డిసెంబర్", "2 8 13")]
 
 
 def timing(d: Path) -> None:
     x, rate = narration.read(str(d / "voice_raw.wav"))
     scenes = STORY["scenes"]
     spans = narration.scene_spans(x, rate, [s["say"] for s in scenes])
-    for end, last in (("yt", 6), ("meta", 7)):
-        keep = [*range(6), last]
+    for end, last in (("yt", 7), ("meta", 8)):
+        keep = [*range(7), last]
         voice, starts = narration.assemble(x, rate, [spans[i] for i in keep], gap=GAP, lead=LEAD, tail=TAIL)
         extra, parts, last_at = 0, [], 0
         for k, i in enumerate(keep[:-1]):
@@ -228,25 +226,186 @@ def petal(rgb) -> mf.Sprite:
 
 
 def row_cards(rows):
-    """one card per month: its name on the left, its dates on the right"""
+    """one slim card per month: its name on the left, its dates on the right"""
     out = []
     for month, days in rows:
         days = days.split()
-        if not days:
-            panel = mf.panel(866, 190, (0.55, 0.02, 0.05, 0.95), 34, 5)
-            bits = [(mf.words(month, 66, mf.CREAM, 800), 0, -42), (mf.words("పెళ్లి ముహూర్తాలు లేవు!", 70, mf.GOLD, 800), 0, 44)]
-            out.append((190, panel, bits))
-            continue
-        lines = ["   ".join(days[i:i + 4]) for i in range(0, len(days), 4)] if len(days) > 5 else [("  " if len(days) == 5 else "   ").join(days)]
-        size = 60 if len(rows) >= 6 else 70
-        h = 108 if len(rows) >= 6 else (222 if len(lines) > 1 else 150)
-        panel = mf.panel(866, h, (0.09, 0.01, 0.05, 0.88), 30, 3)
-        name = mf.words(month, size - 8, mf.GOLD, 260)
-        bits = [(name, -286, 0)]
-        for k, line in enumerate(lines):
-            bits.append((mf.words(line, size + 6, mf.CREAM, 580), 125, (k - (len(lines) - 1) / 2) * 92))
+        line = ("  " if len(days) > 4 else "   ").join(days)
+        h = 72
+        panel = mf.panel(866, h, (0.09, 0.01, 0.05, 0.90), 26, 3)
+        bits = [(mf.words(month, 42, mf.GOLD, 230), -300, 0), (mf.words(line, 50, mf.CREAM, 570), 122, 0)]
         out.append((h, panel, bits))
     return out
+
+
+def stars(t: float, u: float) -> mf.Sprite:
+    """27 stars in a ring; the 11 wedding stars light up one by one"""
+    s, c = surface(820, 640)
+    good = {3, 4, 9, 11, 12, 14, 16, 18, 20, 25, 26}  # Rohini ... Revati, counted from Ashwini = 0
+    lit = 0
+    for k in range(27):
+        a = k * TAU / 27 - TAU / 4
+        x, y = 410 + 290 * math.cos(a), 320 + 290 * math.sin(a)
+        if k in good:
+            on = ease((u - 0.4 - lit * 0.22) / 0.3)
+            lit += 1
+            g = mf.cairo.RadialGradient(x, y, 0, x, y, 46)
+            g.add_color_stop_rgba(0, 1, 0.9, 0.45, on)
+            g.add_color_stop_rgba(1, 1, 0.75, 0.2, 0)
+            c.set_source(g)
+            c.arc(x, y, 46, 0, TAU)
+            c.fill()
+            dot(c, x, y, 12 + 8 * on + 1.5 * on * math.sin(t * 5 + k), (1.0, 0.85, 0.35) if on > 0.3 else (0.45, 0.30, 0.42))
+        else:
+            dot(c, x, y, 10, (0.45, 0.30, 0.42))
+    return mf.Sprite.of(s)
+
+
+def planets(t: float, u: float) -> mf.Sprite:
+    """Guru and Shukra drift towards the sun and fade: moudhyami"""
+    s, c = surface(820, 640)
+    g = mf.cairo.RadialGradient(410, 300, 30, 410, 300, 280)
+    g.add_color_stop_rgba(0, 1, 0.85, 0.3, 1)
+    g.add_color_stop_rgba(1, 1, 0.6, 0.1, 0)
+    c.set_source(g)
+    c.arc(410, 300, 280, 0, TAU)
+    c.fill()
+    dot(c, 410, 300, 92 + 3 * math.sin(t * 3), (1.0, 0.80, 0.22))
+    p = ease((u - 2.2) / 2.0)
+    for side, rgb, r in ((-1, (0.98, 0.72, 0.30), 54), (1, (0.92, 0.94, 1.0), 40)):
+        x, y = 410 + side * (300 - 170 * p), 300 + 10 * math.sin(t * 2 + side)
+        c.arc(x, y, r, 0, TAU)
+        c.set_source_rgba(*rgb, 1 - 0.75 * p)
+        c.fill()
+        if side < 0:
+            c.save()
+            c.translate(x, y)
+            c.scale(1.0, 0.32)
+            c.arc(0, 0, r + 24, 0, TAU)
+            c.restore()
+            c.set_source_rgba(1, 0.85, 0.5, 1 - 0.75 * p)
+            c.set_line_width(7)
+            c.stroke()
+    return mf.Sprite.of(s)
+
+
+def sleeping(t: float) -> mf.Sprite:
+    """Vishnu resting on Adishesha on the ocean of milk"""
+    s, c = surface(820, 640)
+    g = mf.cairo.RadialGradient(410, 290, 20, 410, 290, 400)
+    g.add_color_stop_rgba(0, 0.45, 0.65, 1.0, 0.75)
+    g.add_color_stop_rgba(1, 0.2, 0.3, 0.8, 0)
+    c.set_source(g)
+    c.paint()
+    for k, x in enumerate((-2, -1, 0, 1, 2)):  # hoods over the head
+        hx, hy = 210 + x * 66, 205 + abs(x) * 30 + 4 * math.sin(t * 1.6 + k)
+        c.move_to(210 + x * 22, 420)
+        c.curve_to(210 + x * 50, 340, hx, hy + 110, hx, hy + 30)
+        c.set_source_rgb(0.20, 0.55, 0.42)
+        c.set_line_width(30)
+        c.stroke()
+        c.move_to(hx, hy - 42)
+        c.curve_to(hx + 48, hy - 30, hx + 32, hy + 40, hx, hy + 48)
+        c.curve_to(hx - 32, hy + 40, hx - 48, hy - 30, hx, hy - 42)
+        c.set_source_rgb(0.24, 0.66, 0.48)
+        c.fill()
+        dot(c, hx - 10, hy - 8, 5, (1.0, 0.85, 0.3))
+        dot(c, hx + 10, hy - 8, 5, (1.0, 0.85, 0.3))
+    for k, y in enumerate((448, 496)):  # coils as the bed
+        c.move_to(120 + 20 * k, y)
+        c.curve_to(300, y - 26, 520, y + 26, 710 - 20 * k, y)
+        c.set_source_rgb(0.20, 0.55 + 0.08 * k, 0.42)
+        c.set_line_width(52)
+        c.stroke()
+    blue = (0.22, 0.42, 0.85)
+    c.move_to(250, 390)  # chest, resting
+    c.curve_to(300, 370, 360, 385, 390, 402)
+    c.set_source_rgb(*blue)
+    c.set_line_width(70)
+    c.stroke()
+    c.move_to(380, 405)  # yellow silk and legs
+    c.curve_to(470, 390, 540, 425, 640, 418)
+    c.set_source_rgb(1.0, 0.76, 0.10)
+    c.set_line_width(62)
+    c.stroke()
+    dot(c, 668, 418, 22, blue)
+    c.move_to(268, 398)  # arm along the body
+    c.curve_to(300, 440, 360, 440, 405, 418)
+    c.set_source_rgb(*blue)
+    c.set_line_width(22)
+    c.stroke()
+    dot(c, 222, 352, 46, blue)  # face
+    c.move_to(176, 326)
+    c.line_to(192, 252)
+    c.line_to(222, 292)
+    c.line_to(244, 244)
+    c.line_to(268, 330)
+    c.close_path()
+    c.set_source(gold(176, 244, 268, 330))
+    c.fill()
+    c.set_line_width(5)
+    for x in (206, 240):  # closed eyes
+        c.arc(x, 346, 11, 0.25, math.pi - 0.25)
+        c.set_source_rgb(0.04, 0.04, 0.2)
+        c.stroke()
+    c.move_to(222, 318)
+    c.line_to(222, 338)
+    c.set_source_rgb(1, 1, 1)
+    c.stroke()
+    beads(c, ((262, 380), (300, 430), (340, 440), (368, 400)), 18, 5)
+    for k in range(3):  # ocean of milk
+        y = 548 + k * 30
+        c.move_to(40, y)
+        for x in range(40, 800, 20):
+            c.line_to(x, y + 11 * math.sin(x / 45 + t * 2 + k * 1.7))
+        c.set_source_rgba(0.96, 0.97, 1.0, 0.95 - 0.22 * k)
+        c.set_line_width(14)
+        c.stroke()
+    return mf.Sprite.of(s)
+
+
+def milk(t: float, u: float) -> mf.Sprite:
+    """the pot on the fire, milk rising and spilling over"""
+    s, c = surface(820, 640)
+    g = mf.cairo.RadialGradient(410, 330, 20, 410, 330, 390)
+    g.add_color_stop_rgba(0, 1.0, 0.75, 0.25, 0.8)
+    g.add_color_stop_rgba(1, 1.0, 0.55, 0.1, 0)
+    c.set_source(g)
+    c.paint()
+    for k in range(7):  # flames
+        x, h = 290 + k * 40, 80 + 24 * math.sin(t * 9 + k * 2)
+        for scale, rgb in ((1.0, (1.0, 0.45, 0.05)), (0.55, (1.0, 0.85, 0.25))):
+            c.move_to(x - 24 * scale, 560)
+            c.curve_to(x - 20 * scale, 520, x, 560 - h * scale, x, 545 - h * scale)
+            c.curve_to(x, 560 - h * scale, x + 20 * scale, 520, x + 24 * scale, 560)
+            c.set_source_rgb(*rgb)
+            c.fill()
+    c.rectangle(230, 558, 360, 30)
+    c.set_source_rgb(0.45, 0.16, 0.08)
+    c.fill()
+    c.move_to(300, 230)
+    c.line_to(520, 230)
+    c.curve_to(610, 300, 620, 500, 410, 500)
+    c.curve_to(200, 500, 210, 300, 300, 230)
+    c.set_source(gold(220, 230, 600, 500))
+    c.fill()
+    c.rectangle(280, 212, 260, 28)
+    c.set_source(gold(280, 212, 540, 240))
+    c.fill()
+    for k in range(-5, 6):
+        dot(c, 410 + k * 30, 372, 8, RED)
+    rise = ease(u / 1.6)
+    for k in range(16):  # foam
+        dot(c, 292 + k * 16 + 4 * math.sin(t * 5 + k), 214 - rise * (20 + 22 * math.sin(k * 1.9 + t * 4) ** 2), 14 + 16 * rise, WHITE)
+    for k, x in enumerate((292, 330, 486, 528)):  # spills
+        p = clamp((u - 1.0 - k * 0.25) / 1.6)
+        if p > 0:
+            c.move_to(x, 226)
+            c.curve_to(x + (x - 410) * 0.25, 270, x + (x - 410) * 0.32, 290 + 60 * p, x + (x - 410) * 0.28, 230 + 190 * p)
+            c.set_source_rgb(*WHITE)
+            c.set_line_width(20)
+            c.stroke()
+    return mf.Sprite.of(s)
 
 
 class Film:
@@ -262,14 +421,20 @@ class Film:
         self.mandap, self.house = mandapam(), house()
         self.petals = [petal(rgb) for rgb in (ORANGE, YELLOW, RED, (1.0, 0.55, 0.65))]
         self.diyas = [mf.diya(k) for k in range(8)]
-        self.cards = {k: row_cards(v) for k, v in {**WEDDING, **HOUSE}.items()}
-        self.head_w = mf.words("పెళ్లి ముహూర్తాలు 2027", 82, mf.GOLD, 880)
-        self.head_g = mf.words("గృహప్రవేశం 2027", 90, mf.GOLD, 880)
-        self.source = mf.words("ప్రోకేరళ పంచాంగం ప్రకారం", 36, mf.CREAM, 700)
-        self.year = mf.words("2027", 240, mf.GOLD, 800)
-        self.what = mf.words("పెళ్లి చేయాలా?", 92, mf.CREAM, 880)
-        self.none = mf.words("3 నెలలు ముహూర్తాలే లేవు!", 78, mf.CREAM, 830)
+        self.cards = {"wed": row_cards(WEDDING), "home": row_cards(HOUSE)}
+        self.head = {k: mf.words(v, 86, mf.GOLD, 880) for k, v in (
+            ("star", "పెళ్లి నక్షత్రాలు"), ("guru", "గురు, శుక్ర మూఢం"), ("sleep", "స్వామి యోగనిద్ర"), ("wed", "పెళ్లి తేదీలు 2027"),
+            ("milk", "పాలు పొంగించడం"), ("home", "గృహప్రవేశం 2027"))}
+        self.label = {k: mf.words(v, 56, mf.CREAM, 830) for k, v in (
+            ("star", "27 నక్షత్రాల్లో 11 శ్రేష్ఠం"), ("guru", "కనబడకపోతే పెళ్లి ఆగుతుంది"), ("sleep", "14 జూలై నుంచి 10 నవంబర్"),
+            ("milk", "సిరి సంపదలు పొంగాలని"))}
+        self.note = {k: mf.words(v, 36, mf.CREAM, 830) for k, v in (
+            ("wed", "ఆషాఢం, పుష్యం తీసేశాం · ఆధారం: ప్రోకేరళ"), ("home", "ఆషాఢం, భాద్రపదం, పుష్యం తీసేశాం · ఆధారం: ప్రోకేరళ"))}
+                self.year = mf.words("2027", 240, mf.GOLD, 800)
+        self.what = mf.words("ముహూర్తం రహస్యం", 92, mf.CREAM, 880)
+        self.none = mf.words("అన్ని నెలల్లో ఎందుకు ఉండదు?", 72, mf.CREAM, 830)
         self.red = mf.panel(866, 140, (0.62, 0.02, 0.04, 0.96), 40, 5)
+        self.guru, self.shukra = mf.words("గురు", 52, mf.GOLD, 200), mf.words("శుక్ర", 52, mf.CREAM, 200)
         self.shubham = mf.words("శుభమస్తు!", 170, mf.GOLD, 880)
         self.ask = mf.words("మీ పురోహితుడిని అడగండి", 60, mf.CREAM, 820)
         self.button = mf.subscribe_button()
@@ -291,7 +456,7 @@ class Film:
             f.put(self.year, 540, 390, 1.0, out)
             f.put(self.what, 540, 550, 1.0, out)
             f.put(self.mandap, 540, 870, breathe, out)
-            s, a = mf.pop(t, m[2])
+            s, a = mf.pop(t, begin + 1.2)
             f.put(self.red, 500, 1190, s, a * out)
             f.put(self.none, 500, 1190, s, a * out)
         elif key.startswith("end"):
@@ -307,20 +472,27 @@ class Film:
                 f.put(self.fplate, 500, 1230, s, a)
                 f.put(self.follow, 500, 1230, s, a)
         else:
-            f.put(self.head_w if key[0] == "m" else self.head_g, 540, 345, *self._pop(t, begin + 0.02, 0.0, out))
-            cards = self.cards[key]
-            gap = 14 if len(cards) >= 6 else 30
-            y = 440 + (750 - sum(c[0] for c in cards) - gap * (len(cards) - 1)) / 2
-            for i, (h, panel, bits) in enumerate(cards):
-                s, a = mf.pop(t, begin + 0.25 + i * 0.28)
-                cy = y + h / 2
-                if key == "m3" and i == 0 and s > 0:
-                    s *= 1 + 0.02 * math.sin(t * 8)
-                f.put(panel, 505, cy, s, a * out)
-                for sprite, dx, dy in bits:
-                    f.put(sprite, 505 + dx, cy + dy, s, a * out)
-                y += h + gap
-            f.put(self.source, 500, 1240, 1.0, out)
+            f.put(self.head[key], 540, 345, *self._pop(t, begin + 0.02, 0.0, out))
+            if key in self.cards:
+                cards = self.cards[key]
+                y = 420.0 + (10 - len(cards)) * 18
+                for i, (h, panel, bits) in enumerate(cards):
+                    s, a = mf.pop(t, begin + 0.2 + i * 0.16)
+                    cy = y + h / 2
+                    f.put(panel, 505, cy, s, a * out)
+                    for sprite, dx, dy in bits:
+                        f.put(sprite, 505 + dx, cy + dy, s, a * out)
+                    y += h + 12
+                f.put(self.note[key], 500, 1238, 1.0, out)
+            else:
+                u = t - begin
+                art = {"star": lambda: stars(t, u), "guru": lambda: planets(t, u), "sleep": lambda: sleeping(t),
+                       "milk": lambda: milk(t, u)}[key]()
+                f.put(art, 540, 770, breathe, out)
+                if key == "guru":
+                    for sprite, x in ((self.guru, 230), (self.shukra, 850)):
+                        f.put(sprite, x, 910, 1.0, out * (1 - 0.6 * ease((u - 2.2) / 2.0)))
+                f.put(self.label[key], 500, 1170, *self._pop(t, begin + 0.8, 0.0, out))
         for k in range(22):  # flowers falling at the sides
             x = (30 + (k * 53) % 90) if k % 2 else (W - 30 - (k * 41) % 90)
             y = (k * 173 + t * (130 + 17 * (k % 5))) % 1900 - 40
@@ -379,7 +551,7 @@ def cover(d: Path) -> None:
     f.put(mf.words("ముహూర్తాలు", 150, mf.GOLD, 920), 540, 850)
     f.put(film.mandap, 540, 1120, 0.72)
     f.put(mf.panel(900, 150, (0.66, 0.02, 0.04, 0.98), 44, 6), 540, 1380)
-    f.put(mf.words("3 నెలలు పెళ్లి లేదు!", 92, mf.CREAM, 840), 540, 1380)
+    f.put(mf.words("ఎందుకో తెలుసా?", 100, mf.CREAM, 840), 540, 1380)
     Image.fromarray(f.img).save(d / "thumb.jpg", quality=93)
 
 

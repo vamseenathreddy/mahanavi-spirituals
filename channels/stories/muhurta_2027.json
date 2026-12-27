@@ -1,80 +1,90 @@
 {
- "title": "2027 wedding and house-warming muhurtas",
+ "title": "2027 wedding and house-warming muhurtas, with the reasons",
  "scenes": [
   {
    "voice": "Aoede",
    "take": "1",
    "key": "hook",
-   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
-   "say": "2027లో పెళ్లి చేయాలనుకుంటున్నారా? అయితే ఆగండి! ఏకంగా మూడు నెలలు ఒక్క పెళ్లి ముహూర్తం కూడా లేదు.",
+   "style": "a warm, lively Telugu woman sharing something interesting she knows, like a friendly elder telling why, natural conversation, never slow",
+   "say": "పెళ్లి ముహూర్తం అన్ని నెలల్లో ఎందుకు ఉండదో మీకు తెలుసా? ఆ రహస్యం తెలుసుకుని, 2027 తేదీలు చూద్దాం.",
    "marks": [
-    "2027లో",
-    "అయితే",
-    "ఏకంగా"
+    "పెళ్లి",
+    "ఆ రహస్యం"
    ]
   },
   {
    "voice": "Aoede",
    "take": "1",
-   "key": "m1",
-   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
-   "say": "ముందుగా పెళ్లి ముహూర్తాలు. జనవరి నుంచి ఏప్రిల్ వరకు ఈ తేదీలు. మీ నెల చూసుకోండి.",
+   "key": "star",
+   "style": "a warm, lively Telugu woman sharing something interesting she knows, like a friendly elder telling why, natural conversation, never slow",
+   "say": "ఇరవై ఏడు నక్షత్రాల్లో పెళ్లికి పదకొండు మాత్రమే శ్రేష్ఠం. రోహిణి, ఉత్తర లాంటి స్థిర నక్షత్రాలు బంధం కలకాలం నిలవాలని సూచిస్తాయి.",
    "marks": [
-    "ముందుగా",
-    "జనవరి",
-    "మీ నెల"
+    "ఇరవై",
+    "రోహిణి"
    ]
   },
   {
    "voice": "Aoede",
    "take": "1",
-   "key": "m2",
-   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
-   "say": "మే నెలలో ఏకంగా ఎనిమిది తేదీలు! పెళ్లిళ్ల సందడి అంతా అప్పుడే. జూన్, జూలైలోనూ మంచి తేదీలు ఉన్నాయి.",
+   "key": "guru",
+   "style": "a warm, lively Telugu woman sharing something interesting she knows, like a friendly elder telling why, natural conversation, never slow",
+   "say": "గురుడు, శుక్రుడు దాంపత్యానికి కారకులు. వారు సూర్యుడికి దగ్గరై కనబడని కాలమే మూఢం. అప్పుడు పెళ్లిళ్లు చేయరు.",
    "marks": [
-    "మే",
-    "పెళ్లిళ్ల",
-    "జూన్"
+    "గురుడు",
+    "వారు",
+    "అప్పుడు"
    ]
   },
   {
    "voice": "Aoede",
    "take": "1",
-   "key": "m3",
-   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
-   "say": "ఆగస్టు, సెప్టెంబర్, అక్టోబర్ పూర్తిగా ఖాళీ. మళ్ళీ నవంబర్, డిసెంబర్‌లో మంగళ వాయిద్యాలు.",
+   "key": "sleep",
+   "style": "a warm, lively Telugu woman sharing something interesting she knows, like a friendly elder telling why, natural conversation, never slow",
+   "say": "ఇక తొలి ఏకాదశి నుంచి విష్ణుమూర్తి యోగనిద్రలో ఉంటాడని విశ్వాసం. కార్తీక ఏకాదశికి స్వామి మేల్కొన్నాకే మళ్ళీ మంగళ వాయిద్యాలు.",
    "marks": [
-    "ఆగస్టు",
-    "మళ్ళీ"
+    "ఇక",
+    "కార్తీక"
    ]
   },
   {
    "voice": "Aoede",
    "take": "1",
-   "key": "g1",
-   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
-   "say": "ఇప్పుడు గృహప్రవేశం. జనవరి నుంచి జూన్ వరకు ఈ శుభ తేదీలు.",
+   "key": "wed",
+   "style": "a warm, lively Telugu woman sharing something interesting she knows, like a friendly elder telling why, natural conversation, never slow",
+   "say": "ఇవే 2027 పెళ్లి తేదీలు. ఆషాఢం, పుష్యం తీసేశాం. మే నెలలో ఏకంగా ఎనిమిది!",
    "marks": [
-    "ఇప్పుడు",
-    "జనవరి"
+    "ఇవే",
+    "ఆషాఢం",
+    "మే"
    ]
   },
   {
    "voice": "Aoede",
    "take": "1",
-   "key": "g2",
-   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
-   "say": "ఇక్కడే అసలు విశేషం! పెళ్లికి లేని ఆగస్టు, సెప్టెంబర్, అక్టోబర్‌లో కూడా గృహప్రవేశ ముహూర్తాలు ఉన్నాయి.",
+   "key": "milk",
+   "style": "a warm, lively Telugu woman sharing something interesting she knows, like a friendly elder telling why, natural conversation, never slow",
+   "say": "గృహప్రవేశంలో పాలు ఎందుకు పొంగిస్తారో తెలుసా? పాలు పొంగినట్టే ఆ ఇంట సిరిసంపదలు పొంగాలని!",
    "marks": [
-    "ఇక్కడే",
-    "పెళ్లికి"
+    "గృహప్రవేశంలో",
+    "పాలు పొంగినట్టే"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "1",
+   "key": "home",
+   "style": "a warm, lively Telugu woman sharing something interesting she knows, like a friendly elder telling why, natural conversation, never slow",
+   "say": "ఆషాఢం, భాద్రపదం, పుష్యంలో కొత్త ఇంట్లో అడుగు పెట్టరు. మిగతా శుభ తేదీలు ఇవే.",
+   "marks": [
+    "ఆషాఢం",
+    "మిగతా"
    ]
   },
   {
    "voice": "Aoede",
    "take": "1",
    "key": "end_yt",
-   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
+   "style": "a warm, lively Telugu woman sharing something interesting she knows, like a friendly elder telling why, natural conversation, never slow",
    "say": "ముహూర్తం ఖరారు చేసే ముందు మీ పురోహితుడిని ఒకసారి అడగండి. మీ ఇంట శుభకార్యం ఘనంగా జరగాలి! సబ్‌స్క్రైబ్ చేయండి.",
    "marks": [
     "ముహూర్తం",
@@ -86,7 +96,7 @@
    "voice": "Aoede",
    "take": "1",
    "key": "end_meta",
-   "style": "an energetic, warm Telugu woman giving happy wedding season news, bright hook, clear and lively, never slow",
+   "style": "a warm, lively Telugu woman sharing something interesting she knows, like a friendly elder telling why, natural conversation, never slow",
    "say": "ముహూర్తం ఖరారు చేసే ముందు మీ పురోహితుడిని ఒకసారి అడగండి. మీ ఇంట శుభకార్యం ఘనంగా జరగాలి! ఫాలో అవ్వండి.",
    "marks": [
     "ముహూర్తం",
