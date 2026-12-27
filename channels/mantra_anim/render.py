@@ -86,8 +86,8 @@ def cover(spec: dict) -> np.ndarray:
             size -= 4
         d.text((W // 2, y), words, font=font(size, 900), fill=colour, anchor="mm", stroke_width=max(6, size // 14), stroke_fill=(35, 8, 12))
 
-    line(525, spec["cover"][0], 150, WHITE)
-    line(705, spec["cover"][1], 150, GOLD)
+    line(555, spec["cover"][0], 150, WHITE)
+    line(730, spec["cover"][1], 150, GOLD)
     d.rounded_rectangle([50, 1290, 1030, 1440], 36, fill=(132, 16, 30), outline=GOLD, width=6)
     line(1363, "अर्थ सहित मंत्र", 84, WHITE, 920)
     return np.array(im.convert("RGB"))
