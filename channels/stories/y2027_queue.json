@@ -1,0 +1,455 @@
+{
+ "note": "Owner 2026-12-28: all by 31 Dec noon, random times, before 3 PM IST.",
+ "items": [
+  {
+   "id": "pelli_vrishabha",
+   "branch": "pelli-vrishabha-media",
+   "spec": "channels/stories/pelli/vrishabha_post.json",
+   "at": "2026-12-28T07:35"
+  },
+  {
+   "id": "vahanam_mesha",
+   "branch": "y27-vahanam-mesha-media",
+   "spec": "channels/stories/y2027/vahanam_mesha_post.json",
+   "at": "2026-12-28T07:56"
+  },
+  {
+   "id": "pelli_mithuna",
+   "branch": "pelli-mithuna-media",
+   "spec": "channels/stories/pelli/mithuna_post.json",
+   "at": "2026-12-28T08:30"
+  },
+  {
+   "id": "vahanam_vrishabha",
+   "branch": "y27-vahanam-vrishabha-media",
+   "spec": "channels/stories/y2027/vahanam_vrishabha_post.json",
+   "at": "2026-12-28T08:48"
+  },
+  {
+   "id": "vahanam_mithuna",
+   "branch": "y27-vahanam-mithuna-media",
+   "spec": "channels/stories/y2027/vahanam_mithuna_post.json",
+   "at": "2026-12-28T09:18"
+  },
+  {
+   "id": "santanam_mesha",
+   "branch": "y27-santanam-mesha-media",
+   "spec": "channels/stories/y2027/santanam_mesha_post.json",
+   "at": "2026-12-28T09:41"
+  },
+  {
+   "id": "illu_mesha",
+   "branch": "y27-illu-mesha-media",
+   "spec": "channels/stories/y2027/illu_mesha_post.json",
+   "at": "2026-12-28T09:59"
+  },
+  {
+   "id": "illu_vrishabha",
+   "branch": "y27-illu-vrishabha-media",
+   "spec": "channels/stories/y2027/illu_vrishabha_post.json",
+   "at": "2026-12-28T10:26"
+  },
+  {
+   "id": "vidya_mesha",
+   "branch": "y27-vidya-mesha-media",
+   "spec": "channels/stories/y2027/vidya_mesha_post.json",
+   "at": "2026-12-28T10:55"
+  },
+  {
+   "id": "dates_ekadashi",
+   "branch": "y27-dates-ekadashi-media",
+   "spec": "channels/stories/y2027/dates_ekadashi_post.json",
+   "at": "2026-12-28T11:12"
+  },
+  {
+   "id": "illu_mithuna",
+   "branch": "y27-illu-mithuna-media",
+   "spec": "channels/stories/y2027/illu_mithuna_post.json",
+   "at": "2026-12-28T11:45"
+  },
+  {
+   "id": "videsi_mesha",
+   "branch": "y27-videsi-mesha-media",
+   "spec": "channels/stories/y2027/videsi_mesha_post.json",
+   "at": "2026-12-28T12:02"
+  },
+  {
+   "id": "pelli_karka",
+   "branch": "pelli-karka-media",
+   "spec": "channels/stories/pelli/karka_post.json",
+   "at": "2026-12-28T12:28"
+  },
+  {
+   "id": "videsi_vrishabha",
+   "branch": "y27-videsi-vrishabha-media",
+   "spec": "channels/stories/y2027/videsi_vrishabha_post.json",
+   "at": "2026-12-28T12:55"
+  },
+  {
+   "id": "vahanam_karka",
+   "branch": "y27-vahanam-karka-media",
+   "spec": "channels/stories/y2027/vahanam_karka_post.json",
+   "at": "2026-12-28T13:16"
+  },
+  {
+   "id": "illu_karka",
+   "branch": "y27-illu-karka-media",
+   "spec": "channels/stories/y2027/illu_karka_post.json",
+   "at": "2026-12-28T13:48"
+  },
+  {
+   "id": "videsi_mithuna",
+   "branch": "y27-videsi-mithuna-media",
+   "spec": "channels/stories/y2027/videsi_mithuna_post.json",
+   "at": "2026-12-28T14:12"
+  },
+  {
+   "id": "santanam_vrishabha",
+   "branch": "y27-santanam-vrishabha-media",
+   "spec": "channels/stories/y2027/santanam_vrishabha_post.json",
+   "at": "2026-12-28T14:32"
+  },
+  {
+   "id": "santanam_mithuna",
+   "branch": "y27-santanam-mithuna-media",
+   "spec": "channels/stories/y2027/santanam_mithuna_post.json",
+   "at": "2026-12-29T06:13"
+  },
+  {
+   "id": "vahanam_simha",
+   "branch": "y27-vahanam-simha-media",
+   "spec": "channels/stories/y2027/vahanam_simha_post.json",
+   "at": "2026-12-29T06:44"
+  },
+  {
+   "id": "illu_simha",
+   "branch": "y27-illu-simha-media",
+   "spec": "channels/stories/y2027/illu_simha_post.json",
+   "at": "2026-12-29T06:58"
+  },
+  {
+   "id": "videsi_karka",
+   "branch": "y27-videsi-karka-media",
+   "spec": "channels/stories/y2027/videsi_karka_post.json",
+   "at": "2026-12-29T07:27"
+  },
+  {
+   "id": "vahanam_kanya",
+   "branch": "y27-vahanam-kanya-media",
+   "spec": "channels/stories/y2027/vahanam_kanya_post.json",
+   "at": "2026-12-29T07:49"
+  },
+  {
+   "id": "vahanam_tula",
+   "branch": "y27-vahanam-tula-media",
+   "spec": "channels/stories/y2027/vahanam_tula_post.json",
+   "at": "2026-12-29T08:16"
+  },
+  {
+   "id": "illu_kanya",
+   "branch": "y27-illu-kanya-media",
+   "spec": "channels/stories/y2027/illu_kanya_post.json",
+   "at": "2026-12-29T08:44"
+  },
+  {
+   "id": "vidya_vrishabha",
+   "branch": "y27-vidya-vrishabha-media",
+   "spec": "channels/stories/y2027/vidya_vrishabha_post.json",
+   "at": "2026-12-29T09:06"
+  },
+  {
+   "id": "pelli_simha",
+   "branch": "pelli-simha-media",
+   "spec": "channels/stories/pelli/simha_post.json",
+   "at": "2026-12-29T09:26"
+  },
+  {
+   "id": "dates_pournami",
+   "branch": "y27-dates-pournami-media",
+   "spec": "channels/stories/y2027/dates_pournami_post.json",
+   "at": "2026-12-29T09:53"
+  },
+  {
+   "id": "videsi_simha",
+   "branch": "y27-videsi-simha-media",
+   "spec": "channels/stories/y2027/videsi_simha_post.json",
+   "at": "2026-12-29T10:20"
+  },
+  {
+   "id": "vahanam_vrischika",
+   "branch": "y27-vahanam-vrischika-media",
+   "spec": "channels/stories/y2027/vahanam_vrischika_post.json",
+   "at": "2026-12-29T10:44"
+  },
+  {
+   "id": "videsi_kanya",
+   "branch": "y27-videsi-kanya-media",
+   "spec": "channels/stories/y2027/videsi_kanya_post.json",
+   "at": "2026-12-29T10:58"
+  },
+  {
+   "id": "vahanam_dhanu",
+   "branch": "y27-vahanam-dhanu-media",
+   "spec": "channels/stories/y2027/vahanam_dhanu_post.json",
+   "at": "2026-12-29T11:29"
+  },
+  {
+   "id": "santanam_karka",
+   "branch": "y27-santanam-karka-media",
+   "spec": "channels/stories/y2027/santanam_karka_post.json",
+   "at": "2026-12-29T11:47"
+  },
+  {
+   "id": "videsi_tula",
+   "branch": "y27-videsi-tula-media",
+   "spec": "channels/stories/y2027/videsi_tula_post.json",
+   "at": "2026-12-29T12:13"
+  },
+  {
+   "id": "santanam_simha",
+   "branch": "y27-santanam-simha-media",
+   "spec": "channels/stories/y2027/santanam_simha_post.json",
+   "at": "2026-12-29T12:41"
+  },
+  {
+   "id": "santanam_kanya",
+   "branch": "y27-santanam-kanya-media",
+   "spec": "channels/stories/y2027/santanam_kanya_post.json",
+   "at": "2026-12-29T13:05"
+  },
+  {
+   "id": "pelli_kanya",
+   "branch": "pelli-kanya-media",
+   "spec": "channels/stories/pelli/kanya_post.json",
+   "at": "2026-12-29T13:24"
+  },
+  {
+   "id": "vidya_mithuna",
+   "branch": "y27-vidya-mithuna-media",
+   "spec": "channels/stories/y2027/vidya_mithuna_post.json",
+   "at": "2026-12-29T13:49"
+  },
+  {
+   "id": "vidya_karka",
+   "branch": "y27-vidya-karka-media",
+   "spec": "channels/stories/y2027/vidya_karka_post.json",
+   "at": "2026-12-29T14:13"
+  },
+  {
+   "id": "illu_tula",
+   "branch": "y27-illu-tula-media",
+   "spec": "channels/stories/y2027/illu_tula_post.json",
+   "at": "2026-12-30T06:05"
+  },
+  {
+   "id": "santanam_tula",
+   "branch": "y27-santanam-tula-media",
+   "spec": "channels/stories/y2027/santanam_tula_post.json",
+   "at": "2026-12-30T06:19"
+  },
+  {
+   "id": "vahanam_makara",
+   "branch": "y27-vahanam-makara-media",
+   "spec": "channels/stories/y2027/vahanam_makara_post.json",
+   "at": "2026-12-30T06:45"
+  },
+  {
+   "id": "vidya_simha",
+   "branch": "y27-vidya-simha-media",
+   "spec": "channels/stories/y2027/vidya_simha_post.json",
+   "at": "2026-12-30T07:07"
+  },
+  {
+   "id": "videsi_vrischika",
+   "branch": "y27-videsi-vrischika-media",
+   "spec": "channels/stories/y2027/videsi_vrischika_post.json",
+   "at": "2026-12-30T07:36"
+  },
+  {
+   "id": "illu_vrischika",
+   "branch": "y27-illu-vrischika-media",
+   "spec": "channels/stories/y2027/illu_vrischika_post.json",
+   "at": "2026-12-30T08:05"
+  },
+  {
+   "id": "pelli_tula",
+   "branch": "pelli-tula-media",
+   "spec": "channels/stories/pelli/tula_post.json",
+   "at": "2026-12-30T08:20"
+  },
+  {
+   "id": "videsi_dhanu",
+   "branch": "y27-videsi-dhanu-media",
+   "spec": "channels/stories/y2027/videsi_dhanu_post.json",
+   "at": "2026-12-30T08:48"
+  },
+  {
+   "id": "vidya_kanya",
+   "branch": "y27-vidya-kanya-media",
+   "spec": "channels/stories/y2027/vidya_kanya_post.json",
+   "at": "2026-12-30T09:15"
+  },
+  {
+   "id": "dates_amavasya",
+   "branch": "y27-dates-amavasya-media",
+   "spec": "channels/stories/y2027/dates_amavasya_post.json",
+   "at": "2026-12-30T09:35"
+  },
+  {
+   "id": "videsi_makara",
+   "branch": "y27-videsi-makara-media",
+   "spec": "channels/stories/y2027/videsi_makara_post.json",
+   "at": "2026-12-30T10:07"
+  },
+  {
+   "id": "vidya_tula",
+   "branch": "y27-vidya-tula-media",
+   "spec": "channels/stories/y2027/vidya_tula_post.json",
+   "at": "2026-12-30T10:26"
+  },
+  {
+   "id": "pelli_vrischika",
+   "branch": "pelli-vrischika-media",
+   "spec": "channels/stories/pelli/vrischika_post.json",
+   "at": "2026-12-30T10:45"
+  },
+  {
+   "id": "illu_dhanu",
+   "branch": "y27-illu-dhanu-media",
+   "spec": "channels/stories/y2027/illu_dhanu_post.json",
+   "at": "2026-12-30T11:08"
+  },
+  {
+   "id": "pelli_dhanu",
+   "branch": "pelli-dhanu-media",
+   "spec": "channels/stories/pelli/dhanu_post.json",
+   "at": "2026-12-30T11:45"
+  },
+  {
+   "id": "vahanam_kumbha",
+   "branch": "y27-vahanam-kumbha-media",
+   "spec": "channels/stories/y2027/vahanam_kumbha_post.json",
+   "at": "2026-12-30T11:59"
+  },
+  {
+   "id": "vidya_vrischika",
+   "branch": "y27-vidya-vrischika-media",
+   "spec": "channels/stories/y2027/vidya_vrischika_post.json",
+   "at": "2026-12-30T12:20"
+  },
+  {
+   "id": "vidya_dhanu",
+   "branch": "y27-vidya-dhanu-media",
+   "spec": "channels/stories/y2027/vidya_dhanu_post.json",
+   "at": "2026-12-30T12:46"
+  },
+  {
+   "id": "pelli_makara",
+   "branch": "pelli-makara-media",
+   "spec": "channels/stories/pelli/makara_post.json",
+   "at": "2026-12-30T13:13"
+  },
+  {
+   "id": "pelli_kumbha",
+   "branch": "pelli-kumbha-media",
+   "spec": "channels/stories/pelli/kumbha_post.json",
+   "at": "2026-12-30T13:40"
+  },
+  {
+   "id": "videsi_kumbha",
+   "branch": "y27-videsi-kumbha-media",
+   "spec": "channels/stories/y2027/videsi_kumbha_post.json",
+   "at": "2026-12-30T14:05"
+  },
+  {
+   "id": "videsi_meena",
+   "branch": "y27-videsi-meena-media",
+   "spec": "channels/stories/y2027/videsi_meena_post.json",
+   "at": "2026-12-30T14:22"
+  },
+  {
+   "id": "vahanam_meena",
+   "branch": "y27-vahanam-meena-media",
+   "spec": "channels/stories/y2027/vahanam_meena_post.json",
+   "at": "2026-12-31T06:13"
+  },
+  {
+   "id": "pelli_meena",
+   "branch": "pelli-meena-media",
+   "spec": "channels/stories/pelli/meena_post.json",
+   "at": "2026-12-31T06:38"
+  },
+  {
+   "id": "illu_makara",
+   "branch": "y27-illu-makara-media",
+   "spec": "channels/stories/y2027/illu_makara_post.json",
+   "at": "2026-12-31T07:06"
+  },
+  {
+   "id": "santanam_vrischika",
+   "branch": "y27-santanam-vrischika-media",
+   "spec": "channels/stories/y2027/santanam_vrischika_post.json",
+   "at": "2026-12-31T07:29"
+  },
+  {
+   "id": "santanam_dhanu",
+   "branch": "y27-santanam-dhanu-media",
+   "spec": "channels/stories/y2027/santanam_dhanu_post.json",
+   "at": "2026-12-31T07:46"
+  },
+  {
+   "id": "dates_grahanalu",
+   "branch": "y27-dates-grahanalu-media",
+   "spec": "channels/stories/y2027/dates_grahanalu_post.json",
+   "at": "2026-12-31T08:17"
+  },
+  {
+   "id": "vidya_makara",
+   "branch": "y27-vidya-makara-media",
+   "spec": "channels/stories/y2027/vidya_makara_post.json",
+   "at": "2026-12-31T08:39"
+  },
+  {
+   "id": "vidya_kumbha",
+   "branch": "y27-vidya-kumbha-media",
+   "spec": "channels/stories/y2027/vidya_kumbha_post.json",
+   "at": "2026-12-31T08:56"
+  },
+  {
+   "id": "santanam_makara",
+   "branch": "y27-santanam-makara-media",
+   "spec": "channels/stories/y2027/santanam_makara_post.json",
+   "at": "2026-12-31T09:25"
+  },
+  {
+   "id": "vidya_meena",
+   "branch": "y27-vidya-meena-media",
+   "spec": "channels/stories/y2027/vidya_meena_post.json",
+   "at": "2026-12-31T09:55"
+  },
+  {
+   "id": "santanam_kumbha",
+   "branch": "y27-santanam-kumbha-media",
+   "spec": "channels/stories/y2027/santanam_kumbha_post.json",
+   "at": "2026-12-31T10:13"
+  },
+  {
+   "id": "illu_kumbha",
+   "branch": "y27-illu-kumbha-media",
+   "spec": "channels/stories/y2027/illu_kumbha_post.json",
+   "at": "2026-12-31T10:32"
+  },
+  {
+   "id": "illu_meena",
+   "branch": "y27-illu-meena-media",
+   "spec": "channels/stories/y2027/illu_meena_post.json",
+   "at": "2026-12-31T11:05"
+  },
+  {
+   "id": "santanam_meena",
+   "branch": "y27-santanam-meena-media",
+   "spec": "channels/stories/y2027/santanam_meena_post.json",
+   "at": "2026-12-31T11:19"
+  }
+ ]
+}
