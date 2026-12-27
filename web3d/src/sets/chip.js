@@ -1,7 +1,7 @@
 // Macro view of a processor on its circuit board: real-looking die with tiny blocks, memory stacks, capacitors, copper traces. Layers can lift apart.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { V, canvas, tex, rng, prog, smooth, smoother, outCubic, lerp, clamp01, grainTex, rr } from '../util.js';
+import { W as VW, H as VH, V, canvas, tex, rng, prog, smooth, smoother, outCubic, lerp, clamp01, grainTex, rr } from '../util.js';
 import { pose } from '../cam.js';
 
 function dieTex(seed, cores) {
@@ -34,7 +34,7 @@ export default class Chip {      // data: {label, cores, memory: 0..8, dark}. id
   spot(id) { const y = k => this.lift[k] ? this.lift[k].position.y : 0; if (id === 'die') return V(0, .43 + y('die'), 0); if (id === 'memory') return this.mems[0] ? this.mems[this.mems.length > 1 ? 1 : 0].position.clone().add(V(0, .53 + y('memory'), 0)) : V(1.8, .4, 0); if (id === 'package') return V(this.pw / 2 - .5, .4 + y('package'), 1.7); if (id === 'power') return V(-1.88, .5, this.mems.length ? 5.6 : 5); if (id === 'board') return V(5.4, .02, 3.2); if (Array.isArray(id)) return V(id[0], .43, id[1]); return V(0, .43, 0); }
   anchor(id) { return this.spot(id); }
   shot(s) {
-    s = typeof s === 'string' ? { view: s } : (s || {}); const v = s.view || (s.on ? 'part' : 'whole'), P = { whole: [-28, 34, 15.5, 30], wide: [-36, 24, 21, 32], top: [0, 78, 17, 30], macro: [-34, 17, 5.2, 28], part: [-26, 32, 7.4, 28] }[v] || [-28, 34, 15.5, 30], c = s.on ? this.spot(s.on) : V(0, .35, 0), a = (s.angle ?? P[0]) * Math.PI / 180, e = (s.up ?? P[1]) * Math.PI / 180, D = (s.dist ?? 1) * P[2]; return pose(c.clone().add(V(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(D)), c, s.fov ?? P[3], { dolly: s.dolly ?? .08, az: s.az ?? .14, el: s.el ?? 0, move: s.move ?? 2.4, shift: s.shift ?? [0, 0], aperture: s.aperture ?? (v === 'macro' ? 1.6 : v === 'part' ? 1.1 : .7), cut: s.cut });
+    s = typeof s === 'string' ? { view: s } : (s || {}); const v = s.view || (s.on ? 'part' : 'whole'), P = { whole: [-28, 34, 15.5, 30], wide: [-36, 24, 21, 32], top: [0, 78, 17, 30], macro: [-34, 17, 5.2, 28], part: [-26, 32, 7.4, 28] }[v] || [-28, 34, 15.5, 30], c = s.on ? this.spot(s.on) : V(0, .35, 0), a = (s.angle ?? P[0]) * Math.PI / 180, e = (s.up ?? P[1]) * Math.PI / 180, D = (s.dist ?? 1) * P[2] * (VH > VW ? 1.65 : 1); return pose(c.clone().add(V(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(D)), c, s.fov ?? P[3], { dolly: s.dolly ?? .08, az: s.az ?? .14, el: s.el ?? 0, move: s.move ?? 2.4, shift: s.shift ?? [0, 0], aperture: s.aperture ?? (v === 'macro' ? 1.6 : v === 'part' ? 1.1 : .7), cut: s.cut });
   }
   update(t) {
     let o = 0; for (const a of this.open) { const k = prog(t, a.t, a.dur || 2.0, smoother); o = a.act === 'open' ? lerp(o, 1, k) : lerp(o, 0, k); } this.lift.package.position.y = o * 1.1; this.lift.die.position.y = o * 2.9; this.lift.memory.position.y = o * 2.0;

@@ -1,7 +1,7 @@
 // Mechanical keyboard keys that drop into a metal case one by one: letters, digits or short words made touchable.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { V, canvas, tex, prog, smooth, smoother, outCubic, clamp01, lerp, grainTex, rng, loadTex, slab } from '../util.js';
+import { W as VW, H as VH, V, canvas, tex, prog, smooth, smoother, outCubic, clamp01, lerp, grainTex, rng, loadTex, slab } from '../util.js';
 import { pose } from '../cam.js';
 
 const S = 1, GAP = .10;
@@ -25,7 +25,7 @@ export default class Keys {
   }
   anchor(id) { const q = this.it.find(x => x.id === id); return q ? q.g.home.clone().add(V(0, .34, 0)) : id === 'case' ? V(0, .5, this.D0 / 2 + .15) : V(0, .5, 0); }
   shot(s) {
-    s = typeof s === 'string' ? { view: s } : (s || {}); const w = this.W0 + 1, f = s.fov ?? 28, full = w / 2 / Math.tan(f * Math.PI / 360) / (16 / 9); if (s.on) { const p = this.anchor(s.on), d = s.dist ?? 6.2, a = (s.angle ?? -24) * Math.PI / 180, e = (s.up ?? 34) * Math.PI / 180; return pose(p.clone().add(V(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(d)), p, f, { dolly: s.dolly ?? .07, az: s.az ?? .10, move: s.move ?? 2.2, aperture: s.aperture ?? 1.4, shift: s.shift ?? [0, 0], cut: s.cut }); }
+    s = typeof s === 'string' ? { view: s } : (s || {}); const w = this.W0 + 1, f = s.fov ?? 28, full = w / 2 / Math.tan(f * Math.PI / 360) / (VW / VH); if (s.on) { const p = this.anchor(s.on), d = s.dist ?? 6.2, a = (s.angle ?? -24) * Math.PI / 180, e = (s.up ?? 34) * Math.PI / 180; return pose(p.clone().add(V(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(d)), p, f, { dolly: s.dolly ?? .07, az: s.az ?? .10, move: s.move ?? 2.2, aperture: s.aperture ?? 1.4, shift: s.shift ?? [0, 0], cut: s.cut }); }
     const v = s.view || 'front', [az, el, k] = v === 'top' ? [0, 74, 1.12] : v === 'left' ? [-46, 24, .74] : v === 'low' ? [-22, 13, .92] : [-10, 36, 1.10]; const a = (s.angle ?? az) * Math.PI / 180, e = (s.up ?? el) * Math.PI / 180, d = full * k * (s.dist ?? 1), c = V(v === 'left' ? -this.W0 * .22 : 0, .3, 0); return pose(c.clone().add(V(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(d)), c, f, { dolly: s.dolly ?? .05, az: s.az ?? .16, el: s.el ?? 0, move: s.move ?? 2.4, aperture: s.aperture ?? 1.1, shift: s.shift ?? [0, 0], cut: s.cut });
   }
   update(t) { this.it.forEach((x, i) => { const t0 = this.t0 + i * this.each, D = .62, u = (t - t0) / D, h = u <= 0 ? 1 : u >= 1 ? 0 : 1 - u * u, st = u > 1 ? -Math.exp(-(u - 1) * 9) * .035 * Math.cos((u - 1) * 14) : 0; x.g.visible = u > 0; x.g.position.copy(x.g.home); x.g.position.y += h * 4.4 + st; x.g.rotation.set(x.g.spin[0] * h, x.g.spin[1] * h, 0); let l = 0; for (const a of this.lights) if ((a.on === x.id || a.on === 'all') && t >= a.t) l = Math.max(l, Math.min(prog(t, a.t, .4, outCubic), a.stay ? 1 : 1 - prog(t, (a.until ?? a.end) - .4, .5))); x.m.material.emissiveIntensity = l * .55; }); }

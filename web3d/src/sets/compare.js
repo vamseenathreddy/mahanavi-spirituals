@@ -1,7 +1,7 @@
 // Numbers you can see: glass tubes on a metal base fill with glowing liquid up to each value.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { V, canvas, tex, prog, outCubic, smooth, lerp, clamp01, grainTex, loadTex, fitText } from '../util.js';
+import { W as VW, H as VH, V, canvas, tex, prog, outCubic, smooth, lerp, clamp01, grainTex, loadTex, fitText } from '../util.js';
 import { pose } from '../cam.js';
 
 export default class Compare {      // data: {items: [{id, label, value, show, color}], max}. acts: grow (all or on: id), light, label
@@ -18,7 +18,7 @@ export default class Compare {      // data: {items: [{id, label, value, show, c
   level(o, t) { const a = this.gr.find(a => a.on === o.q.id) || this.gr.find(a => !a.on); if (!a) return o.f; const i = a.on ? 0 : this.it.indexOf(o); return o.f * prog(t, a.t + i * (a.each ?? .35), a.dur || 2.2, x => 1 - Math.pow(1 - clamp01(x), 3)); }
   anchor(id) { const o = this.it.find(x => x.q.id === id); return o ? V(o.x, .52 + this.level(o, this.t) + .1, .5) : V(0, 3, 0); }
   shot(s) {
-    s = typeof s === 'string' ? { view: s } : (s || {}); const o = s.on && this.it.find(x => x.q.id === s.on), w = this.n * this.P + 1.6, full = Math.max(w / (16 / 9), 7.4) / 2 / Math.tan(15 * Math.PI / 180), v = s.view || 'front', P = { front: [-12, 9, 1.02], left: [-38, 12, .95], low: [-20, 3, .9], wide: [-26, 16, 1.35] }[v] || [-12, 9, 1.02], c = o ? V(o.x, .5 + o.f * .62, 0) : V(0, 3.05, 0), a = (s.angle ?? P[0]) * Math.PI / 180, e = (s.up ?? P[1]) * Math.PI / 180, D = full * (o ? .58 : P[2]) * (s.dist ?? 1); return pose(c.clone().add(V(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(D)), c, 30, { dolly: s.dolly ?? .05, az: s.az ?? .14, move: s.move ?? 2.4, shift: s.shift ?? [0, 0], aperture: s.aperture ?? .5, cut: s.cut });
+    s = typeof s === 'string' ? { view: s } : (s || {}); const o = s.on && this.it.find(x => x.q.id === s.on), w = this.n * this.P + 1.6, full = Math.max(w / (VW / VH), 7.4) / 2 / Math.tan(15 * Math.PI / 180), v = s.view || 'front', P = { front: [-12, 9, 1.02], left: [-38, 12, .95], low: [-20, 3, .9], wide: [-26, 16, 1.35] }[v] || [-12, 9, 1.02], c = o ? V(o.x, .5 + o.f * .62, 0) : V(0, 3.05, 0), a = (s.angle ?? P[0]) * Math.PI / 180, e = (s.up ?? P[1]) * Math.PI / 180, D = full * (o ? .58 : P[2]) * (s.dist ?? 1); return pose(c.clone().add(V(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(D)), c, 30, { dolly: s.dolly ?? .05, az: s.az ?? .14, move: s.move ?? 2.4, shift: s.shift ?? [0, 0], aperture: s.aperture ?? .5, cut: s.cut });
   }
   update(t) { this.t = t; for (const o of this.it) { const h = Math.max(.001, this.level(o, t)); o.l.scale.y = h; o.l.position.y = .5 + h / 2; o.l.visible = h > .01; o.pl.intensity = 1.6 * clamp01(h); o.pl.position.y = .5 + h * .6; } }
   look() { return { bloom: .55, threshold: .95, exposure: this.d.exposure ?? 1.1, vignette: .55, sat: 1.06, contrast: 1.05, grain: .014 }; }

@@ -147,3 +147,10 @@ def test_offline_build_times_acts_to_words_and_renders(tmp_path):
             assert sum(1 for x, y in zip(up, up[1:]) if x != y) <= 1, (s["set"], q)
     b.close()
     assert (tmp_path / "a.jpg").stat().st_size > 5000 and (tmp_path / "b.jpg").stat().st_size > 5000
+
+
+def test_music_survives_a_first_note_timed_just_before_zero():
+    from mahanavi.video import explainer_3d_sound as S
+
+    y = S.music(12.0, lambda t: .8, 880, (.3, .12))      # with this seed the first note's timing jitter is negative: it used to crash
+    assert y.shape == (12 * S.SR, 2)

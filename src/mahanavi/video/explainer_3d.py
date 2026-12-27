@@ -1,4 +1,4 @@
-"""3D explainer videos for Reddy Linux: realistic Three.js scenes, real photos and real web pages, a natural English voice, music and sound effects. 1920x1080, 30 fps.
+"""3D explainer videos for Reddy Linux: realistic Three.js scenes, real photos and real web pages, a natural English voice, music and sound effects. 1920x1080, 30 fps; length "reel" is a vertical 1080x1920 Short with word captions.
 
 A video is one JSON file in content/tech_3d/ (format and rules: its README). Every action on screen is tied to a spoken word, so picture and voice always agree.
 Steps (GitHub Actions runs them on several machines; the voice and the real pages need an open network):
@@ -36,12 +36,23 @@ RATE = "-6%"      # a calm, clear pace
 # Names the voice gets wrong, with the spelling it is given instead. Text on screen keeps the real spelling.
 SAY_AS = {"Reddy": "Red-dee"}      # plain "Reddy" comes out as "ready" (owner, 23 Dec 2026)
 WPS = 2.75        # words a second at that pace (measured on 22 Dec 2026: 643 words, 259 s)
-SECONDS = {"short": (240, 300), "long": (480, 540)}
-AHAS = {"short": 3, "long": 5}
+SECONDS = {"short": (240, 300), "long": (480, 540), "reel": (26, 60)}      # "reel" = a vertical Short (1080x1920) for YouTube Shorts
+AHAS = {"short": 3, "long": 5, "reel": 0}
 SETS = {"earth", "desk", "datacenter", "photo", "keys", "chip", "layers", "compare", "cards"}
 BEAT_ONLY = {"key", "talk", "aha", "num", "label", "pin", "list", "quiz"}      # these leave with the beat unless "hold" says otherwise
 ACTS = BEAT_ONLY | {"subscribe", "light", "packet", "arc", "dots", "swarm", "mark", "type", "go", "load", "out", "drop", "show", "link", "tick", "cross", "open", "close", "flow", "grow"}
 CHAPTER_S, BEAT_GAP, SCENE_GAP, HEAD, TAIL = 2.9, .12, .75, .6, 2.6
+
+
+def tall(g: dict) -> bool:
+    return g.get("length") == "reel"
+
+
+def pace(g: dict) -> dict:
+    """speaking speed and pauses: a Short is quicker than a long video and ends right after the last word"""
+    if tall(g):
+        return {"rate": "+4%", "wps": 3.0, "beat": .08, "scene": .28, "head": .12, "tail": .9}
+    return {"rate": RATE, "wps": WPS, "beat": BEAT_GAP, "scene": SCENE_GAP, "head": HEAD, "tail": TAIL}
 
 
 # ---------------------------------------------------------------- the spec
@@ -61,8 +72,8 @@ def words(g: dict) -> int:
 
 def estimate(g: dict) -> float:
     """length of the finished video in seconds, right to about 3 percent"""
-    beats = [b for s in g["scenes"] for b in s["beats"]]
-    return words(g) / WPS + len(g["scenes"]) * (SCENE_GAP + .15) + len(beats) * BEAT_GAP + sum(float(b.get("pause", 0)) for b in beats) + HEAD + TAIL
+    beats, q = [b for s in g["scenes"] for b in s["beats"]], pace(g)
+    return words(g) / q["wps"] + len(g["scenes"]) * (q["scene"] + .15) + len(beats) * q["beat"] + sum(float(b.get("pause", 0)) for b in beats) + q["head"] + q["tail"]
 
 
 _plain = lambda s: str(s or "").replace("**", "")  # noqa: E731
@@ -74,14 +85,15 @@ def check(g: dict) -> list[str]:
     if bad:
         return bad
     if g["length"] not in SECONDS:
-        return ["length must be short or long"]
+        return ["length must be short, long or reel"]
     if len(g["title"]) > 100:
         bad.append("title over 100 characters")
     lo, hi = SECONDS[g["length"]]
     if not lo + 4 <= estimate(g) <= hi - 4:
-        bad.append(f"narration has {words(g)} words, that makes about {estimate(g):.0f} s, a {g['length']} video needs {lo + 4} to {hi - 4} s (one second is {WPS} words)")
-    if not 1 <= len(g["headline"]) <= 3 or any(len(_plain(x)) > 20 for x in g["headline"]):
-        bad.append("headline: 1 to 3 lines of 20 characters")
+        bad.append(f"narration has {words(g)} words, that makes about {estimate(g):.0f} s, a {g['length']} video needs {lo + 4} to {hi - 4} s (one second is {pace(g)['wps']} words)")
+    reel, wide = tall(g), 14 if tall(g) else 20
+    if not 1 <= len(g["headline"]) <= 3 or any(len(_plain(x)) > wide for x in g["headline"]):
+        bad.append(f"headline: 1 to 3 lines of {wide} characters")
     if len(g["thumb"].get("text", [])) not in (1, 2, 3) or any(len(_plain(x)) > 14 for x in g["thumb"]["text"]):
         bad.append("thumb.text: 1 to 3 lines of 14 characters")
     if not all(str(s.get("url", "")).startswith("http") and s.get("fact") for s in g["sources"]) or len(g["sources"]) < 3:
@@ -91,18 +103,20 @@ def check(g: dict) -> list[str]:
     kinds = [s.get("set") for s in sc]
     if set(kinds) - SETS:
         bad.append(f"unknown set {set(kinds) - SETS}")
-    if len(set(kinds)) < 4:
-        bad.append("use at least 4 different sets")
+    if len(set(kinds)) < (3 if reel else 4):
+        bad.append(f"use at least {3 if reel else 4} different sets")
     real = sum(1 for s in sc if s.get("set") == "photo" or s.get("data", {}).get("page") or s.get("data", {}).get("terminal") or s.get("data", {}).get("image"))
-    if real < 4:
-        bad.append(f"only {real} scenes show real material (photo, web page, terminal), need 4")
+    if real < (3 if reel else 4):
+        bad.append(f"only {real} scenes show real material (photo, web page, terminal), need {3 if reel else 4}")
     if sum(1 for s in sc if s.get("set") == "photo") < 2:
         bad.append("use at least 2 real photos")
     ahas = sum(1 for s in sc for b in s["beats"] for a in b.get("do", []) if a.get("act") == "aha")
     if not AHAS[g["length"]] <= ahas <= AHAS[g["length"]] + 3:
         bad.append(f"{ahas} 'aha' moments, need {AHAS[g['length']]} to {AHAS[g['length']] + 3}")
-    if sum(1 for s in sc if s.get("title")) < 4:
+    if not reel and sum(1 for s in sc if s.get("title")) < 4:
         bad.append("at least 4 scenes need a title (they become the chapters)")
+    if reel and sum(1 for s in sc for b in s["beats"] for a in b.get("do", []) if a.get("act") == "subscribe") != 1:
+        bad.append("a Short asks for the subscription once: one 'subscribe' act near the end")
     for i, s in enumerate(sc, 1):
         d, tag = s.get("data", {}), f"scene {i}"
         if i > 2 and kinds[i - 1] == kinds[i - 2] == kinds[i - 3] and s.get("set") != "photo":
@@ -114,8 +128,8 @@ def check(g: dict) -> list[str]:
             bad.append(f"{tag}: title over 44 characters")
         for j, b in enumerate(s["beats"], 1):
             t2, n = f"{tag} beat {j}", len(b["say"].split())
-            if not 4 <= n <= 62:
-                bad.append(f"{t2}: {n} words, use 4 to 62")
+            if not 4 <= n <= (40 if reel else 62):
+                bad.append(f"{t2}: {n} words, use 4 to {40 if reel else 62}")
             for a in b.get("do", []):
                 k = a.get("act")
                 if k not in ACTS:
@@ -137,7 +151,7 @@ def check(g: dict) -> list[str]:
 
 
 # ---------------------------------------------------------------- voice
-def _tts(text: str, v: str, dst: Path, tries: int = 7) -> list:
+def _tts(text: str, v: str, dst: Path, tries: int = 7, rate: str = RATE) -> list:
     """one passage in one breath, so the speech flows; returns [(start, length, word)] in seconds"""
     import edge_tts
     last = ""
@@ -146,7 +160,7 @@ def _tts(text: str, v: str, dst: Path, tries: int = 7) -> list:
             marks, buf = [], bytearray()
 
             async def go() -> None:
-                async for c in edge_tts.Communicate(text, v, rate=RATE, boundary="WordBoundary").stream():  # noqa: B023
+                async for c in edge_tts.Communicate(text, v, rate=rate, boundary="WordBoundary").stream():  # noqa: B023
                     if c["type"] == "audio":
                         buf.extend(c["data"])  # noqa: B023
                     elif c["type"] == "WordBoundary":
@@ -190,13 +204,13 @@ def _align(text: str, marks: list) -> list:
     return out
 
 
-def _spoken(text: str) -> tuple[str, Callable[[int], int]]:
-    """the text the voice is given (SAY_AS applied), and the way from a position in it back to the position in the script"""
-    out, spans, last = "", [], 0
-    for m in re.finditer("|".join(rf"\b{re.escape(n)}\b" for n in SAY_AS), text):
+def _spoken(text: str, say_as: dict | None = None) -> tuple[str, Callable[[int], int]]:
+    """the text the voice is given (SAY_AS and the file's own "say_as" applied), and the way from a position in it back to the position in the script"""
+    out, spans, last, names = "", [], 0, {**SAY_AS, **(say_as or {})}
+    for m in re.finditer("|".join(rf"(?<![\w-]){re.escape(n)}(?![\w-])" for n in sorted(names, key=len, reverse=True)), text):
         out += text[last:m.start()]
-        spans.append((len(out), len(out) + len(SAY_AS[m.group()]), m.start(), m.end()))
-        out, last = out + SAY_AS[m.group()], m.end()
+        spans.append((len(out), len(out) + len(names[m.group()]), m.start(), m.end()))
+        out, last = out + names[m.group()], m.end()
 
     def back(k: int) -> int:
         shift = 0
@@ -227,11 +241,11 @@ def voice(g: dict, work: Path, fake: bool) -> dict:
         spans.append(sp)
     v = g.get("voice", VOICES[0])
     marks: list = []
-    said = [_spoken(t) for t in texts]
+    said, q = [_spoken(t, g.get("say_as")) for t in texts], pace(g)
     for name in [v] + [x for x in VOICES if x != v]:      # the whole video is spoken by ONE voice, never a mix
         try:
             with ThreadPoolExecutor(max_workers=3) as ex:
-                marks = list(ex.map(lambda i: _fake_tts(said[i][0], work / f"v{i:02d}.wav") if fake else _tts(said[i][0], name, work / f"v{i:02d}.wav"), range(len(texts))))  # noqa: B023
+                marks = list(ex.map(lambda i: _fake_tts(said[i][0], work / f"v{i:02d}.wav") if fake else _tts(said[i][0], name, work / f"v{i:02d}.wav", rate=q["rate"]), range(len(texts))))  # noqa: B023
             print(f"voice: {'stand-in' if fake else name}, {sum(len(q) for q in marks)} words timed")
             break
         except RuntimeError as exc:
@@ -239,7 +253,7 @@ def voice(g: dict, work: Path, fake: bool) -> dict:
     if not marks:
         raise RuntimeError("no voice available")
     out: dict = json.loads(json.dumps(g))
-    T, parts = HEAD, [np.zeros(int(HEAD * SR), np.float32)]
+    T, parts = q["head"], [np.zeros(int(q["head"] * SR), np.float32)]
     for i, s in enumerate(out["scenes"]):
         x, al = read_wav(work / f"v{i:02d}.wav"), [(said[i][1](k), p, q) for k, p, q in _align(said[i][0], marks[i])]
         if not al:
@@ -259,17 +273,17 @@ def voice(g: dict, work: Path, fake: bool) -> dict:
             f = min(len(y) // 2, int(.012 * SR))
             y[:f] *= np.linspace(0, 1, f)
             y[-f:] *= np.linspace(1, 0, f)
-            gap = b.get("pause", 0) + (SCENE_GAP if j + 1 == len(s["beats"]) else BEAT_GAP)
+            gap = b.get("pause", 0) + (q["scene"] if j + 1 == len(s["beats"]) else q["beat"])
             b["start"], b["_w"] = round(T, 3), [(c - spans[i][j][0], T + p - a0, T + q - a0) for c, p, q in al if spans[i][j][0] - 1 <= c < spans[i][j][1]]
             parts += [y, np.zeros(int(gap * SR), np.float32)]
             T += len(y) / SR + int(gap * SR) / SR
             b["end"] = round(T, 3)
         s["end"] = round(T, 3)
         s["beats"][0]["start"] = s["start"]
-    T += TAIL
+    T += q["tail"]
     out["scenes"][-1]["end"] = out["scenes"][-1]["beats"][-1]["end"] = round(T, 3)
     out["total"] = round(T, 3)
-    parts.append(np.zeros(int(TAIL * SR), np.float32))
+    parts.append(np.zeros(int(q["tail"] * SR), np.float32))
     write_wav(work / "voice.wav", np.concatenate(parts))
     return out
 
@@ -283,11 +297,29 @@ def _when(b: dict, phrase: str, end: bool = False) -> float:
     return float(next((p for c, p, q in b["_w"] if c >= k - 1), b["start"]))
 
 
+def _caption_words(b: dict) -> list:
+    """the script words of a beat with the seconds each one is spoken: [[word, start, end]] (the captions of a Short)"""
+    text = re.sub(r"\s+", " ", b["say"]).strip()
+    out: list = []
+    for m in re.finditer(r"\S+", text):
+        hit = [(p, q) for c, p, q in b["_w"] if m.start() <= c < m.end()]
+        out.append([m.group(), hit[0][0] if hit else None, hit[-1][1] if hit else None])
+    for i, w in enumerate(out):      # a word the voice did not report gets a time between its neighbours
+        if w[1] is None:
+            a = out[i - 1][2] if i else b["start"]
+            k = next((j for j in range(i, len(out)) if out[j][1] is not None), len(out)) - i
+            z = out[i + k][1] if i + k < len(out) else b["end"] - .05
+            w[1], w[2] = a, a + max(.08, (z - a) / k)
+    return [[w[0], round(w[1], 3), round(w[2], 3)] for w in out]
+
+
 def timeline(g: dict, m: dict) -> dict:
     """what the engine reads: scenes with timed acts, plus sound cues and chapters"""
     acc, warm = g.get("accent", "#62b0ff"), g.get("warm", "#ffc36b")
     js = {"fps": FPS, "total": g["total"], "accentCss": acc, "warmCss": warm, "brand": "REDDY LINUX", "headline": g["headline"], "kicker": g.get("kicker"), "headlineFor": min(5.2, g["scenes"][0]["beats"][0]["end"] - .8),
-          "data": m.get("data", {}), "assets": {k: {i: {**v, "src": "work/" + v["src"], **({"depth": "work/" + v["depth"]} if v.get("depth") else {})} for i, v in m.get(k, {}).items()} for k in ("photos", "pages")}, "scenes": [], "thumb": g["thumb"]}
+          "portrait": tall(g), "data": m.get("data", {}), "assets": {k: {i: {**v, "src": "work/" + v["src"], **({"depth": "work/" + v["depth"]} if v.get("depth") else {})} for i, v in m.get(k, {}).items()} for k in ("photos", "pages")}, "scenes": [], "thumb": g["thumb"]}
+    if tall(g):      # a Short opens with its headline at once
+        js["headlineAt"], js["headlineFor"] = .05, min(4.6, g["scenes"][0]["beats"][0]["end"] - .2)
     cues, chapters, no = [], [], 0
     val = {k: v for t in m.get("terminals", {}).values() for k, v in t.get("vars", {}).items()}
     fill = lambda x: re.sub(r"\{\{(\w+)\}\}", lambda q: val[q.group(1)], x) if isinstance(x, str) else x  # noqa: E731
@@ -358,12 +390,13 @@ def timeline(g: dict, m: dict) -> dict:
             elif k == "go":
                 cues.append((t, "click", .5))
             elif k == "subscribe":
-                cues += [(t + 1.7, "click", .55), (t + 3.1, "ding", .5)]
+                f = .55 if tall(g) else 1.0
+                cues += [(t + 1.7 * f, "click", .55), (t + 3.1 * f, "ding", .5)]
         if si and s.get("enter") != "cut":
             cues.append((s["start"] - .5, "whoosh", .30))
         cr = m.get("photos", {}).get(d.get("image"), {}).get("credit") if d.get("image") else None
         js["scenes"].append({"set": s["set"], "no": no, "title": s.get("title"), "start": s["start"], "end": s["end"], "enter": s.get("enter"), "data": d, "credit": cr, "acts": acts,
-                             "beats": [{"start": b["start"], "end": b["end"], "shot": b.get("shot")} for b in s["beats"]]})
+                             "beats": [{"start": b["start"], "end": b["end"], "shot": b.get("shot"), **({"words": _caption_words(b)} if tall(g) else {})} for b in s["beats"]]})
     if chapters and chapters[0][0] < 10:
         chapters.pop(0)
     js["chapters"] = [(0.0, g.get("intro", "Intro"))] + chapters
@@ -410,8 +443,8 @@ def make(spec: Path, work: Path, fake: bool = False) -> dict:
     m = _stand_ins(g, work) if fake else explainer_3d_assets.build(spec, work)
     g = voice(g, work, fake)
     js = timeline(g, m)
-    lift = [(s["start"], s["end"], s.get("energy", .75 if i in (0, len(g["scenes"]) - 1) else .30 + .30 * ((i * 5) % 4) / 3)) for i, s in enumerate(g["scenes"])]
-    info = explainer_3d_sound.mix(work / "voice.wav", js["cues"], js["total"], lift, work / "sound.wav", seed=sum(map(ord, g["title"])) % 1000, bed=not fake)
+    lift = [(s["start"], s["end"], s.get("energy", (.8 if i == 0 else .6) if tall(g) else .75 if i in (0, len(g["scenes"]) - 1) else .30 + .30 * ((i * 5) % 4) / 3)) for i, s in enumerate(g["scenes"])]
+    info = explainer_3d_sound.mix(work / "voice.wav", js["cues"], js["total"], lift, work / "sound.wav", seed=sum(map(ord, g["title"])) % 1000, bed=not fake, fade=(.3, .12) if tall(g) else (2.2, 3.5))
     (work / "timeline.json").write_text(json.dumps(js, ensure_ascii=False), encoding="utf-8")
     print(f"SECONDS {js['total']:.0f} (target {SECONDS[g['length']]}), sound {info}")
     return js
@@ -437,11 +470,13 @@ class Browser:
         from playwright.sync_api import sync_playwright
         self.srv, self.pw = _serve(work), sync_playwright().start()
         self.b = self.pw.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-dev-shm-usage", "--no-proxy-server"])
-        self.pg = self.b.new_page(viewport={"width": W, "height": H}, device_scale_factor=scale)
+        js = json.loads((work / "timeline.json").read_text(encoding="utf-8"))
+        self.tall = bool(js.get("portrait"))
+        self.pg = self.b.new_page(viewport={"width": H, "height": W} if self.tall else {"width": W, "height": H}, device_scale_factor=scale)
         self.err: list[str] = []
         self.pg.on("pageerror", lambda e: self.err.append(str(e)))
         self.pg.goto(f"http://127.0.0.1:{self.srv.server_address[1]}/index.html")
-        self.pg.evaluate("s => window.setup(s)", json.loads((work / "timeline.json").read_text(encoding="utf-8")))
+        self.pg.evaluate("s => window.setup(s)", js)
 
     def shot(self, t: float, dst: Path, quality: int = 95, **opt: Any) -> None:
         self.pg.evaluate("([t, o]) => window.frame(t, o)", [t, opt])
@@ -527,7 +562,8 @@ def review(work: Path, video: Path, out: Path) -> list[str]:
     """look at the finished file the way a viewer gets it: returns what is wrong with it, and leaves a small copy, a sheet and the numbers in OUT"""
     out.mkdir(parents=True, exist_ok=True)
     js = json.loads((work / "timeline.json").read_text(encoding="utf-8"))
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-vf", "scale=640:-2,blackdetect=d=1.3:pix_th=0.05:pic_th=0.995,freezedetect=n=-62dB:d=5", "-af", "silencedetect=noise=-52dB:d=3.5,ebur128=peak=true:framelog=quiet", "-f", "null", "-"],
+    narrow = 360 if js.get("portrait") else 640
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-vf", f"scale={narrow}:-2,blackdetect=d=1.3:pix_th=0.05:pic_th=0.995,freezedetect=n=-62dB:d=5", "-af", "silencedetect=noise=-52dB:d=3.5,ebur128=peak=true:framelog=quiet", "-f", "null", "-"],
                        capture_output=True, text=True, timeout=3000).stderr
     end, bad = js["total"], []
     for name, rx in (("black picture", r"black_start:([0-9.]+) black_end:([0-9.]+)"), ("silence", r"silence_start: ([0-9.]+)[\s\S]*?silence_end: ([0-9.]+)"), ("frozen picture", r"freeze_start: ([0-9.]+)[\s\S]*?freeze_end: ([0-9.]+)")):
@@ -536,8 +572,9 @@ def review(work: Path, video: Path, out: Path) -> list[str]:
     peak = re.findall(r"Peak:\s+(-?[0-9.]+) dBFS", r)
     if not loud or not -16.5 <= float(loud[-1]) <= -12:
         bad.append(f"loudness {loud[-1:]} LUFS, expected about -14")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", "scale=640:-2,fps=15", "-c:v", "libx264", "-preset", "veryfast", "-crf", "31", "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-movflags", "+faststart", str(out / "review.mp4")], check=True, timeout=3000)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", f"fps=1/{max(4.0, end / 47):.3f},scale=480:-2,tile=6x8:padding=4", "-frames:v", "1", "-q:v", "4", str(out / "review.jpg")], check=True, timeout=3000)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", f"scale={narrow}:-2,fps=15", "-c:v", "libx264", "-preset", "veryfast", "-crf", "31", "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-movflags", "+faststart", str(out / "review.mp4")], check=True, timeout=3000)
+    sheet = f"fps=1/{max(1.3, end / 31):.3f},scale=270:-2,tile=8x4:padding=4" if js.get("portrait") else f"fps=1/{max(4.0, end / 47):.3f},scale=480:-2,tile=6x8:padding=4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", sheet, "-frames:v", "1", "-q:v", "4", str(out / "review.jpg")], check=True, timeout=3000)
     text = f"{video.name}: {duration(video):.1f} s, {video.stat().st_size / 1e6:.0f} MB, loudness {loud[-1:]} LUFS, peak {peak[-1:]} dBFS\n" + ("PROBLEMS\n" + "\n".join(bad) if bad else "no problems found")
     (out / "review.txt").write_text(text, encoding="utf-8")
     print(text)
@@ -546,13 +583,14 @@ def review(work: Path, video: Path, out: Path) -> list[str]:
 
 def thumbnail(work: Path, dst: Path) -> Path:
     b = Browser(work, 1.0)
+    size = (H, W) if b.tall else (1280, 720)
     b.pg.evaluate("() => window.thumb()")
     if b.err:
         raise RuntimeError("page error: " + b.err[0])
     b.pg.screenshot(path=str(dst.with_suffix(".png")))
     b.close()
     from PIL import Image
-    Image.open(dst.with_suffix(".png")).convert("RGB").resize((1280, 720), Image.Resampling.LANCZOS).save(dst, "JPEG", quality=93)
+    Image.open(dst.with_suffix(".png")).convert("RGB").resize(size, Image.Resampling.LANCZOS).save(dst, "JPEG", quality=93)
     dst.with_suffix(".png").unlink()
     return dst
 
@@ -572,15 +610,16 @@ def stills(work: Path, out: Path, scale: float = .5) -> list[Path]:
                 b.shot(t, p)
                 shots.append((p, f"scene {si} {s['set']} beat {bi}   {int(t) // 60}:{t % 60:04.1f}"))
     b.close()
-    w, h, f = 960, 540, ImageFont.load_default(size=20)
+    (w, h, cols, rows), f = (540, 960, 4, 2) if b.tall else (960, 540, 3, 3), ImageFont.load_default(size=20)
+    per = cols * rows
     sheets: list[Path] = []
-    for i in range(0, len(shots), 9):
-        sh = Image.new("RGB", (w * 3, (h + 28) * 3), (12, 12, 16))
-        for j, (p, t) in enumerate(shots[i:i + 9]):
-            x, y = (j % 3) * w, (j // 3) * (h + 28)
+    for i in range(0, len(shots), per):
+        sh = Image.new("RGB", (w * cols, (h + 28) * rows), (12, 12, 16))
+        for j, (p, t) in enumerate(shots[i:i + per]):
+            x, y = (j % cols) * w, (j // cols) * (h + 28)
             sh.paste(Image.open(p).resize((w, h)), (x, y + 28))
             ImageDraw.Draw(sh).text((x + 8, y + 3), t, font=f, fill="white")
-        sheets.append(out / f"sheet_{i // 9 + 1:02d}.jpg")
+        sheets.append(out / f"sheet_{i // per + 1:02d}.jpg")
         sh.save(sheets[-1], quality=88)
     for p, _ in shots:
         p.unlink()

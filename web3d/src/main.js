@@ -1,7 +1,7 @@
 // Reddy Linux 3D engine. window.setup(spec) prepares the video; await window.frame(t) draws second t. Every frame depends only on t, so frames can be made in any order.
 import * as THREE from 'three';
 import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
-import { W, H, V, prog, smooth, clamp01, css } from './util.js';
+import { W, H, V, prog, smooth, clamp01, css, setSize } from './util.js';
 import { Post } from './post.js';
 import { Rig } from './cam.js';
 import { Overlay } from './overlay.js';
@@ -33,7 +33,7 @@ async function live(i) {
 }
 function shoot(s, t, slot, extra) {
   const p = s.rig.at(t); const c = s.cam; c.position.copy(p.pos); c.up.set(0, 1, 0); c.lookAt(p.look); c.fov = p.fov;
-  if (p.shift[0] || p.shift[1]) c.setViewOffset(W, H, -p.shift[0] * W, p.shift[1] * H, W, H); else c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld();
+  const sy = p.shift[1] + (H > W ? s.lift3 ?? s.d?.lift ?? .07 : 0); if (p.shift[0] || sy) c.setViewOffset(W, H, -p.shift[0] * W, sy * H, W, H); else c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld();
   s.update(t, c); const l = { ...s.look(t), ...(s.d && s.d.look) }; l.focus = p.focus ?? l.focus ?? c.position.distanceTo(p.look); l.aperture = p.aperture ?? l.aperture ?? 0; l.dim = Math.max(l.dim || 0, extra.dim || 0); if (s.d && s.d.dofOff) l.aperture = 0;
   POST.draw(s.scene, c, l, slot, (t * 61.7) % 97); return c;
 }
@@ -41,7 +41,7 @@ const pv = new THREE.Vector3();
 function projector(s, c) { return id => { const w = s.anchor && s.anchor(id); if (!w) return null; pv.copy(w).project(c); return { x: (pv.x * .5 + .5) * W, y: (-.5 * pv.y + .5) * H, ok: pv.z < 1 && (!s.visible || s.visible(id, c)) }; }; }
 
 window.setup = async (spec) => {
-  SPEC = spec; PR = window.devicePixelRatio || 1; await Promise.all(['400 20px Inter', '500 20px Inter', '600 20px Inter', '700 20px Inter', '800 20px Inter', '600 20px Figtree', '700 20px Figtree', '800 20px Figtree', '400 20px "JetBrains Mono"', '700 20px "JetBrains Mono"'].map(f => document.fonts.load(f)));
+  SPEC = spec; PR = window.devicePixelRatio || 1; if (spec.portrait) { setSize(1080, 1920); document.documentElement.classList.add('portrait'); } await Promise.all(['400 20px Inter', '500 20px Inter', '600 20px Inter', '700 20px Inter', '800 20px Inter', '600 20px Figtree', '700 20px Figtree', '800 20px Figtree', '400 20px "JetBrains Mono"', '700 20px "JetBrains Mono"'].map(f => document.fonts.load(f)));
   R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false, powerPreference: 'high-performance' }); R.setPixelRatio(1); const w = Math.round(W * PR), h = Math.round(H * PR); R.setSize(w, h, false);
   R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.info.autoReset = true;
   POST = new Post(R, w, h); OV = new Overlay(spec); return true;
@@ -55,7 +55,8 @@ window.frame = async (t, opt = {}) => {
   const s = await live(a), main = i === a ? s : await live(b); const other = b >= 0 ? await live(b) : null;
   const dimAt = (sc) => { let d = 0; for (const q of sc.acts) if (q.act === 'aha' || q.act === 'quiz') d = Math.max(d, (q.act === 'quiz' ? .72 : .30) * Math.min(prog(t, q.t - .2, .9), 1 - prog(t, (q.until ?? q.end) - .5, .6))); return d; };
   const c1 = shoot(s, t, 0, { dim: dimAt(S[a]) }); let c = c1; if (other) { const c2 = shoot(other, t, 1, { dim: dimAt(S[b]) }); if (main === other) c = c2; }
-  POST.present(other ? k : 0); const fin = prog(t, SPEC.total - 1.0, .9), fi = 1 - prog(t, 0, .8); document.getElementById('c').style.opacity = (1 - Math.max(fin, fi)).toFixed(3); document.getElementById('ui').style.opacity = (1 - fin).toFixed(3);
+  POST.present(other ? k : 0); const fin = SPEC.portrait ? 0 : prog(t, SPEC.total - 1.0, .9), fi = SPEC.portrait ? 0 : 1 - prog(t, 0, .8);      // a Short starts on picture and ends with a hard cut
+  document.getElementById('c').style.opacity = (1 - Math.max(fin, fi)).toFixed(3); document.getElementById('ui').style.opacity = (1 - fin).toFixed(3);
   if (!opt.clean) OV.draw(t, { si: i, anchor: projector(main, c), credit: cur.credit, scrim: main.scrim }); document.getElementById('ui').style.display = opt.clean ? 'none' : '';
   const gl = R.getContext(), px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return true;
 };

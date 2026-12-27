@@ -1,5 +1,5 @@
 // What is shown ON a screen: a phone or desktop browser being used, a real website with the key fact highlighted, a terminal.
-import { canvas, tex, rr, clamp01, prog, smooth, outCubic, wrap, lerp } from './util.js';
+import { canvas, tex, rr, clamp01, prog, smooth, outCubic, wrap, lerp, fitText } from './util.js';
 import * as THREE from 'three';
 
 // window buttons in the style of a Linux desktop: minimise, maximise, close on the right
@@ -16,7 +16,10 @@ export class Browser {      // acts: type, go, load. data: {url, page: asset id 
     if (typing && car && n > 0 || typing && n < txt.length) { g.fillStyle = '#2f7cf6'; g.fillRect(tx + g.measureText(s).width + 6, by + bh * .24, P ? 6 : 4, bh * .52); }
     const cy = by + bh + (P ? 30 : 22), ch = h - cy; if (lp > 0 && done < 1) { g.fillStyle = '#d6dae4'; g.fillRect(0, cy - 8, w, 8); g.fillStyle = '#2f7cf6'; g.fillRect(0, cy - 8, w * lp, 8); }
     const im = this.api.img && this.api.img[this.d.page];
-    if (done > 0) { g.save(); g.globalAlpha = done; g.beginPath(); g.rect(0, cy, w, ch); g.clip(); if (im) { const iw = im.width, ih = im.height, dh = w * ih / iw; g.drawImage(im, 0, cy, w, dh); } else { g.fillStyle = '#fff'; g.fillRect(0, cy, w, ch); g.fillStyle = '#11151f'; g.font = `800 ${P ? 92 : 78}px Inter`; g.fillText(this.d.title || 'Welcome', P ? 60 : 120, cy + 150); g.fillStyle = '#5a6375'; g.font = `500 ${P ? 44 : 34}px Inter`; wrap(g, this.d.text || 'The page you asked for.', w - (P ? 120 : 900)).forEach((l, i) => g.fillText(l, P ? 60 : 120, cy + 260 + i * (P ? 64 : 50))); } g.restore(); }
+    if (done > 0) { g.save(); g.globalAlpha = done; g.beginPath(); g.rect(0, cy, w, ch); g.clip(); if (im) { const iw = im.width, ih = im.height, dh = w * ih / iw; g.drawImage(im, 0, cy, w, dh); } else { g.fillStyle = '#fff'; g.fillRect(0, cy, w, ch); g.fillStyle = '#11151f'; g.font = `800 ${P ? 92 : 78}px Inter`; g.fillText(this.d.title || 'Welcome', P ? 60 : 120, cy + 150); g.fillStyle = '#5a6375'; g.font = `500 ${P ? 44 : 34}px Inter`; wrap(g, this.d.text || 'The page you asked for.', w - (P ? 120 : 900)).forEach((l, i) => g.fillText(l, P ? 60 : 120, cy + 260 + i * (P ? 64 : 50)));
+        // optional form: data {fields: ["Card number", ...], button: "Pay now", color}, so a made-up page looks like a real one
+        const fx = P ? 60 : 120, fw = P ? w - 120 : 760; let y = cy + (P ? 470 : 390); for (const f of this.d.fields || []) { g.fillStyle = '#fff'; g.strokeStyle = '#9aa4ba'; g.lineWidth = P ? 6 : 3; rr(g, fx, y, fw, P ? 132 : 88, 18); g.fill(); g.stroke(); g.fillStyle = '#535c72'; g.font = `500 ${P ? 44 : 32}px Inter`; g.fillText(f, fx + (P ? 40 : 28), y + (P ? 68 : 46)); y += P ? 162 : 108; }
+        if (this.d.button) { g.fillStyle = this.d.color || '#e5484d'; rr(g, fx, y + 12, fw, P ? 144 : 96, 22); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `700 ${P ? 54 : 38}px Inter`; g.fillText(this.d.button, fx + fw / 2, y + 12 + (P ? 74 : 50)); g.textAlign = 'left'; } } g.restore(); }
     else if (t > go) { g.fillStyle = '#e8ebf2'; for (let i = 0; i < 7; i++) { rr(g, P ? 60 : 160, cy + 90 + i * (P ? 190 : 120), (w - (P ? 120 : 320)) * (i % 3 === 2 ? .6 : 1), P ? 120 : 70, 20); g.fill(); } }
     if (P && t < Math.min(go + .25, ld)) { const kt = h - 760; const up = 1 - prog(t, go, .25); g.save(); g.translate(0, (1 - up) * 760); g.fillStyle = '#d3d7e0'; g.fillRect(0, kt, w, 760); const last = typing && ty && t > ty.t && n < txt.length ? txt[n - 1] : null; KB.forEach((row, r) => { const kw = 92, gp = 14, x0 = (w - row.length * (kw + gp) + gp) / 2; [...row].forEach((ch2, i) => { const x = x0 + i * (kw + gp), y = kt + 46 + r * 158, hot = ch2 === last; g.fillStyle = hot ? '#2f7cf6' : '#ffffff'; g.shadowColor = 'rgba(0,0,0,.28)'; g.shadowOffsetY = 4; rr(g, x, y, kw, 128, 16); g.fill(); g.shadowColor = 'transparent'; g.shadowOffsetY = 0; g.fillStyle = hot ? '#fff' : '#12151d'; g.font = '500 56px Inter'; g.textAlign = 'center'; g.fillText(ch2, x + kw / 2, y + 66); }); }); const y = kt + 46 + 3 * 158; g.textAlign = 'center'; for (const [x, a, l, c2, f] of [[24, 210, '123', '#b3b9c7', '#12151d'], [252, 440, 'space', '#fff', '#12151d'], [710, 110, '.', last === '.' ? '#2f7cf6' : '#fff', last === '.' ? '#fff' : '#12151d'], [838, 218, 'go', '#2f7cf6', '#fff']]) { g.fillStyle = c2; rr(g, x, y, a, 128, 16); g.fill(); g.fillStyle = f; g.font = '500 48px Inter'; g.fillText(l, x + a / 2, y + 66); } g.textAlign = 'left'; g.restore(); }
     this.t.needsUpdate = true;
@@ -35,9 +38,20 @@ export class Terminal {      // acts: type {text}, out {lines:[..]}, mark {find,
     this.t.needsUpdate = true;
   }
 }
-export class Page {      // a real website screenshot in a browser window, with highlighter strokes over the exact words
-  constructor(d, api) { this.d = d; this.pg = api.assets.pages?.[d.page] || {}; const im = api.img[d.page]; [this.c, this.g] = canvas(2560, 1600); const g = this.g; g.fillStyle = '#dfe3ea'; g.fillRect(0, 0, 2560, 1600); wbtn(g, 2560 - 54, 48, 19, '#c6ccd8', '#4a5366'); g.fillStyle = '#fff'; rr(g, 560, 16, 1440, 64, 32); g.fill(); g.fillStyle = '#3c4556'; g.font = '500 32px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((d.show || this.pg.url || '').replace(/^https?:\/\//, '').replace(/\/$/, ''), 1280, 50); this.top = 96; if (im) { this.k = 2560 / im.width; g.drawImage(im, 0, this.top, 2560, im.height * this.k); } this.t = tex(this.c); this.t.anisotropy = 16; }
-  rects(i) { const r = (this.pg.marks || [])[i]; return r ? r.map(q => [q[0] * 2560 / this.pg.w, this.top + q[1] * 2560 / this.pg.w, q[2] * 2560 / this.pg.w, q[3] * 2560 / this.pg.w]) : []; }
+export class Page {      // a real website screenshot in a browser window (or on a phone), with highlighter strokes over the exact words
+  constructor(d, api, phone) {
+    this.d = d; this.pg = api.assets.pages?.[d.page] || {}; const im = api.img[d.page]; const w = this.cw = phone ? 1080 : 2560, h = this.ch = phone ? 2340 : 1600; [this.c, this.g] = canvas(w, h); const g = this.g;
+    const url = (d.show || this.pg.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+    g.fillStyle = '#dfe3ea'; g.fillRect(0, 0, w, h); g.textBaseline = 'middle';
+    if (phone) {      // status bar, then the address bar
+      g.fillStyle = '#f6f7fb'; g.fillRect(0, 0, w, 262); g.fillStyle = '#10131a'; g.font = '700 44px Inter'; g.textAlign = 'left'; g.fillText('10:24', 96, 74); g.fillRect(w - 176, 60, 62, 30); g.beginPath(); g.fillStyle = '#05060a'; g.arc(w / 2, 72, 24, 0, 7); g.fill();
+      g.fillStyle = '#e3e6ee'; rr(g, 40, 134, w - 80, 108, 54); g.fill(); g.fillStyle = '#10131a'; fitText(g, url, w - 200, 46, 500); g.textAlign = 'center'; g.fillText(url, w / 2, 190); this.top = 262;
+    } else {
+      wbtn(g, w - 54, 48, 19, '#c6ccd8', '#4a5366'); g.fillStyle = '#fff'; rr(g, 560, 16, 1440, 64, 32); g.fill(); g.fillStyle = '#3c4556'; g.font = '500 32px Inter'; g.textAlign = 'center'; g.fillText(url, 1280, 50); this.top = 96;
+    }
+    if (im) { g.fillStyle = '#fff'; g.fillRect(0, this.top, w, h - this.top); g.drawImage(im, 0, this.top, w, im.height * w / im.width); } this.t = tex(this.c); this.t.anisotropy = 16;
+  }
+  rects(i) { const r = (this.pg.marks || [])[i], k = this.cw / this.pg.w; return r ? r.map(q => [q[0] * k, this.top + q[1] * k, q[2] * k, q[3] * k]) : []; }
   update() { }
 }
 export class Picture { constructor(d, api) { const im = api.img[d.image]; [this.c, this.g] = canvas(2048, 1280); const s = Math.max(2048 / im.width, 1280 / im.height); this.g.drawImage(im, (2048 - im.width * s) / 2, (1280 - im.height * s) / 2, im.width * s, im.height * s); this.t = tex(this.c); } update() { } }
