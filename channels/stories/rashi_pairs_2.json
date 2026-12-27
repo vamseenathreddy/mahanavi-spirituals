@@ -1,0 +1,85 @@
+{
+ "title": "rashi pairs 2",
+ "scenes": [
+  {
+   "key": "hook",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "రెండు రాశుల జంటలు, రెండో భాగం వచ్చేసింది! <short pause> మొదటిది మీకు నచ్చింది. మరి ఈసారి మీ జంట ఉందో లేదో చూడండి!",
+   "show": {
+    "head": "భాగం 2",
+    "big": "ఇంకో ఆరు\nసరిజోడీలు!",
+    "small": "మీ జంట ఇందులో ఉందా?"
+   }
+  },
+  {
+   "key": "p1",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "మేషం, కుంభం. ధైర్యం, కొత్త ఆలోచన కలిసే జంట. వీళ్లు కలిస్తే ప్రతి రోజూ ఒక సాహసమే!",
+   "show": {
+    "head": "భాగం 2 · జంట 1 / 6",
+    "big": "ధైర్యం\n+ కొత్త ఆలోచన",
+    "small": "కలిస్తే సాహసమే"
+   }
+  },
+  {
+   "key": "p2",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "వృషభం, మీనం. స్థిరత్వం, సున్నితత్వం కలిసే జంట. వీళ్ల బంధం ఎంతో ప్రశాంతం!",
+   "show": {
+    "head": "భాగం 2 · జంట 2 / 6",
+    "big": "స్థిరత్వం\n+ సున్నితత్వం",
+    "small": "ప్రశాంతమైన బంధం"
+   }
+  },
+  {
+   "key": "p3",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "మిథునం, సింహం. చమత్కారం, ఆత్మవిశ్వాసం కలిసే జంట. వీళ్ల ఇంట్లో నవ్వులే నవ్వులు!",
+   "show": {
+    "head": "భాగం 2 · జంట 3 / 6",
+    "big": "చమత్కారం\n+ ఆత్మవిశ్వాసం",
+    "small": "నవ్వులే నవ్వులు"
+   }
+  },
+  {
+   "key": "p4",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "కర్కాటకం, కన్య. మమకారం, క్రమశిక్షణ కలిసే జంట. సంసారాన్ని చక్కగా తీర్చిదిద్దుతారు!",
+   "show": {
+    "head": "భాగం 2 · జంట 4 / 6",
+    "big": "మమకారం\n+ క్రమశిక్షణ",
+    "small": "చక్కని సంసారం"
+   }
+  },
+  {
+   "key": "p5",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "తుల, ధనుస్సు. స్నేహం, ఉత్సాహం కలిసే జంట. వీళ్ల జీవితం ఒక సరదా ప్రయాణం!",
+   "show": {
+    "head": "భాగం 2 · జంట 5 / 6",
+    "big": "స్నేహం\n+ ఉత్సాహం",
+    "small": "సరదా ప్రయాణం"
+   }
+  },
+  {
+   "key": "p6",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "వృశ్చికం, మకరం. లోతైన ప్రేమ, పట్టుదల కలిసే జంట. ఇచ్చిన మాట మీద నిలబడతారు!",
+   "show": {
+    "head": "భాగం 2 · జంట 6 / 6",
+    "big": "లోతైన ప్రేమ\n+ పట్టుదల",
+    "small": "మాట మీద నిలబడతారు"
+   }
+  },
+  {
+   "key": "close",
+   "style": "a lively, warm young Telugu woman telling something delightful, full of energy and curiosity, clear, natural pace, not rushed",
+   "say": "ఇది రాశుల స్వభావం ప్రకారం మాత్రమే. పెళ్లికి నక్షత్రాలు, జాతకం తప్పక చూడండి. <short pause> ప్రేమ, గౌరవం ఉంటే ప్రతి జంటా మంచి జంటే!",
+   "show": {
+    "head": "గుర్తుంచుకోండి",
+    "big": "ప్రేమ, గౌరవం\nఉంటే చాలు",
+    "small": "పెళ్లికి జాతకం చూడాలి"
+   }
+  }
+ ]
+}
