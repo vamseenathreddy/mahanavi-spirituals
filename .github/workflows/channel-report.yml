@@ -51,7 +51,7 @@ jobs:
           MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/${{ matrix.token_file }}
         run: |
           set -o pipefail
-          python3 scripts/ci/channel_report.py 120 2>&1 | tee data/channel_report_${{ matrix.name }}.txt
+          python3 scripts/ci/channel_report.py 120 > data/channel_report_${{ matrix.name }}.txt 2>&1
 
       - name: Push report to Drive
         if: always()

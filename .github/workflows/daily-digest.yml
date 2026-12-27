@@ -41,7 +41,7 @@ jobs:
         env:
           MAHANAVI_TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           MAHANAVI_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/ci/daily_digest.py --only "${{ inputs.only }}"
+        run: python scripts/ci/daily_digest.py --only "${{ inputs.only }}" > /dev/null 2>&1
 
       - name: Notify on failure
         if: failure()

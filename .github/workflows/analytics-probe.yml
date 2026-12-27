@@ -43,7 +43,7 @@ jobs:
           MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/${{ inputs.token_file }}
         run: |
           set -o pipefail
-          python3 scripts/ci/analytics_probe.py "${{ inputs.days }}" 2>&1 | tee data/recent_uploads_log.txt
+          python3 scripts/ci/analytics_probe.py "${{ inputs.days }}" > data/recent_uploads_log.txt 2>&1
       - name: Push output log to Drive
         if: always()
         env:

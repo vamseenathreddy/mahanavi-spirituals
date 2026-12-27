@@ -45,3 +45,5 @@ tools/tech3d/node_modules/
 
 # 3D engine build tools (the built engine in web3d/dist is committed)
 web3d/node_modules/
+# channel numbers are private: kept in Drive only
+reports/
