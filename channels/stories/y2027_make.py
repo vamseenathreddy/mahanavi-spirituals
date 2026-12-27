@@ -22,7 +22,7 @@ GOOD = {2, 5, 7, 9, 11}
 # (month, day, start, end) IST: Prokerala griha pravesh 2027 and vehicle buying 2027, daytime-friendly rows
 HOUSE_DATES = [(1, 14, "13:59", "23:18"), (1, 20, "06:39", "16:17"), (3, 10, "06:23", "10:52"), (3, 15, "06:20", "10:51"),
                (3, 22, "06:15", "16:13"), (5, 20, "13:20", "16:29"), (6, 14, "05:46", "17:28"), (8, 11, "05:59", "09:13"),
-               (10, 4, "06:01", "00:43"), (11, 1, "06:06", "09:57"), (11, 4, "21:38", "18:19"), (11, 10, "06:09", "09:11"),
+               (10, 4, "06:01", "00:43"), (11, 1, "06:06", "09:57"), (11, 10, "06:09", "09:11"),
                (12, 2, "13:44", "02:29"), (12, 8, "06:22", "16:12"), (12, 13, "06:25", "21:38")]
 VEHICLE_DATES = [(1, 10, "06:37", "15:11"), (1, 14, "13:59", "14:13"), (2, 21, "06:32", "13:50"), (3, 10, "06:23", "15:37"),
                  (3, 14, "12:32", "09:26"), (3, 17, "06:45", "05:07"), (4, 11, "06:02", "14:53"), (4, 16, "08:18", "05:58"),
@@ -135,7 +135,7 @@ def story(cat: str, i: int) -> dict:
     if cat in ("illu", "vahanam"):
         ds = good_dates(i, HOUSE_DATES if cat == "illu" else VEHICLE_DATES, signs, {}, cat == "illu")
         dates, months = [str(d) for _, d, _, _ in ds], [MONTH[m] for m, *_ in ds]
-        times = [[f"{card(a)} నుంచి", f"{card(b)} వరకు"] for _, _, a, b in ds]
+        times = [[f"{card(a)} నుంచి", f"{'మరునాడు ' if b <= a else ''}{card(b)} వరకు"] for _, _, a, b in ds]
         names = [f"{MONTH[m]} {d}" for m, d, _, _ in ds]
         say_d = ", ".join(f"{n} {spoken(x[2])} నుంచి" for n, x in zip(names, ds, strict=True)) + f". ఈ సమయాలు {c['say_dates']}"
         marks_d = [*names, "ఈ సమయాలు"]

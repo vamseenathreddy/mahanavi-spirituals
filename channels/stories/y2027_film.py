@@ -17,7 +17,7 @@ from PIL import Image
 from channels.stories import narration
 from channels.stories import rasi_pelli_film as pf
 from channels.stories.pelli_make import KEYS
-from channels.stories.y2027_make import CATS
+from channels.stories.y2027_make import CATS, ORD
 from channels.stories.ramlalla import dot, gold
 
 mf, surface, TAU = pf.mf, pf.surface, 2 * math.pi
@@ -50,6 +50,26 @@ def split(d: Path, cat: str, take: int) -> None:
         raise SystemExit("the clip could not be split into its lines")
 
 
+def allow_ordinals(live_voice) -> None:
+    """a checker may write ఏడో ("seventh") as 7: such a digit is not a wrong date"""
+    strict = live_voice.check
+    if getattr(strict, "lenient", False):
+        return
+
+    def check(script: str, heard: str) -> tuple[bool, float]:
+        ok, score = strict(script, heard)
+        if ok or score < 0.9:
+            return ok, score
+        said, got = live_voice.parts(script)[0], list(live_voice.parts(heard)[0])
+        for n, word in ORD.items():
+            if word in script and got.count(n) > said.count(n):
+                got.remove(n)
+        return got == said, score
+
+    check.lenient = True
+    live_voice.check = check
+
+
 def speak_live(d: Path, cat: str, take: int) -> None:
     """the take read line by line by a Live voice (no daily limit), every line checked against the script, then
     written out as each rasi's voice_raw.wav"""
@@ -60,6 +80,7 @@ def speak_live(d: Path, cat: str, take: int) -> None:
     key = os.environ["MAHANAVI_GEMINI_API_KEY"].strip()
     from google import genai
 
+    allow_ordinals(live_voice)
     client = genai.Client(api_key=key, http_options={"api_version": "v1beta"})
     scenes = json.loads((HERE / f"take_{cat}_{take}.json").read_text(encoding="utf-8"))["scenes"]
     clips = []
@@ -67,7 +88,7 @@ def speak_live(d: Path, cat: str, take: int) -> None:
         problem = None
         for model in live_voice.MODELS:
             try:
-                clips.append(live_voice.line(client, model, "Aoede", s.get("style", ""), s["say"], tries=2))
+                clips.append(live_voice.line(client, model, "Aoede", s.get("style", ""), s["say"], tries=4))
                 print(f"line {n + 1}/{len(scenes)} {model} {len(clips[-1]) / live_voice.RATE:.1f}s", flush=True)
                 break
             except RuntimeError as err:
