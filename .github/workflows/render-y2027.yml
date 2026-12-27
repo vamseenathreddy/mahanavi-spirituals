@@ -31,23 +31,25 @@ jobs:
           cache: "pip"
       - name: Install
         run: pip install -r requirements.txt && pip install -e .
-      - name: Speak
+      - name: Speak with the speech model
+        if: inputs.model != 'live'
         env:
           MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
           STORY: channels/stories/y2027/take_${{ inputs.cat }}_${{ inputs.take }}.json
           MODEL: ${{ inputs.model }}
+          PYTHONPATH: src:.
         run: |
           python3 scripts/ci/voice_sample.py --voice Aoede --story "$STORY" --model "$MODEL" --out out/v
           mkdir -p out/split && cp out/v/aoede.wav out/split/take.wav
-      - uses: actions/upload-artifact@v4
-        with:
-          name: take
-          path: out/split/take.wav
-          retention-days: 3
-      - name: Cut into rasis
+          python3 -m channels.stories.y2027_film split --cat "${{ inputs.cat }}" --take "${{ inputs.take }}" --dir out/split
+      - name: Speak line by line with a Live voice
+        if: inputs.model == 'live'
         env:
+          MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
           PYTHONPATH: src:.
-        run: python3 -m channels.stories.y2027_film split --cat "${{ inputs.cat }}" --take "${{ inputs.take }}" --dir out/split
+        run: |
+          pip install google-genai
+          python3 -m channels.stories.y2027_film live --cat "${{ inputs.cat }}" --take "${{ inputs.take }}" --dir out/split
       - uses: actions/upload-artifact@v4
         with:
           name: split

@@ -50,6 +50,39 @@ def split(d: Path, cat: str, take: int) -> None:
         raise SystemExit("the clip could not be split into its lines")
 
 
+def speak_live(d: Path, cat: str, take: int) -> None:
+    """the take read line by line by a Live voice (no daily limit), every line checked against the script, then
+    written out as each rasi's voice_raw.wav"""
+    import os
+
+    from channels.stories import live_voice
+
+    key = os.environ["MAHANAVI_GEMINI_API_KEY"].strip()
+    from google import genai
+
+    client = genai.Client(api_key=key, http_options={"api_version": "v1beta"})
+    scenes = json.loads((HERE / f"take_{cat}_{take}.json").read_text(encoding="utf-8"))["scenes"]
+    clips = []
+    for n, s in enumerate(scenes):
+        problem = None
+        for model in live_voice.MODELS:
+            try:
+                clips.append(live_voice.line(client, model, "Aoede", s.get("style", ""), s["say"], tries=2))
+                print(f"line {n + 1}/{len(scenes)} {model} {len(clips[-1]) / live_voice.RATE:.1f}s", flush=True)
+                break
+            except RuntimeError as err:
+                problem = err
+        else:
+            raise SystemExit(f"line {n + 1} could not be read: {problem}")
+    quiet = np.zeros(int(1.6 * live_voice.RATE), np.float32)
+    for k in range(4):
+        rasi = KEYS[4 * (take - 1) + k]
+        parts = [*clips[7 * k: 7 * k + 7], clips[-2], clips[-1]]
+        out = d / f"{cat}_{rasi}"
+        out.mkdir(parents=True, exist_ok=True)
+        narration.write(str(out / "voice_raw.wav"), np.concatenate([p for x in parts for p in (x, quiet)]), live_voice.RATE)
+
+
 def art(cat: str):
     """the closing picture: a drawing of the subject in a ring of light with fireworks"""
     def draw(t: float, u: float) -> mf.Sprite:
@@ -169,7 +202,7 @@ def build(d: Path, name: str) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=("split", "build"))
+    ap.add_argument("what", choices=("split", "live", "build"))
     ap.add_argument("--dir", required=True, type=Path)
     ap.add_argument("--cat", default="illu")
     ap.add_argument("--take", type=int, default=1)
@@ -177,6 +210,8 @@ def main() -> None:
     a = ap.parse_args()
     if a.what == "split":
         split(a.dir, a.cat, a.take)
+    elif a.what == "live":
+        speak_live(a.dir, a.cat, a.take)
     else:
         build(a.dir, a.name)
 
