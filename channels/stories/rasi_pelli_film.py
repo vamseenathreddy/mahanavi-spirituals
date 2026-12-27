@@ -128,15 +128,9 @@ def wheel(t: float, u: float, house: int) -> mf.Sprite:
     c.set_source(gold(cx - 100, cy - 100, cx + 100, cy + 100))
     c.fill()
     a = -TAU / 4 + (-1 + house * arrived) * TAU / 12
-    x, y = cx + 215 * math.cos(a), cy + 215 * math.sin(a)
+    x, y = cx + 190 * math.cos(a), cy + 190 * math.sin(a)
     glow(c, x, y, 130 + 14 * math.sin(t * 5), (1.0, 0.85, 0.35), 0.9)
     dot(c, x, y, 52, (1.0, 0.76, 0.18))
-    for k in range(-2, 3):
-        c.move_to(x - 46, y + k * 17)
-        c.line_to(x + 46, y + k * 17)
-    c.set_source_rgba(0.75, 0.40, 0.08, 0.65)
-    c.set_line_width(5)
-    c.stroke()
     return mf.Sprite.of(s)
 
 
@@ -229,6 +223,10 @@ class Film:
         self.diyas = [mf.diya(k) for k in range(8)]
         self.series = mf.words(f"{r['name']} · పెళ్లి యోగం 2027", 56, mf.CREAM, 860)
         self.name = mf.words(r["name"], 170, mf.GOLD, 900)
+        self.sub = mf.words("పెళ్లి యోగం 2027", 96, mf.CREAM, 880)
+        self.nums = [mf.words(str(k + 1), 46, mf.GOLD if k + 1 == r["house"] else mf.CREAM, 90) for k in range(12)]
+        self.guru = mf.plain("గురు", 44, (70, 20, 0), 96)
+        self.sign = mf.plain(r["name"].split()[0], 46, (70, 8, 30), 170)
         self.red = mf.panel(866, 140, (0.66, 0.02, 0.10, 0.96), 40, 5)
         self.ques = mf.words("పెళ్లి బాజాలు మోగేనా?", 84, mf.CREAM, 830)
         self.head = {k: mf.words(v, 92, mf.GOLD, 880) for k, v in (
@@ -273,7 +271,8 @@ class Film:
             return s, a * out
 
         if key == "hook":
-            f.put(self.name, 540, 420, 1.0, out)
+            f.put(self.name, 540, 410, 1.0, out)
+            f.put(self.sub, 540, 580, 1.0, out)
             f.put(constellation(self.r["stars"], t, u + 0.5), 540, 830, breathe, out)
             f.put(self.red, 500, 1190, *pop(m[1]))
             f.put(self.ques, 500, 1190, *pop(m[1]))
@@ -283,7 +282,15 @@ class Film:
             if key in self.head:
                 f.put(self.head[key], 540, 435, *pop(begin + 0.02))
             if key == "guru":
-                f.put(wheel(t, u, self.r["house"]), 540, 825, 0.98 * breathe, out)
+                h = self.r["house"]
+                f.put(wheel(t, u, h), 540, 825, 1.0, out)
+                cy = 825  # the wheel's centre: the picture is 820x640 with the centre at 410,320
+                for k in range(12):
+                    a = -TAU / 4 + k * TAU / 12
+                    f.put(self.nums[k], 540 + 268 * math.cos(a), cy + 268 * math.sin(a), 1.0, out)
+                f.put(self.sign, 540, cy, 1.0, out)
+                a = -TAU / 4 + (-1 + h * ease((u - 0.3) / 2.0)) * TAU / 12
+                f.put(self.guru, 540 + 190 * math.cos(a), cy + 190 * math.sin(a), *pop(begin + 0.3))
             elif key == "time":
                 y = 640
                 for i, (panel, a, b, kind) in enumerate(self.rows):
@@ -375,7 +382,7 @@ def cover(d: Path, st: dict) -> None:
     f.put(film.toran, 540, 150)
     f.put(mf.words(st["rasi"]["name"], 180, mf.GOLD, 960), 540, 540)
     f.put(mf.words("పెళ్లి యోగం 2027", 112, mf.CREAM, 940), 540, 730)
-    f.put(constellation(st["rasi"]["stars"], 1.0, 9.0), 540, 1040, 0.72)
+    f.put(constellation(st["rasi"]["stars"], 1.0, 9.0), 540, 1055, 0.98)
     f.put(mf.panel(920, 170, (0.70, 0.02, 0.10, 0.98), 48, 6), 540, 1380)
     f.put(mf.words("బాజాలు ఎప్పుడు?", 110, mf.CREAM, 860), 540, 1380)
     Image.fromarray(f.img).save(d / "thumb.jpg", quality=93)
