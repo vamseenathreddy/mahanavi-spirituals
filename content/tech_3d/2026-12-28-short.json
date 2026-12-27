@@ -97,39 +97,36 @@
       "zoom": 1.12,
       "slide": 0.2
      },
-     "do": [
-      {
-       "act": "key",
-       "text": "**No answer.**\nNo timeout.",
-       "at": "nothing"
-      }
-     ]
+     "do": []
     }
    ]
   },
   {
    "set": "cards",
    "data": {
-    "layout": "row",
+    "layout": "tree",
     "items": [
      {
       "id": "ai",
       "icon": "brain",
       "title": "AI model",
-      "sub": "not answering"
+      "sub": "not answering",
+      "level": 0
      },
      {
       "id": "ping",
       "icon": "radio",
       "title": "Empty ping",
       "sub": "keeps arriving",
-      "color": "#ff9a4d"
+      "color": "#ff9a4d",
+      "level": 1
      },
      {
       "id": "clock",
       "icon": "timer",
       "title": "Stream timer",
-      "sub": "starts again"
+      "sub": "starts again",
+      "level": 2
      }
     ],
     "links": [
@@ -141,14 +138,16 @@
       "ping",
       "clock"
      ]
-    ]
+    ],
+    "lift": 0.1
    },
    "beats": [
     {
      "say": "Why? That timer restarts on every chunk, even an empty keepalive ping.",
      "shot": {
       "view": "front",
-      "dist": 1.1
+      "dist": 0.86,
+      "angle": -7
      },
      "do": [
       {
@@ -222,27 +221,30 @@
   {
    "set": "cards",
    "data": {
-    "layout": "row",
+    "layout": "tree",
     "items": [
      {
       "id": "think",
       "icon": "brain",
       "title": "Main model",
-      "sub": "silent too long"
+      "sub": "silent too long",
+      "level": 0
      },
      {
       "id": "e",
       "icon": "timer",
       "title": "408",
       "sub": "timeout",
-      "color": "#ff9a4d"
+      "color": "#ff9a4d",
+      "level": 1
      },
      {
       "id": "quick",
       "icon": "zap",
       "title": "Backup model",
       "sub": "takes over",
-      "color": "#4dffa6"
+      "color": "#4dffa6",
+      "level": 2
      }
     ],
     "links": [
@@ -254,14 +256,15 @@
       "e",
       "quick"
      ]
-    ]
+    ],
+    "lift": 0.1
    },
    "beats": [
     {
      "say": "Miss it, and LiteLLM raises a timeout, retries, then falls back to another model.",
      "shot": {
       "view": "front",
-      "dist": 1.1,
+      "dist": 0.86,
       "angle": 7
      },
      "do": [
@@ -324,7 +327,8 @@
       "color": "#ff9a4d"
      }
     ],
-    "max": 32
+    "max": 32,
+    "lift": 0.2
    },
    "beats": [
     {
@@ -353,7 +357,7 @@
     "device": "laptop",
     "terminal": {
      "title": "reddy@linux: ~/gateway",
-     "size": 34
+     "size": 46
     },
     "room": "studio"
    },
@@ -362,9 +366,10 @@
      "say": "Set it on each model, then name a backup under fallbacks.",
      "shot": {
       "view": "screen",
-      "u": 0.4,
-      "v": 0.4,
-      "zoom": 1.45
+      "u": 0.29,
+      "v": 0.24,
+      "zoom": 2.2,
+      "angle": 0
      },
      "do": [
       {
