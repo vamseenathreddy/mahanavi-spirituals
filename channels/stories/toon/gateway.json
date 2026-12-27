@@ -1,0 +1,14 @@
+{
+ "title": "If your AI model says no",
+ "say_as": {"LiteLLM": "Light L L M", "429": "four twenty nine"},
+ "scenes": [
+  {"beats": [{"say": "Your AI app just stopped working."}, {"say": "The model said: too many requests."}]},
+  {"beats": [{"say": "That is error 429. If you have only one model, your users just wait."}]},
+  {"beats": [{"say": "Now put LiteLLM in the middle."}, {"say": "It is one gateway to more than 100 model providers."}]},
+  {"beats": [{"say": "When a call fails, it can retry."}]},
+  {"beats": [{"say": "Still failing?"}, {"say": "It falls back to the next model on your list, in order."}]},
+  {"beats": [{"say": "If that backup works, your app still gets its answer."}]},
+  {"beats": [{"say": "You can even give each key a budget."}, {"say": "Spend it all, and new requests are refused."}]},
+  {"beats": [{"say": "So, which model is your backup?"}, {"say": "Tell me, and subscribe to Reddy Linux."}]}
+ ]
+}
