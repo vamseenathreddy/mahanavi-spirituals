@@ -18,8 +18,8 @@ TRIES = 3  # a failing build stops after this, so it cannot use up the day's voi
 WINDOWS = {  # kind: (window start, minutes, latest) in IST
     "rasi": (dt.time(3, 48), 50, dt.time(9, 0)),
     "muhurta": (dt.time(4, 50), 48, dt.time(9, 0)),
-    "jesus": (dt.time(5, 50), 55, dt.time(10, 0)),  # posts 6 to 7 (owner, 27 Dec 2026)
-    "jesus_night": (dt.time(17, 50), 55, dt.time(22, 0)),  # posts 6 to 7 in the evening
+    "jesus": (dt.time(5, 55), 50, dt.time(10, 0)),  # posts 6 to 7 (owner, 27 Dec 2026)
+    "jesus_night": (dt.time(17, 55), 50, dt.time(22, 0)),  # posts 6 to 7 in the evening
     "gita": (dt.time(14, 48), 6, dt.time(18, 0)),
     "maata": (dt.time(19, 48), 6, dt.time(23, 0)),
 }
