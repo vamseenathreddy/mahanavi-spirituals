@@ -272,7 +272,7 @@ class Film:
         self.guru = mf.plain("గురు", 44, (70, 20, 0), 96)
         self.sign = mf.plain(r["name"].split()[0], 46, (70, 8, 30), 170)
         self.red = mf.panel(866, 140, (0.66, 0.02, 0.10, 0.96), 40, 5)
-        self.ques = mf.words("పెళ్లి బాజాలు మోగేనా?", 84, mf.CREAM, 830)
+        self.ques = mf.words("కళ్యాణ ఘడియ ఎప్పుడు?", 84, mf.CREAM, 830)
         self.head = {k: mf.words(v, 92, mf.GOLD, 880) for k, v in (
             ("guru", "గురు బలం!"), ("time", "శుభ సమయం ఎప్పుడు?"), ("dates", "గురుబల ముహూర్తాలు"), ("care", "ఒక జాగ్రత్త"), ("remedy", "పార్వతీ పరమేశ్వరులు"))}
         self.label = {"guru": mf.words(r["guru_line"], 60, mf.CREAM, 830), "care": mf.words("తొందర వద్దు, నిదానం ముద్దు", 60, mf.CREAM, 830),
@@ -433,7 +433,7 @@ def cover(d: Path, st: dict) -> None:
     f.put(mf.words("పెళ్లి యోగం 2027", 112, mf.CREAM, 940), 540, 730)
     f.put(constellation(st["rasi"]["stars"], 1.0, 9.0), 540, 1005, 0.92)
     f.put(mf.panel(920, 170, (0.70, 0.02, 0.10, 0.98), 48, 6), 540, 1380)
-    f.put(mf.words("బాజాలు ఎప్పుడు?", 110, mf.CREAM, 860), 540, 1380)
+    f.put(mf.words("కళ్యాణ ఘడియ ఎప్పుడు?", 110, mf.CREAM, 860), 540, 1380)
     Image.fromarray(f.img).save(d / "thumb.jpg", quality=93)
 
 
