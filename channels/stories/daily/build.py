@@ -30,7 +30,7 @@ SPEECH = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
 OLDER = ("gemini-3.1-flash-tts-preview",)
 MODELS = (*SPEECH, *live_voice.MODELS, *OLDER)
 # The prayer's emotion and the sloka's padyam chanting need a voice that takes a style (owner, 26 Dec 2026).
-NO_FLAT = {"gita", "jesus"}
+NO_FLAT = {"gita", "jesus"}  # night prayers carry the title "jesus" too
 FACEBOOK_LIMIT = 89.8
 # A video too long for a Facebook Reel (90 s) has whole scenes left out of that copy only, in this order. The closing
 # mantra of the Gita and of manchi maata stays; Rahu Kalam and Brahma muhurtam are never left out.
@@ -50,7 +50,7 @@ def panchang(day: dt.date) -> dict:
     return facts
 
 
-def script(kind: str, day: dt.date) -> tuple[dict, object]:
+def script(kind: str, day: dt.date) -> tuple[dict, object]:  # "jesus_night" is stories.jesus_night
     if kind == "rasi":
         return stories.rasi(day), None
     if kind == "muhurta":
@@ -148,8 +148,8 @@ def render(kind: str, story: dict, day: dt.date, out: Path) -> Path:
     (out / "story.json").write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
     video = out / "youtube.mp4"
     common = ["--story", str(out / "story.json"), "--wav", str(out / "voice.wav"), "--cues", str(out / "cues.json"), "--out", str(video)]
-    if kind == "jesus":
-        cmd = [sys.executable, "-m", "channels.stories.toon.jesus_film", *common]
+    if kind.startswith("jesus"):
+        cmd = [sys.executable, "-m", "channels.stories.toon.jesus_glory", *common]
     else:
         cmd = [sys.executable, "-m", "channels.stories.toon.scenic_film", "--kind", FILM[kind], "--take", "main",
                "--date", day.isoformat(), *common]
@@ -168,9 +168,13 @@ def words(kind: str, day: dt.date, story: dict, about) -> dict:
     if kind == "maata":
         return daily_spec.maata(about)
     verse = about["verse"]
-    needle = f"కన్నీటి ప్రార్థన | {verse['ref_te']}"
+    night = kind == "jesus_night"
+    needle = f"{'రాత్రి' if night else 'ఉదయ'} ప్రార్థన | {verse['ref_te']}"
+    first = "నిద్రపోయే ముందు ఈ ప్రార్థన వినండి 🌙" if night else "ఈ రోజు మొదలుపెట్టే ముందు 🙏"
     return {
-        "title": f"ఈ మాట ఈ రోజు మీ కోసమే 🙏 {needle}"[:100], "needle": needle,
+        "title": f"{first} {needle}"[:100], "needle": needle,
+        "facebook_title": f"{'ఈ రాత్రి ప్రశాంతమైన నిద్ర కోసం ప్రార్థన' if night else 'ఈ రోజు దేవుని ఆశీర్వాదం కోసం ప్రార్థన'} | {verse['ref_te']}",
+        "instagram_title": f"{'ఈ రాత్రి మీ భారం ఆయనకు అప్పగించండి 🌙' if night else 'ఈ ఉదయం ఈ మాట మీ కోసమే 🌅'} {verse['ref_te']}",
         "description": [f"\"{verse['text_te']}\" - {verse['ref_te']}", "", "నాతో కలిసి ప్రార్థన చేయండి 🙏", "",
                         f"A heartfelt Telugu Christian prayer from {verse['ref_en']}.", "",
                         "ప్రతిరోజూ ప్రార్థన కోసం ఛానెల్‌ను సబ్స్క్రైబ్ చేసి, బెల్ గుర్తు నొక్కి All ఎంచుకోండి 🔔"],
@@ -258,7 +262,7 @@ def keep_parts(video: Path, to: Path, parts: list[tuple[float, float]], limit: f
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--kind", required=True, choices=("rasi", "muhurta", "gita", "maata", "jesus"))
+    ap.add_argument("--kind", required=True, choices=("rasi", "muhurta", "gita", "maata", "jesus", "jesus_night"))
     ap.add_argument("--date", required=True)
     ap.add_argument("--dir", required=True, type=Path)
     a = ap.parse_args(argv)
@@ -275,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
         full = stories.for_platform(story, platform)
         mine = platform_takes(story, takes, full, a.dir, key)
         voice, rate, cues = put_together(full, mine, gap=0.4, tail=1.6)
-        if a.kind != "jesus" and len(voice) / rate > FACEBOOK_LIMIT:  # tighter gaps, never a faster voice
+        if not a.kind.startswith("jesus") and len(voice) / rate > FACEBOOK_LIMIT:  # tighter gaps, never a faster voice
             voice, rate, cues = put_together(full, mine, gap=0.2, tail=0.9)
         work = a.dir / platform
         work.mkdir(parents=True, exist_ok=True)
@@ -288,19 +292,21 @@ def main(argv: list[str] | None = None) -> int:
     video, full, cues = made["meta"]
     length = seconds(video)
     if length > FACEBOOK_LIMIT:
-        if a.kind == "jesus":
+        if a.kind.startswith("jesus"):
             parts = fit_prayer(full, cues, length, FACEBOOK_LIMIT)
         else:
             parts = fit_parts([s["key"] for s in full["scenes"]], cues["starts"], length, FACEBOOK_LIMIT, SPARE[a.kind])
         keep_parts(video, a.dir / "facebook.mp4", parts, FACEBOOK_LIMIT)
         print(f"Facebook copy: {seconds(a.dir / 'facebook.mp4'):.1f} s, from {[(round(x, 1), round(y, 1)) for x, y in parts]}")
+    if a.kind.startswith("jesus") and not (a.dir / "facebook.mp4").exists():
+        shutil.copy(a.dir / "meta.mp4", a.dir / "facebook.mp4")  # so Facebook gets its own title
     video = made["youtube"][0]
     still = a.dir / "still.png"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i", str(video), "-frames:v", "1", str(still)],
                    check=True)
     spec = words(a.kind, day, story, about)
-    spec["cover"] = a.kind != "jesus"
-    if a.kind == "jesus":  # the prayer keeps a plain still for now
+    spec["cover"] = True
+    if a.kind.startswith("jesus"):  # the opening picture, with its words
         Image.open(still).convert("RGB").save(a.dir / "thumb.jpg", quality=90)
     elif a.kind == "gita":
         cover.make(a.kind, day, a.dir / "thumb.jpg", frame=still,

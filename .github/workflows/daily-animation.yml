@@ -1,7 +1,7 @@
 name: Daily animations | rasi, muhurta, Gita, manchi maata, Jesus prayer
 
 # Owner 2026-12-26: voiced animations every day, on their own. Rasi and muhurta on YouTube, Facebook and Instagram at
-# the old text Shorts' times, Gita at 3 PM, manchi maata at 8 PM; one Jesus prayer at 9-9:30 AM on the Jesus channel only.
+# the old text Shorts' times, Gita at 3 PM, manchi maata at 8 PM; Jesus prayers at 6-7 AM and 6-7 PM (owner, 27 Dec) on the Jesus accounts only.
 # Each ping (GitHub's schedule and cron-job.org) makes whichever one is due: channels/stories/daily/gate.py.
 on:
   schedule:
@@ -15,7 +15,7 @@ on:
         required: false
         type: choice
         default: ""
-        options: ["", rasi, muhurta, jesus, gita, maata]
+        options: ["", rasi, muhurta, jesus, jesus_night, gita, maata]
       date:
         description: "Date to make it for. Blank: today."
         required: false
@@ -26,6 +26,11 @@ on:
         type: choice
         default: ""
         options: ["", live, older]
+      ready:
+        description: "Post the files already built by the last build-only run (branch daily-anim-preview); nothing is rebuilt."
+        required: false
+        type: boolean
+        default: false
       post:
         description: "Post it. Untick to only build (the files are kept on the run)."
         required: false
@@ -103,8 +108,17 @@ jobs:
           pip install -r requirements.txt scipy cairocffi google-genai
           pip install -e .
 
+      - name: Take the files already built
+        if: inputs.ready
+        run: |
+          mkdir -p data/generated/post
+          git fetch --quiet --depth=1 origin refs/heads/daily-anim-preview
+          for f in youtube.mp4 meta.mp4 facebook.mp4 thumb.jpg spec.json; do
+            if git cat-file -e "FETCH_HEAD:$f" 2>/dev/null; then git show "FETCH_HEAD:$f" > "data/generated/post/$f"; fi
+          done
+
       - name: Make the video
-        if: steps.gate.outputs.kind != ''
+        if: steps.gate.outputs.kind != '' && !inputs.ready
         env:
           KIND: ${{ steps.gate.outputs.kind }}
           DAY: ${{ steps.gate.outputs.date }}
@@ -151,7 +165,7 @@ jobs:
         run: |
           DIR=data/generated/post
           failed=0
-          if [ "$KIND" = "jesus" ]; then
+          if [[ "$KIND" == jesus* ]]; then
             python3 -m channels.jesus.scripts.post_prayer --spec "$DIR/spec.json" --dir "$DIR" || failed=1
             # Its own Page, Instagram and key: the Mahanavi key is replaced here, never fallen back to.
             export META_SYSTEM_TOKEN="$JWW_META_SYSTEM_TOKEN" META_PAGE_NAME="Jesus Worship Waves"
@@ -167,9 +181,9 @@ jobs:
             url="https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$sha/meta.mp4"
           fi
           to=all
-          if [ "$KIND" = "jesus" ]; then to=meta; fi
+          if [[ "$KIND" == jesus* ]]; then to=meta; fi
           python3 -m channels.post_all --spec "$DIR/spec.json" --dir "$DIR" --to "$to" --meta-url "$url" \
-            --cover-url "$([ "$KIND" = "jesus" ] || echo "https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$sha/thumb.jpg")" || failed=1
+            --cover-url "https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$sha/thumb.jpg" || failed=1
           exit "$failed"
 
       # Marked after any attempt to post, so a half-finished one is never posted twice; a failure is reported below.

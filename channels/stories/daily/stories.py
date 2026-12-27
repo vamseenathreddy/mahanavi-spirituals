@@ -195,38 +195,91 @@ def plain(say: str) -> str:
     return " ".join(re.sub(r"<[^>]*>", " ", say).split())
 
 
-def jesus(day: dt.date) -> tuple[dict, dict]:
-    """the day's verse first, to hold the listener and set God's word; then a prayer that grows out of it; then the
-    ask to subscribe with all notifications (owner, 26 Dec 2026). No sound marks: each part is one reading."""
-    bank = json.loads((HERE / "prayers.json").read_text(encoding="utf-8"))
-    verses = json.loads((HERE.parents[1] / "jesus" / "data" / "verses.json").read_text(encoding="utf-8"))["verses"]
-    n = (day - dt.date(2026, 12, 26)).days
-    verse = verses[(n + 30) % len(verses)]
-    burden, family, trust = (plain(bank[p][n % len(bank[p])]["say"]) for p in ("burden", "family", "trust"))
+# Morning and night prayers (owner, 27 Dec 2026): a strong first line, the day's verse, a prayer, a closing prayer and
+# the ask to subscribe. No sound marks: each part is one reading.
+MORNING_HOOKS = (
+    "ఆగండి... ఈ రోజు మొదలుపెట్టే ముందు, ఈ మాట మీ కోసమే.",
+    "ఈ ఉదయం మీరు ఇది చూడటం యాదృచ్ఛికం కాదు.",
+    "ఈ రోజు మీకు భయంగా ఉందా? ఒక్క నిమిషం ఇది వినండి.",
+    "ఫోన్ పక్కన పెట్టే ముందు, ఈ రోజును దేవుని చేతిలో పెట్టండి.",
+    "ఈ రోజు ఏమవుతుందో మీకు తెలియదు, కానీ ఆయనకు తెలుసు.",
+)
+NIGHT_HOOKS = (
+    "నిద్రపోయే ముందు ఆగండి... ఈ రాత్రి మాట మీ కోసమే.",
+    "ఈ రాత్రి మీకు నిద్ర పట్టడం లేదా? ఒక్క నిమిషం ఇది వినండి.",
+    "ఈ రోజు ఎవరికీ చెప్పని బాధ మీ మనసులో ఉందా?",
+    "కళ్ళు మూసే ముందు, మీ భారం ఆయన పాదాల దగ్గర పెట్టండి.",
+    "ఈ రోజు ఎలా గడిచినా, ఈ రాత్రి మీరు ఒంటరి కాదు.",
+)
+NIGHT_REFS = ("Psalms 4:8", "Matthew 11:28", "1 Peter 5:7", "Psalm 55:22", "John 14:27", "Psalms 91:1", "Psalm 34:18",
+              "Psalm 30:5", "Isaiah 26:3", "Psalm 121:1-2", "Isaiah 41:10", "Psalm 56:3", "John 14:1", "Lamentations 3:22-23")
+NIGHT_PRAYERS = (
+    ("ఈ రోజు నేను పడిన శ్రమ, మింగుకున్న కన్నీళ్లు నీకు తెలుసు. నా మనసులోని భారం తీసేయి.",
+     "నా ఇంట్లో నిద్రపోతున్న ప్రతి ఒక్కరినీ నీ రెక్కల నీడలో దాచు."),
+    ("ఈ రోజు తెలిసీ తెలియక చేసిన తప్పులు క్షమించు. ప్రశాంతమైన నిద్ర ఇవ్వు.",
+     "నా పిల్లలను, నా తల్లిదండ్రులను ఈ రాత్రంతా కాపాడు."),
+    ("అప్పులు, చింతలు, రేపటి భయం అన్నీ నీ చేతిలో పెడుతున్నాను.",
+     "నా కుటుంబంలో సమాధానం నింపు. దూరమైన వారిని దగ్గర చేయి."),
+    ("నా శరీరంలో ఉన్న నొప్పిని, బలహీనతను ముట్టుకో. ఈ రాత్రే స్వస్థత మొదలుపెట్టు.",
+     "ఆసుపత్రిలో ఉన్నవారికి, ఒంటరిగా ఏడుస్తున్నవారికి తోడుగా ఉండు."),
+    ("నన్ను బాధపెట్టిన మాటలు నా మనసులోనుంచి తీసేయి. క్షమించే హృదయం ఇవ్వు.",
+     "నా ఇంటి చుట్టూ నీ దూతలను కావలిగా ఉంచు."),
+)
+MORNING_CLOSE = "ఈ రోజంతా నీ చేయి మా మీద ఉంచు. మా అడుగులు నడిపించు. యేసు నామంలో అడుగుతున్నాను తండ్రీ. ఆమేన్."
+NIGHT_CLOSE = "ఈ రాత్రి మమ్మల్ని భద్రంగా ఉంచు. రేపు కొత్త ఆశతో మేల్కొల్పు. యేసు నామంలో అడుగుతున్నాను తండ్రీ. ఆమేన్."
+ASK_LINE = "ప్రతిరోజూ ఉదయం, రాత్రి ప్రార్థన కోసం సబ్స్క్రైబ్ చేయండి."
 
+
+def _verses() -> list[dict]:
+    return json.loads((HERE.parents[1] / "jesus" / "data" / "verses.json").read_text(encoding="utf-8"))["verses"]
+
+
+def _prayer_film(verse: dict, hook: str, prayers: list[tuple], close: str, night: bool) -> tuple[dict, dict]:
     def part(key, pieces, style, take=""):
-        show = [{"head": head, "big": line, **extra} for head, text, extra in pieces for line in lines(text)]
+        show = [{"head": head, "big": line, **extra} for head, text, extra in pieces for line in lines(text, 42)]
         say = " ".join(text for _, text, _ in pieces)
         return scene(key, say, show, style=style, take=take or key)
 
     ref = f"{verse['book_te']} {verse['chapter']}వ అధ్యాయం, {verse['verse']}వ వచనం."
-    answer = BLESSING.get(verse["theme"], "నీవు ఇచ్చిన మాట నా జీవితంలో నెరవేర్చు.")
+    calm = "the same woman, at peace now, gentle and grateful"
+    head = "రాత్రి ప్రార్థన" if night else "ఉదయ ప్రార్థన"
     scenes = [
-        part("word", [("ఆగండి", "ఒక్క నిమిషం ఆగండి... ఈ మాట ఈ రోజు మీ కోసమే.", {}),
-                      (verse["ref_te"], ref, {}), (verse["ref_te"], verse["text_te"], {}),
-                      ("దీని భావం", verse["apply_te"], {}),
-                      ("దేవుని వాక్యం", "ఇది మనుషుల మాట కాదు, దేవుని వాక్యం. ఆయన ఇచ్చిన మాట ఎన్నడూ తప్పిపోదు.", {})],
+        part("word", [(head, hook, {}), (verse["ref_te"], ref, {}), (verse["ref_te"], verse["text_te"], {})],
              "a warm, sincere Telugu woman speaking God's word with wonder and conviction, gripping from the first word"),
-        part("pray", [("రండి", "నాతో కలిసి ప్రార్థన చేయండి.", {}),
-                      ("ప్రార్థన", f"తండ్రీ, నీవు ఇచ్చిన ఈ వాక్యాన్ని పట్టుకుని నీ దగ్గరకు వచ్చాను. {answer}", {}),
-                      ("ప్రార్థన", burden, {}), ("కుటుంబం కోసం", family, {}), ("నమ్మకం", trust, {})], TEARS),
-        part("bless", [("యేసు నామంలో", "యేసు నామంలో అడుగుతున్నాను తండ్రీ. ఆమేన్... ఆమేన్.", {})],
-             "the same woman, at peace now, gentle and grateful", take="bless"),
-        part("ask", [("", "ప్రతిరోజూ దేవుని వాక్యం కోసం ఛానెల్‌ను సబ్స్క్రైబ్ చేయండి.", {"cta": True}),
-                       ("", "బెల్ గుర్తు నొక్కి, ఆల్ అని ఎంచుకోండి.", {"cta": True})],
-             "the same woman, at peace now, gentle and grateful", take="bless"),  # one reading with the Amen
+        part("pray", [("రండి", "నాతో కలిసి ప్రార్థన చేయండి.", {}), *prayers], TEARS),
+        part("bless", [("ముగింపు ప్రార్థన", close, {})], calm, take="bless"),
+        part("ask", [("", ASK_LINE, {"cta": True}), ("", "బెల్ గుర్తు నొక్కి, ఆల్ అని ఎంచుకోండి.", {"cta": True})],
+             calm, take="bless"),  # one reading with the Amen
     ]
-    return {"title": "jesus", "scenes": scenes}, {"verse": verse}
+    return {"title": "jesus", "night": night, "scenes": scenes}, {"verse": verse}
+
+
+def jesus(day: dt.date) -> tuple[dict, dict]:
+    """the morning prayer"""
+    bank = json.loads((HERE / "prayers.json").read_text(encoding="utf-8"))
+    verses = _verses()
+    n = (day - dt.date(2026, 12, 26)).days
+    verse = verses[(n + 30) % len(verses)]
+    burden, family = (plain(bank[p][n % len(bank[p])]["say"]) for p in ("burden", "family"))
+    answer = BLESSING.get(verse["theme"], "నీవు ఇచ్చిన మాట నా జీవితంలో నెరవేర్చు.")
+    prayers = [("ప్రార్థన", f"తండ్రీ, ఈ కొత్త రోజు కోసం నీకు వందనాలు. {answer}", {}),
+               ("ప్రార్థన", burden, {}), ("కుటుంబం కోసం", family, {})]
+    return _prayer_film(verse, MORNING_HOOKS[n % len(MORNING_HOOKS)], prayers, MORNING_CLOSE, False)
+
+
+def jesus_night(day: dt.date) -> tuple[dict, dict]:
+    """the evening prayer; night verses first, then the bank from its far end"""
+    verses = _verses()
+    by_ref = {v["ref_en"]: v for v in verses}
+    queue = [by_ref[r] for r in NIGHT_REFS if r in by_ref]
+    queue += [v for v in reversed(verses) if v["ref_en"] not in NIGHT_REFS]
+    n = (day - dt.date(2026, 12, 27)).days
+    verse = queue[n % len(queue)]
+    own, family = NIGHT_PRAYERS[n % len(NIGHT_PRAYERS)]
+    answer = BLESSING.get(verse["theme"], "నీవు ఇచ్చిన మాట నా జీవితంలో నెరవేర్చు.")
+    prayers = [("ప్రార్థన", f"తండ్రీ, ఈ రోజంతా కాపాడినందుకు నీకు వందనాలు. {answer}", {}),
+               ("ప్రార్థన", own, {}), ("కుటుంబం కోసం", family, {})]
+    return _prayer_film(verse, NIGHT_HOOKS[n % len(NIGHT_HOOKS)], prayers, NIGHT_CLOSE, True)
 
 
 # ------------------------------------------------ the last words, different for each platform (owner, 27 Dec 2026):

@@ -13,11 +13,13 @@ import sys
 from channels.engine import gate, state
 
 FIRST_DAY = dt.date(2026, 12, 27)
+STARTS = {"jesus_night": dt.date(2026, 12, 28)}  # 27 Dec's was run by hand
 TRIES = 3  # a failing build stops after this, so it cannot use up the day's voice requests
 WINDOWS = {  # kind: (window start, minutes, latest) in IST
     "rasi": (dt.time(3, 48), 50, dt.time(9, 0)),
     "muhurta": (dt.time(4, 50), 48, dt.time(9, 0)),
-    "jesus": (dt.time(8, 48), 18, dt.time(11, 30)),
+    "jesus": (dt.time(5, 50), 55, dt.time(10, 0)),  # posts 6 to 7 (owner, 27 Dec 2026)
+    "jesus_night": (dt.time(17, 50), 55, dt.time(22, 0)),  # posts 6 to 7 in the evening
     "gita": (dt.time(14, 48), 6, dt.time(18, 0)),
     "maata": (dt.time(19, 48), 6, dt.time(23, 0)),
 }
@@ -28,7 +30,7 @@ def due(now: dt.datetime, data: dict, only: str = "") -> str:
         if only and kind != only:
             continue
         os.environ["POST_SLOT"] = f"anim_{kind}"
-        if not only and (now.date() < FIRST_DAY or data.get("attempts", {}).get(state.slot_key(now.date().isoformat()), 0) >= TRIES):
+        if not only and (now.date() < STARTS.get(kind, FIRST_DAY) or data.get("attempts", {}).get(state.slot_key(now.date().isoformat()), 0) >= TRIES):
             continue
         post, message, _ = gate.decide(f"anim_{kind}", now, data, start, minutes, latest, force=bool(only))
         print(f"{kind}: {message}")
