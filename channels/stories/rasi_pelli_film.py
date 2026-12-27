@@ -10,7 +10,9 @@ import argparse
 import json
 import math
 import random
+import re
 import subprocess
+import wave
 from pathlib import Path
 
 import numpy as np
@@ -19,13 +21,14 @@ from PIL import Image
 from channels.stories import letgo_film as lf
 from channels.stories import mesha_2027_film as mf
 from channels.stories import narration
+from channels.stories.mangala_vadyam import vadyam
 from channels.stories.muhurta_2027_film import mandapam, petal, surface, toran
 from channels.stories.ramlalla import ORANGE, RED, YELLOW, dot, gold
 from channels.stories.rashi_2027_film import mark_times
 from mahanavi.video.rashi_business_anim import SR
 
-GAP, LEAD, TAIL = 0.3, 0.2, 1.2
-HOLD = {"time": 0.5, "dates": 1.0, "finale": 0.6}
+GAP, LEAD, TAIL = 0.3, 0.2, 2.0
+HOLD = {"time": 0.5, "dates": 1.0, "finale": 2.4}
 W, H, FPS = mf.W, mf.H, mf.FPS
 TAU = 2 * math.pi
 ease, clamp = mf.ease, mf.clamp
@@ -160,10 +163,75 @@ def lamp(t: float) -> mf.Sprite:
 
 
 def heart(c, x, y, k):
-    c.move_to(x, y + 70 * k)
-    c.curve_to(x - 150 * k, y - 20 * k, x - 80 * k, y - 130 * k, x, y - 55 * k)
-    c.curve_to(x + 80 * k, y - 130 * k, x + 150 * k, y - 20 * k, x, y + 70 * k)
+    c.new_path()
+    c.move_to(x, y + 92 * k)
+    c.curve_to(x - 62 * k, y + 48 * k, x - 140 * k, y - 8 * k, x - 130 * k, y - 70 * k)
+    c.curve_to(x - 120 * k, y - 138 * k, x - 36 * k, y - 148 * k, x, y - 80 * k)
+    c.curve_to(x + 36 * k, y - 148 * k, x + 120 * k, y - 138 * k, x + 130 * k, y - 70 * k)
+    c.curve_to(x + 140 * k, y - 8 * k, x + 62 * k, y + 48 * k, x, y + 92 * k)
     c.close_path()
+
+
+def glass_heart(c, x, y, k, t):
+    """a glass heart: see-through ruby, a lit core, bright reflections, a moving shine and sparkles"""
+    heart(c, x, y, k)
+    g = mf.cairo.LinearGradient(x, y - 135 * k, x, y + 92 * k)
+    g.add_color_stop_rgba(0, 1.0, 0.55, 0.72, 0.88)
+    g.add_color_stop_rgba(0.45, 0.92, 0.07, 0.30, 0.82)
+    g.add_color_stop_rgba(1, 0.48, 0.0, 0.22, 0.93)
+    c.set_source(g)
+    c.fill()
+    c.save()
+    heart(c, x, y, k)
+    c.clip()
+    glow(c, x, y + 26 * k, 105 * k, (1.0, 0.62, 0.45), 0.85)  # light caught inside
+    heart(c, x, y - 4 * k, k * 0.82)
+    c.set_source_rgba(1, 0.82, 0.90, 0.28)
+    c.set_line_width(9 * k)
+    c.stroke()
+    for cx, w, h, a in ((-64, 46, 30, 0.95), (66, 36, 22, 0.55)):  # reflections on the two lobes
+        c.save()
+        c.translate(x + cx * k, y - 82 * k)
+        c.rotate(-0.55 if cx < 0 else 0.55)
+        c.scale(w * k, h * k)
+        g = mf.cairo.LinearGradient(0, -1, 0, 1)
+        g.add_color_stop_rgba(0, 1, 1, 1, a)
+        g.add_color_stop_rgba(1, 1, 1, 1, 0.04)
+        c.arc(0, 0, 1, 0, TAU)
+        c.set_source(g)
+        c.fill()
+        c.restore()
+    dot(c, x - 96 * k, y - 42 * k, 7 * k, (1, 1, 1))
+    c.move_to(x + 112 * k, y - 52 * k)
+    c.curve_to(x + 108 * k, y - 4 * k, x + 54 * k, y + 36 * k, x + 12 * k, y + 68 * k)
+    c.set_source_rgba(1, 0.86, 0.92, 0.7)
+    c.set_line_width(7 * k)
+    c.stroke()
+    sx = x - 260 * k + 520 * k * ((t * 0.55) % 1.0)  # the shine that travels across
+    g = mf.cairo.LinearGradient(sx - 40 * k, y - 40 * k, sx + 40 * k, y + 0 * k)
+    g.add_color_stop_rgba(0, 1, 1, 1, 0)
+    g.add_color_stop_rgba(0.5, 1, 1, 1, 0.42)
+    g.add_color_stop_rgba(1, 1, 1, 1, 0)
+    c.set_source(g)
+    c.paint()
+    c.restore()
+    heart(c, x, y, k)
+    g = mf.cairo.LinearGradient(x - 130 * k, y - 130 * k, x + 130 * k, y + 90 * k)
+    g.add_color_stop_rgba(0, 1, 1, 1, 0.95)
+    g.add_color_stop_rgba(0.5, 1, 0.70, 0.82, 0.75)
+    g.add_color_stop_rgba(1, 1.0, 0.86, 0.42, 0.95)
+    c.set_source(g)
+    c.set_line_width(4.5 * k)
+    c.stroke()
+    for i, (dx, dy, r) in enumerate(((-168, -112, 30), (158, -130, 22), (176, 18, 26), (-152, 40, 18), (8, -152, 20))):
+        v = r * k * max(0.0, math.sin(t * 3.2 + i * 1.9))
+        if v > 3:
+            px, py = x + dx * k, y + dy * k
+            c.move_to(px, py - v)
+            for qx, qy in ((v, 0), (0, v), (-v, 0), (0, -v)):
+                c.curve_to(px, py, px, py, px + qx, py + qy)
+            c.set_source_rgb(1, 0.97, 0.90)
+            c.fill()
 
 
 def union(t: float, u: float) -> mf.Sprite:
@@ -186,13 +254,8 @@ def union(t: float, u: float) -> mf.Sprite:
         dot(c, x, y, 22, (1, 0.98, 0.92))
     m = ease((u - 2.8) / 0.7)
     if m > 0:
-        glow(c, 500, 370, 330 * m, (1.0, 0.7, 0.3), 0.85)
-        heart(c, 500, 385, 1.5 * m * (1 + 0.05 * math.sin(t * 6)))
-        c.set_source_rgb(0.86, 0.06, 0.16)
-        c.fill_preserve()
-        c.set_source(gold(380, 250, 620, 500))
-        c.set_line_width(10)
-        c.stroke()
+        glow(c, 500, 370, 340 * m, (1.0, 0.42, 0.55), 0.8)
+        glass_heart(c, 500, 385, 1.62 * m * (1 + 0.04 * math.sin(t * 6)), t)
     rnd = random.Random(12)
     for b in range(6):  # fireworks
         bx, by = rnd.randrange(130, 870), rnd.randrange(90, 560)
@@ -249,10 +312,11 @@ class Film:
         self.bless1 = mf.words("శీఘ్రమేవ", 130, mf.GOLD, 900)
         self.bless2 = mf.words("కళ్యాణ ప్రాప్తిరస్తు!", 100, mf.GOLD, 900)
         self.brave = mf.words("ధైర్యంగా ఉండండి!", 100, mf.CREAM, 900)
-        self.next = mf.words("మీ రాశి ఏది?", 120, mf.GOLD, 880)
+        self.next = mf.words(f"తదుపరి: {r['next']}", 110, mf.GOLD, 920)
+        self.soon = mf.words("త్వరలో వస్తుంది!", 66, mf.CREAM, 830)
         self.button = mf.subscribe_button()
         self.press = mf.plain("సబ్‌స్క్రైబ్ చేయండి", 52, (255, 255, 255), 500)
-        self.follow = mf.words(mf.reels.ASK, 46, mf.CREAM, 790)
+        self.follow = mf.words("తదుపరి రాశి కోసం ఫాలో అవ్వండి", 50, mf.CREAM, 790)
         self.fplate = mf.panel(840, 100, (0.30, 0.02, 0.20, 0.95), 40, 3)
 
     def draw(self, t: float) -> mf.Frame:
@@ -323,7 +387,8 @@ class Film:
                 f.put(self.bless2, 540, 1185, s, a)
             elif key.startswith("end"):
                 f.put(self.next, 540, 420, *pop(begin + 0.05))
-                f.put(self.mandap, 540, 830, breathe, out)
+                f.put(self.mandap, 540, 815, breathe, out)
+                f.put(self.soon, 500, 1108, *pop(begin + 0.8))
                 s, a = pop(begin + 0.4)
                 if key == "end_yt":
                     f.put(self.button, 500, 1210, s * (1 + 0.04 * math.sin(t * 7)), a)
@@ -370,9 +435,39 @@ def render(d: Path, st: dict) -> None:
         keys = cues["keys"]
         bells = {"total": film.total, "remedy": [0, 0, cues[keys[5]][1]], "close": [0, cues["finale"][2]]}
         loud = mf.soundtrack(d / f"voice_{end}.wav", bells, mix, work)
+        loud = add_vadyam(mix, work / "voice_hi.wav", cues["starts"][keys.index("finale")] + 2.6, film.total)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                         "-c:a", "aac", "-b:a", "128k", "-ar", str(SR), "-shortest", "-movflags", "+faststart", str(d / name)], check=True)
         print(name, round(film.total, 1), "s", f"{loud:.1f} LUFS")
+
+
+def add_vadyam(mix: Path, voice: Path, at: float, total: float) -> float:
+    """mangala vadyam from the moment the heart forms; it stays under the voice and rises when the voice stops"""
+    with wave.open(str(mix)) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, 2) / 32768
+    with wave.open(str(voice)) as w:
+        v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    i = int(at * SR)
+    m = vadyam(len(x) / SR - i / SR)[: len(x) - i]
+    v = np.pad(v[: len(x)], (0, max(0, len(x) - len(v))))
+    k = int(0.3 * SR)
+    talking = _smooth(np.abs(v), k)
+    gain = 0.30 - 0.21 * np.clip(talking / 0.04, 0, 1)
+    x[i:i + len(m)] += (m * gain[i:i + len(m)])[:, None]
+    x = np.where(np.abs(x) > 0.7, np.sign(x) * (0.7 + 0.19 * np.tanh((np.abs(x) - 0.7) / 0.19)), x)
+    with wave.open(str(mix), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((x * 32767).astype("<i2").tobytes())
+    report = subprocess.run(["ffmpeg", "-nostats", "-i", str(mix), "-af", "ebur128", "-f", "null", "-"],
+                            capture_output=True, text=True, check=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
+
+
+def _smooth(a: np.ndarray, k: int) -> np.ndarray:
+    total = np.cumsum(np.concatenate([[0.0], np.pad(a, (k // 2, k - k // 2 - 1))]))
+    return ((total[k:] - total[:-k]) / k).astype(np.float32)
 
 
 def cover(d: Path, st: dict) -> None:
