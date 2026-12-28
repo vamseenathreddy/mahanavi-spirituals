@@ -208,13 +208,19 @@ def render(d: Path, st: dict) -> None:
 
 
 def cover(d: Path, st: dict) -> None:
-    """everything inside the middle square (y 420..1500)"""
+    """the whole question, everything inside the middle square (y 420..1500)"""
     film, _ = load(d, "meta", st)
     f = mf.Frame(film.bg)
     f.put(film.toran, 540, 150)
-    f.put(mf.words(st["rasi"]["name"], 180, mf.GOLD, 960), 540, 540)
-    f.put(mf.words("2027లో ఏ శాంతి?", 130, mf.CREAM, 960), 540, 735)
-    film.cards["r1"][0].put(f, 540, 1160, 0.3)
+    f.put(mf.words(f"{st['rasi']['name']} వారు", 170, mf.GOLD, 980), 540, 505)
+    f.put(mf.words("2027లో ఎలాంటి", 140, mf.CREAM, 980), 540, 690)
+    f.put(mf.words("శాంతులు చేసుకోవాలి?", 130, mf.GOLD, 990), 540, 860)
+    name = st["rasi"]["cards"][0][0]
+    w, h = Image.open(mf.IMG / f"{name}.jpg").size
+    top = 0.0 if name == "hanuman_g1" else 0.05
+    crop = (round(w * 0.04), round(h * top), round(w * 0.96), round(h * 0.93))
+    size = (800, 446) if w > h else (430, 540)
+    mf.Picture(name, *size, crop, 1.01).put(f, 540, 1225, 0.3)
     Image.fromarray(f.img).save(d / "thumb.jpg", quality=93)
 
 
