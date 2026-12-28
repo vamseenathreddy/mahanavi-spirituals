@@ -7,6 +7,15 @@ on:
         required: false
         type: boolean
         default: false
+      unschedule:
+        description: "Keep scheduled videos private and remove their release time."
+        required: false
+        type: boolean
+        default: false
+      token_file:
+        description: "youtube_token.json, youtube_token_trance_beats.json, ..."
+        required: false
+        default: youtube_token.json
 permissions:
   contents: read
 jobs:
@@ -32,6 +41,6 @@ jobs:
           pip install -e .
       - name: List or delete scheduled videos
         env:
-          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token.json
-          DEL: ${{ inputs.delete && '--delete' || '' }}
+          MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/${{ inputs.token_file || 'youtube_token.json' }}
+          DEL: ${{ inputs.unschedule && '--unschedule' || (inputs.delete && '--delete' || '') }}
         run: python3 scripts/ci/scheduled_videos.py $DEL
