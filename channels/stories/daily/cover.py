@@ -108,17 +108,40 @@ def make(kind: str, day: dt.date, out: Path, frame: Path | None = None, top: lis
     return out
 
 
-def prayer(still: Path, night: bool, out: Path) -> Path:
-    """The Jesus prayer's cover: a big hook above the picture in the window, all inside the middle square."""
-    shot = Image.open(still).convert("RGB")
-    im = shot.filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.45))
-    box = (184, 716, 896, 1486)  # the arched window with its border
-    mask = Image.new("L", (box[2] - box[0], box[3] - box[1]), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, mask.width - 1, mask.height - 1], 40, fill=255)
-    im.paste(shot.crop(box), (box[0], 735), mask.filter(ImageFilter.GaussianBlur(6)))
+# The prayer covers must not look alike in the grid (owner, 2026-12-28): the picture and the words change every time.
+JESUS = ROOT / "channels/jesus/assets/backgrounds"
+# how far down each picture (by its number) the part worth showing is
+JESUS_FOCUS = {"01": .42, "02": .33, "03": .46, "04": .50, "05": .38, "06": .52, "07": .62, "08": .48, "09": .62, "10": .55}
+PRAYER_WORDS = {
+    False: [("రోజు మొదలయ్యే ముందు", "ఇది వినండి"), ("యేసయ్య", "మీతో ఉన్నాడు"), ("ఉదయాన్నే", "దేవునితో మాట్లాడండి"),
+            ("మీ పనులన్నీ", "ఆయనకు అప్పగించండి"), ("భయపడకండి", "ఆయన తోడున్నాడు"), ("కొత్త రోజు", "కొత్త కృప"),
+            ("ఈరోజు ధైర్యం కోసం", "ఈ ప్రార్థన")],
+    True: [("నిద్రపోయే ముందు", "ఇది వినండి"), ("మనసు భారంగా ఉందా?", "ఈ ప్రార్థన వినండి"), ("అలసిపోయారా?", "ఆయన దగ్గరికి రండి"),
+           ("నిద్ర పట్టడం లేదా?", "ఇలా ప్రార్థించండి"), ("మీ చింతలన్నీ", "ఆయనకు అప్పగించండి"), ("ప్రశాంత నిద్ర కోసం", "ఈ ప్రార్థన"),
+           ("ఈ రాత్రి", "ఆయనే మీకు కావలి")],
+}
+
+
+def prayer(day: dt.date, night: bool, out: Path) -> Path:
+    """The Jesus prayer's cover: a hook above that day's picture, all inside the middle square."""
+    pool = sorted(JESUS.glob("jesus_bg_*.webp"))
+    path = pool[(day.toordinal() + (5 if night else 0)) % len(pool)]  # morning and night never share one
+    shot = Image.open(path).convert("RGB")
+    cut = round(shot.width * 0.05)  # the corner ornaments
+    shot = shot.crop((cut, cut, shot.width - cut, shot.height - cut))
+    im = _background(shot).filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.38))
+    w, h = 880, 700
+    part = round(shot.width * h / w)
+    top = min(max(round(shot.height * JESUS_FOCUS.get(path.stem.split("_")[2], .45) - part / 2), 0), shot.height - part)
+    pane = shot.crop((0, top, shot.width, top + part)).resize((w, h), Image.LANCZOS)
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], 44, fill=255)
+    im.paste(pane, (100, 778), mask)
     d = ImageDraw.Draw(im)
-    _line(d, 455, "రాత్రి ప్రార్థన" if night else "ఉదయ ప్రార్థన", 62, GOLD)
-    _line(d, 560, "నిద్రపోయే ముందు" if night else "రోజు మొదలయ్యే ముందు", 132, WHITE)
-    _line(d, 690, "ఇది వినండి", 132, GOLD)
+    d.rounded_rectangle([100, 778, 100 + w, 778 + h], 44, outline=GOLD, width=8)
+    first, second = PRAYER_WORDS[night][day.toordinal() % 7]
+    _line(d, 468, "రాత్రి ప్రార్థన" if night else "ఉదయ ప్రార్థన", 62, GOLD)
+    _line(d, 573, first, 132, WHITE)
+    _line(d, 700, second, 132, GOLD)
     im.save(out, quality=92)
     return out

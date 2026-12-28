@@ -307,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
     spec = words(a.kind, day, story, about)
     spec["cover"] = True
     if a.kind.startswith("jesus"):  # the opening picture, with its words
-        cover.prayer(still, a.kind == "jesus_night", a.dir / "thumb.jpg")
+        cover.prayer(day, a.kind == "jesus_night", a.dir / "thumb.jpg")
     elif a.kind == "gita":
         cover.make(a.kind, day, a.dir / "thumb.jpg", frame=still,
                    below=f"భగవద్గీత {about['chapter']}వ అధ్యాయం · {about['verse']}వ శ్లోకం")
