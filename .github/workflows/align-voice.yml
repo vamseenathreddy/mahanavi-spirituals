@@ -1,0 +1,42 @@
+name: Mahanavi | time the words of a narration (manual, posts nothing)
+
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Story file whose takes are on the voice-samples branch"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  align:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q "numpy<3" uroman
+      - name: Time the words
+        env:
+          STORY: ${{ inputs.story }}
+        run: |
+          set -e
+          git fetch -q origin voice-samples
+          mkdir in && for f in $(git ls-tree --name-only FETCH_HEAD); do git show "FETCH_HEAD:$f" > "in/$f"; done
+          python3 scripts/ci/align_words.py --story "$STORY" --takes in --out words.json
+      - name: Put the timings on the voice-words branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          D=$(mktemp -d); cp words.json "$D/"; cd "$D"
+          git init -q -b voice-words
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A; git commit -qm "word timings"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" voice-words
