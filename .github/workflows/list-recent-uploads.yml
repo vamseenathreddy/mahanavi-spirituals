@@ -55,9 +55,11 @@ jobs:
       - name: List recent uploads
         env:
           MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/${{ inputs.token_file || 'youtube_token.json' }}
+          MAX: ${{ inputs.max_results }}
+          FILTER: ${{ inputs.title_filter }}
         run: |
           set -o pipefail
-          python3 scripts/ci/list_recent_uploads.py "${{ inputs.max_results }}" "${{ inputs.title_filter }}" 2>&1 | tee data/recent_uploads_log.txt
+          python3 scripts/ci/list_recent_uploads.py "$MAX" "$FILTER" > data/recent_uploads_log.txt 2>&1  # numbers are private: never into this public log
 
       # Same Drive hand-off pattern as every other CI step here -- this
       # environment can't fetch GitHub Actions job logs directly, so
