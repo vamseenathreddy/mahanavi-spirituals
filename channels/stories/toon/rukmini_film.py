@@ -1,13 +1,11 @@
-"""Rukmini's love letter to Sri Krishna (Bhagavata Purana 10.52-54) made from our own painted pictures (owner,
-2026-12-28): figures cut out (assets/images/cutouts) and moved over living backgrounds, with a glass heart that beats in time with a heartbeat sound. A preview only: nothing here posts anything.
+"""Rukmini's love letter to Sri Krishna (Bhagavata Purana 10.52-54) as a toon cartoon (owner, 2026-12-28),
+with a glass heart that beats in time with a heartbeat sound. A preview only: nothing here posts anything.
 
   python3 -m channels.stories.toon.rukmini_film --dir out/rukmini --end meta --out out/rukmini/Rukmini_Premalekha.mp4
 """
 from __future__ import annotations
 
 import math
-from functools import lru_cache
-from pathlib import Path
 
 import cv2
 import numpy as np
@@ -15,125 +13,72 @@ from scipy.signal import resample_poly
 
 from channels.stories.rasi_pelli_film import glass_heart, heart, mf
 from channels.stories.toon import after_film as af
-from channels.stories.toon import trance
+from channels.stories.toon import cast, family, trance, wedding
+from channels.stories.toon import krishna_vamsha_cast as kc
+from channels.stories.toon import srivaru_cast
+from channels.stories.toon import vamsha_cast as vc
 from channels.stories.toon import vamsha_film as vf
-from channels.stories.toon.film import clamp, ease
+from channels.stories.toon.cast import FLAT
+from channels.stories.toon.engine import Renderer, Soup, ball, box, capsule, rgb, rx, torus, v3
+from channels.stories.toon.film import Shot, clamp, ease, mix, put
+from channels.stories.toon.shore import DAY, DUSK
 
 cairo = mf.cairo
 WHITE, YELLOW, GOLD_T = vf.WHITE, vf.YELLOW, vf.GOLD_T
 PINK = (255, 190, 215)
 TAU = math.tau
 # seconds between heartbeats in the scenes where the heart is heard
-BEATS = {"hook": 0.85, "letter1": 1.05, "letter2": 1.0, "wait": 0.56, "moral": 1.0, "end_meta": 0.85}
+BEATS = {"hook": 0.85, "letter1": 1.05, "letter2": 1.0, "wait": 0.56, "moral": 1.0, "end_yt": 0.85, "end_meta": 0.85}
+CHR_RED, CHR_GOLD = rgb(190, 32, 46), rgb(248, 196, 60)
 
 
-CUT = Path(__file__).resolve().parents[3] / "assets" / "images" / "cutouts"
-H, WIDE = 1920, 1080
+# ------------------------------------------------ the chariot, seen from its side; it travels to the left
+def side_wheel(at, r: float, turn: float) -> Soup:
+    s = Soup()
+    at = np.asarray(at, np.float32)
+    s.add(torus(at, r, 0.040, rx(math.pi / 2), n=40, k=8), CHR_GOLD)
+    s.add(torus(at, r * 0.80, 0.014, rx(math.pi / 2), n=40, k=6), CHR_RED)
+    for i in range(8):
+        a = turn + i * TAU / 8  # growing angle: the top of the wheel moves left, as the chariot does
+        s.add(capsule(at, at + v3(math.cos(a) * r, math.sin(a) * r, 0), 0.022, 0.016, sides=6), CHR_GOLD)
+    s.add(ball(at, (0.075, 0.075, 0.055)), CHR_RED)
+    return s
 
 
-# ------------------------------------------------ the pictures
-@lru_cache(maxsize=None)
-def backdrop(name: str) -> np.ndarray:
-    """a painting that fills the screen, a little larger than it so that the camera can drift"""
-    a = cv2.imread(str(CUT / f"bg_{name}.jpg"))
-    k = max(1160 / a.shape[1], 2060 / a.shape[0])
-    a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
-    y, x = (a.shape[0] - 2060) // 2, (a.shape[1] - 1160) // 2
-    return a[y:y + 2060, x:x + 1160]
+def side_chariot(t: float) -> Soup:
+    """the car is about 1.3 long; riders stand at y = 0.62; its front is towards -x"""
+    s = Soup()
+    s.add(box((0.05, 0.55, 0.0), (1.30, 0.12, 0.60)), CHR_GOLD)
+    for z in (-0.29, 0.29):
+        high = 0.34 if z < 0 else 0.20  # the near side is low, so that the riders are seen
+        s.add(box((0.05, 0.61 + high / 2, z), (1.20, high, 0.04)), CHR_RED)
+        s.add(box((0.05, 0.61 + high, z), (1.24, 0.045, 0.06)), CHR_GOLD)
+    s.add(box((-0.60, 0.82, 0.0), (0.07, 0.46, 0.60)), CHR_GOLD)  # the high front
+    s.add(ball((-0.60, 1.07, 0.29), (0.07, 0.07, 0.07)), CHR_RED)
+    s.add(capsule((-0.60, 0.52, 0.0), (-1.45, 0.70, 0.0), 0.030, 0.030, sides=8), CHR_GOLD)  # the pole to the horses
+    s.add(capsule((0.58, 0.60, -0.26), (0.58, 2.05, -0.26), 0.025, 0.022, sides=8), CHR_GOLD)
+    s.extend(vc.flag(t, (0.58, 1.55, -0.26), 0.75, vc.SAFFRON, 1.0))
+    for z in (-0.38, 0.38):
+        s.extend(side_wheel((0.12, 0.34, z), 0.34, t * 9.0))
+    return s
 
 
-def scenery(name: str, t: float, k: float, *, water: int = 0, dim: float = 1.0, tint=None, pan: float = 0.0,
-            blur: float = 0.0) -> np.ndarray:
-    """the background: the camera drifts in, water ripples, the colours breathe"""
-    a = backdrop(name)
-    z = 1.0 + 0.07 * k
-    m = np.float32([[z, 0, WIDE / 2 - z * (580 + pan) + 8 * math.sin(t * 0.4)], [0, z, H / 2 - z * 1030]])
-    image = cv2.warpAffine(a, m, (WIDE, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    if water:
-        part = image[water:].copy()
-        ys, xs = np.mgrid[0:part.shape[0], 0:WIDE].astype(np.float32)
-        xs += 5.0 * np.sin(ys * 0.11 + t * 3.1) + 2.5 * np.sin(ys * 0.029 - t * 1.7)
-        ys += 2.0 * np.sin(xs * 0.021 + t * 2.3)
-        image[water:] = cv2.remap(part, xs, ys, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    if blur:
-        small = cv2.resize(image, (270, 480), interpolation=cv2.INTER_AREA)
-        image = cv2.resize(cv2.GaussianBlur(small, (0, 0), blur), (WIDE, H), interpolation=cv2.INTER_LINEAR)
-    level = dim * (1.0 + 0.04 * math.sin(t * 1.6))
-    image = cv2.convertScaleAbs(image, alpha=level, beta=0)
-    if tint is not None:
-        image = cv2.addWeighted(image, 0.68, np.full_like(image, tint[::-1]), 0.32, 0)
-    return image
+def road(t: float, speed: float) -> Soup:
+    """milestones and bushes that slide to the right, so that the chariot is seen to go left"""
+    s = Soup()
+    for i in range(14):
+        x = (i * 0.9 + t * speed) % 12.6 - 6.3
+        z = -1.6 - 0.9 * (i % 3)
+        s.add(ball((x, 0.14, z), (0.30, 0.20, 0.24)), rgb(70, 132, 66))
+        s.add(ball((x + 0.2, 0.28, z), (0.20, 0.18, 0.18)), rgb(92, 160, 78))
+        s.add(box(((x + 0.45) % 12.6 - 6.3, 0.012, 0.75), (0.34, 0.02, 0.07)), rgb(250, 226, 170), FLAT)
+    return s
 
 
-@lru_cache(maxsize=None)
-def figure(name: str, height: int, flip: bool = False) -> np.ndarray:
-    a = cv2.imread(str(CUT / f"{name}.png"), cv2.IMREAD_UNCHANGED)
-    k = height / a.shape[0]
-    a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
-    if flip:
-        a = a[:, ::-1]
-    a = a.astype(np.float32)
-    if name != "horses":  # no hard line where the painting was cut off at the bottom
-        rows = a.shape[0] // 5 if name == "rukmini_face" else max(8, a.shape[0] // 25)
-        a[-rows:, :, 3] *= np.linspace(1, 0, rows)[:, None]
-    a[..., :3] *= a[..., 3:] / 255.0
-    return cv2.copyMakeBorder(a.astype(np.uint8), 40, 4, 60, 60, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
-
-
-def actor(image, t: float, name: str, x: float, feet: float, height: int, *, flip: bool = False, sway: float = 1.0,
-          ripple: float = 3.0, bob: float = 0.0, lean: float = 0.0, glow=None, shade=None, fade: float = 1.0,
-          phase: float = 0.0) -> None:
-    """a cut-out figure that breathes and sways, its cloth and hair stirring in the wind"""
-    a = figure(name, int(height), flip)
-    h, w = a.shape[:2]
-    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
-    up = 1.0 - ys / h  # 0 at the feet, 1 at the crown
-    xs -= sway * 10.0 * math.sin(t * 1.5 + phase) * up**1.6 + lean * up
-    xs -= ripple * np.sin(ys * 0.035 - t * 4.2 + phase) * np.clip(np.abs(xs - w / 2) / (w / 2), 0, 1) * np.clip(1 - up, 0, 1)
-    ys += up * h * 0.007 * math.sin(t * 2.1 + phase)  # breathing
-    a = cv2.remap(a, xs, ys, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
-    x0, y0 = int(x - w / 2), int(feet - h + bob)
-    left, top, right, low = max(0, x0), max(0, y0), min(WIDE, x0 + w), min(H, y0 + h)
-    if right <= left or low <= top or fade <= 0:
-        return
-    patch = a[top - y0:low - y0, left - x0:right - x0].astype(np.float32) * fade
-    under = image[top:low, left:right].astype(np.float32)
-    alpha = patch[..., 3:] / 255.0
-    if glow is not None:  # light around the figure
-        small = cv2.resize(a[..., 3], (w // 4, h // 4), interpolation=cv2.INTER_AREA)
-        halo = cv2.resize(cv2.GaussianBlur(cv2.dilate(small, np.ones((5, 5), np.uint8)), (0, 0), 6), (w, h))
-        halo = halo[top - y0:low - y0, left - x0:right - x0, None].astype(np.float32) / 255.0
-        under += halo * np.array(glow[::-1], np.float32) * (0.62 + 0.14 * math.sin(t * 2.4)) * fade
-    colour = patch[..., :3]
-    if shade is not None:  # a shadow of a person: who it is stays unseen
-        colour = np.array(shade[::-1], np.float32) * alpha + colour * 0.10
-    image[top:low, left:right] = np.clip(colour + under * (1 - alpha), 0, 255).astype(np.uint8)
-
-
-def drifting(image, t: float, colours, n: int = 26, fall: float = 120.0, size: float = 13.0) -> None:
-    """petals and sparks on the wind"""
-    for i in range(n):
-        x = int((i * 211 + 46 * math.sin(t * 1.1 + i)) % WIDE)
-        y = int((i * 331 + t * fall * (1 + 0.12 * (i % 4))) % (H + 80)) - 40
-        turn = (t * 80 + i * 47) % 360
-        cv2.ellipse(image, (x, y), (int(size), max(2, int(size * 0.45 * abs(math.sin(t * 2 + i))))), turn, 0, 360,
-                    colours[i % len(colours)][::-1], -1, cv2.LINE_AA)
-
-
-def twinkle(image, t: float, n: int = 22, low: int = 900) -> None:
-    for i in range(n):
-        k = max(0.0, math.sin(t * 2.7 + i * 1.9)) ** 3
-        if k < 0.05:
-            continue
-        x, y = (i * 397 + 53) % WIDE, (i * 211 + 97) % low
-        r = int(4 + 15 * k)
-        for a, b in (((x - r, y), (x + r, y)), ((x, y - r), (x, y + r))):
-            cv2.line(image, a, b, (225, 245, 255), 2, cv2.LINE_AA)
-        cv2.circle(image, (x, y), max(2, r // 4), (255, 255, 255), -1, cv2.LINE_AA)
-
-
-PETALS = ((255, 96, 140), (255, 170, 60), (255, 210, 90))
-GOLDLIGHT, ROSE, BLUE = (255, 196, 90), (255, 110, 170), (110, 180, 255)
+def Soup_ball(r: float) -> Soup:
+    s = Soup()
+    s.add(ball((0, 0, 0), (r, r, r), detail=(8, 6)), rgb(226, 190, 140))
+    return s
 
 
 def pulse(u: float, period: float) -> float:
@@ -247,36 +192,15 @@ def ink(lines) -> vf.Overlay:
 INK_RED, INK_DARK = (150, 16, 50), (64, 22, 40)
 
 
-def chariot_body(image, x: float, y: float) -> None:
-    """the golden front of the chariot, with its red panel and pillars"""
-    x, y = int(x), int(y)
-    body = np.array([(x - 430, y), (x + 430, y), (x + 370, y + 230), (x - 370, y + 230)], np.int32)
-    cv2.fillPoly(image, [body], (30, 24, 168), cv2.LINE_AA)
-    cv2.polylines(image, [body], True, (60, 196, 250), 14, cv2.LINE_AA)
-    for dx in range(-320, 321, 160):
-        cv2.circle(image, (x + dx, y + 112), 46, (50, 180, 245), 8, cv2.LINE_AA)
-        cv2.circle(image, (x + dx, y + 112), 15, (150, 240, 255), -1, cv2.LINE_AA)
-    cv2.line(image, (x - 445, y), (x + 445, y), (130, 232, 255), 20, cv2.LINE_AA)
-
-
-def wheel_at(image, x: float, y: float, r: int, turn: float) -> None:
-    c = (int(x), int(y))
-    cv2.circle(image, c, r, (20, 110, 190), 30, cv2.LINE_AA)
-    cv2.circle(image, c, r, (110, 222, 255), 10, cv2.LINE_AA)
-    for i in range(10):
-        a = turn + i * math.tau / 10
-        cv2.line(image, c, (int(x + r * math.cos(a)), int(y + r * math.sin(a))), (60, 190, 245), 10, cv2.LINE_AA)
-    cv2.circle(image, c, r // 5, (30, 24, 168), -1, cv2.LINE_AA)
-    cv2.circle(image, c, r // 5, (130, 232, 255), 7, cv2.LINE_AA)
-
-
 class Film(vf.Film):
     def __init__(self, voice: np.ndarray, rate: int, cues: dict, ss: float = 1.5):
         self.voice, self.rate, self.cues = voice, rate, cues
         self.length = len(voice) / rate
         self.order = tuple(cues["order"])
         self.cuts = [0.0] + [s - 0.2 for s in cues["starts"][1:]] + [self.length]
+        self.renderer = Renderer(ss=ss)
         self.words: list = []
+        self.cache: dict = {}
         self.texts()
 
     def texts(self) -> None:
@@ -331,10 +255,13 @@ class Film(vf.Film):
         for i, (word, y) in enumerate((("నమ్మకం", 1170), ("ధైర్యం", 1290), ("క్షమించే మనసు", 1410)), start=1):
             say("moral", m("moral", i) - 0.1, None, vf.caption(word, 104, YELLOW if i < 3 else WHITE, y))
         say("source", 0.0, None, self.source_card(), 0.25)
-        say("end_meta", 0.0, None, title("ప్రేమతో చెప్పండి"))
-        say("end_meta", 0.0, m("end_meta", 2) - 0.1, vf.caption("ఇలాంటి పురాణ\nప్రేమకథల కోసం", 96, WHITE))
-        say("end_meta", m("end_meta", 1) - 0.1, m("end_meta", 2) - 0.1, vf.caption("ఫాలో అవ్వండి", 120, YELLOW, 1130))
-        say("end_meta", m("end_meta", 2) - 0.1, None, vf.caption("జై శ్రీకృష్ణ!", 165, YELLOW, 1330))
+        for end, youtube in (("end_yt", True), ("end_meta", False)):
+            if end not in self.order:
+                continue
+            say(end, 0.0, None, title("ప్రేమతో చెప్పండి"), 0.2)
+            say(end, 0.0, m(end, 1) - 0.1, vf.caption("మరిన్ని\nపురాణ కథల కోసం", 96, WHITE))
+            say(end, m(end, 1) - 0.1, m(end, 2) - 0.1, vf.caption("సబ్‌స్క్రైబ్\nచేయండి" if youtube else "ఫాలో\nఅవ్వండి", 120, YELLOW))
+            say(end, m(end, 2) - 0.1, None, vf.caption("జై శ్రీకృష్ణ!", 165, YELLOW, 1330))
 
     def source_card(self):
         def paint(d):
@@ -348,206 +275,239 @@ class Film(vf.Film):
         return vf.layer(paint)
 
     def frame(self, t: float) -> np.ndarray:
-        k = max(i for i in range(len(self.order)) if t >= self.cuts[i] - 1e-6)
-        name = self.order[k]
-        u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
-        image = getattr(self, f"shot_{name}")(t, u, d)
+        image = super().frame(t)
         hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
-        hsv[..., 1] = cv2.LUT(hsv[..., 1], np.clip(np.arange(256) * 1.12, 0, 255).astype(np.uint8))
-        image = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
-        for start, end, words, fade in self.words:
-            if start <= t < end:
-                words.over(image, ease((t - start) / fade) if fade else 1.0)
-        if k and u < 0.16:  # a flash of light across each cut
-            image = cv2.addWeighted(image, 1.0, np.full_like(image, 255), 0.55 * (1 - u / 0.16), 0)
-        return image
+        hsv[..., 1] = cv2.LUT(hsv[..., 1], np.clip(np.arange(256) * 1.16, 0, 255).astype(np.uint8))
+        return cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
+
+    # ------------------------------------------------ pieces
+    def rukmini(self, t, x=0.0, z=0.3, left="down", right="down", yaw=0.0, size=1.0, **kw):
+        return put(family.woman(t, left, right, outfit="bride", **kw), (x, 0, z), yaw, size)
+
+    def palace(self, shot: Shot) -> None:
+        shot.add(self.kept("city", vc.city))
+
+    def temple(self, shot: Shot) -> None:
+        self.palace(shot)
+        shot.add(self.kept("temple", lambda: srivaru_cast.gopuram(0.0, -3.4, 0.9)))
+
+    def journey(self, t, v, span, bride: bool) -> Shot:
+        """side view: the horses lead to the left, the chariot follows them"""
+        come = ease(v / 1.0)
+        x = 0.78 + 1.6 * (1 - come) - 0.25 * ease(v / max(1.0, span))
+        jolt = 0.025 * abs(math.sin(t * 9.0))
+        shot = Shot((0.0, 1.7, 7.5), (0.0, 0.92, 0.0), 40, focus=(0, 0.9, 0), reach=5.0)
+        shot.look = vf.GOLDEN
+        self.palace(shot)
+        shot.add(road(t, 3.4))
+        for z, phase in ((-0.30, 1.9), (0.30, 0.0)):
+            shot.add(put(vc.horse(t, gallop=1.0, phase=phase), (x - 1.45, 0.02, z), -math.pi / 2, 0.92))
+        shot.add(put(side_chariot(t), (x, jolt, 0.0), 0.0, 1.0))
+        if bride:
+            shot.add(put(kc.krishna(t, "bless"), (x - 0.24, 0.62 + jolt, 0.02), -0.45, 0.80),
+                     put(family.woman(t, "chest", "down", outfit="bride", smile=1.0), (x + 0.30, 0.62 + jolt, 0.0), -0.45, 0.80))
+            shot.add(cast.petals(v * 1.1))
+        else:
+            shot.add(put(kc.krishna(t, "bless"), (x - 0.02, 0.62 + jolt, 0.02), -0.5, 0.88))
+        for i in range(16):  # dust behind
+            age = (t * 1.7 + i * 0.173) % 1.0
+            shot.add(put(Soup_ball(0.035 + 0.075 * age), (x + 0.35 + 1.5 * age, 0.08 + 0.22 * age * (1 + i % 3), 0.35), 0.0, 1.0))
+        return shot
 
     # ------------------------------------------------ shots
     def shot_hook(self, t, u, d):
-        image = scenery("sunset", t, u / d, dim=0.62, tint=(150, 20, 110), water=1350, blur=1.0)
-        actor(image, t, "rukmini_face", 500, 1650, int(1060 + 60 * ease(u / d)), glow=ROSE, sway=0.7, ripple=2.0)
-        beating_heart(image, t, u, BEATS["hook"], 870, 700, 0.78)
+        image = dream(t, (86, 10, 78), (196, 24, 92), (255, 150, 200))
+        beating_heart(image, t, u, BEATS["hook"], 540, 900, 1.35)
         rising_hearts(image, t)
-        twinkle(image, t)
         return image
 
-    def shot_princess(self, t, u, d):
+    def shot_princess(self, t, u, d) -> Shot:
         k = ease(u / d)
-        image = scenery("palace", t, k, water=1380)
-        actor(image, t, "rukmini", 540 - 30 * k, 1680, int(1120 + 90 * k), glow=GOLDLIGHT)
-        drifting(image, t, PETALS)
+        shot = Shot(mix((-0.7, 1.5, 5.6), (0.3, 1.3, 4.4), k), (0.0, 1.0, 0.0), 40, focus=(0, 0.8, 0.3), reach=4.0)
+        shot.look = vf.GOLDEN
+        self.palace(shot)
+        dreaming = u > self.mark("princess", 2) - 0.2
+        shot.add(self.rukmini(t, 0.0, 0.5, "chest", "chest" if dreaming else "down", smile=1.0, closed=dreaming,
+                              nod=0.12 if dreaming else 0.0))
+        for i, x in enumerate((-1.0, 1.0)):
+            shot.add(put(cast.diya(t, i * 1.7), (x, 0, 0.9), 0.0, 1.2))
+        shot.add(cast.petals(u * 0.8))
+        return shot
+
+    def over_princess(self, image, t, u, d):
         if u > self.mark("princess", 2) - 0.2:
             rising_hearts(image, t, 16)
-        twinkle(image, t)
-        return image
 
-    def shot_twist(self, t, u, d):
+    def shot_twist(self, t, u, d) -> Shot:
         fixed = self.mark("twist", 2)
-        image = scenery("palace", t, u / d, tint=(140, 8, 20), dim=0.8, water=1380)
-        come = ease((u - 0.1) / 0.8)
-        actor(image, t, "warrior", 230 - 260 * (1 - come), 1700, 1150, flip=False, shade=(46, 4, 14), glow=(255, 40, 30), sway=0.5)
+        shot = Shot(mix((0.4, 1.7, 6.4), (-0.3, 1.5, 5.6), ease(u / d)), (0.0, 1.05, 0.0), 40, focus=(0, 0.8, 0), reach=4.0)
+        shot.look = vf.BLOOD
+        self.palace(shot)
+        brother = vc.person(t, "point", "out", dhoti=rgb(120, 30, 40), sash=rgb(250, 196, 60),
+                            open_mouth=0.3 + 0.3 * abs(math.sin(t * 8)))
+        shot.add(put(brother, (-0.72, 0, 0.3), 0.4, 1.02))
+        shot.add(self.rukmini(t, 0.55, 0.6, "chest", "chest", yaw=-0.3, sad=0.9, smile=0.0, tears=0.8, nod=0.15))
         if u > fixed - 0.2:
-            k = ease((u - fixed + 0.2) / 0.6)
-            actor(image, t, "king", 880 + 300 * (1 - k), 1330, 700, flip=True, shade=(30, 0, 44), glow=(190, 60, 255), sway=0.6)
-        actor(image, t, "rukmini", 690, 1780, 900, glow=ROSE, sway=1.6, phase=2.0)
-        drifting(image, t, ((255, 60, 40), (255, 140, 40)), 30, -140.0, 6)
-        return image
+            groom = vc.person(t, "hold", "bless", dhoti=rgb(100, 40, 140), sash=rgb(250, 196, 60), garland=True)
+            shot.add(put(groom, (0.05, 0, -0.9), 0.0, 1.12 * max(0.05, vf.pop(u - fixed + 0.2))))
+        return shot
 
-    def shot_send(self, t, u, d):
+    def shot_send(self, t, u, d) -> Shot:
         go = self.mark("send", 2)
         walk = ease((u - go + 0.2) / max(0.8, d - go))
-        image = scenery("sunset", t, u / d, water=1250, pan=60 * walk)
-        actor(image, t, "rukmini", 300, 1700, 1060, glow=ROSE)
-        step = abs(math.sin(u * 6.0)) * 16 * (walk > 0.02)
-        actor(image, t, "brahmin", 790 + 420 * walk, 1710 - 60 * walk, int(1040 - 170 * walk), sway=0.6, bob=-step)
-        if go - 0.4 < u:  # the letter passes from her hand to him
-            k = ease((u - go + 0.4) / 0.9)
-            x, y = int(420 + 340 * k + 420 * walk), int(1070 - 150 * math.sin(math.pi * k))
-            beating_heart(image, t, u, 0.8, x, y, 0.28)
-        drifting(image, t, PETALS, 16)
-        return image
+        shot = Shot(mix((-0.3, 1.5, 5.4), (0.3, 1.7, 6.2), ease(u / d)), (0.0, 1.0, 0.0), 40, focus=(0, 0.8, 0.3), reach=4.0)
+        shot.look = DUSK
+        self.palace(shot)
+        shot.add(self.rukmini(t, -0.55, 0.5, "chest", "give", yaw=0.5, smile=0.5))
+        sage = vc.rishi(t, "hold", "hold", dhoti=rgb(240, 180, 40))
+        shot.add(put(sage, (0.55 + 1.3 * walk, 0, 0.4 - 0.5 * walk), -0.5 + 1.9 * ease(walk * 3), 0.98))
+        for i, x in enumerate((-1.2, 1.2)):
+            shot.add(put(cast.diya(t, i * 1.7), (x, 0, 0.9), 0.0, 1.2))
+        return shot
 
-    def letter(self, t, u, d, name):
-        image = scenery("temple", t, u / d, dim=0.55, tint=(110, 20, 130), blur=2.2)
-        twinkle(image, t, 30, 1900)
+    def letter(self, t, u, name):
+        image = dream(t, (44, 14, 96), (200, 40, 110), (255, 180, 120))
         parchment(image)
         rising_hearts(image, t, 10, 0.55)
         beating_heart(image, t, u, BEATS[name], 540, 1500, 0.50)
         return image
 
     def shot_letter1(self, t, u, d):
-        return self.letter(t, u, d, "letter1")
+        return self.letter(t, u, "letter1")
 
     def shot_letter2(self, t, u, d):
-        return self.letter(t, u, d, "letter2")
+        return self.letter(t, u, "letter2")
 
-    def shot_krishna(self, t, u, d):
+    def shot_krishna(self, t, u, d) -> Shot:
         ride = self.mark("krishna", 2)
         if u < ride - 0.2:
-            image = scenery("temple", t, u / ride, water=1300, dim=0.78, tint=(30, 30, 140))
-            actor(image, t, "kr_flute", 540, 1780, int(1180 + 60 * ease(u / ride)), glow=BLUE, sway=1.3)
-            twinkle(image, t)
-            if u > self.mark("krishna", 1) - 0.2:
-                rising_hearts(image, t, 14)
-            return image
-        return self.chariot(t, u - ride + 0.2, d - ride, bride=False)
+            shot = Shot(mix((0.5, 1.5, 5.2), (-0.3, 1.45, 4.3), ease(u / ride)), (0.0, 1.15, 0.0), 40, focus=(0, 0.9, 0.2), reach=4.0)
+            shot.look = vf.NIGHT
+            self.palace(shot)
+            shot.add(self.kept("stars", lambda: vc.stars(2, 420, -9.0, 9.0, -3.0, 13.0)))
+            shot.add(kc.moon(t, (1.3, 2.7, -3.0), 0.5))
+            thinking = u > self.mark("krishna", 1) - 0.2
+            shot.add(put(kc.krishna(t, "bless", closed=thinking, nod=0.10 if thinking else 0.0), (0, 0, 0.3), 0.0, 1.05),
+                     vc.halo(t, (0.0, 1.70, -0.45), 0.70))
+            return shot
+        return self.journey(t, u - ride + 0.2, d - ride, bride=False)
 
-    def chariot(self, t, v, span, bride: bool):
-        image = scenery("sunset", t, v / max(1.0, span), pan=-60 + 120 * ease(v / max(1.0, span)))
-        come = ease(v / 0.9)
-        x = 540 + 700 * (1 - come)
-        jolt = 12 * abs(math.sin(t * 9.0))
-        if bride:
-            actor(image, t, "rukmini", x + 190, 1560, 880, glow=ROSE, bob=-jolt * 0.6, ripple=8.0, lean=-18)
-        actor(image, t, "kr_stand", x - (170 if bride else 0), 1540, 960 if bride else 1040, glow=GOLDLIGHT,
-              bob=-jolt * 0.6, ripple=8.0, lean=-18)
-        chariot_body(image, x, 1430 - jolt * 0.6)
-        actor(image, t, "horses", x, 1800, 520, bob=-jolt, sway=0.3, ripple=6.0)
-        for side in (-1, 1):
-            wheel_at(image, x + side * 430, 1650 - jolt * 0.4, 150, t * 9)
-        dust = image.copy()
-        for i in range(34):  # dust thrown up behind the hooves
-            age = (t * 1.6 + i * 0.137) % 1.0
-            cv2.circle(dust, (int(x - 300 + (i * 97) % 600 + 260 * age), int(1800 - 130 * age + (i % 5) * 18)),
-                       int(10 + 34 * age), (130, 200, 250), -1, cv2.LINE_AA)
-        image = cv2.addWeighted(dust, 0.35, image, 0.65, 0)
-        for i in range(12):  # the wind of speed
-            y, sx = 500 + (i * 173) % 1100, int((i * 307 + t * 2100) % 1500) - 300
-            cv2.line(image, (sx, y), (sx + 170, y), (220, 244, 255), 3, cv2.LINE_AA)
-        drifting(image, t, PETALS, 18, 180.0)
-        return image
+    def shot_wait(self, t, u, d) -> Shot:
+        shot = Shot(mix((-0.3, 1.45, 5.0), (0.2, 1.35, 3.6), ease(u / d)), (0.0, 1.05, 0.2), 40, focus=(0, 0.9, 0.4), reach=3.5)
+        shot.look = vf.NIGHT
+        self.palace(shot)
+        shot.add(self.kept("stars", lambda: vc.stars(2, 420, -9.0, 9.0, -3.0, 13.0)))
+        pace = 0.10 * math.sin(u * 2.6)
+        shot.add(self.rukmini(t, pace, 0.5, "chest", "chest", sad=0.7, smile=0.1, turn=0.35 * math.sin(u * 1.7)))
+        for i, x in enumerate((-0.9, 0.9)):
+            shot.add(put(cast.diya(t * 2, i * 1.7), (x, 0, 0.9), 0.0, 1.2))
+        return shot
 
-    def shot_wait(self, t, u, d):
-        image = scenery("temple", t, u / d, water=1300, dim=0.6, tint=(40, 16, 110))
-        pace = 46 * math.sin(u * 1.7)
-        actor(image, t, "rukmini_face", 500 + pace, 1660, int(1080 + 100 * ease(u / d)), glow=BLUE, sway=1.4)
-        beating_heart(image, t, u, BEATS["wait"], 860, 610, 0.62)
-        twinkle(image, t)
-        return image
+    def over_wait(self, image, t, u, d):
+        beating_heart(image, t, u, BEATS["wait"], 830, 600, 0.62)
 
-    def shot_news(self, t, u, d):
+    def shot_news(self, t, u, d) -> Shot:
         came = self.mark("news", 2)
-        image = scenery("palace", t, u / d, water=1380, dim=1.08)
+        shot = Shot(mix((0.3, 1.45, 4.4), (-0.2, 1.7, 5.8), ease(u / d)), (0.0, 1.05, 0.0), 40, focus=(0, 0.8, 0.3), reach=4.0)
+        shot.look = vf.GOLDEN
+        self.palace(shot)
         happy = u > came - 0.2
-        come = ease((u - came + 0.2) / 0.9)
-        actor(image, t, "rukmini", 540 - 210 * come, 1700, 1120, glow=GOLDLIGHT, bob=-12 * abs(math.sin(t * 5)) * happy)
+        shot.add(self.rukmini(t, -0.45 if happy else 0.0, 0.5, "chest", "raise" if happy else "down", yaw=0.3 if happy else 0.0,
+                              smile=1.0 if happy else 0.5))
         if happy:
-            actor(image, t, "brahmin", 820 + 460 * (1 - come), 1710, 1040, sway=0.6, bob=-14 * abs(math.sin(u * 6)) * (come < 0.95))
-            drifting(image, t, PETALS, 34, 220.0)
-        twinkle(image, t)
-        return image
+            come = ease((u - came + 0.2) / 0.9)
+            sage = vc.rishi(t, "bless", "hold", dhoti=rgb(240, 180, 40))
+            shot.add(put(sage, (1.7 - 1.15 * come, 0, 0.4), -0.45, 0.98))
+            shot.add(cast.petals((u - came) * 0.9))
+        return shot
 
-    def shot_rescue(self, t, u, d):
+    def shot_rescue(self, t, u, d) -> Shot:
         watch, ride = self.mark("rescue", 1), self.mark("rescue", 2)
         if u < ride - 0.2:
-            image = scenery("gopuram", t, u / ride, dim=1.05)
+            shot = Shot(mix((0.0, 1.7, 6.6), (0.3, 1.6, 5.8), ease(u / ride)), (0.0, 1.15, -0.3), 40, focus=(0, 0.8, 0.3), reach=4.5)
+            shot.look = DAY
+            self.temple(shot)
+            shot.add(self.rukmini(t, 0.0, 0.7, "hold", "hold", smile=0.8))
             if u > watch - 0.2:
-                k = ease((u - watch + 0.2) / 0.8)
-                for i, (name, x, flip) in enumerate((("warrior", 110, False), ("warrior", 970, True))):
-                    actor(image, t, name, x, 1560, int(760 * (0.9 + 0.1 * k)), flip=flip, shade=(50, 10, 40),
-                          glow=(255, 120, 40), fade=k, phase=i * 2.0)
-            actor(image, t, "rukmini", 540, 1720, 1080, glow=GOLDLIGHT)
-            drifting(image, t, PETALS, 20)
-            return image
-        return self.chariot(t, u - ride + 0.2, d - ride, bride=True)
+                for i, (x, cloth) in enumerate(((-1.35, (150, 30, 110)), (-0.8, (46, 76, 160)), (0.8, (40, 120, 90)),
+                                                (1.35, (190, 60, 40)))):
+                    king = vc.person(t + i, "down", "out", dhoti=rgb(*cloth), sash=rgb(250, 196, 60), open_mouth=0.3)
+                    shot.add(put(king, (x, 0, -0.3 - 0.3 * (abs(x) < 1)), -x * 0.25, 0.86))
+            return shot
+        return self.journey(t, u - ride + 0.2, d - ride, bride=True)
 
-    def shot_fight(self, t, u, d):
+    def shot_fight(self, t, u, d) -> Shot:
         sword, plead = self.mark("fight", 1), self.mark("fight", 2)
-        calm = u > plead - 0.2
-        image = scenery("sunset" if calm else "gopuram", t, u / d, tint=None if calm else (150, 20, 10), dim=1.0 if calm else 0.8)
-        shake = 0 if calm or u < sword - 0.2 else 14 * math.sin(t * 40) * max(0.0, 1 - (u - sword) / 0.7)
-        actor(image, t, "kr_stand", 260 + shake, 1700, 1110, glow=GOLDLIGHT)
+        shot = Shot(mix((0.4, 1.7, 6.6), (-0.2, 1.4, 5.0), ease((u - plead + 0.6) / 1.2)), (0.0, 1.0, 0.1), 40,
+                    focus=(0, 0.8, 0.3), reach=4.5)
+        shot.look = vf.BLOOD if u < plead - 0.2 else vf.GOLDEN
+        shot.add(self.ground("field", (196, 120, 80), (160, 90, 66)), self.kept("broken", self.broken))
+        raised = sword - 0.2 < u < plead - 0.2
+        shot.add(put(kc.krishna(t, "teach" if raised else "bless"), (-0.75, 0, 0.1), 0.45, 1.0))
         if u < sword - 0.2:
-            actor(image, t, "warrior", 860 + 320 * (1 - ease(u / sword)), 1700, 1100, flip=True, shade=(46, 4, 14), glow=(255, 40, 30))
+            brother = vc.person(t, "point", "hold", dhoti=rgb(120, 30, 40), sash=rgb(250, 196, 60), open_mouth=0.5)
+            shot.add(put(brother, (0.95 - 0.35 * ease(u / sword), 0, 0.2), -0.6, 1.0))
         else:
-            actor(image, t, "king", 830 + shake, 1720, 800, flip=True, glow=None, sway=0.4, fade=1.0)
-        if calm:
-            k = ease((u - plead + 0.2) / 0.8)
-            actor(image, t, "rukmini", 560, 1880 + 260 * (1 - k), 900, glow=ROSE, fade=k, lean=-40)
-            rising_hearts(image, t, 10)
-        else:
-            drifting(image, t, ((255, 80, 30), (255, 180, 60)), 34, -200.0, 6)
-        return image
+            beaten = vc.person(t, "fold", "fold", dhoti=rgb(120, 30, 40), sash=rgb(250, 196, 60), crown_k=0, closed=True, nod=0.3)
+            shot.add(put(beaten, (0.85, -0.28, 0.1), -0.5, 0.92))
+        if u > plead - 0.2:
+            come = ease((u - plead + 0.2) / 0.7)
+            shot.add(self.rukmini(t, 0.05, 1.2 - 0.4 * come, "hug", "hug", yaw=-0.5, legs="kneel", sad=0.8, smile=0.1, tears=0.7,
+                                  size=0.95))
+        return shot
 
-    def shot_wedding(self, t, u, d):
+    def shot_wedding(self, t, u, d) -> Shot:
         k = ease(u / d)
-        image = scenery("palace", t, k, water=1380, dim=1.1, tint=(255, 120, 60))
-        actor(image, t, "kr_stand", 330 + 40 * k, 1700, 1140, glow=GOLDLIGHT)
-        actor(image, t, "rukmini", 760 - 40 * k, 1710, 1070, glow=ROSE, phase=1.6)
-        for x0 in (-40, 1120):  # strings of marigold
-            for i in range(30):
-                x = int(x0 + (1 if x0 < 0 else -1) * (i * 4 + 70) + 10 * math.sin(t * 1.8 + i * 0.3))
-                cv2.circle(image, (x, 260 + i * 46), 24, (0, 150 + 70 * (i % 2), 250), -1, cv2.LINE_AA)
-        drifting(image, t, PETALS, 46, 240.0, 16)
+        shot = Shot(mix((0.6, 1.8, 6.4), (-0.3, 1.6, 5.2), k), (0.0, 1.1, -0.2), 40, focus=(0, 0.9, 0), reach=4.5)
+        shot.look = vf.GOLDEN
+        shot.add(self.kept("mandapam", wedding.mandapam_set))
+        up = v3(0, wedding.STAGE, -0.3)
+        shot.add(put(kc.krishna(t, "bless"), up + v3(-0.38, 0, 0), 0.2, 0.98))
+        shot.add(put(family.woman(t, "chest", "down", outfit="bride", smile=1.0, wreath=True), up + v3(0.40, 0, 0.0), -0.2, 1.02))
+        shot.add(cast.petals(u * 1.3))
+        return shot
+
+    def over_wedding(self, image, t, u, d):
         rising_hearts(image, t, 14)
-        return image
 
     def shot_moral(self, t, u, d):
-        image = scenery("temple", t, u / d, dim=0.5, tint=(30, 50, 150), water=1300)
-        actor(image, t, "couple", 540, 1900, 900, glow=ROSE, sway=0.6)
-        beating_heart(image, t, u, BEATS["moral"], 540, 640, 0.85)
-        twinkle(image, t, 30, 900)
+        image = dream(t, (16, 40, 104), (130, 24, 120), (130, 220, 255))
+        beating_heart(image, t, u, BEATS["moral"], 540, 660, 0.95)
+        rising_hearts(image, t, 10, 0.55)
         return image
 
-    def shot_source(self, t, u, d):
-        image = scenery("temple", t, u / d, water=1300, dim=0.8)
-        actor(image, t, "kr_flute", 540, 1900, 1100, glow=BLUE)
-        drifting(image, t, PETALS, 18)
-        return image
+    def shot_source(self, t, u, d) -> Shot:
+        k = ease(u / d)
+        shot = Shot(mix((0.0, 2.0, 7.6), (0.0, 1.6, 6.2), k), (0.0, 1.25, -0.2), 40, focus=(0, 0.8, 0), reach=4.5)
+        shot.look = vf.COSMIC
+        shot.add(self.kept("stars", lambda: vc.stars(2, 420, -9.0, 9.0, -3.0, 13.0)))
+        shot.add(put(kc.krishna(t, "flute"), (0, 0, 0.2), 0.0, 1.05))
+        shot.add(cast.petals(u * 0.8))
+        return shot
 
-    def shot_end_meta(self, t, u, d):
-        image = scenery("sunset", t, u / d, water=1250)
-        actor(image, t, "kr_stand", 320, 1720, 1100, glow=GOLDLIGHT)
-        actor(image, t, "rukmini", 770, 1730, 1030, glow=ROSE, phase=1.6)
+    def ending(self, t, u, d) -> Shot:
+        k = ease(u / d)
+        shot = Shot(mix((0.0, 2.0, 7.4), (0.0, 1.5, 5.8), k), (0.0, 1.05, 0.0), 40, focus=(0, 0.8, 0.2), reach=4.5)
+        shot.look = vf.COSMIC
+        shot.add(self.kept("stars", lambda: vc.stars(2, 420, -9.0, 9.0, -3.0, 13.0)))
+        shot.add(self.kept("cloud9", lambda: vc.clouds_under(0.0, -0.05, 14, 24, -0.2, 2.2)))
+        shot.add(put(kc.krishna(t, "flute"), (-0.40, 0, 0.1), 0.15, 0.98), vc.halo(t, (0.0, 1.55, -0.6), 0.95))
+        shot.add(self.rukmini(t, 0.46, 0.2, "chest", "down", yaw=-0.2, smile=1.0))
+        shot.add(cast.petals(u * 0.9))
+        return shot
+
+    shot_end_yt = shot_end_meta = ending
+
+    def over_end_meta(self, image, t, u, d):
         beating_heart(image, t, u, BEATS["end_meta"], 540, 470, 0.45)
-        drifting(image, t, PETALS, 22)
         rising_hearts(image, t, 14)
-        return image
+
+    over_end_yt = over_end_meta
 
 
 def score(film: Film, seconds: float) -> np.ndarray:
     def cut(name: str) -> float:
-        return film.cuts[film.order.index(name)]
+        return film.cuts[film.order.index(name if name in film.order else "end_yt")]
 
     minor, dark, bright = ("Dm", "Bb", "F", "C"), ("Dm", "Bb", "Gm", "Am"), ("F", "C", "Dm", "Bb")
     p, theme, lift = trance.Part, trance.THEME, trance.LIFT
@@ -595,6 +555,8 @@ def soundtrack(film: Film) -> tuple[np.ndarray, int]:
             extra[a: a + len(piece)] += piece[: n - a] * level
 
     for name, period in BEATS.items():
+        if name not in film.order:
+            continue
         start, span = film.cut(name), film.span(name)
         level = 0.34 if name in ("hook", "wait") else 0.17
         beat = 0.0

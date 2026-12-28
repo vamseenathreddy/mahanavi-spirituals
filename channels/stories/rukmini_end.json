@@ -1,0 +1,30 @@
+{
+ "title": "రుక్మిణి ప్రేమలేఖ",
+ "note": "the two endings only, one request",
+ "scenes": [
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm young woman storyteller, joyful and devotional, clear Telugu, lively but unhurried pace",
+   "say": "మరిన్ని పురాణ కథల కోసం, సబ్‌స్క్రైబ్ చేయండి. జై శ్రీకృష్ణ!",
+   "marks": [
+    "మరిన్ని",
+    "సబ్‌స్క్రైబ్",
+    "జై"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm young woman storyteller, joyful and devotional, clear Telugu, lively but unhurried pace",
+   "say": "మరిన్ని పురాణ కథల కోసం, దయచేసి ఫాలో అవ్వండి. జై శ్రీకృష్ణ!",
+   "marks": [
+    "మరిన్ని",
+    "దయచేసి",
+    "జై"
+   ]
+  }
+ ]
+}

@@ -46,8 +46,8 @@ def main() -> int:
         pieces[sc["key"]] = piece
         times[sc["key"]] = [moved(part[next(i for i in range(len(said)) if " ".join(said[i:]).startswith(m))][1] - lo)
                             for m in sc["marks"]]
-    for name, end in (("meta", "end_meta"),):
-        chosen = [s for s in scenes if not s["key"].startswith("end_")] + [s for s in scenes if s["key"] == end]
+    for name, end in (("yt", "end_yt"), ("meta", "end_meta")):
+        chosen = [s for s in scenes if not s["key"].startswith("end_") and s["key"] != "drop"] + [s for s in scenes if s["key"] == end]
         joined, at, clips = [np.zeros(int(LEAD * rate), np.float32)], LEAD, []
         for i, s in enumerate(chosen):
             clip = narration.shorten_silence(pieces[s["key"]], rate).copy()
