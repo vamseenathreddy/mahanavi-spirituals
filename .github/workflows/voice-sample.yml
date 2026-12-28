@@ -41,6 +41,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Parts for a Live voice
+        if: contains(inputs.model, 'live') || contains(inputs.model, 'native-audio')
+        run: pip install google-genai numpy scipy
       - name: Make the clip
         env:
           MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}

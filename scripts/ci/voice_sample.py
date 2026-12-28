@@ -116,6 +116,24 @@ def speak(key: str, parts: list[tuple[str, str]], voice: str, model: str = MODEL
     return as_wav(data)
 
 
+def live(key: str, path: str, model: str, out: Path) -> int:
+    """a story's takes on a Live model (no daily limit): each line is read alone and checked against the script"""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from channels.stories import live_voice
+
+    scenes = json.loads(Path(path).read_text(encoding="utf-8"))["scenes"]
+    for voice, take in dict.fromkeys((s["voice"], s["take"]) for s in scenes):
+        samples, rate, _ = live_voice.take(key, [s for s in scenes if (s["voice"], s["take"]) == (voice, take)], model)
+        target = out / f"{voice.lower()}_{take}.wav"
+        with wave.open(str(target), "wb") as clip:
+            clip.setnchannels(1)
+            clip.setsampwidth(2)
+            clip.setframerate(rate)
+            clip.writeframes((samples.clip(-1, 1) * 32767).astype("<i2").tobytes())
+        print(f"{target}: {len(samples) / rate:.1f} seconds")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--voice", default="Aoede", help="one name, or several separated by commas")
@@ -140,6 +158,8 @@ def main(argv: list[str] | None = None) -> int:
         jobs = [(v.strip(), parts) for v in args.voice.split(",") if v.strip()] or [("Aoede", parts)]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if "live" in args.model or "native-audio" in args.model:
+        return live(key, args.story, args.model, out)
     made = 0
     for n, (label, parts) in enumerate(jobs):
         if n and len(jobs) > 2:
