@@ -1,0 +1,188 @@
+{
+ "title": "రుక్మిణి ప్రేమలేఖ",
+ "note": "Owner 2026-12-28: love story for Instagram (Bhagavata Purana 10.52-54). Preview only, not approved.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm young woman storyteller, hushed, romantic and intriguing, clear Telugu, lively but unhurried pace",
+   "say": "శ్రీకృష్ణుడికి వచ్చిన ప్రేమలేఖలో ఏముంది? రాసింది ఎవరో, పెళ్ళికి ముందు రోజు ఏం జరిగిందో తెలుసా? చివరి వరకు చూడండి.",
+   "marks": [
+    "శ్రీకృష్ణుడికి",
+    "రాసింది",
+    "పెళ్ళికి",
+    "చివరి"
+   ]
+  },
+  {
+   "key": "princess",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm young woman storyteller, tender and dreamy, clear Telugu, lively but unhurried pace",
+   "say": "విదర్భ రాజు భీష్మకుడి కుమార్తె రుక్మిణి. శ్రీకృష్ణుడిని ఎప్పుడూ చూడలేదు. ఆయన గుణాలు విని, మనసులోనే ఆయనను భర్తగా వరించింది.",
+   "marks": [
+    "రుక్మిణి.",
+    "శ్రీకృష్ణుడిని",
+    "ఆయన"
+   ]
+  },
+  {
+   "key": "twist",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm young woman storyteller, tense, a sudden turn, clear Telugu, lively but unhurried pace",
+   "say": "కానీ ఇక్కడే పెద్ద మలుపు! అన్న రుక్మి ఒప్పుకోలేదు. ఆమె పెళ్ళి శిశుపాలుడితో ఖాయం చేశాడు.",
+   "marks": [
+    "మలుపు!",
+    "రుక్మి",
+    "శిశుపాలుడితో"
+   ]
+  },
+  {
+   "key": "send",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm young woman storyteller, brave and quiet, a secret, clear Telugu, lively but unhurried pace",
+   "say": "రుక్మిణి ఏడుస్తూ కూర్చోలేదు. నమ్మకమైన ఒక బ్రాహ్మణుడి చేత ద్వారకకు రహస్య సందేశం పంపింది.",
+   "marks": [
+    "రుక్మిణి",
+    "బ్రాహ్మణుడి",
+    "రహస్య"
+   ]
+  },
+  {
+   "key": "letter1",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm young woman storyteller, soft and deeply loving, reading a love letter, clear Telugu, lively but unhurried pace",
+   "say": "ఆ లేఖలో ఏముందంటే... ఓ భువన సుందరా! మీ గుణాలు విన్నప్పటి నుంచి, నా మనసు మీ మీదే నిలిచిపోయింది.",
+   "marks": [
+    "ఆ",
+    "ఓ",
+    "మీ",
+    "నా"
+   ]
+  },
+  {
+   "key": "letter2",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm young woman storyteller, pleading and loving, reading a love letter, clear Telugu, lively but unhurried pace",
+   "say": "సింహానికి చెందవలసినది నక్కకు దక్కనివ్వకండి. పెళ్ళికి ముందు రోజు గౌరీదేవి గుడికి వస్తాను. అక్కడి నుంచి నన్ను తీసుకెళ్ళండి.",
+   "marks": [
+    "సింహానికి",
+    "పెళ్ళికి",
+    "అక్కడి"
+   ]
+  },
+  {
+   "key": "krishna",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm young woman storyteller, warm and moved, clear Telugu, lively but unhurried pace",
+   "say": "లేఖ విన్న కృష్ణుడు ఏమన్నాడో తెలుసా? ఆమెనే తలుచుకుంటూ, నాకూ రాత్రి నిద్ర పట్టడం లేదు! వెంటనే రథం ఎక్కాడు.",
+   "marks": [
+    "లేఖ",
+    "ఆమెనే",
+    "వెంటనే"
+   ]
+  },
+  {
+   "key": "wait",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm young woman storyteller, anxious, breathless suspense, clear Telugu, lively but unhurried pace",
+   "say": "ఇక్కడ రుక్మిణి గుండె వేగంగా కొట్టుకుంటోంది. రేపే పెళ్ళి. బ్రాహ్మణుడు ఇంకా రాలేదు. కృష్ణుడు వస్తాడా?",
+   "marks": [
+    "గుండె",
+    "రేపే",
+    "బ్రాహ్మణుడు",
+    "కృష్ణుడు"
+   ]
+  },
+  {
+   "key": "news",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm young woman storyteller, bursting with joy, clear Telugu, lively but unhurried pace",
+   "say": "అప్పుడే ఆమె ఎడమ కన్ను అదిరింది. శుభశకునం! బ్రాహ్మణుడు చిరునవ్వుతో వచ్చాడు. కృష్ణుడు వచ్చేశాడు!",
+   "marks": [
+    "ఎడమ",
+    "శుభశకునం!",
+    "బ్రాహ్మణుడు",
+    "కృష్ణుడు"
+   ]
+  },
+  {
+   "key": "rescue",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm young woman storyteller, thrilling and grand, clear Telugu, lively but unhurried pace",
+   "say": "గౌరీ పూజ ముగించి బయటకు రాగానే, రాజులందరూ చూస్తుండగా, కృష్ణుడు ఆమెను రథం ఎక్కించుకుని సాగిపోయాడు.",
+   "marks": [
+    "గౌరీ",
+    "రాజులందరూ",
+    "కృష్ణుడు"
+   ]
+  },
+  {
+   "key": "fight",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm young woman storyteller, dramatic, then very tender, clear Telugu, lively but unhurried pace",
+   "say": "రుక్మి వెంటపడి ఓడిపోయాడు. కృష్ణుడు కత్తి ఎత్తగానే, తనను బాధపెట్టిన ఆ అన్న ప్రాణాల కోసమే రుక్మిణి వేడుకుంది!",
+   "marks": [
+    "రుక్మి",
+    "కత్తి",
+    "తనను",
+    "రుక్మిణి"
+   ]
+  },
+  {
+   "key": "wedding",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm young woman storyteller, joyful and festive, clear Telugu, lively but unhurried pace",
+   "say": "చివరికి ద్వారకలో రుక్మిణీ కృష్ణుల కల్యాణం వైభవంగా జరిగింది.",
+   "marks": [
+    "రుక్మిణీ"
+   ]
+  },
+  {
+   "key": "moral",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm young woman storyteller, gentle and wise, clear Telugu, lively but unhurried pace",
+   "say": "ఈ కథ నేర్పే నీతి... నిజమైన ప్రేమకు నమ్మకం, ధైర్యం, క్షమించే మనసు ఉండాలి.",
+   "marks": [
+    "నీతి...",
+    "నమ్మకం,",
+    "ధైర్యం,",
+    "క్షమించే"
+   ]
+  },
+  {
+   "key": "source",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm young woman storyteller, calm and clear, clear Telugu, lively but unhurried pace",
+   "say": "దీనికి ఆధారం శ్రీమద్భాగవతం, పదో స్కంధం. యాభై రెండు నుంచి యాభై నాలుగు అధ్యాయాలు.",
+   "marks": [
+    "శ్రీమద్భాగవతం,"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm young woman storyteller, joyful and devotional, clear Telugu, lively but unhurried pace",
+   "say": "ఇలాంటి పురాణ ప్రేమకథల కోసం, దయచేసి ఫాలో అవ్వండి. జై శ్రీకృష్ణ!",
+   "marks": [
+    "ఇలాంటి",
+    "దయచేసి",
+    "జై"
+   ]
+  }
+ ]
+}
