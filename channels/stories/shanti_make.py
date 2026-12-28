@@ -70,7 +70,7 @@ def marks(say: str) -> list[str]:
 
 
 def main() -> None:
-    stars = {p.stem: json.loads(p.read_text(encoding="utf-8"))["rasi"]["stars"] for p in (Path(__file__).parent / "pelli").glob("*.json")}
+    stars = {p.stem: json.loads(p.read_text(encoding="utf-8"))["rasi"]["stars"] for p in (Path(__file__).parent / "pelli").glob("*.json") if not p.stem.endswith("_post")}
     for i, (key, name, rows, hook, state, rem, story) in enumerate(R):
         nxt = R[i + 1][1] if i < 11 else ""
         sc = [("hook", "excited, warm, a little suspense", f"{name} వారూ! {hook} ఏ శాంతి చేయాలో తెలుసా?"),
