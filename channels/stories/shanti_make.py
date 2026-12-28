@@ -83,7 +83,7 @@ def main() -> None:
         data = {"title": f"{name} 2027 శాంతులు",
                 "rasi": {"name": name, "stars": stars[key], "next": nxt, "timeline": [[w, t] for w, t in zip(WHEN, rows)],
                          "cards": [list(r[:3]) for r in rem], "story": list(story[:2])},
-                "scenes": [{"key": k, "style": s, "say": t, "marks": marks(t)} for k, s, t in sc]}
+                "scenes": [{"key": k, "style": s, "say": t, "marks": [*marks(t), "దశరథ మహారాజు"] if (key, k) == ("vrishabha", "story") else marks(t)} for k, s, t in sc]}
         (Path(__file__).parent / "shanti" / f"{key}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
