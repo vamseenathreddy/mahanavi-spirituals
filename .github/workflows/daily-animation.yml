@@ -15,7 +15,7 @@ on:
         required: false
         type: choice
         default: ""
-        options: ["", rasi, muhurta, jesus, jesus_night, gita, maata]
+        options: ["", rasi, muhurta, jesus, jesus_night, jesus_story, gita, maata]
       date:
         description: "Date to make it for. Blank: today."
         required: false
@@ -117,8 +117,19 @@ jobs:
             if git cat-file -e "FETCH_HEAD:$f" 2>/dev/null; then git show "FETCH_HEAD:$f" > "data/generated/post/$f"; fi
           done
 
+      # A Jesus story is drawn and looked at beforehand: its files wait on their own branch.
+      - name: Take today's Bible story
+        if: steps.gate.outputs.kind == 'jesus_story' && !inputs.ready
+        env:
+          STORY: ${{ steps.gate.outputs.story }}
+        run: |
+          mkdir -p data/generated/post
+          git fetch --quiet --depth=1 origin "refs/heads/jesus-story-$STORY-media"
+          for f in youtube.mp4 meta.mp4 facebook.mp4 thumb.jpg; do git show "FETCH_HEAD:$f" > "data/generated/post/$f"; done
+          cp "channels/jesus/stories/${STORY}_post.json" data/generated/post/spec.json
+
       - name: Make the video
-        if: steps.gate.outputs.kind != '' && !inputs.ready
+        if: steps.gate.outputs.kind != '' && steps.gate.outputs.kind != 'jesus_story' && !inputs.ready
         env:
           KIND: ${{ steps.gate.outputs.kind }}
           DAY: ${{ steps.gate.outputs.date }}
