@@ -1,0 +1,142 @@
+{
+ "title": "దావీదు, గొల్యాతు",
+ "note": "Owner 2026-12-28: Jesus channel animated Bible Short (1 Samuel 17). Preview only, not approved.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, gripping, a little suspense",
+   "say": "ఆరు మూరలకు పైగా ఎత్తున్న యోధుడు. ఎదురుగా ఒక గొర్రెల కాపరి. గెలిచింది ఎవరో తెలుసా?",
+   "marks": [
+    "ఆరు",
+    "ఎదురుగా",
+    "గెలిచింది"
+   ],
+   "hold": 0.5
+  },
+  {
+   "key": "army",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, low and tense",
+   "say": "ఫిలిష్తీయుల వీరుడు గొల్యాతు నలభై రోజులు సవాలు విసిరాడు. ఇశ్రాయేలు సైన్యమంతా భయంతో వణికింది.",
+   "marks": [
+    "ఫిలిష్తీయుల",
+    "నలభై",
+    "ఇశ్రాయేలు"
+   ]
+  },
+  {
+   "key": "david",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, brightening, brave",
+   "say": "అప్పుడు అన్నలకు భోజనం తెచ్చిన దావీదు ఆ మాటలు విన్నాడు. నేను వెళ్తాను, అన్నాడు!",
+   "marks": [
+    "అప్పుడు",
+    "దావీదు",
+    "నేను"
+   ]
+  },
+  {
+   "key": "saul",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, full of faith",
+   "say": "రాజు సౌలు ఆశ్చర్యపోయాడు. దావీదు చెప్పాడు: సింహం నుంచి, ఎలుగుబంటి నుంచి కాపాడిన యెహోవా, ఇతని నుంచి కూడా కాపాడతాడు.",
+   "marks": [
+    "రాజు",
+    "దావీదు",
+    "సింహం",
+    "యెహోవా,"
+   ]
+  },
+  {
+   "key": "stones",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, calm and certain",
+   "say": "రాజు ఇచ్చిన కవచం వద్దన్నాడు. చేతిలో కర్ర, వడిసెల, ఏటిలోని ఐదు నునుపు రాళ్ళు.",
+   "marks": [
+    "రాజు",
+    "చేతిలో",
+    "ఏటిలోని"
+   ]
+  },
+  {
+   "key": "face",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, bold and ringing",
+   "say": "గొల్యాతు ఎగతాళిగా నవ్వాడు. దావీదు అన్నాడు: నువ్వు కత్తితో, ఈటెతో వస్తున్నావు. నేను యెహోవా నామంలో వస్తున్నాను!",
+   "marks": [
+    "గొల్యాతు",
+    "దావీదు",
+    "నువ్వు",
+    "నేను"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "stone",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, fast, thrilling, building to a shout",
+   "say": "ఒక్క రాయి! వడిసెల గిరగిరా తిరిగింది. ఆ రాయి నుదుటికి తగిలింది. మహా యోధుడు నేల కూలాడు!",
+   "marks": [
+    "ఒక్క",
+    "వడిసెల",
+    "ఆ రాయి",
+    "మహా"
+   ],
+   "hold": 0.8
+  },
+  {
+   "key": "moral",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, gentle, comforting, personal",
+   "say": "మీ సమస్య గొల్యాతులా పెద్దగా కనిపించవచ్చు. కానీ మీతో ఉన్న దేవుడు దానికంటే చాలా పెద్దవాడు.",
+   "marks": [
+    "మీ",
+    "కానీ"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "pray",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, soft, prayerful",
+   "say": "ప్రభువా, మా భయాలను జయించే ధైర్యం మాకు ఇవ్వు. ఆమేన్.",
+   "marks": [
+    "ప్రభువా,",
+    "ఆమేన్."
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, friendly",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ఇలాంటి",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, expressive woman storyteller telling a Bible story to a family, full of feeling and energy, clear Telugu, friendly",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
