@@ -1,4 +1,6 @@
-"""Cuts the two narration takes of the line after the Pandavas into scenes and writes one voice and cue file per ending.
+"""Each word is placed by its measured time (words.json from scripts/ci/align_words.py).
+
+Cuts the two narration takes of the line after the Pandavas into scenes and writes one voice and cue file per ending.
 
   python3 -m channels.stories.toon.after_timing --takes out/after --out out/after
 """
@@ -11,8 +13,6 @@ from pathlib import Path
 import numpy as np
 
 from channels.stories import narration
-from channels.stories.rashi_2027_film import mark_times
-from channels.stories.toon.vamsha_timing import spans
 
 STORY = Path(__file__).parents[1] / "pandava_after.json"
 GAP, LEAD, TAIL = 0.45, 0.25, 1.6
@@ -24,14 +24,28 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     scenes = json.loads(STORY.read_text(encoding="utf-8"))["scenes"]
-    pieces, rate = {}, 0
-    for take in ("1", "2"):
-        part = [s for s in scenes if s["take"] == take]
-        x, rate = narration.read(str(args.takes / f"charon_{take}.wav"))
-        for s, (a, b) in zip(part, spans(x, rate, [s["say"] for s in part]), strict=True):
-            piece = x[max(0, int((a - 0.06) * rate)): int((b + 0.12) * rate)]
-            pieces[s["key"]] = piece
-            print(f"  {s['key']:10s} {b - a:6.2f} s  {len(narration.words_only(s['say'])) / (b - a):4.1f} letters/s")
+    words = json.loads((args.takes / "words.json").read_text(encoding="utf-8"))
+    pieces, times, used, audio = {}, {}, {}, {}
+    rate = 0
+    for sc in scenes:
+        take, said = sc["take"], sc["say"].split()
+        if take not in audio:
+            audio[take], rate = narration.read(str(args.takes / f"charon_{take}.wav"))
+        first = used.get(take, 0)
+        part, used[take] = words[take][first:first + len(said)], first + len(said)
+        assert [w for w, _, _ in part] == said, sc["key"]
+        lo = max(0.0, part[0][1] - 0.08, (words[take][first - 1][2] + part[0][1]) / 2 if first else 0.0)
+        after = words[take][used[take]][1] if used[take] < len(words[take]) else 1e9
+        hi = min(part[-1][2] + 0.25, (part[-1][2] + after) / 2)
+        piece = audio[take][int(lo * rate): int(hi * rate)]
+        cut = [(a + 0.14, b - 0.14) for a, b in narration.quiet_runs(piece, rate, -50, 0.30)]  # what shorten_silence removes
+
+        def moved(t: float, cut=cut) -> float:
+            return t - sum(max(0.0, min(t, b) - a) for a, b in cut)
+
+        pieces[sc["key"]] = piece
+        times[sc["key"]] = [moved(part[next(i for i in range(len(said)) if " ".join(said[i:]).startswith(m))][1] - lo)
+                            for m in sc["marks"]]
     for name, end in (("yt", "end_yt"), ("meta", "end_meta")):
         chosen = [s for s in scenes if not s["key"].startswith("end_")] + [s for s in scenes if s["key"] == end]
         joined, at, clips = [np.zeros(int(LEAD * rate), np.float32)], LEAD, []
@@ -47,7 +61,7 @@ def main() -> int:
         voice = np.concatenate(joined)
         cues: dict = {"order": [s["key"] for s in chosen], "starts": [round(a, 2) for a, _ in clips]}
         for s, (a, clip) in zip(chosen, clips, strict=True):
-            cues[s["key"]] = [round(a + t, 2) for t in mark_times(clip, rate, s["say"], s["marks"])]
+            cues[s["key"]] = [round(a + t, 2) for t in times[s["key"]]]
         narration.write(str(args.out / f"voice_{name}.wav"), voice, rate)
         (args.out / f"cues_{name}.json").write_text(json.dumps(cues, ensure_ascii=False), encoding="utf-8")
         print(name, round(len(voice) / rate, 2), "s")

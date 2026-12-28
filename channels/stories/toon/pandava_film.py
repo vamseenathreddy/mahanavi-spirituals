@@ -83,13 +83,14 @@ class Film(af.Film):
 
         self.plates("abhimanyu", [(0.0, 1)])
         chain("abhimanyu", [(0.0, "అర్జునుడి కుమారుడు", 92, WHITE), (m("abhimanyu", 1) - 0.1, "పద్మవ్యూహంలో\nవీరమరణం", 100, YELLOW),
-                            (m("abhimanyu", 2) - 0.6, "అప్పటికి ఉత్తర\nగర్భవతి", 96, WHITE)])
-        self.plates("parikshit", [(0.0, 2)])
+                            (m("abhimanyu", 2) - 0.1, "అప్పటికి ఉత్తర\nగర్భవతి", 96, WHITE)])
+        say("parikshit", m("parikshit", 2) - 0.1, None, badge(2))
+        say("parikshit", 0.0, m("parikshit", 2) - 0.1, title("పరీక్షిత్తు జననం", 2))
         chain("parikshit", [(0.0, "అశ్వత్థామ\nబ్రహ్మాస్త్రం!", 108, WHITE), (m("parikshit", 1) - 0.1, "శ్రీకృష్ణుడు\nకాపాడాడు!", 112, YELLOW),
                             (m("parikshit", 3) - 0.1, "తక్షకుడి శాపం", 100, WHITE),
                             (m("parikshit", 4) - 0.1, "7 రోజుల్లో\nభాగవత శ్రవణం", 100, YELLOW)])
         self.plates("janamejaya", [(0.0, 3)])
-        chain("janamejaya", [(0.0, "పరీక్షిత్తు కొడుకు", 92, WHITE), (m("janamejaya", 1) - 0.4, "సర్పయాగం!", 150, YELLOW),
+        chain("janamejaya", [(0.0, "పరీక్షిత్తు కొడుకు", 92, WHITE), (m("janamejaya", 1) - 0.1, "సర్పయాగం!", 150, YELLOW),
                              (m("janamejaya", 2) - 0.1, "ఆస్తీకుడు\nఆపాడు", 108, WHITE),
                              (m("janamejaya", 3) - 0.1, "మహాభారతం\nవిన్నది ఈయనే!", 96, YELLOW)])
         self.plates("shatanika", [(0.0, 4)])
@@ -99,12 +100,12 @@ class Film(af.Film):
 
         say("three", 0.0, None, title("5 · 6 · 7 తరాలు", 7))
         self.plates("nemi", [(0.0, 8)])
-        chain("nemi", [(m("nemi", 1) - 0.1, "గంగ పొంగింది!", 120, YELLOW), (m("nemi", 1) + 1.6, "హస్తినాపురం\nకొట్టుకుపోయింది", 96, WHITE),
+        chain("nemi", [(m("nemi", 1) - 0.1, "గంగ పొంగింది!", 120, YELLOW), (m("nemi", 3) - 0.1, "హస్తినాపురం\nకొట్టుకుపోయింది", 96, WHITE),
                        (m("nemi", 2) - 0.1, "కొత్త రాజధాని\nకౌశాంబి", 100, YELLOW)])
         say("list1", 0.0, None, title("9 నుంచి 19 తరాలు", 19))
         say("list2", 0.0, None, title("20 నుంచి 26 తరాలు", 26))
         say("last", 0.0, None, title("27 · 28 · 29 తరాలు", 29))
-        chain("last", [(m("last", 2) - 0.1, "చివరి రాజు\nక్షేమకుడు", 104, YELLOW)])
+        chain("last", [(m("last", 3) - 0.1, "చివరి రాజు\nక్షేమకుడు", 104, YELLOW)])
         say("devapi", 0.0, None, title("కథ ముగియలేదు!"))
         chain("devapi", [(m("devapi", 1) - 0.1, "శంతనుడి అన్న\nదేవాపి", 100, WHITE), (m("devapi", 2) - 0.1, "ఇప్పటికీ\nకలాప గ్రామంలో!", 100, YELLOW),
                          (m("devapi", 3) - 0.1, "చంద్రవంశాన్ని\nమళ్ళీ నిలబెడతాడు", 90, YELLOW)])
@@ -171,7 +172,7 @@ class Film(af.Film):
 
     def shot_abhimanyu(self, t, u, d) -> Shot:
         trap, wife = self.mark("abhimanyu", 1), self.mark("abhimanyu", 2)
-        if u < wife - 0.6:
+        if u < wife - 0.2:
             k = ease(u / max(1.0, wife))
             shot = Shot(mix((0.0, 1.8, 6.4), (0.4, 3.6, 7.8), k), (0.0, 0.95, -0.2), 40, focus=(0, 0.7, 0), reach=4.5)
             self.field(shot)
@@ -286,7 +287,7 @@ class Film(af.Film):
 
     def shot_last(self, t, u, d):
         times = [self.mark("last", i) for i in range(3)]
-        times[1] = max(times[1], times[0] + 1.0)  # the two short names are said almost together
+        times[1] = max(times[1], times[0] + 0.3)
         return self.roll(t, u, ((290, 660), (290, 910), (290, 1160)), (27, 28, 29), times, ROLL_B, 230, 76, (360, 0), 460)
 
     def shot_devapi(self, t, u, d) -> Shot:
