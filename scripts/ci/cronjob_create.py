@@ -37,6 +37,7 @@ def _every_10(start_h, start_m, count):
 # (workflow file, job title, hours, minutes)
 TARGETS = [
     ("post-pelli-yogam-queue.yml", "Mahanavi - Pelli Yogam 2027 Short queue (6-9 AM, 28 Dec-8 Jan)", *_every_10(6, 0, 24)),
+    ("post-shanti-queue.yml", "Mahanavi - Rasi shanti 2027 queue (1 Jan, 4-8 AM)", *_every_10(3, 50, 40)),
     ("post-y2027-queue.yml", "Mahanavi - 2027 by-rasi queue (28-31 Dec, 6 AM-3 PM)", list(range(6, 15)), [3, 13, 23, 33, 43, 53]),
     ("post-talasnanam.yml", "Mahanavi - talasnanam Short, 8:01 AM 28 Dec (once)", [7], [50, 56]),
     ("daily-shorts.yml", "Mahanavi - Timing Shorts Rahu/Shubh/Durm (12-3 AM)", *_every_10(0, 0, 18)),

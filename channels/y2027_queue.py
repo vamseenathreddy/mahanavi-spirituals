@@ -21,9 +21,11 @@ from pathlib import Path
 from channels.engine import gate
 from channels.stories.pelli_make import KEYS
 
-QUEUE = Path(__file__).parent / "stories" / "y2027_queue.json"
-BRANCH = "y2027-state"
-FIRST, LAST = dt.time(6, 0), dt.time(14, 55)
+# the same poster serves later one-day queues: each names its own list, record branch and hours
+QUEUE = Path(__file__).parent / "stories" / os.environ.get("QUEUE_NAME", "y2027_queue.json")
+BRANCH = os.environ.get("QUEUE_STATE", "y2027-state")
+FIRST = dt.time.fromisoformat(os.environ.get("QUEUE_FIRST", "06:00"))
+LAST = dt.time.fromisoformat(os.environ.get("QUEUE_LAST", "14:55"))
 MAX_TRIES = 4
 
 
