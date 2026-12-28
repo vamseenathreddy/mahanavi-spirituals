@@ -17,7 +17,7 @@ from channels.stories import letgo_film as lf
 from channels.stories import mesha_2027_film as mf
 from channels.stories import narration
 from channels.stories import rasi_pelli_film as rp
-from channels.stories.muhurta_2027_film import mandapam, petal, toran
+from channels.stories.muhurta_2027_film import petal, toran
 from channels.stories.ramlalla import ORANGE, RED, YELLOW
 from channels.stories.rashi_2027_film import mark_times
 from mahanavi.video.rashi_business_anim import SR
@@ -65,10 +65,11 @@ def timing(d: Path, st: dict) -> None:
 def picture(name: str) -> tuple[mf.Picture, int]:
     """the god picture without its border, and the height it is shown at"""
     w, h = Image.open(mf.IMG / f"{name}.jpg").size
-    crop = (round(w * 0.04), round(h * 0.05), round(w * 0.96), round(h * 0.93))
+    top = 0.0 if name == "hanuman_g1" else 0.05
+    crop = (round(w * 0.04), round(h * top), round(w * 0.96), round(h * 0.93))
     if w > h:
         return mf.Picture(name, 860, 480, crop), 480
-    return mf.Picture(name, 500, 640, crop, 1.06), 640
+    return mf.Picture(name, 500, 640, crop, 1.01 if name == "hanuman_g1" else 1.06), 640
 
 
 class Film:
@@ -82,7 +83,7 @@ class Film:
         self.subs = {k: [[mf.words(t, 54, lf.WHITE, 830, edge=(30, 6, 30)) for t in lf.wrap(line, 54, 830)]
                          for line in lf.sentences(sc[k]["say"], sc[k]["marks"])] for k in self.keys}
         self.plate = mf.panel(866, 176, (0.07, 0.01, 0.08, 0.85), 34, 3)
-        self.toran, self.mandap = toran(), mandapam()
+        self.toran, self.blessing = toran(), picture("ganesha_g2")[0]
         self.petals = [petal(rgb) for rgb in (ORANGE, YELLOW, RED, (1.0, 0.55, 0.65))]
         self.diyas = [mf.diya(k) for k in range(8)]
         self.series = mf.words(f"{r['name']} · 2027 శాంతులు", 56, mf.CREAM, 860)
@@ -156,15 +157,15 @@ class Film:
                 f.put(self.faith, 540, 1160, *pop(m[1]))
             elif key.startswith("end"):
                 f.put(self.next, 540, 420, *pop(begin + 0.05))
-                f.put(self.mandap, 540, 815, breathe, out)
-                f.put(self.soon, 500, 1130, *pop(begin + 0.3))
+                self.blessing.put(f, 540, 830, u / (end - begin), out)
+                f.put(self.soon, 500, 1210, *pop(begin + 0.3))
                 s, a = pop(begin + 0.4)
                 if key == "end_yt":
-                    f.put(self.button, 500, 1230, s * (1 + 0.04 * math.sin(t * 7)), a)
-                    f.put(self.press, 500, 1230, s * (1 + 0.04 * math.sin(t * 7)), a)
+                    f.put(self.button, 500, 1320, s * (1 + 0.04 * math.sin(t * 7)), a)
+                    f.put(self.press, 500, 1320, s * (1 + 0.04 * math.sin(t * 7)), a)
                 else:
-                    f.put(self.fplate, 500, 1230, s, a)
-                    f.put(self.follow, 500, 1230, s, a)
+                    f.put(self.fplate, 500, 1320, s, a)
+                    f.put(self.follow, 500, 1320, s, a)
         for k in range(22):
             x = (30 + (k * 53) % 90) if k % 2 else (W - 30 - (k * 41) % 90)
             y = (k * 173 + t * (130 + 17 * (k % 5))) % 1900 - 40
