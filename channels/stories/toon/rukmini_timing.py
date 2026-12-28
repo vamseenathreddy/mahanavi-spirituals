@@ -54,7 +54,7 @@ def main() -> int:
             fade = int(0.015 * rate)
             clip[:fade] *= np.linspace(0, 1, fade)
             clip[-fade:] *= np.linspace(1, 0, fade)
-            silence = np.zeros(int((GAP if i < len(chosen) - 1 else TAIL) * rate), np.float32)
+            silence = np.zeros(int((GAP + s.get("hold", 0.0) if i < len(chosen) - 1 else TAIL) * rate), np.float32)
             clips.append((at, clip))
             joined += [clip, silence]
             at += (len(clip) + len(silence)) / rate
