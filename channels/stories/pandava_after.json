@@ -1,0 +1,213 @@
+{
+ "title": "పాండవుల తర్వాత వంశం",
+ "note": "Owner 2026-12-28: generations after the Pandavas (Bhagavata Purana 9.22; Mahabharata). Preview only, not approved.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, hushed and intriguing, clear Telugu, lively but unhurried pace",
+   "say": "పాండవుల వంశం ఎక్కడ ఆగింది? హస్తినాపురం నీటిలో ఎలా మునిగిపోయిందో తెలుసా? చివరి వరకు చూడండి.",
+   "marks": [
+    "పాండవుల",
+    "హస్తినాపురం",
+    "చివరి"
+   ]
+  },
+  {
+   "key": "intro",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, friendly and inviting, clear Telugu, lively but unhurried pace",
+   "say": "రాముడి వంశం చూశాక, పాండవుల తర్వాతి తరాల గురించి అడిగారు. అందుకే ఈ వీడియో.",
+   "marks": [
+    "రాముడి",
+    "పాండవుల",
+    "అందుకే"
+   ]
+  },
+  {
+   "key": "abhimanyu",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, heroic and tender, clear Telugu, lively but unhurried pace",
+   "say": "అర్జునుడి కుమారుడు అభిమన్యుడు. పద్మవ్యూహంలో వీరమరణం పొందాడు. అప్పటికి ఆయన భార్య ఉత్తర గర్భవతి.",
+   "marks": [
+    "అభిమన్యుడు",
+    "పద్మవ్యూహంలో",
+    "ఉత్తర"
+   ]
+  },
+  {
+   "key": "parikshit",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, full of wonder and devotion, clear Telugu, lively but unhurried pace",
+   "say": "ఆ గర్భంపైకి అశ్వత్థామ బ్రహ్మాస్త్రం వేస్తే, శ్రీకృష్ణుడు కాపాడాడు. అలా పుట్టినవాడే పరీక్షిత్తు. తక్షకుడి శాపం తెలిసి, ఏడు రోజులు శుకమహర్షి దగ్గర భాగవతం విన్నాడు.",
+   "marks": [
+    "అశ్వత్థామ",
+    "శ్రీకృష్ణుడు",
+    "పరీక్షిత్తు",
+    "తక్షకుడి",
+    "ఏడు"
+   ]
+  },
+  {
+   "key": "janamejaya",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, stirring, clear Telugu, lively but unhurried pace",
+   "say": "ఆయన కొడుకు జనమేజయుడు. తండ్రి మరణానికి కోపించి సర్పయాగం చేశాడు. ఆస్తీకుడు ఆ యాగాన్ని ఆపాడు. వైశంపాయనుడి నోట మహాభారతం విన్నది ఈయనే.",
+   "marks": [
+    "జనమేజయుడు",
+    "సర్పయాగం",
+    "ఆస్తీకుడు",
+    "వైశంపాయనుడి"
+   ]
+  },
+  {
+   "key": "shatanika",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, reverent and wise, clear Telugu, lively but unhurried pace",
+   "say": "తర్వాత శతానీకుడు. యాజ్ఞవల్క్యుడి దగ్గర వేదాలు, కృపాచార్యుడి దగ్గర అస్త్రవిద్య, శౌనకుడి దగ్గర ఆత్మజ్ఞానం నేర్చుకున్నాడు.",
+   "marks": [
+    "శతానీకుడు",
+    "యాజ్ఞవల్క్యుడి",
+    "కృపాచార్యుడి",
+    "శౌనకుడి"
+   ]
+  },
+  {
+   "key": "three",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a warm male storyteller, a clear roll call, each name distinct, clear Telugu, lively but unhurried pace",
+   "say": "తర్వాత సహస్రానీకుడు, అశ్వమేధజుడు, అసీమకృష్ణుడు.",
+   "marks": [
+    "సహస్రానీకుడు",
+    "అశ్వమేధజుడు",
+    "అసీమకృష్ణుడు"
+   ]
+  },
+  {
+   "key": "nemi",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, grave and dramatic, clear Telugu, lively but unhurried pace",
+   "say": "ఆయన కొడుకు నేమిచక్రుడు. ఈయన కాలంలో గంగ పొంగి హస్తినాపురం కొట్టుకుపోయింది. అప్పుడు రాజధాని కౌశాంబికి మారింది.",
+   "marks": [
+    "నేమిచక్రుడు",
+    "గంగ",
+    "కౌశాంబికి"
+   ]
+  },
+  {
+   "key": "list1",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, a clear roll call, each name distinct, clear Telugu, lively but unhurried pace",
+   "say": "తర్వాత చిత్రరథుడు, శుచిరథుడు, వృష్టిమంతుడు, సుషేణుడు, సునీథుడు, నృచక్షువు, సుఖీనలుడు, పరిప్లవుడు, సునయుడు, మేధావి, నృపంజయుడు.",
+   "marks": [
+    "చిత్రరథుడు",
+    "శుచిరథుడు",
+    "వృష్టిమంతుడు",
+    "సుషేణుడు",
+    "సునీథుడు",
+    "నృచక్షువు",
+    "సుఖీనలుడు",
+    "పరిప్లవుడు",
+    "సునయుడు",
+    "మేధావి",
+    "నృపంజయుడు"
+   ]
+  },
+  {
+   "key": "list2",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, a clear roll call, each name distinct, clear Telugu, lively but unhurried pace",
+   "say": "తర్వాత దూర్వుడు, తిమి, బృహద్రథుడు, సుదాసుడు, శతానీకుడు, దుర్దమనుడు, మహీనరుడు.",
+   "marks": [
+    "దూర్వుడు",
+    "తిమి",
+    "బృహద్రథుడు",
+    "సుదాసుడు",
+    "శతానీకుడు",
+    "దుర్దమనుడు",
+    "మహీనరుడు"
+   ]
+  },
+  {
+   "key": "last",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, solemn, clear Telugu, lively but unhurried pace",
+   "say": "ఆ తర్వాత దండపాణి, నిమి. చివరి రాజు క్షేమకుడు. కలియుగంలో ఈయనతో పాండవ వంశం ముగుస్తుంది.",
+   "marks": [
+    "దండపాణి",
+    "నిమి",
+    "క్షేమకుడు",
+    "కలియుగంలో"
+   ]
+  },
+  {
+   "key": "devapi",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, full of wonder, revealing a secret, clear Telugu, lively but unhurried pace",
+   "say": "కానీ కథ ఇక్కడితో ముగియదు. శంతనుడి అన్న దేవాపి ఇప్పటికీ కలాప గ్రామంలో యోగంలో ఉన్నాడు. సత్యయుగం ప్రారంభంలో చంద్రవంశాన్ని మళ్ళీ నిలబెడతాడని భాగవతం చెబుతోంది.",
+   "marks": [
+    "కానీ",
+    "దేవాపి",
+    "ఇప్పటికీ",
+    "సత్యయుగం"
+   ]
+  },
+  {
+   "key": "total",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, moved and grand, clear Telugu, lively but unhurried pace",
+   "say": "అంటే అర్జునుడి తర్వాత ఇరవై తొమ్మిది తరాలు. రాజ్యాలు మారినా, ధర్మం మాత్రం ఎప్పటికీ నిలిచే ఉంటుంది.",
+   "marks": [
+    "ఇరవై",
+    "ధర్మం"
+   ]
+  },
+  {
+   "key": "source",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, calm and clear, clear Telugu, lively but unhurried pace",
+   "say": "ఈ వంశావళికి ఆధారం శ్రీమద్భాగవతం తొమ్మిదో స్కంధం, ఇరవై రెండో అధ్యాయం. అభిమన్యుడు, సర్పయాగం విశేషాలు మహాభారతంలోనివి.",
+   "marks": [
+    "శ్రీమద్భాగవతం",
+    "అభిమన్యుడు"
+   ]
+  },
+  {
+   "key": "end_yt",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, joyful and devotional, inviting everyone to chant, clear Telugu, lively but unhurried pace",
+   "say": "నాతో కలిసి చెప్పండి... జై శ్రీకృష్ణ! కామెంట్‌లో జై శ్రీకృష్ణ అని రాయండి. ఇలాంటి విశేషాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "నాతో",
+    "కామెంట్",
+    "ఇలాంటి"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a warm male storyteller, joyful and devotional, inviting everyone to chant, clear Telugu, lively but unhurried pace",
+   "say": "నాతో కలిసి చెప్పండి... జై శ్రీకృష్ణ! ఇలాంటి విశేషాల కోసం దయచేసి ఫాలో అవ్వండి.",
+   "marks": [
+    "నాతో",
+    "ఇలాంటి"
+   ]
+  }
+ ]
+}
