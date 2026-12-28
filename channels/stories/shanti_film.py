@@ -214,7 +214,7 @@ def cover(d: Path, st: dict) -> None:
     f.put(film.toran, 540, 150)
     f.put(mf.words(st["rasi"]["name"], 180, mf.GOLD, 960), 540, 540)
     f.put(mf.words("2027లో ఏ శాంతి?", 130, mf.CREAM, 960), 540, 735)
-    film.cards["r1"][0].put(f, 540, 1080, 0.3)
+    film.cards["r1"][0].put(f, 540, 1160, 0.3)
     Image.fromarray(f.img).save(d / "thumb.jpg", quality=93)
 
 
