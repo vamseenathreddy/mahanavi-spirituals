@@ -35,7 +35,7 @@ permissions:
 jobs:
   sample:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,6 +52,7 @@ jobs:
           TEXT: ${{ inputs.text }}
           STORY: ${{ inputs.story }}
           MODEL: ${{ inputs.model }}
+          PYTHONUNBUFFERED: "1"
         run: python3 scripts/ci/voice_sample.py --voice="$VOICE" --style="$STYLE" --text="$TEXT" --story="$STORY" --model="$MODEL"
       - name: Put the clip on the voice-samples branch
         env:
