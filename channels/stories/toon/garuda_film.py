@@ -19,7 +19,7 @@ from channels.stories.toon import rukmini_film as rk
 from channels.stories.toon import vamsha_cast as vc
 from channels.stories.toon import vamsha_film as vf
 from channels.stories.toon.cast import FLAT, GOLD
-from channels.stories.toon.engine import Renderer, Soup, ball, bead, bezier, capsule, frustum, lathe, rgb, torus, tube, v3
+from channels.stories.toon.engine import Renderer, Soup, ball, bead, bezier, capsule, frustum, lathe, place, rgb, ry, torus, tube, v3
 from channels.stories.toon.film import Shot, ease, mix, put
 
 WHITE, YELLOW, GOLD_T, PINK = vf.WHITE, vf.YELLOW, vf.GOLD_T, rk.PINK
@@ -29,11 +29,11 @@ NAGA = (rgb(52, 112, 70), rgb(30, 74, 96), rgb(92, 60, 110))
 
 
 # ------------------------------------------------ figures
-def wings(t: float, spread: float = 1.0, beat: float = 2.2) -> Soup:
+def wings(t: float, spread: float = 1.0, beat: float = 2.2, sides=(-1, 1)) -> Soup:
     """two great wings rooted at the shoulders; spread 0 is folded, 1 is open"""
     s = Soup()
     flap = math.sin(t * beat * math.tau / 2) * 0.34 * spread
-    for sx in (-1, 1):
+    for sx in sides:
         root = v3(sx * 0.14, 0.98, -0.16)
         lift = 0.20 + 0.30 * spread + flap
         elbow = root + v3(sx * (0.20 + 0.42 * spread), 0.20 + lift * 0.45, -0.03)
@@ -58,6 +58,28 @@ def garuda(t: float = 0.0, left="down", right="down", *, spread: float = 1.0, be
     s.add(tube(bezier((0, 1.315, 0.17), (0, 1.335, 0.26), (0, 1.29, 0.30), (0, 1.215, 0.255), 10),
                np.linspace(0.046, 0.004, 10), sides=10), rgb(250, 190, 40))
     s.extend(wings(t, spread, beat))
+    return s
+
+
+def flyer(t: float) -> Soup:
+    """Garuda in level flight: the same figure, its wings beating down and up once it is laid forward"""
+    s = vc.person(t, "out", "out", skin=SKIN, dhoti=rgb(190, 40, 44), sash=rgb(46, 130, 80), crown_k=0.8, moustache=None)
+    s.add(tube(bezier((0, 1.315, 0.17), (0, 1.335, 0.26), (0, 1.29, 0.30), (0, 1.215, 0.255), 10),
+               np.linspace(0.046, 0.004, 10), sides=10), rgb(250, 190, 40))
+    stroke = 0.45 * math.sin(t * 7.0)
+    for sx in (-1, 1):
+        s.extend(wings(t, 1.0, 0.0, (sx,)).moved(cast.about((sx * 0.14, 0.98, -0.16), ry(sx * stroke))))
+    return s
+
+
+def indraloka(t: float) -> Soup:
+    """the city of the gods: golden towers standing on clouds"""
+    s = Soup()
+    for x, z, high, wide in ((0.0, -1.2, 2.5, 0.85), (-1.15, -0.6, 1.7, 0.6), (1.15, -0.6, 1.7, 0.6), (-2.1, -1.4, 1.3, 0.5),
+                             (2.1, -1.4, 1.3, 0.5)):
+        s.extend(vc.tower(x, z, high, wide, (255, 232, 170), (240, 176, 40)))
+        s.extend(vc.flag(t, (x, high + wide * 0.7, z), 0.7, rgb(236, 70, 90), x))
+    s.extend(vc.clouds_under(t, 0.12, 41, 30, -0.4, 3.0, (255, 250, 244)))
     return s
 
 
@@ -175,7 +197,7 @@ class Film(rk.Film):
                         (m("bless", 3) - 0.1, "ఎగిరాడు!", 140, YELLOW)])
         say("speed", 0.0, None, title("గరుడ వేగం!"))
         chain("speed", [(0.0, "వాయువును\nమించిన వేగం!", 104, YELLOW), (m("speed", 1) - 0.1, "పర్వతాలు\nకదిలాయి!", 112, WHITE),
-                        (m("speed", 2) - 0.1, "సముద్రాలు\nఉప్పొంగాయి!", 108, WHITE), (m("speed", 3) - 0.1, "మేఘాలు\nచెదిరాయి!", 112, YELLOW)])
+                        (m("speed", 2) - 0.1, "సముద్రాలు\nఉప్పొంగాయి!", 108, WHITE), (m("speed", 3) - 0.1, "మేఘాలు\nచీల్చుకుంటూ!", 104, WHITE), (m("speed", 4) - 0.1, "ఇంద్రలోకం!", 140, YELLOW)])
         say("war", 0.0, None, title("మహా యుద్ధం"))
         chain("war", [(0.0, "దేవతలు\nఅడ్డుకున్నారు", 100, WHITE), (m("war", 1) - 0.1, "ఒక్కడే\nగెలిచాడు!", 120, YELLOW),
                       (m("war", 2) - 0.1, "ఇంద్రుడి\nవజ్రాయుధం!", 108, WHITE), (m("war", 3) - 0.1, "ఒక్క ఈక\nమాత్రమే!", 124, YELLOW)])
@@ -330,38 +352,74 @@ class Film(rk.Film):
 
     def shot_bless(self, t, u, d):
         fly = self.mark("bless", 3)
-        up = ease((u - fly + 0.2) / max(0.6, d - fly))
+        crouch = ease((u - fly + 0.55) / 0.4)
+        up = max(0.0, u - fly)
+        rise = min(1.0, up / 0.75) ** 2 * 6.0
         shot = self.stage(ease(u / d), vf.GOLDEN, (0.0, 1.6, 6.0), (0.0, 1.7, 6.6), 0.95)
-        shot.target = (0.0, 0.95 + 0.6 * up, 0.0)
+        follow = min(rise, 4.2) * ease((up - 0.15) / 0.5)
+        shot.eye = (shot.eye[0], shot.eye[1] + 0.4 * follow, shot.eye[2])
+        shot.target = (0.0, 0.95 + follow, 0.0)
         shot.add(self.ground("home", (214, 164, 112), (186, 138, 94)))
         shot.add(self.mother(t, -0.55, 0.25, 0.55, right="raise", smile=0.7, tears=0.4))
-        bow = self.mark("bless", 2) - 0.1 < u < fly - 0.2
-        pose = "fold" if u < fly - 0.2 else "raise"
-        shot.add(put(garuda(t, pose, pose, spread=0.2 + 0.8 * up, beat=2.6), (0.40, (-0.22 if bow else 0.0) + 3.2 * up * up, 0.3), -0.45, 0.9))
+        if up <= 0:
+            bow = self.mark("bless", 2) - 0.1 < u < fly - 0.55
+            y = -0.22 if bow else -0.30 * crouch
+            pose = "fold" if u < fly - 0.55 else "down"
+            shot.add(put(garuda(t, pose, pose, spread=0.2 + 0.8 * crouch, beat=0.8), (0.40, y, 0.3), -0.45, 0.9))
+        else:
+            shot.add(put(garuda(t, "raise", "raise", spread=1.0, beat=1.4), (0.40 - 0.4 * min(1.0, up), rise, 0.3), -0.2, 0.9))
+            age = min(1.0, up / 0.9)
+            for i in range(28):  # the dust of the leap
+                a = i * math.tau / 28
+                shot.add(put(rk.Soup_ball(0.05 + 0.12 * age * (1 - age) * 3),
+                             (0.40 + math.cos(a) * (0.2 + 1.5 * age), 0.05 + 0.2 * age * (i % 3), 0.3 + math.sin(a) * (0.2 + 0.9 * age)),
+                             0.0, 1.0 - 0.7 * age))
         return shot
 
     def shot_speed(self, t, u, d):
-        sea, cloud, hills = self.mark("speed", 2), self.mark("speed", 3), self.mark("speed", 1)
-        roll = 0.16 * math.sin(t * 2.3)
-        shot = Shot((0.55 * math.sin(u * 0.9), 2.2, 6.0), (0.0, 1.55, 0.0), 44, focus=(0, 1.5, 0), reach=5.0)
+        wing, sea, cloud, heaven = (self.mark("speed", i) for i in (1, 2, 3, 4))
+        if u < wing - 0.15:  # his face against the sky
+            k = ease(u / wing)
+            shot = Shot((0.25 - 0.25 * k, 1.42, 2.9 - 0.8 * k), (0.0, 1.30, 0.0), 40, focus=(0, 1.3, 0), reach=4.0)
+            shot.look = vf.GOLDEN
+            shot.add(puffs(t, 5.0))
+            shot.add(put(garuda(t, "down", "down", beat=1.6), (0.0, 0.02 * math.sin(t * 9), 0.0), 0.0, 1.0))
+            return shot
+        # from the side, along the near wing
+        come = ease((u - wing + 0.15) / 1.3)
+        arrive = ease((u - heaven + 0.5) / 1.6)
+        near = np.array((0.5, 2.6, 3.3), np.float32)
+        wide = np.array((1.2, 3.4, 7.6), np.float32)
+        eye = mix(mix(near, wide, come), np.array((2.2, 2.6, 7.8), np.float32), arrive)
+        look_at = mix(np.array((0.2, 1.3, 0.6), np.float32), np.array((-0.9, 1.25, -0.4), np.float32), arrive)
+        shot = Shot(tuple(eye), tuple(look_at), 44, focus=(0, 1.3, 0), reach=5.0)
         shot.look = vf.GOLDEN
-        if sea - 0.2 <= u < cloud - 0.2:
-            shot.add(put(vc.flood(t * 3.0), (0, -0.55, 0), 0.0, 1.9))
+        if u < sea - 0.15:
+            shot.add(mountains(t * 8.0).moved(place((0, -2.6, 0), 0.0, 1.0)))
+        elif u < cloud - 0.15:
+            shot.add(put(vc.flood(t * 3.0), (0, -1.6, 0), 0.0, 1.9))
+        if u < heaven - 0.5:
+            rng = np.random.default_rng(8)
+            for i in range(14):  # clouds streaming past him, left to right
+                x = (rng.uniform(0, 9) + t * 7.0) % 9.0 - 4.5
+                shot.add(cast._cloud(np.random.default_rng(i), x, rng.uniform(-0.6, 2.8), rng.uniform(-3.0, -1.0), 0.34))
         else:
-            shake = 0.16 if u >= hills - 0.2 else 0.0
-            shot.add(put(mountains(t * 7.5, shake * math.sin(t * 40)), (0, -1.5, 0), 0.0, 1.0))
-        shot.add(puffs(t, 6.5 if u >= cloud - 0.2 else 4.0))
-        x = 0.22 * math.sin(t * 2.3)
-        shot.add(put(garuda(t, "out", "raise", beat=3.4), (x, 0.75 + 0.07 * math.sin(t * 6), 0.4), roll, 1.0))
+            shot.add(put(indraloka(t), (-6.5 + 4.3 * arrive, -0.4, -1.8), 0.35, 0.85))
+        hover = 0.07 * math.sin(t * 6)
+        fx = 1.5 * arrive
+        shot.add(flyer(t).moved(place((fx + 0.55, 1.25 + hover, 0.3), -math.pi / 2, 0.95, 1.25)))
         return shot
 
     def over_speed(self, image, t, u, d):
-        speed_lines(image, t)
+        if u < self.mark("speed", 4) - 0.5:
+            sideways = u >= self.mark("speed", 1) - 0.15
+            if not sideways:
+                speed_lines(image, t)
 
     def shot_war(self, t, u, d):
         sweep, bolt, feather = self.mark("war", 1), self.mark("war", 2), self.mark("war", 3)
         shot = self.stage(ease(u / d), vf.BLOOD, (0.0, 1.8, 7.8), (0.0, 1.6, 6.6), 1.1)
-        shot.add(self.kept("cloud-w", lambda: vc.clouds_under(0.0, 0.0, 21, 28, -0.3, 2.6, (255, 214, 190))))
+        shot.add(put(indraloka(t), (0.0, -0.1, -4.2), 0.0, 1.1))
         blown = ease((u - sweep + 0.1) / 0.9) if u < bolt - 0.2 else 1.0
         for i, (x, z, colour) in enumerate(((-1.25, -0.3, (60, 90, 190)), (1.25, -0.3, (60, 150, 100)), (-0.8, -1.3, (150, 60, 150)),
                                             (0.8, -1.3, (200, 100, 40)))):
@@ -520,22 +578,53 @@ def boom(rate: int, seconds: float = 1.1, seed: int = 4) -> np.ndarray:
     return (out / (float(np.abs(out).max()) or 1.0)).astype(np.float32)
 
 
-def gust(rate: int, seconds: float, seed: int) -> np.ndarray:
-    """one beat of a great wing: soft noise that swells and dies"""
-    n = int(seconds * rate)
-    noise = np.random.default_rng(seed).standard_normal(n).astype(np.float32)
-    k = max(2, int(rate / 900))
-    noise = np.convolve(noise, np.ones(k, np.float32) / k, mode="same")
-    env = np.sin(np.linspace(0, math.pi, n, dtype=np.float32)) ** 2
-    return (noise * env / (float(np.abs(noise).max()) or 1.0)).astype(np.float32)
+def score(film: Film, seconds: float) -> np.ndarray:
+    """our own music for the tense and fast scenes"""
+    def cut(name: str) -> float:
+        return film.cuts[film.order.index(name)]
+
+    dark, bright = ("Dm", "Bb", "Gm", "Am"), ("F", "C", "Dm", "Bb")
+    p, theme = trance.Part, trance.THEME
+    parts = [
+        p(0.0, cut("bet"), dark, pad=1.0, bright=(0.35, 0.85), arp=0.6, bass=0.7, kick=0.8, beat="build"),
+        p(cut("bet"), cut("cheat"), bright, pad=0.8, bright=(0.4, 0.6), arp=0.4, step=2),
+        p(cut("cheat"), cut("birth"), dark, pad=1.1, bright=(0.15, 0.5), arp=0.35, step=2),
+        p(cut("birth"), cut("ask"), bright, pad=1.1, bright=(0.45, 0.9), arp=0.7, bass=0.6, beat="half"),
+        p(cut("ask"), cut("demand"), dark, pad=0.8, bright=(0.2, 0.4), arp=0.2, step=2),
+        p(cut("demand"), cut("bless"), dark, pad=1.0, bright=(0.25, 0.6), arp=0.5, bass=0.6, beat="half"),
+        p(cut("bless"), cut("speed"), bright, pad=1.0, bright=(0.4, 0.9), arp=0.5, beat="build"),
+        p(cut("speed"), cut("war"), bright, pad=0.8, bright=(0.7, 1.0), arp=0.95, bass=0.85, kick=0.9, hats=0.7, tune=theme, lead=0.5),
+        p(cut("war"), cut("wheel"), dark, pad=0.9, bright=(0.4, 0.9), arp=0.8, bass=0.8, kick=0.9, hats=0.5),
+        p(cut("wheel"), cut("vishnu"), dark, pad=1.0, bright=(0.2, 0.8), arp=0.55, bass=0.4, beat="build"),
+        p(cut("vishnu"), cut("indra"), bright, pad=0.9, bright=(0.4, 0.6), arp=0.3, step=2),
+        p(cut("indra"), cut("free"), bright, pad=1.0, bright=(0.35, 0.65), arp=0.6, bass=0.4),
+        p(cut("free"), seconds, bright, pad=1.0, bright=(0.45, 0.75), arp=0.6, bass=0.4),
+    ]
+    hits = [("impact", 0.02, 0.6), ("impact", cut("birth") + film.mark("birth", 1) - 0.3, 0.7),
+            ("swell", cut("bless") + film.mark("bless", 3) - 1.4, 1.4), ("crash", cut("speed"), 0.5), ("impact", cut("war"), 0.6),
+            ("impact", cut("war") + film.mark("war", 2), 0.6)]
+    return trance.render(seconds, parts, hits)
 
 
 def soundtrack(film: Film) -> tuple[np.ndarray, int]:
     rate = trance.RATE
     voice = resample_poly(film.voice, rate, film.rate).astype(np.float32)
     n = len(voice)
-    tune = bed(rate, n)
-    tune *= 10 ** (-19.0 / 20) / (float(np.sqrt(np.mean(tune**2))) or 1.0)
+    def level(x: np.ndarray) -> np.ndarray:
+        return x * (10 ** (-19.0 / 20) / (float(np.sqrt(np.mean(x**2))) or 1.0))
+
+    temple = level(bed(rate, n))
+    own = score(film, n / rate)[:n]
+    own = level(np.pad(own, ((0, n - len(own)), (0, 0))))
+    share = np.zeros(n, np.float32)  # 1 where the Mahanavi music plays
+    for name in ("bet", "ask", "bless", "vishnu", "free", "moral", "source", film.order[-1]):
+        a = int(film.cut(name) * rate)
+        share[a: a + int(film.span(name) * rate) + 1] = 1.0
+    k = int(0.6 * rate)
+    run = np.concatenate([[0.0], np.cumsum(share, dtype=np.float64)])
+    share = ((run[np.minimum(n, np.arange(n) + k // 2)] - run[np.maximum(0, np.arange(n) - k // 2)]) / k).astype(np.float32)
+    share = np.clip(share, 0, 1)[:, None]
+    tune = temple * share + own * (1 - share)
     tune *= af.ducking(tune, voice, rate, under=9.0)[:, None]  # it comes up by itself where the voice stops
     extra = np.zeros(n, np.float32)
 
@@ -559,11 +648,6 @@ def soundtrack(film: Film) -> tuple[np.ndarray, int]:
     hearts(at("ask"), at("demand") - 0.3, 0.95, 0.55)
     hearts(at("wheel"), at("wheel", 3) - 0.2, 0.58, 0.60)
     hearts(at("free", 1), at("moral") - 0.3, 0.90, 0.45)
-    for name, every, level in (("bless", 0.55, 0.30), ("speed", 0.30, 0.36), ("war", 0.42, 0.22)):
-        a = at("bless", 3) if name == "bless" else at(name)
-        while a < film.cut(name) + film.span(name) - 0.2:
-            lay(a, gust(rate, min(0.34, every), int(a * 100)), level)
-            a += every
     for when, level in ((at("hook", 3), 0.45), (at("birth", 1) - 0.3, 0.60), (at("war", 1), 0.35), (at("war", 2), 0.65),
                         (at("wheel", 3) - 0.2, 0.45), (at("free", 1), 0.35)):
         lay(when, boom(rate, seed=int(when * 10)), level)
