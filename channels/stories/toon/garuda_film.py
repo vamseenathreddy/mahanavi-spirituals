@@ -354,10 +354,10 @@ class Film(rk.Film):
         fly = self.mark("bless", 3)
         crouch = ease((u - fly + 0.55) / 0.4)
         up = max(0.0, u - fly)
-        rise = min(1.0, up / 0.75) ** 2 * 6.0
+        rise = min(1.0, up / 0.7) ** 2 * 4.6
         shot = self.stage(ease(u / d), vf.GOLDEN, (0.0, 1.6, 6.0), (0.0, 1.7, 6.6), 0.95)
-        follow = min(rise, 4.2) * ease((up - 0.15) / 0.5)
-        shot.eye = (shot.eye[0], shot.eye[1] + 0.4 * follow, shot.eye[2])
+        follow = rise * ease((up - 0.05) / 0.35)
+        shot.eye = (shot.eye[0], shot.eye[1] + 0.8 * follow, shot.eye[2])
         shot.target = (0.0, 0.95 + follow, 0.0)
         shot.add(self.ground("home", (214, 164, 112), (186, 138, 94)))
         shot.add(self.mother(t, -0.55, 0.25, 0.55, right="raise", smile=0.7, tears=0.4))
@@ -368,6 +368,9 @@ class Film(rk.Film):
             shot.add(put(garuda(t, pose, pose, spread=0.2 + 0.8 * crouch, beat=0.8), (0.40, y, 0.3), -0.45, 0.9))
         else:
             shot.add(put(garuda(t, "raise", "raise", spread=1.0, beat=1.4), (0.40 - 0.4 * min(1.0, up), rise, 0.3), -0.2, 0.9))
+            rng = np.random.default_rng(5)
+            for i in range(9):  # the clouds he bursts into
+                shot.add(cast._cloud(np.random.default_rng(i), rng.uniform(-2.6, 2.6), rng.uniform(3.4, 7.6), rng.uniform(-2.6, -0.9), 0.36))
             age = min(1.0, up / 0.9)
             for i in range(28):  # the dust of the leap
                 a = i * math.tau / 28
@@ -389,9 +392,9 @@ class Film(rk.Film):
         come = ease((u - wing + 0.15) / 1.3)
         arrive = ease((u - heaven + 0.5) / 1.6)
         near = np.array((0.5, 2.6, 3.3), np.float32)
-        wide = np.array((1.2, 3.4, 7.6), np.float32)
-        eye = mix(mix(near, wide, come), np.array((2.2, 2.6, 7.8), np.float32), arrive)
-        look_at = mix(np.array((0.2, 1.3, 0.6), np.float32), np.array((-0.9, 1.25, -0.4), np.float32), arrive)
+        wide = np.array((0.8, 3.0, 5.6), np.float32)
+        eye = mix(mix(near, wide, come), np.array((1.4, 2.6, 7.0), np.float32), arrive)
+        look_at = mix(np.array((0.2, 1.3, 0.6), np.float32), np.array((-0.55, 1.25, -0.4), np.float32), arrive)
         shot = Shot(tuple(eye), tuple(look_at), 44, focus=(0, 1.3, 0), reach=5.0)
         shot.look = vf.GOLDEN
         if u < sea - 0.15:
@@ -404,9 +407,9 @@ class Film(rk.Film):
                 x = (rng.uniform(0, 9) + t * 7.0) % 9.0 - 4.5
                 shot.add(cast._cloud(np.random.default_rng(i), x, rng.uniform(-0.6, 2.8), rng.uniform(-3.0, -1.0), 0.34))
         else:
-            shot.add(put(indraloka(t), (-6.5 + 4.3 * arrive, -0.4, -1.8), 0.35, 0.85))
+            shot.add(put(indraloka(t), (-6.0 + 4.2 * arrive, -0.4, -1.8), 0.35, 0.85))
         hover = 0.07 * math.sin(t * 6)
-        fx = 1.5 * arrive
+        fx = 0.55 * arrive
         shot.add(flyer(t).moved(place((fx + 0.55, 1.25 + hover, 0.3), -math.pi / 2, 0.95, 1.25)))
         return shot
 
