@@ -1,0 +1,455 @@
+{
+ "format": 2,
+ "title": "LiteLLM invalid signature fix in 45 seconds",
+ "youtube_title": "Invalid signature in thinking block: the LiteLLM fix for Claude tool calls #Shorts",
+ "length": "reel",
+ "headline": [
+  "**400 error?**",
+  "Update now"
+ ],
+ "sub": "Claude tool calls failing with 400 Invalid signature in thinking block through LiteLLM? Versions 1.115.1 and 1.114.3 fix it.",
+ "about": "LiteLLM v1.115.1 and v1.114.3, both released on 25 December 2026, fix 400 'Invalid signature in thinking block' errors: on Anthropic and on Bedrock Converse when Claude thinks again after text and then calls a tool, and in multi-step tool calls on /v1/responses with Claude 5.6 models. Both also restore the Admin UI at /ui on pip installs (missing since v1.114.0). Before upgrading: if you run the spend-log collector sidecar with the built-in PgBouncer, DATABASE_URL must include a password, because PgBouncer 1.26.2 refuses empty passwords. Default deployments without that feature are not affected.",
+ "category": "AI tools",
+ "publish_at": "2026-12-29T08:26:00Z",
+ "ask": "Has your agent hit this error? Tell us in the comments.",
+ "hashtags": [
+  "#LiteLLM",
+  "#Claude",
+  "#AIagents",
+  "#Shorts"
+ ],
+ "comment": "Which version of LiteLLM are you running today?",
+ "tags": [
+  "invalid signature in thinking block",
+  "litellm",
+  "litellm proxy",
+  "litellm update",
+  "claude tool use error",
+  "claude thinking block",
+  "llm gateway",
+  "ai agent error",
+  "amazon bedrock claude",
+  "anthropic api 400",
+  "llmops",
+  "devops ai",
+  "tech news",
+  "reddy linux",
+  "shorts"
+ ],
+ "accent": "#b48cff",
+ "warm": "#ff6b6b",
+ "say_as": {
+  "LiteLLM": "Lite L L M",
+  "PgBouncer": "P G Bouncer",
+  "1.115.1": "one point one fifteen point one",
+  "1.114.3": "one point one fourteen point three",
+  "5.6": "five point six"
+ },
+ "thumb": {
+  "scene": 1,
+  "beat": 1,
+  "at": 0.95,
+  "text": [
+   "AGENT",
+   "**CRASHED?**",
+   "FIX IT"
+  ],
+  "width": 900
+ },
+ "assets": {
+  "photos": {
+   "fibre": {
+    "commons": "File:North Central Telephone Cooperative Rural Broadband keeps TN and KY High-Speed - RUS (20180927-RD-LSC-0XXX).jpg",
+    "author": "USDAgov"
+   },
+   "tools": {
+    "commons": "File:Garage tools collection - 51362112332.jpg",
+    "author": "Nenad Stojkovic"
+   }
+  },
+  "pages": {
+   "notes": {
+    "url": "https://docs.litellm.ai/release_notes/v1.115.1/v1-115-1",
+    "device": "phone",
+    "find": [
+     "Invalid signature in thinking block"
+    ],
+    "show": "docs.litellm.ai/release_notes",
+    "wait": 8
+   }
+  },
+  "terminals": {
+   "up": {
+    "run": "cat content/tech_3d/2026-12-29-upgrade.sh",
+    "show": "cat upgrade.sh"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "set": "keys",
+   "data": {
+    "items": [
+     {
+      "text": "4",
+      "id": "a",
+      "color": "#5a1d2b"
+     },
+     {
+      "text": "0",
+      "id": "b",
+      "color": "#5a1d2b"
+     },
+     {
+      "text": "0",
+      "id": "c",
+      "color": "#5a1d2b"
+     }
+    ],
+    "caseText": "REDDY LINUX",
+    "exposure": 0.84,
+    "hot": "#7a1f30"
+   },
+   "beats": [
+    {
+     "say": "An AI agent can die halfway through a job with this error: invalid signature in thinking block.",
+     "shot": {
+      "view": "top",
+      "up": 58,
+      "angle": -14,
+      "dist": 0.9
+     },
+     "do": [
+      {
+       "act": "drop",
+       "at": 0.05,
+       "dur": 0.6
+      },
+      {
+       "act": "light",
+       "on": "a",
+       "at": "die",
+       "stay": true
+      },
+      {
+       "act": "light",
+       "on": "b",
+       "at": "die",
+       "stay": true
+      },
+      {
+       "act": "light",
+       "on": "c",
+       "at": "die",
+       "stay": true
+      },
+      {
+       "act": "key",
+       "text": "Invalid signature\n**in thinking block**",
+       "at": "invalid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "tree",
+    "lift": 0.145,
+    "items": [
+     {
+      "id": "t1",
+      "icon": "brain",
+      "title": "Claude",
+      "sub": "writes text",
+      "level": 0
+     },
+     {
+      "id": "t2",
+      "icon": "brain",
+      "title": "Thinks",
+      "sub": "once more",
+      "level": 1
+     },
+     {
+      "id": "t3",
+      "icon": "wrench",
+      "title": "Calls a tool",
+      "sub": "400 error",
+      "color": "#ff6b6b",
+      "level": 2
+     }
+    ],
+    "links": [
+     [
+      "t1",
+      "t2"
+     ],
+     [
+      "t2",
+      "t3"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "say": "It struck when Claude wrote text, then thought again, and then called a tool.",
+     "shot": {
+      "view": "front",
+      "dist": 1.27,
+      "angle": -7
+     },
+     "do": [
+      {
+       "act": "show",
+       "on": [
+        "t1"
+       ],
+       "at": "wrote"
+      },
+      {
+       "act": "show",
+       "on": [
+        "t2"
+       ],
+       "at": "thought"
+      },
+      {
+       "act": "link",
+       "from": "t1",
+       "to": "t2",
+       "at": "thought"
+      },
+      {
+       "act": "show",
+       "on": [
+        "t3"
+       ],
+       "at": "called"
+      },
+      {
+       "act": "link",
+       "from": "t2",
+       "to": "t3",
+       "at": "called"
+      },
+      {
+       "act": "cross",
+       "on": "t3",
+       "at": "tool"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "phone",
+    "page": "notes",
+    "time": "evening"
+   },
+   "beats": [
+    {
+     "say": "LiteLLM, the gateway between your app and the model, fixed it on December 25th.",
+     "shot": {
+      "from": "device",
+      "hold": 0.8,
+      "mark": 0,
+      "zoom": 1.3
+     },
+     "do": [
+      {
+       "act": "mark",
+       "n": 0,
+       "at": "fixed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "datacenter",
+   "data": {
+    "racks": [
+     {
+      "id": "an",
+      "label": "Anthropic",
+      "side": "l",
+      "slot": 10,
+      "color": "#b48cff"
+     },
+     {
+      "id": "br",
+      "label": "Bedrock",
+      "side": "r",
+      "slot": 10,
+      "color": "#ffb14d"
+     },
+     {
+      "id": "rs",
+      "label": "Responses API",
+      "side": "l",
+      "slot": 7,
+      "color": "#4dffa6"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "The fix covers Anthropic, Amazon Bedrock, and the Responses API with Claude 5.6 models.",
+     "shot": {
+      "z": 0,
+      "walk": 1
+     },
+     "do": [
+      {
+       "act": "light",
+       "on": "an",
+       "at": "Anthropic"
+      },
+      {
+       "act": "light",
+       "on": "br",
+       "at": "Bedrock"
+      },
+      {
+       "act": "light",
+       "on": "rs",
+       "at": "Responses"
+      },
+      {
+       "act": "key",
+       "text": "Anthropic · Bedrock\n**/v1/responses**",
+       "at": "Anthropic"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "laptop",
+    "terminal": {
+     "title": "reddy@linux: ~/gateway",
+     "size": 46
+    },
+    "room": "studio"
+   },
+   "beats": [
+    {
+     "say": "Update to version 1.115.1, or to 1.114.3 if you stay on that line.",
+     "shot": {
+      "view": "screen",
+      "u": 0.31,
+      "v": 0.24,
+      "zoom": 2.05,
+      "angle": 0
+     },
+     "do": [
+      {
+       "act": "type",
+       "asset": "up",
+       "dur": 0.7,
+       "at": 0.2
+      },
+      {
+       "act": "out",
+       "asset": "up",
+       "every": 0.1,
+       "at": 1.0
+      },
+      {
+       "act": "mark",
+       "find": "1.115.1",
+       "at": "version"
+      },
+      {
+       "act": "mark",
+       "find": "1.114.3",
+       "at": "stay"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "fibre"
+   },
+   "beats": [
+    {
+     "say": "One catch. Using the built-in PgBouncer with the spend log collector? Your database URL needs a password.",
+     "shot": {
+      "u": 0.6,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.25
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "Collector + PgBouncer?\n**Password required**",
+       "at": "password"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "tools"
+   },
+   "beats": [
+    {
+     "say": "The admin screen missing from pip installs is fixed too.",
+     "shot": {
+      "u": 0.55,
+      "v": 0.4,
+      "zoom": 1.14,
+      "slide": 0.25
+     },
+     "do": [
+      {
+       "act": "key",
+       "text": "pip install?\n**/ui is back**",
+       "at": "fixed"
+      }
+     ]
+    },
+    {
+     "say": "Seen this error? Subscribe to Reddy Linux.",
+     "shot": {
+      "u": 0.55,
+      "v": 0.4,
+      "zoom": 1.4
+     },
+     "do": [
+      {
+       "act": "subscribe",
+       "at": "Subscribe"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "fact": "v1.115.1, released 25 December 2026: fixes 400 Invalid signature in thinking block when Claude thinks again after text then calls a tool (Anthropic, Bedrock Converse) and in multi-step tool calls on /v1/responses with Claude 5.6 models; fixes /ui 404 on pip installs broken since v1.114.0; spend-log collector sidecar with built-in PgBouncer needs a password in DATABASE_URL",
+   "url": "https://docs.litellm.ai/release_notes/v1.115.1/v1-115-1"
+  },
+  {
+   "fact": "v1.114.3, released 25 December 2026, carries the same fixes and the same PgBouncer note on the 1.114 line; docker image tags 1.114.3 and 1.115.1",
+   "url": "https://docs.litellm.ai/release_notes/v1.114.3/v1-114-3"
+  },
+  {
+   "fact": "LiteLLM release list and dates",
+   "url": "https://docs.litellm.ai/release_notes/"
+  }
+ ]
+}
