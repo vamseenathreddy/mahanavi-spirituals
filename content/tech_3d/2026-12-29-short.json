@@ -156,7 +156,7 @@
    "set": "cards",
    "data": {
     "layout": "tree",
-    "lift": 0.08,
+    "lift": 0.14,
     "items": [
      {
       "id": "t1",
