@@ -1,0 +1,216 @@
+{
+ "title": "గరుత్మంతుడు, వినత",
+ "note": "Owner 2026-12-28: mother and son purana story (Mahabharata, Adi Parva). Preview only, not approved.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a powerful male Telugu storyteller, deep, gripping and emotional, building to a proud punch, clear Telugu, energetic",
+   "say": "అమ్మ కోసం దేవతలందరినీ ఎదిరించాడు. చేతిలో అమృతం ఉన్నా, ఒక్క చుక్క కూడా తాగలేదు. తల్లి కోసం అమృతాన్నే తెచ్చిన ఒకే ఒక్కడు, గరుత్మంతుడు!",
+   "marks": [
+    "అమ్మ",
+    "చేతిలో",
+    "తల్లి",
+    "గరుత్మంతుడు!"
+   ]
+  },
+  {
+   "key": "bet",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a powerful male Telugu storyteller, storytelling, curious, clear Telugu, lively pace",
+   "say": "కశ్యప మహర్షి భార్యలు కద్రువ, వినత. ఉచ్చైశ్శ్రవం అనే తెల్లని గుర్రం తోక రంగుపై ఇద్దరూ పందెం కాశారు. ఓడినవారు దాసిగా ఉండాలి.",
+   "marks": [
+    "కశ్యప",
+    "ఉచ్చైశ్శ్రవం",
+    "ఓడినవారు"
+   ]
+  },
+  {
+   "key": "cheat",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a powerful male Telugu storyteller, low and tense, then sorrowful, clear Telugu",
+   "say": "కానీ కద్రువ కొడుకులైన నాగులు నల్లని వెంట్రుకల్లా తోకకు చుట్టుకున్నారు. మోసంతో ఓడిన వినత, దాసి అయింది.",
+   "marks": [
+    "కానీ",
+    "నల్లని",
+    "మోసంతో"
+   ]
+  },
+  {
+   "key": "birth",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a powerful male Telugu storyteller, thundering, full of awe, clear Telugu",
+   "say": "కొంతకాలానికి గుడ్డు పగిలింది. అగ్నిలా మెరుస్తూ, ఆకాశమంత రెక్కలతో, గరుత్మంతుడు పుట్టాడు!",
+   "marks": [
+    "కొంతకాలానికి",
+    "అగ్నిలా",
+    "గరుత్మంతుడు"
+   ]
+  },
+  {
+   "key": "ask",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a powerful male Telugu storyteller, soft and deeply emotional, a son hurting for his mother, clear Telugu",
+   "say": "తల్లి కన్నీళ్ళతో సేవ చేయడం చూశాడు. అమ్మా, మనకీ బానిసత్వం ఎందుకు? అని అడిగాడు. వినత జరిగిన మోసం చెప్పింది.",
+   "marks": [
+    "తల్లి",
+    "అమ్మా,",
+    "వినత"
+   ]
+  },
+  {
+   "key": "demand",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a powerful male Telugu storyteller, determined, then a heavy challenge, clear Telugu",
+   "say": "నాగులను అడిగాడు, నా తల్లిని వదలాలంటే ఏం కావాలి? వారు అన్నారు, స్వర్గం నుంచి అమృతం తెచ్చివ్వు!",
+   "marks": [
+    "నాగులను",
+    "నా",
+    "వారు",
+    "స్వర్గం"
+   ]
+  },
+  {
+   "key": "bless",
+   "voice": "Charon",
+   "take": "1",
+   "style": "a powerful male Telugu storyteller, tender and warm, a mother's blessing, clear Telugu",
+   "say": "తల్లి ఆశీర్వదించింది, విజయంతో తిరిగి రా నాయనా! ఆమె పాదాలకు నమస్కరించి, ఆకాశంలోకి ఎగిరాడు.",
+   "marks": [
+    "తల్లి",
+    "విజయంతో",
+    "ఆమె",
+    "ఆకాశంలోకి"
+   ]
+  },
+  {
+   "key": "speed",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a powerful male Telugu storyteller, very fast and thrilling, rushing energy, clear Telugu",
+   "say": "వాయువును మించిన వేగం! రెక్కల గాలికి పర్వతాలు కదిలాయి, సముద్రాలు ఉప్పొంగాయి, మేఘాలు చెల్లాచెదురయ్యాయి!",
+   "marks": [
+    "వాయువును",
+    "రెక్కల",
+    "సముద్రాలు",
+    "మేఘాలు"
+   ]
+  },
+  {
+   "key": "war",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a powerful male Telugu storyteller, fierce battle narration, clear Telugu",
+   "say": "ఇంద్రుడితో సహా దేవతలందరూ అడ్డుకున్నారు. ఒక్కడే అందరినీ చెదరగొట్టాడు. వజ్రాయుధం విసిరినా, ఒక్క ఈక మాత్రమే రాలింది!",
+   "marks": [
+    "ఇంద్రుడితో",
+    "ఒక్కడే",
+    "వజ్రాయుధం",
+    "ఒక్క ఈక"
+   ]
+  },
+  {
+   "key": "wheel",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a powerful male Telugu storyteller, hushed suspense, then triumph, clear Telugu",
+   "say": "అమృతం చుట్టూ పదునైన చక్రం తిరుగుతోంది. గరుత్మంతుడు సూక్ష్మ రూపం దాల్చి, ఆ సందులో దూరి, అమృత కలశం అందుకున్నాడు!",
+   "marks": [
+    "అమృతం",
+    "గరుత్మంతుడు",
+    "ఆ",
+    "అమృత"
+   ]
+  },
+  {
+   "key": "vishnu",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a powerful male Telugu storyteller, full of reverence, clear Telugu",
+   "say": "అయినా ఒక్క చుక్క కూడా తాగలేదు. ఆ నిస్వార్థానికి మెచ్చిన శ్రీమహావిష్ణువు వరమిచ్చాడు. గరుత్మంతుడు ఆయనకు వాహనమయ్యాడు.",
+   "marks": [
+    "అయినా",
+    "ఆ",
+    "గరుత్మంతుడు"
+   ]
+  },
+  {
+   "key": "indra",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a powerful male Telugu storyteller, quick, clever, a secret plan, clear Telugu",
+   "say": "ఇంద్రుడితో ఒక మాట అన్నాడు, నా తల్లిని విడిపించడమే నాకు కావాలి. ఈ కలశం అక్కడ పెట్టాక, నువ్వు తీసుకెళ్ళు.",
+   "marks": [
+    "ఇంద్రుడితో",
+    "నా",
+    "ఈ"
+   ]
+  },
+  {
+   "key": "free",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a powerful male Telugu storyteller, triumphant and then tearful joy, clear Telugu",
+   "say": "దర్భలపై అమృతం ఉంచగానే, వినత దాస్యం తీరిపోయింది! నాగులు స్నానానికి వెళ్ళగానే, ఇంద్రుడు కలశం తీసుకెళ్ళాడు.",
+   "marks": [
+    "దర్భలపై",
+    "వినత",
+    "నాగులు",
+    "ఇంద్రుడు"
+   ]
+  },
+  {
+   "key": "moral",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a powerful male Telugu storyteller, slow, heartfelt, each line weighed, clear Telugu",
+   "say": "కథలోని నీతి. అమ్మ కన్నీరు తుడవడమే అసలైన విజయం. బలం ఉన్నా దురాశ లేనివాడే నిజమైన వీరుడు.",
+   "marks": [
+    "కథలోని",
+    "అమ్మ",
+    "బలం",
+    "నిజమైన"
+   ]
+  },
+  {
+   "key": "source",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a powerful male Telugu storyteller, calm and clear Telugu",
+   "say": "ఈ కథ మహాభారతం ఆది పర్వంలో ఉంది.",
+   "marks": [
+    "ఈ"
+   ]
+  },
+  {
+   "key": "end_yt",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a powerful male Telugu storyteller, a warm, proud invitation, clear Telugu",
+   "say": "మరిన్ని పురాణ కథల కోసం, సబ్‌స్క్రైబ్ చేయండి. అమ్మకు వందనం!",
+   "marks": [
+    "మరిన్ని",
+    "సబ్‌స్క్రైబ్",
+    "అమ్మకు"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Charon",
+   "take": "2",
+   "style": "a powerful male Telugu storyteller, a warm, proud invitation, clear Telugu",
+   "say": "మరిన్ని పురాణ కథల కోసం, ఫాలో అవ్వండి. అమ్మకు వందనం!",
+   "marks": [
+    "మరిన్ని",
+    "ఫాలో",
+    "అమ్మకు"
+   ]
+  }
+ ]
+}
