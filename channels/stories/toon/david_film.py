@@ -213,8 +213,8 @@ class Film(rk.Film):
                         (m("stone", 2) - 0.1, "నుదుటికి!", 140, YELLOW), (m("stone", 3) - 0.1, "నేల\nకూలాడు!", 150, YELLOW)])
         say("moral", 0.0, None, title("మీ కోసం"))
         chain("moral", [(0.0, "మీ సమస్య\nపెద్దదా?", 112, WHITE), (m("moral", 1) - 0.1, "మీ దేవుడు\nఇంకా పెద్దవాడు!", 100, YELLOW)])
-        say("pray", 0.0, None, title("ప్రార్థన"))
-        chain("pray", [(0.0, "భయాలను జయించే\nధైర్యం ఇవ్వు", 96, WHITE), (m("pray", 1) - 0.1, "ఆమేన్", 165, YELLOW)])
+        say("pray", 0.0, None, title("ధైర్యం"))
+        chain("pray", [(0.0, "భయపడకండి!\nఒక అడుగు వేయండి", 100, WHITE), (m("pray", 1) - 0.1, "ప్రభువు\nమీతో ఉన్నాడు!", 120, YELLOW)])
         for end, youtube in (("end_yt", True), ("end_meta", False)):
             if end not in self.order:
                 continue
@@ -401,7 +401,7 @@ class Film(rk.Film):
         shot.add(self.kept("stars", lambda: vc.stars(2, 420, -9.0, 9.0, -3.0, 13.0)))
         shot.add(self.kept("cloud-p", lambda: vc.clouds_under(0.0, -0.05, 14, 24, -0.2, 2.2)))
         shot.add(vc.halo(t, (0.0, 1.3, -0.8), 1.0))
-        shot.add(put(david(t, "fold", "fold", nod=0.22), (0.0, 0.05, 0.3), 0.0, 1.0))
+        shot.add(put(david(t, "chest", "raise"), (0.0, 0.05, 0.3), 0.0, 1.0))
         return shot
 
     def ending(self, t, u, d) -> Shot:
