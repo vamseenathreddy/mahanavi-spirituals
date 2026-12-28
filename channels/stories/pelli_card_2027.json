@@ -1,0 +1,265 @@
+{
+ "title": "2027 పెళ్లి ముహూర్తాలు",
+ "note": "Owner 2026-12-28: one card, read aloud, post 29 Dec 6:10 AM IST.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "ఇరవై ఇరవై ఏడులో ఇంట్లో పెళ్లి అనుకుంటున్నారా? శుభ ముహూర్త తేదీలు ఇవే.",
+   "marks": [
+    "ఇరవై"
+   ],
+   "dates": [],
+   "month": null
+  },
+  {
+   "key": "feb",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "ఫిబ్రవరి: పదకొండు, ఇరవై రెండు, ఇరవై ఐదు.",
+   "marks": [
+    "ఫిబ్రవరి:"
+   ],
+   "dates": [
+    [
+     11,
+     1
+    ],
+    [
+     22,
+     2
+    ],
+    [
+     25,
+     4
+    ]
+   ],
+   "month": "ఫిబ్రవరి"
+  },
+  {
+   "key": "mar",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "మార్చి: రెండు, నాలుగు, పది, పద్నాలుగు.",
+   "marks": [
+    "మార్చి:"
+   ],
+   "dates": [
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     14,
+     4
+    ]
+   ],
+   "month": "మార్చి"
+  },
+  {
+   "key": "apr",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "ఏప్రిల్: పద్దెనిమిది, ఇరవై రెండు, ఇరవై మూడు, ఇరవై ఐదు, ఇరవై ఎనిమిది.",
+   "marks": [
+    "ఏప్రిల్:"
+   ],
+   "dates": [
+    [
+     18,
+     1
+    ],
+    [
+     22,
+     2
+    ],
+    [
+     23,
+     4
+    ],
+    [
+     25,
+     6
+    ],
+    [
+     28,
+     8
+    ]
+   ],
+   "month": "ఏప్రిల్"
+  },
+  {
+   "key": "may",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "మే: మూడు, ఏడు, తొమ్మిది, పదహారు, ఇరవై మూడు, ఇరవై నాలుగు, ముప్పై, ముప్పై ఒకటి.",
+   "marks": [
+    "మే:"
+   ],
+   "dates": [
+    [
+     3,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     16,
+     4
+    ],
+    [
+     23,
+     5
+    ],
+    [
+     24,
+     7
+    ],
+    [
+     30,
+     9
+    ],
+    [
+     31,
+     10
+    ]
+   ],
+   "month": "మే"
+  },
+  {
+   "key": "jun",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "జూన్: పది, పదమూడు, పదహారు, ఇరవై ఒకటి.",
+   "marks": [
+    "జూన్:"
+   ],
+   "dates": [
+    [
+     10,
+     1
+    ],
+    [
+     13,
+     2
+    ],
+    [
+     16,
+     3
+    ],
+    [
+     21,
+     4
+    ]
+   ],
+   "month": "జూన్"
+  },
+  {
+   "key": "nov",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "నవంబర్: ఇరవై రెండు, ఇరవై నాలుగు, ఇరవై తొమ్మిది.",
+   "marks": [
+    "నవంబర్:"
+   ],
+   "dates": [
+    [
+     22,
+     1
+    ],
+    [
+     24,
+     3
+    ],
+    [
+     29,
+     5
+    ]
+   ],
+   "month": "నవంబర్"
+  },
+  {
+   "key": "dec",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "డిసెంబర్: రెండు, ఎనిమిది, తొమ్మిది.",
+   "marks": [
+    "డిసెంబర్:"
+   ],
+   "dates": [
+    [
+     2,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "month": "డిసెంబర్"
+  },
+  {
+   "key": "note",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "మీ జాతకం చూసి పురోహితుడు ముహూర్తం ఖరారు చేయాలి.",
+   "marks": [
+    "మీ"
+   ],
+   "dates": [],
+   "month": null
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "మరిన్ని శుభ సమయాల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "dates": [],
+   "month": null
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm, lively Telugu woman reading out wedding muhurtam dates to a family, clear, cheerful, natural pace, a small pause between dates",
+   "say": "మరిన్ని శుభ సమయాల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "మరిన్ని"
+   ],
+   "dates": [],
+   "month": null
+  }
+ ]
+}
