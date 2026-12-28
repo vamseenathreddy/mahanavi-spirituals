@@ -156,7 +156,7 @@
    "set": "cards",
    "data": {
     "layout": "tree",
-    "lift": 0.145,
+    "lift": 0.08,
     "items": [
      {
       "id": "t1",
@@ -197,7 +197,7 @@
      "say": "It struck when Claude wrote text, then thought again, and then called a tool.",
      "shot": {
       "view": "front",
-      "dist": 1.27,
+      "dist": 1.3,
       "angle": -7
      },
      "do": [
@@ -206,7 +206,7 @@
        "on": [
         "t1"
        ],
-       "at": "wrote"
+       "at": 0.05
       },
       {
        "act": "show",
