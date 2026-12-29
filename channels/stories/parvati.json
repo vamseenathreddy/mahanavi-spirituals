@@ -1,0 +1,182 @@
+{
+ "title": "శివ పార్వతుల ప్రేమ",
+ "note": "Source: Shiva Purana (Parvati Khanda); Kalidasa, Kumarasambhavam canto 5.",
+ "cover": [
+  "శివ పార్వతులు",
+  "శివుడే వేషం మార్చి",
+  "ఎందుకు వచ్చాడు?"
+ ],
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "a warm, lively female Telugu storyteller telling a tender divine love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "శివుడిని పొందాలని ఒక రాకుమారి అన్నీ వదిలేసింది. చివరికి శివుడే మారువేషంలో ఆమెను పరీక్షించాడు!",
+   "marks": [
+    "శివుడిని",
+    "చివరికి"
+   ],
+   "head": "శివ పార్వతుల ప్రేమ",
+   "caps": [
+    [
+     "శివుడి కోసం\nఅన్నీ వదిలింది",
+     "P"
+    ],
+    [
+     "శివుడే\nపరీక్షించాడు!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "love",
+   "style": "a warm, lively female Telugu storyteller telling a tender divine love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "హిమవంతుడి కూతురు పార్వతి, చిన్ననాటి నుంచే శివుడినే భర్తగా కోరుకుంది. కానీ శివుడు లోతైన ధ్యానంలో ఉన్నాడు.",
+   "marks": [
+    "హిమవంతుడి",
+    "చిన్ననాటి",
+    "కానీ"
+   ],
+   "head": "హిమవంతుడి కుమార్తె",
+   "caps": [
+    [
+     "హిమవంతుడి కూతురు\nపార్వతి",
+     "P"
+    ],
+    [
+     "శివుడే\nనా భర్త!",
+     "Y"
+    ],
+    [
+     "శివుడు\nధ్యానంలో",
+     "W"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "penance",
+   "style": "a warm, lively female Telugu storyteller telling a tender divine love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "ఆమె అడవిలో తపస్సు చేసింది. మొదట పండ్లు, తర్వాత ఆకులు, చివరికి ఆకులు కూడా మానేసింది. అందుకే ఆమెకు అపర్ణ అనే పేరు!",
+   "marks": [
+    "ఆమె అడవిలో",
+    "చివరికి",
+    "అందుకే"
+   ],
+   "head": "ఘోర తపస్సు",
+   "caps": [
+    [
+     "అడవిలో\nతపస్సు",
+     "W"
+    ],
+    [
+     "ఆకులు కూడా\nమానేసింది",
+     "P"
+    ],
+    [
+     "అందుకే పేరు\nఅపర్ణ!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "test",
+   "style": "a warm, lively female Telugu storyteller telling a tender divine love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "ఒక రోజు ఒక యువ బ్రహ్మచారి వచ్చాడు. శ్మశానంలో తిరిగేవాడు నీకెందుకు? అని శివుడిని ఎగతాళి చేశాడు.",
+   "marks": [
+    "ఒక రోజు",
+    "శ్మశానంలో",
+    "శివుడిని"
+   ],
+   "head": "మారువేషం",
+   "caps": [
+    [
+     "యువ\nబ్రహ్మచారి",
+     "W"
+    ],
+    [
+     "శ్మశానంలో\nతిరిగేవాడా?",
+     "P"
+    ],
+    [
+     "శివుడిని\nఎగతాళి!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "angry",
+   "style": "a warm, lively female Telugu storyteller telling a tender divine love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "పార్వతికి కోపం వచ్చింది. శివనింద నేను వినను, అని వెళ్ళిపోబోయింది. అంతే, ఆ బ్రహ్మచారి శివుడిగా ప్రత్యక్షమయ్యాడు!",
+   "marks": [
+    "పార్వతికి",
+    "అంతే,"
+   ],
+   "head": "పార్వతి కోపం",
+   "caps": [
+    [
+     "శివనింద\nవినను!",
+     "P"
+    ],
+    [
+     "శివుడే\nప్రత్యక్షం!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "marry",
+   "style": "a warm, lively female Telugu storyteller telling a tender divine love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "నీ తపస్సుకు నేను దాసుడిని, అన్నాడు శివుడు. దేవతలంతా తరలి రాగా, శివ పార్వతుల కళ్యాణం వైభవంగా జరిగింది.",
+   "marks": [
+    "నీ తపస్సుకు",
+    "దేవతలంతా"
+   ],
+   "head": "శివ కళ్యాణం",
+   "caps": [
+    [
+     "నీ తపస్సుకు\nనేను దాసుడిని",
+     "P"
+    ],
+    [
+     "శివ పార్వతుల\nకళ్యాణం!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "a warm, lively female Telugu storyteller telling a tender divine love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "ఇలాంటి పురాణ ప్రేమ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "ఓం నమః శివాయ",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ]
+}
