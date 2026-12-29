@@ -136,7 +136,7 @@ ff.Film = Film
 
 def cover(d: Path) -> None:
     film = Film({"total": 20.0, "keys": ["hook"], "starts": [0.0], "hook": [0, 1]})
-    m = np.float32([[0.40, 0, 540 - film.wide[0][0] * 0.40], [0, 0.40, 1000 - film.wide[0][1] * 0.40]])
+    m = np.float32([[0.40, 0, 540 - film.wide[0][0] * 0.40], [0, 0.40, 900 - film.wide[0][1] * 0.40]])
     f = mf.Frame(cv2.warpAffine(film.chart, m, (lf.W, lf.H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE))
     screen = [(p * 0.40 + m[:, 2]).astype(int) for p in film.pins]
     for a, b in zip(screen, screen[1:]):
@@ -145,8 +145,8 @@ def cover(d: Path) -> None:
         cv2.circle(f.img, tuple(p), 18, (130, 12, 28), -1, cv2.LINE_AA)
     f.put(mf.words("రాముడు నడిచిన", 140, mf.CREAM, 940), 540, 440)
     f.put(mf.words("దారి", 210, mf.GOLD, 900), 540, 630)
-    f.put(film.card, 540, 1390, 1.1)
-    f.put(mf.words("మీ ఊరికి ఎంత దగ్గర?", 100, lf.WHITE, 900), 540, 1390)
+    f.put(film.card, 540, 1440, 1.0)
+    f.put(mf.words("మీ ఊరికి ఎంత దగ్గర?", 100, lf.WHITE, 900), 540, 1440)
     Image.fromarray(f.img).save(d / "thumb.jpg", quality=93)
 
 
