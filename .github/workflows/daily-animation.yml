@@ -192,7 +192,8 @@ jobs:
             url="https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$sha/meta.mp4"
           fi
           to=all
-          if [[ "$KIND" == jesus* ]]; then to=meta; fi
+          # rasi and muhurta: YouTube gets the text card from its own workflow, so only Facebook and Instagram here.
+          if [[ "$KIND" == jesus* || "$KIND" == rasi || "$KIND" == muhurta ]]; then to=meta; fi
           python3 -m channels.post_all --spec "$DIR/spec.json" --dir "$DIR" --to "$to" --meta-url "$url" \
             --cover-url "https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$sha/thumb.jpg" || failed=1
           exit "$failed"

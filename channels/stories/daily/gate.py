@@ -16,9 +16,9 @@ from channels.engine import gate, state
 
 FIRST_DAY = dt.date(2026, 12, 27)
 STARTS = {"jesus_night": dt.date(2026, 12, 28)}  # 27 Dec's was run by hand
-# owner 28 Dec: the morning prayer gives way to a Bible story. Owner 29 Dec: from 30 Dec rasi and muhurta are
-# plain text cards again (channels/text_posts.py, post-rashi-daily.yml and post-muhurta-today.yml).
-ENDS = {"jesus": dt.date(2026, 12, 28), "rasi": dt.date(2026, 12, 29), "muhurta": dt.date(2026, 12, 29)}
+# owner 28 Dec: the morning prayer gives way to a Bible story. Owner 29 Dec 10:35: rasi and muhurta stay animated on
+# Facebook and Instagram only; YouTube gets the plain text card (post-rashi-daily.yml, post-muhurta-today.yml).
+ENDS = {"jesus": dt.date(2026, 12, 28)}
 QUEUE = Path(__file__).resolve().parents[2] / "jesus" / "stories" / "queue.json"  # date -> a finished story's name
 TRIES = 3  # a failing build stops after this, so it cannot use up the day's voice requests
 WINDOWS = {  # kind: (window start, minutes, latest) in IST
