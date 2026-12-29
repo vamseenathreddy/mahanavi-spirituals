@@ -1,0 +1,294 @@
+{
+ "title": "అహంకారం",
+ "note": "Script approved by owner 2026-12-29. Show before posting.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఒక్కసారి మనసుని అడగండి. పదవి, డబ్బు, పేరు వచ్చాక మీరు మారలేదా? మీ పాత స్నేహితులు కూడా అదే అంటారా?",
+   "marks": [
+    "ఒక్కసారి",
+    "పదవి,",
+    "మీ"
+   ],
+   "head": "అహంకారం",
+   "caps": [
+    [
+     "మనసుని\nఅడగండి",
+     "W"
+    ],
+    [
+     "పదవి వచ్చాక\nమారారా?",
+     "Y"
+    ],
+    [
+     "పాత స్నేహితులు\nఏమంటారు?",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "నహుషుడనే రాజు ఎంత పుణ్యాత్ముడంటే, ఇంద్రుడి సింహాసనమే ఆయనకి దక్కింది. పదవి వచ్చింది, వినయం పోయింది.",
+   "marks": [
+    "నహుషుడనే",
+    "ఇంద్రుడి",
+    "పదవి"
+   ],
+   "head": "నహుషుడు",
+   "caps": [
+    [
+     "గొప్ప\nపుణ్యాత్ముడు",
+     "W"
+    ],
+    [
+     "ఇంద్ర\nపదవి!",
+     "Y"
+    ],
+    [
+     "వినయం\nపోయింది",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana2",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "తన పల్లకి మహర్షులతో మోయించాడు. నెమ్మదిగా నడుస్తున్నారని అగస్త్య మహర్షిని కాలితో తన్నాడు!",
+   "marks": [
+    "తన",
+    "అగస్త్య"
+   ],
+   "head": "పల్లకి",
+   "caps": [
+    [
+     "మహర్షులతో\nపల్లకి",
+     "W"
+    ],
+    [
+     "అగస్త్యుడిని\nతన్నాడు!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana3",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఒక్క క్షణంలో శాపం, స్వర్గం నుంచి కిందపడి పాముగా మారాడు. పైకి ఎక్కించింది పుణ్యం, కిందకి తోసింది అహంకారం.",
+   "marks": [
+    "ఒక్క",
+    "స్వర్గం",
+    "పైకి"
+   ],
+   "head": "పతనం",
+   "caps": [
+    [
+     "శాపం!",
+     "Y"
+    ],
+    [
+     "పాముగా\nపతనం",
+     "P"
+    ],
+    [
+     "తోసింది\nఅహంకారమే",
+     "W"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "boss",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "రమేష్‌కి మేనేజర్ పదవి వచ్చింది. నిన్నటి దాకా కలిసి భోంచేసిన వాళ్ళని సార్ అని పిలవండి అన్నాడు. పదవి పోయిన రోజు పలకరించడానికి ఒక్కరూ లేరు.",
+   "marks": [
+    "రమేష్‌కి",
+    "సార్",
+    "పదవి"
+   ],
+   "head": "కొత్త పదవి",
+   "caps": [
+    [
+     "మేనేజర్\nఅయ్యాడు",
+     "W"
+    ],
+    [
+     "\"సార్ అని\nపిలవండి\"",
+     "Y"
+    ],
+    [
+     "ఇప్పుడు\nఎవరూ లేరు",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "sorry",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "అన్నాచెల్లెళ్ళకి చిన్న గొడవ. నేనెందుకు ముందు మాట్లాడాలి? అని ఇద్దరూ అనుకున్నారు. ఐదు రాఖీ పండుగలు గడిచిపోయాయి.",
+   "marks": [
+    "అన్నాచెల్లెళ్ళకి",
+    "నేనెందుకు",
+    "ఐదు"
+   ],
+   "head": "ఎవరు ముందు?",
+   "caps": [
+    [
+     "చిన్న\nగొడవ",
+     "W"
+    ],
+    [
+     "\"నేనెందుకు\nముందు?\"",
+     "Y"
+    ],
+    [
+     "5 రాఖీలు\nగడిచాయి",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "advice",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "నాకు అన్నీ తెలుసు, నువ్వు చెప్పక్కర్లేదు. కిరణ్ నాన్న మాట వినలేదు, డబ్బంతా పెట్టి నష్టపోయాడు. చివరికి ఆదుకున్నది ఆ నాన్నే.",
+   "marks": [
+    "నాకు",
+    "కిరణ్",
+    "చివరికి"
+   ],
+   "head": "సలహా",
+   "caps": [
+    [
+     "\"నాకు అన్నీ\nతెలుసు\"",
+     "Y"
+    ],
+    [
+     "డబ్బంతా\nనష్టం",
+     "P"
+    ],
+    [
+     "ఆదుకున్నది\nనాన్నే",
+     "W"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "turn",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఎదగడం గొప్ప కాదు, ఎదిగాక కూడా ఒదిగి ఉండడమే గొప్ప. పళ్ళున్న చెట్టు కిందకే వంగుతుంది.",
+   "marks": [
+    "ఎదగడం",
+    "పళ్ళున్న"
+   ],
+   "head": "ఒదిగి ఉండండి",
+   "caps": [
+    [
+     "ఒదిగి ఉండడమే\nగొప్ప",
+     "Y"
+    ],
+    [
+     "పళ్ళ చెట్టు\nవంగుతుంది",
+     "W"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "stay",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఈ పదవి, ఈ డబ్బు ఎప్పటికీ ఉండవు. మీరు మనుషులతో ఎలా ప్రవర్తించారో మాత్రమే గుర్తుంటుంది.",
+   "marks": [
+    "ఈ",
+    "మీరు"
+   ],
+   "head": "గుర్తుండేది",
+   "caps": [
+    [
+     "పదవి, డబ్బు\nశాశ్వతం కాదు",
+     "W"
+    ],
+    [
+     "ప్రవర్తనే\nగుర్తుంటుంది",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "bless",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఈ రోజు మీ అహం పక్కన పెట్టి, ఒకరికి మీరే ముందు ఫోన్ చేయండి. తగ్గినవాడు ఓడిపోడు, బంధాన్ని గెలుస్తాడు. జై శ్రీరామ్!",
+   "marks": [
+    "ఈ",
+    "తగ్గినవాడు",
+    "జై"
+   ],
+   "head": "ముందు మీరే",
+   "caps": [
+    [
+     "మీరే ముందు\nఫోన్ చేయండి",
+     "Y"
+    ],
+    [
+     "తగ్గితే\nబంధం గెలుపు",
+     "W"
+    ],
+    [
+     "జై శ్రీరామ్!",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఇలాంటి పురాణ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "Mahanavi Spirituals",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ],
+ "cover": [
+  "అహంకారం",
+  "పదవి వచ్చాక",
+  "మారారా?"
+ ]
+}
