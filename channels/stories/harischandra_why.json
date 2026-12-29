@@ -1,0 +1,19 @@
+{
+ "title": "సత్య హరిశ్చంద్రుడు",
+ "scenes": [
+  {
+   "key": "why",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "రాముడి వంశవృక్షంలో ఈ పేరు ఎందుకు లేదంటే, ఆ వీడియో వాల్మీకి రామాయణం ప్రకారం చేశాం. పురాణాల జాబితాలో హరిశ్చంద్రుడు ఉన్నాడు. గ్రంథాన్ని బట్టి పేర్లలో తేడా ఉంటుంది.",
+   "marks": [
+    "రాముడి",
+    "ఆ",
+    "పురాణాల",
+    "గ్రంథాన్ని"
+   ],
+   "hold": 0.3
+  }
+ ]
+}
