@@ -1,0 +1,208 @@
+{
+ "title": "రావణ వంశం",
+ "note": "Owner 2026-12-29 14:59: Ravana's family, as suggested. Source: Valmiki Ramayana, Uttara Kanda.",
+ "scenes": [
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "hook",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "రావణుడు బ్రహ్మదేవుడి ముని మనవడు అని తెలుసా? మరి రాక్షసుడు ఎలా అయ్యాడు? కుబేరుడు ఆయనకు ఏమవుతాడు? చివరి వరకు చూడండి!",
+   "marks": [
+    "రావణుడు",
+    "మరి",
+    "కుబేరుడు",
+    "చివరి"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "pulastya",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "బ్రహ్మదేవుడి మానస పుత్రుడు పులస్త్య మహర్షి. ఆయన కుమారుడు విశ్రవసుడు, గొప్ప తపస్వి.",
+   "marks": [
+    "బ్రహ్మదేవుడి",
+    "పులస్త్య",
+    "విశ్రవసుడు,"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "kubera",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "విశ్రవసుడికి, భరద్వాజ మహర్షి కుమార్తె దేవవర్ణినికి పుట్టినవాడే కుబేరుడు. బంగారు లంకను ఏలాడు. పుష్పక విమానం ఆయనదే!",
+   "marks": [
+    "విశ్రవసుడికి,",
+    "కుబేరుడు.",
+    "బంగారు",
+    "పుష్పక"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "sumali",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "పాతాళంలో దాగిన రాక్షస రాజు సుమాలి, కుబేరుడి వైభవం చూశాడు. అలాంటి మనవడు కావాలని, తన కుమార్తె కైకసిని విశ్రవసుడి దగ్గరికి పంపాడు.",
+   "marks": [
+    "పాతాళంలో",
+    "కుబేరుడి",
+    "తన",
+    "విశ్రవసుడి"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "sandhya",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "కైకసి వెళ్ళింది భయంకరమైన సంధ్యా సమయంలో. అందుకే పుట్టే పిల్లలు క్రూరులు అవుతారని ముని చెప్పాడు. ఆమె వేడుకోగా, చివరివాడు ధర్మాత్ముడు అవుతాడని వరమిచ్చాడు.",
+   "marks": [
+    "కైకసి",
+    "అందుకే",
+    "ఆమె",
+    "చివరివాడు"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "children",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "అలా పుట్టారు రావణుడు, కుంభకర్ణుడు, శూర్పణఖ, చివరివాడు విభీషణుడు.",
+   "marks": [
+    "అలా",
+    "కుంభకర్ణుడు,",
+    "శూర్పణఖ,",
+    "చివరివాడు"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "tapas",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "రావణుడు ఘోర తపస్సు చేసి బ్రహ్మ నుంచి వరం పొందాడు. దేవతలు, దానవుల చేతిలో మరణం లేదు. మనుషులను మాత్రం లెక్క చేయలేదు!",
+   "marks": [
+    "రావణుడు",
+    "బ్రహ్మ",
+    "దేవతలు,",
+    "మనుషులను"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "lanka",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "అన్న కుబేరుడిని తరిమి, లంకను, పుష్పక విమానాన్ని లాక్కున్నాడు.",
+   "marks": [
+    "అన్న",
+    "లంకను,",
+    "పుష్పక"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "name",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "కైలాస పర్వతాన్నే ఎత్తబోయాడు! శివుడు బొటనవేలితో నొక్కగానే గట్టిగా అరిచాడు. అలా వచ్చిన పేరే రావణుడు.",
+   "marks": [
+    "కైలాస",
+    "శివుడు",
+    "గట్టిగా",
+    "అలా"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "sons",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "రావణుడి భార్య మండోదరి, మయుడి కుమార్తె. పెద్ద కుమారుడు మేఘనాదుడు ఇంద్రుడిని గెలిచి ఇంద్రజిత్తు అయ్యాడు. ఇంకా అతికాయుడు, అక్షయకుమారుడు, త్రిశిరుడు, దేవాంతకుడు, నరాంతకుడు.",
+   "marks": [
+    "రావణుడి",
+    "పెద్ద",
+    "ఇంద్రజిత్తు",
+    "ఇంకా"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "others",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "కుంభకర్ణుడి కుమారులు కుంభుడు, నికుంభుడు. విభీషణుడి భార్య సరమ. శూర్పణఖ భర్త విద్యుజ్జిహ్వుడు.",
+   "marks": [
+    "కుంభకర్ణుడి",
+    "విభీషణుడి",
+    "శూర్పణఖ"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "fall",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "సీతాదేవిని అపహరించడంతో, శ్రీరాముడి చేతిలో లంక అహంకారం కూలింది. ధర్మం వైపు నిలిచిన విభీషణుడు లంకకు రాజై, చిరంజీవిగా నిలిచాడు.",
+   "marks": [
+    "సీతాదేవిని",
+    "శ్రీరాముడి",
+    "ధర్మం",
+    "చిరంజీవిగా"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "tree",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "ఇదిగో రావణ వంశవృక్షం. గుర్తుంచుకోండి, ఎంత విద్య, ఎంత బలం ఉన్నా, అహంకారం ఉంటే పతనం తప్పదు!",
+   "marks": [
+    "ఇదిగో",
+    "ఎంత",
+    "అహంకారం"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "end_yt",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "కామెంట్‌లో జై శ్రీరామ్ రాయండి. సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "కామెంట్‌లో",
+    "సబ్‌స్క్రైబ్"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "r",
+   "key": "end_meta",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "జై శ్రీరామ్! మరిన్ని పురాణ కథల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "జై",
+    "మరిన్ని"
+   ],
+   "hold": 0.2
+  }
+ ]
+}
