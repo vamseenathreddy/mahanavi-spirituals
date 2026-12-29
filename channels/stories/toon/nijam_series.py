@@ -9,6 +9,7 @@ from channels.stories.toon import ramayana
 from channels.stories.toon import vamsha_cast as vc
 from channels.stories.toon import vamsha_film as vf
 from channels.stories.toon.engine import Soup, ball, capsule, disc, rgb, torus, v3
+from channels.stories.toon.garuda_film import naga  # imported early: it sets after_film globals on import
 from channels.stories.toon.film import Shot, ease, put
 from channels.stories.toon.katha_nijam import Film as Nijam
 from channels.stories.toon.katha_nijam import lady, man, notes
@@ -240,7 +241,6 @@ class Kopam(Story):
         return shot
 
     def serpent(self, t):
-        from channels.stories.toon.garuda_film import naga
         return naga(t, (0.0, 0.0, 0.0), rgb(120, 40, 36), 0.0, 1.1)
 
     def shot_nanna(self, t, u, d):
@@ -412,7 +412,6 @@ class Ahamkaram(Story):
         if u < fall - 0.2:
             shot.add(put(self.nahusha(t, "raise", "raise"), (0.45, max(0.0, 0.9 - u * 0.5), 0.3), -0.4, 0.95))
         else:
-            from channels.stories.toon.garuda_film import naga
             shot.add(naga(t, (0.42, 0.0, 0.55), rgb(70, 110, 60), 0.0, 1.25))
         return shot
 

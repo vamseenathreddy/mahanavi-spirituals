@@ -66,9 +66,9 @@ class Film:
         self.sky = sky()
         self.disc = lf.disc(150)
         self.signs = [lf.glyph(c, 150, (255, 228, 140)) for c in lf.SIGNS]
-        self.names = [mf.words(n, 64, mf.CREAM, 290) for n in NAMES]
-        self.head = mf.words("ఎంత దెబ్బ తిన్నా మారని రాశులు", 66, mf.GOLD, 900)
-        self.lines = [[mf.words(x, 96, mf.CREAM, 900) for x in g[1].split("\n")] for g in GROUPS]
+        self.names = [mf.words(n, 56, mf.CREAM, 250) for n in NAMES]
+        self.head = mf.words("ఎంత దెబ్బ తిన్నా మారని రాశులు", 62, mf.GOLD, 820)
+        self.lines = [[mf.words(x, 88, mf.CREAM, 840) for x in g[1].split("\n")] for g in GROUPS]
         self.strength = [mf.words(g[2], 76, mf.GOLD, 820) for g in GROUPS]
         self.h1 = mf.words("ఎంత దెబ్బ తిన్నా", 116, mf.CREAM, 920)
         self.h2 = mf.words("మారని రాశులు!", 150, mf.GOLD, 920)
@@ -98,16 +98,16 @@ class Film:
         elif key.startswith("g"):
             i = int(key[1])
             signs = GROUPS[i][0]
-            f.put(self.head, 540, 320, 1.0, out)
+            f.put(self.head, 540, 350, 1.0, out)
             s, o = mf.pop(t, begin + 0.05)
             for j, line in enumerate(self.lines[i]):
-                f.put(line, 540, 520 + 130 * j, s, o * out)
+                f.put(line, 540, 530 + 125 * j, s, o * out)
             for j, k in enumerate(signs):
                 s, o = mf.pop(t, marks[1] - 0.15 + 0.45 * j)
-                x, y = 230 + 310 * j, 970 + 8 * math.sin(t * 2.4 + j)
+                x, y = 215 + 285 * j, 970 + 8 * math.sin(t * 2.4 + j)
                 f.put(self.disc, x, y, s * 0.74, o * out)
                 f.put(self.signs[k], x, y, s * 0.78, o * out)
-                f.put(self.names[k], x, 1160, s, o * out)
+                f.put(self.names[k], x, 1140, s, o * out)
             s, o = mf.pop(t, marks[2] - 0.1)
             f.put(self.strength[i], 540, 1350, s, o * out)
         else:
