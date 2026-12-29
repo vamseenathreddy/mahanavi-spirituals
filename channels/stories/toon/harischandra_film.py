@@ -89,6 +89,8 @@ class Film(rk.Film):
                                       (2, "ఆ రాజు\nఎవరు?", 130, YELLOW)])
         plate("vamsha", "ఎక్కడి నుంచి?", [(None, "ఆయనే\nహరిశ్చంద్రుడు", 104, YELLOW), (1, "సూర్యవంశం\nఇక్ష్వాకు రాజు", 104, WHITE),
                                         (2, "త్రిశంకుడి\nకుమారుడు", 108, WHITE), (3, "శ్రీరాముడికి\nపూర్వీకుడు!", 112, YELLOW)])
+        plate("why", "మీ సందేహం", [(None, "వంశవృక్షంలో\nపేరు లేదేం?", 104, PINK), (1, "అది వాల్మీకి\nరామాయణం జాబితా", 88, WHITE),
+                                   (2, "పురాణాల్లో\nఉన్నాడు!", 116, YELLOW), (3, "గ్రంథాన్ని బట్టి\nపేర్లలో తేడా", 92, WHITE)])
         plate("family", "అయోధ్య", [(None, "భార్య\nచంద్రమతి", 108, WHITE), (1, "ప్రాణమైన కొడుకు\nరోహితుడు", 92, WHITE),
                                    (2, "సంతోషమైన\nరాజ్యం", 108, YELLOW)])
         plate("daanam", "మాట", [(None, "విశ్వామిత్రుడు\nదానం అడిగాడు", 92, WHITE), (1, "ఇచ్చిన మాట!", 124, YELLOW),
@@ -183,6 +185,18 @@ class Film(rk.Film):
             ram.extend(vc.bow(t))
             shot.add(vc.halo(t, (0.55, 1.45, -0.5), 0.7), put(ram, (0.55, 0, 0.2), -0.25, 1.0),
                      put(king(t, "fold", "fold"), (-0.65, 0, 0.4), 0.4, 0.9))
+        return shot
+
+    def shot_why(self, t, u, d):
+        book, purana = self.mark("why", 1), self.mark("why", 2)
+        shot = self.stage(ease(u / d), vf.GOLDEN, (0.0, 1.7, 6.6), (0.0, 1.5, 5.4), 1.05)
+        shot.add(self.kept("cloud-v", lambda: vc.clouds_under(0.0, -0.02, 17, 24, -0.2, 2.2)))
+        if u >= book - 0.2:
+            shot.add(put(vc.rishi(t, "bless", "hold"), (-0.65, 0, 0.3), 0.4, 0.95))
+        x = 0.0 if u < book - 0.2 else 0.62
+        shot.add(put(king(t, "fold", "fold"), (x, 0, 0.3), -0.6 * x, 0.95))
+        if u >= purana - 0.2:
+            shot.add(vc.halo(t, (x, 1.5, -0.4), 0.75))
         return shot
 
     def shot_family(self, t, u, d):
