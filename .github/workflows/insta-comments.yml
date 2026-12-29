@@ -1,0 +1,40 @@
+name: Instagram | answer comments
+
+# Owner 2026-12-30. "preview" only sends a sample to the owner's Telegram and changes
+# nothing. "live" replies and hides. The timer is added after he approves the sample.
+# Logs are public: only counts are printed.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        default: preview
+        options: [preview, live]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: insta-comments
+  cancel-in-progress: false
+
+jobs:
+  comments:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: out/comments
+          key: insta-comments-${{ github.run_id }}
+          restore-keys: insta-comments-
+
+      - name: Read and answer
+        env:
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE: ${{ inputs.mode || 'preview' }}
+        run: python3 -m channels.comments.instagram "$MODE"
