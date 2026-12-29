@@ -5,7 +5,7 @@ name: Instagram | answer comments
 # Logs are public: only counts are printed.
 on:
   schedule:
-    - cron: "7,37 * * * *"  # every 30 minutes; the owner approved going live on 30 Dec
+    - cron: "3-59/10 * * * *"  # every 10 minutes; the owner wants none missed (30 Dec)
   workflow_dispatch:
     inputs:
       mode:

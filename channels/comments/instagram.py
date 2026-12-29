@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import zlib
@@ -22,8 +23,10 @@ from pathlib import Path
 from channels.engine import meta
 
 STATE = Path(os.environ.get("COMMENT_STATE", "out/comments/state.json"))
-MAX_REPLIES = 20  # per run, so a burst never looks like a bot flood
+MAX_REPLIES = 60  # per run; the rest go in the next run, ten minutes later
+GAP = 3  # seconds between replies, so a burst does not look like a bot flood
 HOURS = 48
+DAYS = 7  # Instagram looks this far back, so a late run never loses a comment
 
 REPLIES = {
     "rama": ["జై శ్రీరామ్ 🙏", "జై శ్రీరామ్! శ్రీరాముని ఆశీస్సులు మీకు ఉండాలి 🙏", "శ్రీరామ జయరామ జయజయ రామ 🙏"],
@@ -90,21 +93,32 @@ def when(stamp: str) -> datetime:
     return datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z")
 
 
+def pages(path: str, posting: str, get, most: int, **params):
+    """Every row of a listing, following its cursor for at most `most` pages."""
+    for _ in range(most):
+        page = get(path, posting, **params)
+        yield from page.get("data") or []
+        paging = page.get("paging") or {}
+        after = (paging.get("cursors") or {}).get("after")
+        if not (after and paging.get("next")):
+            return
+        params["after"] = after
+
+
 def waiting(ig_id: str, posting: str, since: datetime, get=meta.get) -> list[dict]:
     """Comments by other people, newer than since, that we have not answered."""
     me = (get(ig_id, posting, fields="username").get("username") or "").lower()
     out = []
-    for media in get(f"{ig_id}/media", posting, limit=40, fields="id,permalink,comments_count").get("data") or []:
+    fields = "id,text,username,timestamp,hidden,replies{username}"
+    for media in pages(f"{ig_id}/media", posting, get, 4, limit=50, fields="id,permalink,comments_count"):
         if not media.get("comments_count"):
             continue
-        page = get(f"{media['id']}/comments", posting, limit=50,
-                   fields="id,text,username,timestamp,hidden,replies{username}")
-        for c in page.get("data") or []:
+        for c in pages(f"{media['id']}/comments", posting, get, 20, limit=50, fields=fields):
             replied = any((r.get("username") or "").lower() == me for r in (c.get("replies") or {}).get("data", []))
             if c.get("hidden") or replied or (c.get("username") or "").lower() == me or when(c["timestamp"]) < since:
                 continue
             out.append({**c, "link": media.get("permalink", "")})
-    return out
+    return sorted(out, key=lambda c: when(c["timestamp"]))  # oldest first
 
 
 def telegram(text: str) -> None:
@@ -134,9 +148,9 @@ def run(live: bool, token: str) -> None:
     posting, ig_id = where["token"], where["instagram"]
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     now = datetime.now(timezone.utc)
-    since = now - timedelta(hours=HOURS)
+    since = now - timedelta(days=DAYS)
     if live:  # from two days before the first live run onwards
-        state.setdefault("start", since.isoformat())
+        state.setdefault("start", (now - timedelta(hours=HOURS)).isoformat())
         since = max(since, datetime.fromisoformat(state["start"]))
     done = set(state.get("done", []))
     found = [c for c in waiting(ig_id, posting, since) if c["id"] not in done]
@@ -149,6 +163,7 @@ def run(live: bool, token: str) -> None:
         try:
             if live and action == "reply":
                 meta.call("POST", f"{meta.GRAPH}/{c['id']}/replies", posting, {"message": answer(c["id"], kind)})
+                time.sleep(GAP)
             elif live and action == "hide":
                 meta.call("POST", f"{meta.GRAPH}/{c['id']}", posting, {"hide": "true"})
         except meta.MetaError as err:
