@@ -52,18 +52,15 @@ class Film(lf.Film):
 
     def rashi(self, f, i, key, t, begin, end, out):
         _, act_at, punch_at = self.c[key]
-        f.put(self.header, 540, 318, 1.0, out)
+        f.put(self.header, 540, 346, 1.0, out)
         s, o = mf.pop(t, begin + 0.02)
-        self.wheel(f, t, 610, 215, o * out, i)
-        f.put(self.disc, 540, 610, s * (1 + 0.02 * math.sin(t * 3)), o * out)
-        f.put(self.signs[i], 540, 610, s * (1 + 0.03 * math.sin(t * 3)), o * out)
-        f.put(self.names[i], 540, 910, s, o * out)
+        self.wheel(f, t, 625, 215, o * out, i)
+        f.put(self.disc, 540, 625, s * (1 + 0.02 * math.sin(t * 3)), o * out)
+        f.put(self.signs[i], 540, 625, s * (1 + 0.03 * math.sin(t * 3)), o * out)
+        f.put(self.names[i], 540, 920, s, o * out)
         s, o = mf.pop(t, act_at - 0.1, 0.55)
         for n, line in enumerate(self.acts[i]):
-            f.put(line, mf_cx, 1050 + 110 * n, s, o * out)
-        s, o = mf.pop(t, punch_at - 0.1)
-        for n, line in enumerate(self.punch[i]):
-            f.put(line, mf_cx, 1150 + 110 * (len(self.acts[i]) - 1) * 0.6 + 72 * n, s, o * out)
+            f.put(line, mf_cx, 1060 + 112 * n, s, o * out)
         for k in range(12):
             f.put(self.lit if k <= i else self.unlit, 540 + (k - 5.5) * 52, 1484, 1.0, out)
 
@@ -72,9 +69,9 @@ class Film(lf.Film):
         self.wheel(f, t * 3, 870, 290, out)
         f.put(self.disc_big, 540, 870, 0.75 + 0.02 * math.sin(t * 4), out)
         f.put(self.signs[int(t * 3) % 12], 540, 870, 1.3, out)
-        f.put(self.h1, 540, 350, 1.0, out)
+        f.put(self.h1, 530, 385, 1.0, out)
         s, o = mf.pop(t, begin + 0.3)
-        f.put(self.h2, 540, 484, s, o * out)
+        f.put(self.h2, 530, 515, s, o * out)
         s, o = mf.pop(t, last)
         f.put(self.laugh, mf_cx, 1200, s * (1 + 0.04 * math.sin(t * 6)), o * out)
 
@@ -83,7 +80,7 @@ class Film(lf.Film):
         self.wheel(f, t, 700, 320, 1.0)
         f.put(self.disc_big, 540, 700, 0.7, 1.0)
         f.put(self.signs[int(t * 2) % 12], 540, 700, 1.3)
-        f.put(self.ask, mf_cx, 340, 1.0, mf.ease((t - begin) / 0.4))
+        f.put(self.ask, mf_cx, 380, 1.0, mf.ease((t - begin) / 0.4))
         s, o = mf.pop(t, b)
         f.put(self.cmt, mf_cx, 1100, s, o)
         s, o = mf.pop(t, c)
@@ -95,7 +92,7 @@ class Film(lf.Film):
         self.wheel(f, t, 700, 320, 1.0)
         f.put(self.disc_big, 540, 700, 0.7, 1.0)
         f.put(self.signs[int(t * 2) % 12], 540, 700, 1.3)
-        f.put(self.ask, mf_cx, 340, 1.0, mf.ease((t - begin) / 0.4))
+        f.put(self.ask, mf_cx, 380, 1.0, mf.ease((t - begin) / 0.4))
         s, o = mf.pop(t, c)
         f.put(self.fplate, mf_cx, 1190, s, o)
         f.put(self.follow, mf_cx, 1190, s, o)

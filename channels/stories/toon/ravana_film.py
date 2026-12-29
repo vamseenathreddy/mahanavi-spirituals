@@ -94,8 +94,10 @@ class Film(af.Film):
             if end not in self.order:
                 continue
             say(end, 0.0, None, title("ఆధారం: ఉత్తరకాండ"), 0.2)
-            say(end, 0.0, m(end, 1) - 0.1, vf.caption("కామెంట్‌లో\nజై శ్రీరామ్ రాయండి" if youtube else "జై శ్రీరామ్!", 96, YELLOW))
-            say(end, m(end, 1) - 0.1, None, vf.caption("సబ్‌స్క్రైబ్\nచేయండి" if youtube else "ఫాలో\nఅవ్వండి", 112, WHITE))
+            first = "సబ్‌స్క్రైబ్\nచేయండి" if youtube else "ఫాలో\nఅవ్వండి"
+            last = "కామెంట్‌లో\nజై శ్రీరామ్ రాయండి" if youtube else "జై శ్రీరామ్!"
+            say(end, 0.0, m(end, 1) - 0.1, vf.caption(first, 112, WHITE))
+            say(end, m(end, 1) - 0.1, None, vf.caption(last, 96, YELLOW))
 
     # ------------------------------------------------ sets
     def cam(self, t, u, d, look, a=(0.5, 1.7, 6.8), b=(-0.3, 1.6, 5.8)) -> Shot:

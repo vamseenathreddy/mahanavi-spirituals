@@ -62,11 +62,11 @@
    "take": "r",
    "key": "sandhya",
    "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
-   "say": "కైకసి వెళ్ళింది భయంకరమైన సంధ్యా సమయంలో. అందుకే పుట్టే పిల్లలు క్రూరులు అవుతారని ముని చెప్పాడు. ఆమె వేడుకోగా, చివరివాడు ధర్మాత్ముడు అవుతాడని వరమిచ్చాడు.",
+   "say": "అయితే ఆమె వెళ్ళింది భయంకరమైన సంధ్యా సమయంలో. అందుకే పుట్టే పిల్లలు క్రూరులు అవుతారని ముని చెప్పాడు. ఆమె వేడుకోగా, చివరివాడు ధర్మాత్ముడు అవుతాడని వరమిచ్చాడు.",
    "marks": [
-    "కైకసి",
+    "అయితే",
     "అందుకే",
-    "ఆమె",
+    "ఆమె వేడుకోగా,",
     "చివరివాడు"
    ],
    "hold": 0.2
@@ -185,10 +185,10 @@
    "take": "r",
    "key": "end_yt",
    "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
-   "say": "కామెంట్‌లో జై శ్రీరామ్ రాయండి. సబ్‌స్క్రైబ్ చేయండి.",
+   "say": "ఇలాంటి పురాణ కథలు ఇంకా వినాలంటే సబ్‌స్క్రైబ్ చేయండి. కామెంట్‌లో జై శ్రీరామ్ అని రాయండి.",
    "marks": [
-    "కామెంట్‌లో",
-    "సబ్‌స్క్రైబ్"
+    "ఇలాంటి",
+    "కామెంట్‌లో"
    ],
    "hold": 0.2
   },
@@ -197,10 +197,10 @@
    "take": "r",
    "key": "end_meta",
    "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
-   "say": "జై శ్రీరామ్! మరిన్ని పురాణ కథల కోసం ఫాలో అవ్వండి.",
+   "say": "ఇలాంటి పురాణ కథలు ఇంకా ఎన్నో వినాలంటే, మమ్మల్ని ఫాలో అవ్వండి. జై శ్రీరామ్!",
    "marks": [
-    "జై",
-    "మరిన్ని"
+    "ఇలాంటి",
+    "జై"
    ],
    "hold": 0.2
   }
