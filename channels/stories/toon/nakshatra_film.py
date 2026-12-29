@@ -48,7 +48,7 @@ def chandra(t, left="down", right="down", **kw):
 
 
 def wife(t, i: int, **kw):
-    return family.woman(t, "fold", "fold", outfit="married", colours=(rgb(*SAREES[i % 9]), rgb(*SAREES[(i + 4) % 9])),
+    return family.woman(t, "chest", "chest", outfit="married", colours=(rgb(*SAREES[i % 9]), rgb(*SAREES[(i + 4) % 9])),
                         smile=1.0, **kw)
 
 
@@ -96,7 +96,7 @@ class Film(rk.Film):
 
     def ring(self, shot, t, lit: int, glide: float = 1.0) -> None:
         """27 stars in a circle; the Moon moves to the one being told"""
-        centre, r = v3(0.0, 1.38, -0.8), 0.98
+        centre, r = v3(0.0, 1.20, -0.8), 0.86
 
         def place(i: float):
             a = math.pi / 2 - i * math.tau / 27
@@ -115,7 +115,7 @@ class Film(rk.Film):
         shot = self.sky(t, ease(u / d), a=(0.0, 1.7, 6.2), b=(0.0, 1.55, 5.6))
         self.ring(shot, t, i, ease(min(1.0, u / 0.45)))
         rise = ease(min(1.0, u / 0.35))
-        shot.add(put(wife(t, i), (0.0, 0.0, 0.35), 0.18 * math.sin(t * 1.3), 0.78 + 0.12 * rise))
+        shot.add(put(wife(t, i), (0.0, 0.0, 0.45), 0.18 * math.sin(t * 1.3), 0.9 + 0.14 * rise))
         return shot
 
     # ------------------------------------------------ shots
