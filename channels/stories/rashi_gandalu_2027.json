@@ -1,0 +1,247 @@
+{
+ "title": "2027 గండాలు, జాగ్రత్తలు",
+ "traits": [
+  [
+   "మేషం",
+   "ఏప్రిల్ · డిసెంబర్",
+   "ఏలినాటి శని: పొదుపు చేయండి"
+  ],
+  [
+   "వృషభం",
+   "జూన్ · సెప్టెంబర్",
+   "జూన్ నుంచి ఏలినాటి శని"
+  ],
+  [
+   "మిథునం",
+   "నవంబర్ · డిసెంబర్",
+   "పని బాధ్యతగా చేయండి"
+  ],
+  [
+   "కర్కాటకం",
+   "ఫిబ్రవరి · మార్చి",
+   "పెద్దల ఆశీస్సులు"
+  ],
+  [
+   "సింహం",
+   "మార్చి · ఏప్రిల్",
+   "జూన్ వరకు అష్టమ శని"
+  ],
+  [
+   "కన్య",
+   "ఆగస్టు · సెప్టెంబర్",
+   "జూన్ నుంచి అష్టమ శని"
+  ],
+  [
+   "తుల",
+   "జూన్ · జూలై",
+   "మనసు విప్పి మాట్లాడండి"
+  ],
+  [
+   "వృశ్చికం",
+   "జనవరి · నవంబర్",
+   "శ్రద్ధ తగ్గనివ్వకండి"
+  ],
+  [
+   "ధనుస్సు",
+   "జూన్ · డిసెంబర్",
+   "జూన్ వరకు అర్ధాష్టమ శని"
+  ],
+  [
+   "మకరం",
+   "ఆగస్టు · సెప్టెంబర్",
+   "జూన్ నుంచి అర్ధాష్టమ శని"
+  ],
+  [
+   "కుంభం",
+   "ఫిబ్రవరి · మార్చి",
+   "ఖర్చులకు లెక్క"
+  ],
+  [
+   "మీనం",
+   "ఆగస్టు · సెప్టెంబర్",
+   "ఏలినాటి శని: లెక్క వేయండి"
+  ]
+ ],
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "hook",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "2027లో ఏ రాశికి ఏ గండం? భయపడొద్దు, ముందే తెలిస్తే జాగ్రత్త పడొచ్చు!",
+   "marks": [
+    "2027లో",
+    "భయపడొద్దు",
+    "ముందే"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r0",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మేషం రాశి. ఏప్రిల్, డిసెంబర్ నెలల్లో జాగ్రత్త. ఏలినాటి శని నడుస్తోంది, డబ్బు పొదుపు చేయండి.",
+   "marks": [
+    "మేషం",
+    "ఏప్రిల్",
+    "ఏలినాటి శని"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r1",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "వృషభం రాశి. జూన్, సెప్టెంబర్ నెలల్లో జాగ్రత్త. జూన్ నుంచి ఏలినాటి శని మొదలు, ఖర్చులు తగ్గించండి.",
+   "marks": [
+    "వృషభం",
+    "జూన్",
+    "జూన్ నుంచి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r2",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మిథునం రాశి. నవంబర్, డిసెంబర్ నెలల్లో జాగ్రత్త. పనిలో బాధ్యత, మాటలో నిదానం అవసరం.",
+   "marks": [
+    "మిథునం",
+    "నవంబర్",
+    "పనిలో బాధ్యత,"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r3",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "కర్కాటకం రాశి. ఫిబ్రవరి, మార్చి నెలల్లో జాగ్రత్త. పెద్ద నిర్ణయాలకు ముందు పెద్దల సలహా తీసుకోండి.",
+   "marks": [
+    "కర్కాటకం",
+    "ఫిబ్రవరి",
+    "పెద్ద నిర్ణయాలకు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r4",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "సింహం రాశి. మార్చి, ఏప్రిల్ నెలల్లో జాగ్రత్త. జూన్ వరకు అష్టమ శని, ఓపికగా ఉండండి.",
+   "marks": [
+    "సింహం",
+    "మార్చి",
+    "జూన్ వరకు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r5",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "కన్య రాశి. ఆగస్టు, సెప్టెంబర్ నెలల్లో జాగ్రత్త. జూన్ నుంచి అష్టమ శని, తొందరపడకండి.",
+   "marks": [
+    "కన్య",
+    "ఆగస్టు",
+    "జూన్ నుంచి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r6",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "తుల రాశి. జూన్, జూలై నెలల్లో జాగ్రత్త. బంధాల్లో అపార్థాలు రాకుండా మనసు విప్పి మాట్లాడండి.",
+   "marks": [
+    "తుల",
+    "జూన్",
+    "బంధాల్లో అపార్థాలు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r7",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "వృశ్చికం రాశి. జనవరి, నవంబర్ నెలల్లో జాగ్రత్త. చదువు, పనుల్లో శ్రద్ధ తగ్గనివ్వకండి.",
+   "marks": [
+    "వృశ్చికం",
+    "జనవరి",
+    "చదువు, పనుల్లో"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r8",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "ధనుస్సు రాశి. జూన్, డిసెంబర్ నెలల్లో జాగ్రత్త. జూన్ వరకు అర్ధాష్టమ శని, ఇంటి విషయాల్లో నిదానం.",
+   "marks": [
+    "ధనుస్సు",
+    "జూన్",
+    "జూన్ వరకు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r9",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మకరం రాశి. ఆగస్టు, సెప్టెంబర్ నెలల్లో జాగ్రత్త. జూన్ నుంచి అర్ధాష్టమ శని, ఇంట్లో పెద్దలతో సమయం గడపండి.",
+   "marks": [
+    "మకరం",
+    "ఆగస్టు",
+    "జూన్ నుంచి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r10",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "కుంభం రాశి. ఫిబ్రవరి, మార్చి నెలల్లో జాగ్రత్త. ఏలినాటి శని చివరి దశ, ఖర్చులకు లెక్క వేసుకోండి.",
+   "marks": [
+    "కుంభం",
+    "ఫిబ్రవరి",
+    "ఏలినాటి శని"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r11",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీనం రాశి. ఆగస్టు, సెప్టెంబర్ నెలల్లో జాగ్రత్త. ఏలినాటి శని నడుస్తోంది, అప్పులు, హామీల్లో జాగ్రత్త.",
+   "marks": [
+    "మీనం",
+    "ఆగస్టు",
+    "ఏలినాటి శని"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_yt",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "పరిహారం: శనివారం నువ్వుల నూనె దీపం, హనుమాన్ చాలీసా. మీ రాశి కామెంట్ చేసి, సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "పరిహారం",
+    "మీ రాశి కామెంట్",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_meta",
+   "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "పరిహారం: శనివారం నువ్వుల నూనె దీపం, హనుమాన్ చాలీసా. మరిన్ని విశేషాల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "పరిహారం",
+    "మరిన్ని",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
