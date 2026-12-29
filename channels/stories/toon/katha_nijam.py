@@ -63,9 +63,9 @@ class Film(Base):
         shot = self.cam(t, u, d, vf.GOLDEN if u < no - 0.2 else DUSK, a=(0.2, 1.5, 5.6), b=(-0.2, 1.4, 4.7))
         self.work(shot)
         sad = 0.0 if u < no - 0.2 else 0.9
-        shot.add(put(man(t, "out" if u < no - 0.2 else "down", "chest" if u < lie else "down", smile=1 - sad, sad=sad,
+        shot.add(put(man(t, "give" if u < no - 0.2 else "down", "chest" if u < lie else "down", smile=1 - sad, sad=sad,
                          nod=0.3 * sad), (-0.45, 0, 0.55), 0.35, 1.0))
-        shot.add(put(man(t + 1, "down", "out", outfit="tee", smile=0.3), (0.65, 0, 0.40), -0.5, 1.0))
+        shot.add(put(man(t + 1, "down", "give", outfit="tee", smile=0.3), (0.65, 0, 0.40), -0.5, 1.0))
         if u < no - 0.2:
             shot.add(notes((0.20, 0.95 + 0.03 * math.sin(t * 3), 0.80), 1.1))
         return shot
@@ -74,7 +74,7 @@ class Film(Base):
         saw = self.mark("brahma", 2)
         shot = self.cam(t, u, d, vf.NIGHT, a=(0.0, 1.7, 7.4), b=(0.4, 1.7, 6.2))
         shot.add(pillar(t), vc.stars())
-        shot.add(put(vc.brahma(t), (-0.85 + 0.15 * ease((u - saw) / 0.6), 0.55 + 0.05 * math.sin(t * 2), 0.2), 0.35, 1.0))
+        shot.add(put(vc.brahma(t), (-0.68 + 0.10 * ease((u - saw) / 0.6), 0.55 + 0.05 * math.sin(t * 2), 0.2), 0.35, 1.0))
         return shot
 
     def shot_brahma2(self, t, u, d):
@@ -82,7 +82,7 @@ class Film(Base):
         shot = self.cam(t, u, d, vf.NIGHT if u < lost - 0.2 else DUSK, a=(0.0, 1.7, 7.2), b=(0.0, 1.5, 6.0))
         shot.add(pillar(t, (0.0, 0, -2.4)), vc.stars())
         shot.add(put(cast.shiva(t, closed=False, pose="bless", open_mouth=0.4 if u < lost else 0.0), (0.55, 0.2, -0.5), -0.25, 1.05))
-        shot.add(put(vc.brahma(t), (-0.85, 0.15, 0.45), 0.5, 0.82))
+        shot.add(put(vc.brahma(t), (-0.62, 0.15, 0.45), 0.5, 0.76))
         shot.add(vc.halo(t, (0.55, 1.6, -1.1), 0.9))
         return shot
 
@@ -91,6 +91,7 @@ class Film(Base):
         if u < after - 0.2:
             shot = self.cam(t, u, d, vf.GOLDEN, a=(0.2, 1.5, 5.0), b=(-0.1, 1.4, 4.2))
             self.room(shot)
+            shot.add(office.bed((0.72, 0, -0.55)))
             shot.add(put(man(t, "down", "phone", outfit="tee", slippers=None, smile=0.9 if u < call - 0.2 else 0.0,
                              sad=0.0 if u < call - 0.2 else 1.0, mouth=0.4 if u < call - 0.2 else 0.9), (0.0, 0, 0.5), -0.15, 1.05))
             return shot
@@ -107,10 +108,10 @@ class Film(Base):
         apart = ease((u - gone + 0.3) / 1.4)
         first = u < out - 0.2
         shot.add(put(lady(t, "down", "phone", smile=0.9 if first else 0.0, sad=0.0 if first else 0.8, mouth=0.4 if first else 0.0),
-                     (-0.5 - 0.35 * apart, 0, 0.5), 0.35 - 1.3 * apart, 1.05))
+                     (-0.5 - 0.10 * apart, 0, 0.5), 0.35 - 1.1 * apart, 1.05))
         if not first:
             shot.add(put(lady(t + 1, "phone", "down", smile=0.0, sad=1.0, colours=(rgb(30, 130, 120), rgb(240, 190, 70))),
-                         (0.55 + 0.35 * apart, 0, 0.4), -0.35 + 1.3 * apart, 1.05))
+                         (0.55 + 0.08 * apart, 0, 0.4), -0.35 + 1.1 * apart, 1.05))
         return shot
 
     def shot_suresh(self, t, u, d):
@@ -145,7 +146,7 @@ class Film(Base):
         lost = u > caught - 0.2
         shot.add(put(man(t, "down" if lost else "chest", "down", smile=0.0 if fear else 1.0, sad=1.0 if fear else 0.0,
                          nod=0.45 if lost else 0.0, bag=False), (-0.45 - 0.2 * ease((u - caught) / 1.2), 0, 0.55), 0.4, 1.02))
-        shot.add(put(man(t + 2, "down", "out" if lost else "chest", old=True, smile=0.0), (0.65, 0, 0.30), -0.5, 1.04))
+        shot.add(put(man(t + 2, "down", "give" if lost else "chest", old=True, smile=0.0), (0.65, 0, 0.30), -0.5, 1.04))
         return shot
 
     def shot_turn(self, t, u, d):
@@ -153,7 +154,7 @@ class Film(Base):
         shot = self.cam(t, u, d, vf.GOLDEN, a=(0.3, 1.5, 5.6), b=(-0.2, 1.45, 4.8))
         self.work(shot)
         shot.add(put(man(t, "down", "chest", smile=1.0), (-0.45, 0, 0.55), 0.35, 1.02))
-        shot.add(put(man(t + 2, "down", "out" if u > wow - 0.2 else "down", old=True, smile=1.0 if u > wow else 0.2),
+        shot.add(put(man(t + 2, "down", "give" if u > wow - 0.2 else "down", old=True, smile=1.0 if u > wow else 0.2),
                      (0.6, 0, 0.35), -0.45, 1.04))
         if u > wow - 0.2:
             shot.add(vc.halo(t, (-0.45, 1.45, 0.1), 0.5))
@@ -175,7 +176,7 @@ class Film(Base):
         self.lawn(shot)
         shot.add(put(man(t, "chest", "chest", smile=1.0), (0.0, 0, 0.5), 0.0, 1.1))
         shot.add(put(lady(t + 1, "chest", "chest", outfit="married", smile=1.0), (-0.95, 0, 0.2), 0.3, 1.0))
-        shot.add(put(family.child(t + 2, "chest", "chest", smile=1.0), (0.85, 0, 0.45), -0.35, 1.05))
+        shot.add(put(family.child(t + 2, "namaste", "namaste", smile=1.0), (0.85, 0, 0.45), -0.35, 1.05))
         shot.add(vc.halo(t, (0.0, 1.6, -0.2), 0.8), cast.petals(u * 0.9))
         return shot
 
@@ -186,5 +187,5 @@ class Film(Base):
         shot.look = DUSK
         self.work(shot)
         shot.add(put(man(1.0, "down", "chest", sad=0.9, smile=0.0, nod=0.2), (-0.55, 0, 0.5), 0.35, 1.0))
-        shot.add(put(man(2.0, "down", "out", old=True, smile=0.0), (0.65, 0, 0.35), -0.45, 1.04))
+        shot.add(put(man(2.0, "down", "give", old=True, smile=0.0), (0.65, 0, 0.35), -0.45, 1.04))
         return shot
