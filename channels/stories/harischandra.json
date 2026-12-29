@@ -1,0 +1,159 @@
+{
+ "title": "సత్య హరిశ్చంద్రుడు",
+ "note": "Owner 2026-12-29 08:45: an animated video on Harishchandra, where he came from, for all three. Source: Markandeya Purana; lineage per the Puranas. Post only after his yes.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "సత్యం కోసం రాజ్యం, భార్య, బిడ్డ, చివరికి తనను తానే వదులుకున్న రాజు ఎవరో తెలుసా?",
+   "marks": [
+    "సత్యం",
+    "భార్య,",
+    "ఎవరో"
+   ],
+   "hold": 0.5
+  },
+  {
+   "key": "vamsha",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "ఆయనే హరిశ్చంద్రుడు. సూర్యవంశంలో ఇక్ష్వాకు రాజు. పురాణాల ప్రకారం త్రిశంకుడి కుమారుడు, శ్రీరాముడికి పూర్వీకుడు.",
+   "marks": [
+    "ఆయనే",
+    "సూర్యవంశంలో",
+    "త్రిశంకుడి",
+    "శ్రీరాముడికి"
+   ],
+   "hold": 0.6
+  },
+  {
+   "key": "family",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "భార్య చంద్రమతి, కుమారుడు రోహితుడు. ఆయన పాలనలో అయోధ్య సంతోషంగా ఉండేది.",
+   "marks": [
+    "భార్య",
+    "కుమారుడు",
+    "ఆయన"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "daanam",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "ఒకనాడు విశ్వామిత్రుడు దానం అడిగాడు. ఇచ్చిన మాట కోసం హరిశ్చంద్రుడు రాజ్యమంతా ఇచ్చేశాడు.",
+   "marks": [
+    "ఒకనాడు",
+    "ఇచ్చిన",
+    "రాజ్యమంతా"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "kashi",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "కానీ దక్షిణ ఇంకా బాకీ ఉంది. గడువు ఒక్క నెల. కట్టుబట్టలతో కుటుంబంతో కాశీకి నడిచాడు.",
+   "marks": [
+    "కానీ",
+    "గడువు",
+    "కట్టుబట్టలతో"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "sold",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "అప్పు తీర్చడానికి భార్యను, కొడుకును పనికి అమ్మాడు. చివరికి తానే శ్మశానంలో కాటికాపరి అయ్యాడు.",
+   "marks": [
+    "అప్పు",
+    "భార్యను,",
+    "చివరికి"
+   ],
+   "hold": 0.6
+  },
+  {
+   "key": "son",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "ఒక రాత్రి పాము కాటుతో రోహితుడు కన్నుమూశాడు. కొడుకును ఎత్తుకుని చంద్రమతి అదే శ్మశానానికి వచ్చింది.",
+   "marks": [
+    "ఒక",
+    "రోహితుడు",
+    "కొడుకును"
+   ],
+   "hold": 0.8
+  },
+  {
+   "key": "test",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "కన్నీళ్ళు ఆగడం లేదు. అయినా కాటి సుంకం లేనిదే దహనం చేయలేనన్నాడు. గుండె పగిలినా ధర్మం తప్పలేదు.",
+   "marks": [
+    "కన్నీళ్ళు",
+    "అయినా",
+    "గుండె"
+   ],
+   "hold": 0.8
+  },
+  {
+   "key": "gods",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "అప్పుడు దేవతలు ప్రత్యక్షమయ్యారు. ఇది పరీక్ష అని చెప్పారు. రోహితుడు మళ్ళీ బ్రతికాడు!",
+   "marks": [
+    "అప్పుడు",
+    "ఇది",
+    "రోహితుడు"
+   ],
+   "hold": 0.4
+  },
+  {
+   "key": "heaven",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "స్వర్గానికి రమ్మంటే, నా ప్రజలు లేకుండా రానన్నాడు. అందుకే ఆయన సత్య హరిశ్చంద్రుడు.",
+   "marks": [
+    "స్వర్గానికి",
+    "నా",
+    "అందుకే"
+   ],
+   "hold": 0.5
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "ఇలాంటి పురాణ కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ఇలాంటి",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "say": "ఇలాంటి పురాణ కథల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
