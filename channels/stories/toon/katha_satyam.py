@@ -79,8 +79,8 @@ class Film(Base):
         shot.add(self.kept("forest", self.forest))
 
     def pair(self, shot, t, *, gap=0.0, bow=0.0, roar=0.0):
-        shot.add(put(uc.cow(t), (-0.66 - gap, 0, 0.1), 1.05, 0.90))
-        shot.add(put(tiger(t, bow, roar), (0.66 + gap, 0, 0.2), -1.0, 1.0))
+        shot.add(put(uc.cow(t), (-0.80 - gap, 0, 0.1), 1.05, 0.90))
+        shot.add(put(tiger(t, bow, roar), (0.78 + gap, 0, 0.2), -1.0, 0.98))
 
     def shot_hook(self, t, u, d):
         truth = self.mark("hook", 2)
@@ -94,8 +94,8 @@ class Film(Base):
         shot = self.cam(t, u, d, DAY if u < roar - 0.2 else DUSK)
         self.wood(shot, t)
         near = ease((u - self.mark("trap", 1) + 0.3) / 1.2)
-        shot.add(put(uc.cow(t), (-0.66, 0, 0.1), 1.05, 0.90))
-        shot.add(put(tiger(t, roar=1.0 if u > roar - 0.2 else 0.0), (2.6 - 1.95 * near, 0, 0.2), -1.0, 1.0))
+        shot.add(put(uc.cow(t), (-0.80, 0, 0.1), 1.05, 0.90))
+        shot.add(put(tiger(t, roar=1.0 if u > roar - 0.2 else 0.0), (2.7 - 1.9 * near, 0, 0.2), -1.0, 1.0))
         return shot
 
     def shot_plea(self, t, u, d):

@@ -1,0 +1,342 @@
+{
+ "title": "నిజం ఎందుకు చెప్పాలి",
+ "note": "Owner 2026-12-29: show before posting.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "లక్ష రూపాయలు ఇచ్చి పంపాలంటే, మీ ఇంట్లో, మీ ఆఫీసులో, మొదట గుర్తొచ్చే పేరు మీదేనా? ఒకవేళ కాకపోతే, ఎక్కడో ఒక చిన్న అబద్ధం కారణం అయి ఉండవచ్చు!",
+   "marks": [
+    "లక్ష",
+    "ఒకవేళ",
+    "ఎక్కడో"
+   ],
+   "head": "మొదటి పేరు మీదేనా?",
+   "caps": [
+    [
+     "లక్ష ఇవ్వాలంటే\nముందు ఎవరు?",
+     "W"
+    ],
+    [
+     "ఒకవేళ\nకాకపోతే...",
+     "P"
+    ],
+    [
+     "ఒక చిన్న\nఅబద్ధం!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "brahma",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "పురాణం చూడండి. అగ్ని స్తంభం చివర కనిపించకపోయినా, బ్రహ్మదేవుడు, నేను చూశాను, అన్నారు.",
+   "marks": [
+    "పురాణం",
+    "బ్రహ్మదేవుడు,",
+    "నేను"
+   ],
+   "head": "శివ పురాణం",
+   "caps": [
+    [
+     "అంతులేని\nఅగ్ని స్తంభం",
+     "W"
+    ],
+    [
+     "కనిపించకపోయినా",
+     "P"
+    ],
+    [
+     "\"చూశాను!\"",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "brahma2",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "శివుడు ప్రత్యక్షమయ్యాడు! ఆ ఒక్క మాటతో బ్రహ్మకు ఆలయ పూజలే లేకుండా పోయాయి. దేవుడికే తప్పలేదు, మరి మనకి?",
+   "marks": [
+    "శివుడు",
+    "ఆ",
+    "దేవుడికే"
+   ],
+   "head": "ఒక్క మాట",
+   "caps": [
+    [
+     "శివుడి\nఆగ్రహం!",
+     "Y"
+    ],
+    [
+     "పూజలే\nలేవు",
+     "P"
+    ],
+    [
+     "మరి\nమనకి?",
+     "W"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "ravi",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "రవి. ఇంకా మంచం మీదే ఉండి, సార్, దారిలో ఉన్నా, అన్నాడు. అప్పుడే బాస్ వీడియో కాల్! ఆ రోజు నుంచి రవి నిజం చెప్పినా ఎవరూ నమ్మరు.",
+   "marks": [
+    "రవి.",
+    "సార్,",
+    "అప్పుడే",
+    "ఆ"
+   ],
+   "head": "రవి · ఆఫీస్",
+   "caps": [
+    [
+     "రవి\nఇంకా ఇంట్లోనే",
+     "W"
+    ],
+    [
+     "\"దారిలో\nఉన్నా సార్\"",
+     "P"
+    ],
+    [
+     "వీడియో కాల్!",
+     "Y"
+    ],
+    [
+     "ఇక నమ్మరు",
+     "W"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "priya",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "ప్రియ. ఒంట్లో బాలేదు, అని స్నేహితురాలికి చెప్పింది. సాయంత్రం సినిమా హాల్ ఫోటో బయటపడింది! పదేళ్ల స్నేహం ఒక్క ఫోటోతో మౌనమైంది.",
+   "marks": [
+    "ప్రియ.",
+    "సాయంత్రం",
+    "పదేళ్ల"
+   ],
+   "head": "ప్రియ · స్నేహం",
+   "caps": [
+    [
+     "\"ఒంట్లో\nబాలేదు\"",
+     "W"
+    ],
+    [
+     "ఫోటో\nబయటపడింది!",
+     "Y"
+    ],
+    [
+     "పదేళ్ల స్నేహం\nమౌనం",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "suresh",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "సురేష్, అప్పులేమీ లేవు, అని భార్యతో అన్నాడు. ఒక రోజు ఇంటికే ఫోన్ వచ్చింది! ఆమెకు బాధ అప్పు కాదు, నాకే అబద్ధం చెప్పావా?",
+   "marks": [
+    "సురేష్,",
+    "ఒక",
+    "ఆమెకు"
+   ],
+   "head": "సురేష్ · భార్య",
+   "caps": [
+    [
+     "\"అప్పులేమీ\nలేవు\"",
+     "W"
+    ],
+    [
+     "ఇంటికే\nఫోన్!",
+     "Y"
+    ],
+    [
+     "\"నాకే\nఅబద్ధమా?\"",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "chinnu",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "ఫోన్ రాగానే నాన్న, నేను లేనని చెప్పు, అన్నాడు. చిన్ను నేర్చుకున్నాడు. కొన్నేళ్లకు అదే చిన్ను, నాన్నకే అబద్ధం చెప్పాడు!",
+   "marks": [
+    "ఫోన్",
+    "చిన్ను",
+    "కొన్నేళ్లకు"
+   ],
+   "head": "నాన్న · చిన్ను",
+   "caps": [
+    [
+     "\"నేను లేనని\nచెప్పు\"",
+     "W"
+    ],
+    [
+     "చిన్ను\nనేర్చుకున్నాడు",
+     "Y"
+    ],
+    [
+     "నాన్నకే\nఅబద్ధం!",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "kiran",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "కిరణ్ రాని పని, వచ్చు, అని రాశాడు. ఉద్యోగం వచ్చింది, కానీ ప్రతి రోజూ భయమే. దొరికిన రోజు ఉద్యోగమూ పోయింది, పేరూ పోయింది!",
+   "marks": [
+    "కిరణ్",
+    "ఉద్యోగం",
+    "దొరికిన"
+   ],
+   "head": "కిరణ్ · ఉద్యోగం",
+   "caps": [
+    [
+     "రాని పని\n\"వచ్చు\"",
+     "W"
+    ],
+    [
+     "ప్రతి రోజూ\nభయమే",
+     "P"
+    ],
+    [
+     "ఉద్యోగం, పేరు\nపోయాయి!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "turn",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "నిజం చెబితే ఏమీ కాదు! ఒక్కోసారి అవతలివాళ్లే ఆశ్చర్యపోతారు. అబద్ధం చెప్పే అవకాశం ఉన్నా, వీడు నిజమే చెప్పాడు, అని!",
+   "marks": [
+    "నిజం",
+    "ఒక్కోసారి",
+    "వీడు"
+   ],
+   "head": "నిజం చెబితే",
+   "caps": [
+    [
+     "ఏమీ\nకాదు!",
+     "Y"
+    ],
+    [
+     "ఆశ్చర్యపోతారు",
+     "W"
+    ],
+    [
+     "\"నిజమే\nచెప్పాడు!\"",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "first",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "వాళ్ళు మిమ్మల్ని అమాయకులు అనుకోవచ్చు. కానీ నమ్మకమైన పని అప్పగించాల్సి వస్తే, మొదటి పేరు మీదే అవుతుంది!",
+   "marks": [
+    "వాళ్ళు",
+    "కానీ",
+    "మొదటి"
+   ],
+   "head": "నమ్మకం",
+   "caps": [
+    [
+     "అమాయకులు\nఅనుకోవచ్చు",
+     "W"
+    ],
+    [
+     "నమ్మకమైన పని\nవస్తే",
+     "P"
+    ],
+    [
+     "మొదటి పేరు\nమీదే!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "stay",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "జీవితం చాలా చిన్నది. నిజం చెప్పేవాడు ప్రజల మనసుల్లో నిలిచిపోతాడు. జై శ్రీరామ్!",
+   "marks": [
+    "జీవితం",
+    "నిజం",
+    "జై"
+   ],
+   "head": "నిలిచిపోతాడు",
+   "caps": [
+    [
+     "జీవితం\nచాలా చిన్నది",
+     "W"
+    ],
+    [
+     "మనసుల్లో\nనిలిచిపోతాడు",
+     "Y"
+    ],
+    [
+     "జై శ్రీరామ్!",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "a warm but intensely dramatic female Telugu storyteller: gripping, full of feeling, act out each person's words in their own tone, suspense and sharp pauses before reveals, never slow or flat",
+   "say": "ఇలాంటి పురాణ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "Mahanavi Spirituals",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ],
+ "cover": [
+  "నిజం ఎందుకు చెప్పాలి?",
+  "మొదటి పేరు",
+  "మీదేనా?"
+ ]
+}
