@@ -1,0 +1,194 @@
+{
+ "title": "రాముడు నడిచిన దారి",
+ "note": "Owner 2026-12-29 18:37: animated map, post now.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "hook",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "శ్రీరాముడు మీ ఊరికి ఎంత దగ్గరగా నడిచాడో తెలుసా? తెలుగు నేలపై రెండు చోట్లు ఉన్నాయి!",
+   "marks": [
+    "శ్రీరాముడు",
+    "తెలుగు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r0",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "అయోధ్య! తండ్రి మాట కోసం రాజ్యం వదిలి అడవికి బయలుదేరాడు.",
+   "marks": [
+    "అయోధ్య!",
+    "రాజ్యం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r1",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "శృంగవేరపురంలో గుహుడి స్నేహం. గంగను దాటాడు.",
+   "marks": [
+    "శృంగవేరపురంలో",
+    "స్నేహం."
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r2",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "చిత్రకూటంలో భరతుడు వేడుకున్నా మాట తప్పలేదు. పాదుకలిచ్చాడు.",
+   "marks": [
+    "చిత్రకూటంలో",
+    "మాట"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r3",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "పంచవటిలో పర్ణశాల. ఇక్కడే సీతమ్మను రావణుడు అపహరించాడు.",
+   "marks": [
+    "పంచవటిలో",
+    "సీతమ్మను"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r4",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "భద్రాచలం! ఇక్కడి పర్ణశాలలోనే సీతారాములు ఉన్నారని భక్తుల విశ్వాసం.",
+   "marks": [
+    "భద్రాచలం!",
+    "సీతారాములు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r5",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "లేపాక్షి! గాయపడిన జటాయువును, లే పక్షీ, అన్నాడట రాముడు.",
+   "marks": [
+    "లేపాక్షి!",
+    "లే"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r6",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "కిష్కింధలో హనుమంతుడు కలిశాడు. సుగ్రీవుడితో స్నేహం కుదిరింది.",
+   "marks": [
+    "కిష్కింధలో",
+    "సుగ్రీవుడితో"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r7",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "రామేశ్వరం! శివపూజ చేసి సముద్రంపై సేతువు కట్టించాడు.",
+   "marks": [
+    "రామేశ్వరం!",
+    "సముద్రంపై"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r8",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "లంకలో రావణ సంహారం. పద్నాలుగేళ్ల తర్వాత అయోధ్యలో పట్టాభిషేకం!",
+   "marks": [
+    "లంకలో",
+    "పద్నాలుగేళ్ల"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_yt",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "మీకు దగ్గరలోని రాముడి క్షేత్రం ఏది? కామెంట్ చేయండి, సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మీకు",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_meta",
+   "style": "a warm, lively female Telugu storyteller leading a thrilling journey in Sri Rama's footsteps: full of energy, wonder and devotion, crisp, expressive, never slow or flat",
+   "say": "ఇలాంటి పురాణ యాత్రల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి",
+    "ఫాలో"
+   ]
+  }
+ ],
+ "traits": [
+  [
+   "అయోధ్య",
+   "ప్రయాణం మొదలు",
+   82.2,
+   26.8
+  ],
+  [
+   "శృంగవేరపురం",
+   "గుహుడి స్నేహం",
+   81.64,
+   25.58
+  ],
+  [
+   "చిత్రకూటం",
+   "పాదుకలిచ్చిన చోటు",
+   80.9,
+   25.18
+  ],
+  [
+   "పంచవటి (నాసిక్)",
+   "సీతాపహరణం",
+   73.8,
+   20.0
+  ],
+  [
+   "భద్రాచలం",
+   "తెలుగు నేలపై · స్థల పురాణం",
+   80.89,
+   17.67
+  ],
+  [
+   "లేపాక్షి",
+   "తెలుగు నేలపై · స్థల పురాణం",
+   77.6,
+   13.8
+  ],
+  [
+   "కిష్కింధ (హంపి)",
+   "హనుమంతుడి పరిచయం",
+   76.46,
+   15.33
+  ],
+  [
+   "రామేశ్వరం",
+   "సేతు నిర్మాణం",
+   79.31,
+   9.29
+  ],
+  [
+   "లంక",
+   "ధర్మ విజయం",
+   80.7,
+   7.6
+  ]
+ ]
+}
