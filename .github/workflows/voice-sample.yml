@@ -54,23 +54,19 @@ jobs:
           MODEL: ${{ inputs.model }}
           PYTHONUNBUFFERED: "1"
         run: python3 scripts/ci/voice_sample.py --voice="$VOICE" --style="$STYLE" --text="$TEXT" --story="$STORY" --model="$MODEL"
-      - name: Keep the clip with this run too (the branch is overwritten by the next run)
-        uses: actions/upload-artifact@v4
-        with:
-          name: voice
-          path: out/voice_sample/*.wav
-          if-no-files-found: ignore
-          retention-days: 3
       - name: Put the clip on the voice-samples branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STORY: ${{ inputs.story }}
         run: |
           set -e
           [ -d out/voice_sample ] || exit 0
           D=$(mktemp -d)
           cp out/voice_sample/*.wav "$D/"
           cd "$D"
-          git init -q -b voice-samples
+          B=voice-samples
+          case "$STORY" in channels/stories/hi2027/*) B=hi2027-voice-$(basename "$STORY" .json);; esac
+          git init -q -b "$B"
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add -A; git commit -qm "voice sample"
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" voice-samples
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$B"
