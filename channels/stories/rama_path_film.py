@@ -69,7 +69,7 @@ class Film(ff.Film):
         key = self.keys[n]
         if not key.startswith("r"):
             return self.wide
-        return self.pins[int(key[1:])], 0.95
+        return self.pins[int(key[1:])], 0.66
 
     def draw(self, t):
         n = max(k for k in range(len(self.keys)) if t >= self.edges[k]) if t > 0 else 0
