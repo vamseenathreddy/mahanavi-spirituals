@@ -1,0 +1,98 @@
+name: Mantra Sangam | Hindi rashifal 2027 (12 Shorts, one time)
+
+# Owner 2026-12-29: all 12 Hindi 2027 rashi Shorts, public between 4 and 6 AM IST on 30 December (YouTube scheduled publishing).
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "upload: render and schedule. after: playlist and comment. report: views to Telegram."
+        required: true
+        type: choice
+        default: after
+        options: [upload, after, report]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    if: inputs.what == 'upload'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install ffmpeg and text shaping libs
+        run: bash scripts/ci/apt_install.sh ffmpeg libraqm0 libfribidi0 libharfbuzz0b libcairo2
+      - name: Install Python dependencies
+        run: |
+          pip install -r requirements.txt soundfile numpy opencv-python-headless cairocffi
+          pip install -e .
+      - name: Render
+        run: python -m channels.stories.hi2027.publish render out/hi2027
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hi2027
+          path: out/hi2027
+          retention-days: 7
+  youtube:
+    needs: render
+    if: always() && (needs.render.result == 'success' || needs.render.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: post-mantra-anim
+      cancel-in-progress: false
+    env:
+      STATE_FILE: data/beej_state_sangam.json
+      PYTHONPATH: src:.
+      MAHANAVI_IMAGES_ROOT: ./Images
+      MAHANAVI_ASSETS_DIR: ./assets
+      MAHANAVI_OUTPUT_DIR: ./data/generated
+      MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+      MAHANAVI_LOG_DIR: ./data/logs
+      MAHANAVI_TIMEZONE: Asia/Kolkata
+      MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token_mantra_sangam.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install Python dependencies
+        run: |
+          pip install -r requirements.txt soundfile numpy opencv-python-headless cairocffi
+          pip install -e .
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+      - uses: actions/download-artifact@v4
+        if: inputs.what == 'upload'
+        with:
+          name: hi2027
+          path: out/hi2027
+      - name: Upload and schedule
+        if: inputs.what == 'upload'
+        run: python -m channels.stories.hi2027.publish schedule out/hi2027
+      - name: After they are public
+        if: inputs.what == 'after'
+        run: python -m channels.stories.hi2027.publish after
+      - name: Views to Telegram
+        if: inputs.what == 'report'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m channels.stories.hi2027.publish report
+      - name: Push state to Drive
+        if: always()
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push

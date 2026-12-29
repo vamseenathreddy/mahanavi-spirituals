@@ -54,6 +54,13 @@ jobs:
           MODEL: ${{ inputs.model }}
           PYTHONUNBUFFERED: "1"
         run: python3 scripts/ci/voice_sample.py --voice="$VOICE" --style="$STYLE" --text="$TEXT" --story="$STORY" --model="$MODEL"
+      - name: Keep the clip with this run too (the branch is overwritten by the next run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice
+          path: out/voice_sample/*.wav
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Put the clip on the voice-samples branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
