@@ -68,7 +68,9 @@ def schedule(out: Path) -> int:
         if key in done or not video.exists():
             print(f"{key}: {'already uploaded' if key in done else 'no film'}")
             continue
-        at = max(FIRST + i * STEP, dt.datetime.now(IST) + dt.timedelta(minutes=10))
+        at = FIRST + i * STEP
+        while at < dt.datetime.now(IST) + dt.timedelta(minutes=10):  # a late retry keeps the rashi's minute on the next morning
+            at += dt.timedelta(days=1)
         w = _words(key)
         body = {"snippet": {"title": w["title"][:100], "description": w["description"], "tags": w["tags"], "categoryId": DEFAULT_CATEGORY_ID,
                             "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
