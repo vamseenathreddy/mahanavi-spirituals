@@ -1,0 +1,198 @@
+{
+ "title": "చంద్రుడి 27 భార్యలు: భాగం 2",
+ "part": 2,
+ "note": "Owner 2026-12-29 12:18-19: each star with its adhidevata and why, in three parts. Why = the wish in Taittiriya Brahmana 3.1. Post only after his yes.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "చంద్రుడి భార్యలు, రెండవ భాగం! మీ నక్షత్రానికి అధిదేవత ఎవరో, ఎందుకు అయ్యారో తెలుసుకోండి.",
+   "marks": [
+    "చంద్రుడి",
+    "మీ",
+    "ఎందుకు",
+    "తెలుసుకోండి"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "n10",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఇక మఖ నక్షత్రం. అధిదేవత పితృదేవతలు. పితృలోకంలో వర్ధిల్లాలని కోరుకున్నారు. మీ బలం, పెద్దరికం, గౌరవం.",
+   "marks": [
+    "ఇక",
+    "పితృలోకంలో వర్ధిల్లాలని",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "మఖ",
+   "god": "పితృదేవతలు",
+   "wish": "పితృలోకంలో వర్ధిల్లాలని కోరుకున్నారు",
+   "strength": "పెద్దరికం, గౌరవం"
+  },
+  {
+   "key": "n11",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పుబ్బా నక్షత్రం. అధిదేవత భగుడు. దేవతల్లో శ్రేష్ఠమైన భాగం కోరుకున్నాడు. మీ బలం, నవ్వులు పంచే ఉల్లాసం.",
+   "marks": [
+    "పుబ్బా",
+    "దేవతల్లో శ్రేష్ఠమైన",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "పుబ్బ",
+   "god": "భగుడు",
+   "wish": "దేవతల్లో శ్రేష్ఠమైన భాగం కోరుకున్నాడు",
+   "strength": "నవ్వులు పంచే ఉల్లాసం"
+  },
+  {
+   "key": "n12",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఉత్తర నక్షత్రం. అధిదేవత అర్యముడు. పశు సంపదకు అధిపతి కావాలని కోరుకున్నాడు. మీ బలం, మాట నిలిపే నమ్మకం.",
+   "marks": [
+    "ఉత్తర",
+    "పశు సంపదకు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "ఉత్తర",
+   "god": "అర్యముడు",
+   "wish": "పశు సంపదకు అధిపతి కావాలని కోరుకున్నాడు",
+   "strength": "మాట నిలిపే నమ్మకం"
+  },
+  {
+   "key": "n13",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "హస్త నక్షత్రం. అధిదేవత సవితృ సూర్యుడు. దేవతలు తనను నమ్మాలని కోరుకున్నాడు. మీ బలం, చేతిలోనే నైపుణ్యం.",
+   "marks": [
+    "హస్త",
+    "దేవతలు తనను",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "హస్త",
+   "god": "సవితృ సూర్యుడు",
+   "wish": "దేవతలు తనను నమ్మాలని కోరుకున్నాడు",
+   "strength": "చేతిలోనే నైపుణ్యం"
+  },
+  {
+   "key": "n14",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "చిత్తా నక్షత్రం. అధిదేవత త్వష్ట. అద్భుతమైన సంతానం కావాలని కోరుకున్నాడు. మీ బలం, అందంగా మలిచే కళ.",
+   "marks": [
+    "చిత్తా",
+    "అద్భుతమైన సంతానం",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "చిత్త",
+   "god": "త్వష్ట",
+   "wish": "అద్భుతమైన సంతానం కావాలని కోరుకున్నాడు",
+   "strength": "అందంగా మలిచే కళ"
+  },
+  {
+   "key": "n15",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "స్వాతి నక్షత్రం. అధిదేవత వాయు దేవుడు. లోకాలన్నీ స్వేచ్ఛగా తిరగాలని కోరుకున్నాడు. మీ బలం, సొంతంగా ఎదిగే స్వేచ్ఛ.",
+   "marks": [
+    "స్వాతి",
+    "లోకాలన్నీ స్వేచ్ఛగా",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "స్వాతి",
+   "god": "వాయు దేవుడు",
+   "wish": "లోకాలన్నీ స్వేచ్ఛగా తిరగాలని కోరుకున్నాడు",
+   "strength": "సొంతంగా ఎదిగే స్వేచ్ఛ"
+  },
+  {
+   "key": "n16",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "విశాఖ నక్షత్రం. అధిదేవత ఇంద్రాగ్నులు. గొప్ప తేజస్సు కావాలని కోరుకున్నారు. మీ బలం, లక్ష్యం వదలని పట్టు.",
+   "marks": [
+    "విశాఖ",
+    "గొప్ప తేజస్సు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "విశాఖ",
+   "god": "ఇంద్రాగ్నులు",
+   "wish": "గొప్ప తేజస్సు కావాలని కోరుకున్నారు",
+   "strength": "లక్ష్యం వదలని పట్టు"
+  },
+  {
+   "key": "n17",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "అనూరాధ నక్షత్రం. అధిదేవత మిత్రుడు. లోకమంతా స్నేహితుడిగా చూడాలని కోరుకున్నాడు. మీ బలం, స్నేహం నిలిపే ప్రేమ.",
+   "marks": [
+    "అనూరాధ",
+    "లోకమంతా స్నేహితుడిగా",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "అనూరాధ",
+   "god": "మిత్రుడు",
+   "wish": "లోకమంతా స్నేహితుడిగా చూడాలని కోరుకున్నాడు",
+   "strength": "స్నేహం నిలిపే ప్రేమ"
+  },
+  {
+   "key": "n18",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "జ్యేష్ఠ నక్షత్రం. అధిదేవత ఇంద్రుడు. దేవతల్లో పెద్దవాడు కావాలని కోరుకున్నాడు. మీ బలం, అందరినీ కాపాడే బాధ్యత.",
+   "marks": [
+    "జ్యేష్ఠ",
+    "దేవతల్లో పెద్దవాడు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "జ్యేష్ఠ",
+   "god": "ఇంద్రుడు",
+   "wish": "దేవతల్లో పెద్దవాడు కావాలని కోరుకున్నాడు",
+   "strength": "అందరినీ కాపాడే బాధ్యత"
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మిగతా నక్షత్రాలు మూడవ భాగంలో. సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మిగతా",
+    "సబ్‌స్క్రైబ్"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "p2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మిగతా నక్షత్రాలు మూడవ భాగంలో. ఫాలో అవ్వండి.",
+   "marks": [
+    "మిగతా",
+    "ఫాలో"
+   ],
+   "hold": 0.0
+  }
+ ]
+}

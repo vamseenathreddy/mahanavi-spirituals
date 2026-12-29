@@ -1,0 +1,198 @@
+{
+ "title": "చంద్రుడి 27 భార్యలు: భాగం 1",
+ "part": 1,
+ "note": "Owner 2026-12-29 12:18-19: each star with its adhidevata and why, in three parts. Why = the wish in Taittiriya Brahmana 3.1. Post only after his yes.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "చంద్రుడికి ఇరవై ఏడు మంది భార్యలు! మీరు పుట్టినప్పుడు ఆయన ఎవరి ఇంట్లో ఉన్నాడో, ఆమే మీ నక్షత్రం. తైత్తిరీయ బ్రాహ్మణం ప్రకారం, ఒక్కో దేవత ఒక కోరికతో యజ్ఞం చేసి, ఒక్కో నక్షత్రానికి అధిదేవత అయ్యారు.",
+   "marks": [
+    "చంద్రుడికి",
+    "మీరు",
+    "ఆమే",
+    "తైత్తిరీయ"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "n01",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "అశ్విని నక్షత్రం. అధిదేవత అశ్విని దేవతలు. చెవుడు లేని మంచి వినికిడి కోరుకున్నారు. మీ బలం, పడినవారిని లేపే చేయి.",
+   "marks": [
+    "అశ్విని",
+    "చెవుడు లేని",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "అశ్విని",
+   "god": "అశ్విని దేవతలు",
+   "wish": "చెవుడు లేని మంచి వినికిడి కోరుకున్నారు",
+   "strength": "పడినవారిని లేపే చేయి"
+  },
+  {
+   "key": "n02",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "భరణి నక్షత్రం. అధిదేవత యముడు. పితృలోకానికి రాజు కావాలని కోరుకున్నాడు. మీ బలం, భారం మోసే ఓర్పు.",
+   "marks": [
+    "భరణి",
+    "పితృలోకానికి రాజు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "భరణి",
+   "god": "యముడు",
+   "wish": "పితృలోకానికి రాజు కావాలని కోరుకున్నాడు",
+   "strength": "భారం మోసే ఓర్పు"
+  },
+  {
+   "key": "n03",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "కృత్తిక నక్షత్రం. అధిదేవత అగ్ని దేవుడు. దేవతల ఆహారాన్ని స్వీకరించాలని కోరుకున్నాడు. మీ బలం, నిజం తేల్చే నిప్పు.",
+   "marks": [
+    "కృత్తిక",
+    "దేవతల ఆహారాన్ని",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "కృత్తిక",
+   "god": "అగ్ని దేవుడు",
+   "wish": "దేవతల ఆహారాన్ని స్వీకరించాలని కోరుకున్నాడు",
+   "strength": "నిజం తేల్చే నిప్పు"
+  },
+  {
+   "key": "n04",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "రోహిణి నక్షత్రం. అధిదేవత ప్రజాపతి. రోహిణి తన దగ్గరకు రావాలని కోరుకున్నాడు. మీ బలం, మనసు దోచే ఆకర్షణ.",
+   "marks": [
+    "రోహిణి",
+    "రోహిణి తన",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "రోహిణి",
+   "god": "ప్రజాపతి",
+   "wish": "రోహిణి తన దగ్గరకు రావాలని కోరుకున్నాడు",
+   "strength": "మనసు దోచే ఆకర్షణ"
+  },
+  {
+   "key": "n05",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మృగశిర నక్షత్రం. అధిదేవత సోముడు. ఔషధ మొక్కలకు రాజు కావాలని కోరుకున్నాడు. మీ బలం, వెతికి సాధించే ఆసక్తి.",
+   "marks": [
+    "మృగశిర",
+    "ఔషధ మొక్కలకు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "మృగశిర",
+   "god": "సోముడు",
+   "wish": "ఔషధ మొక్కలకు రాజు కావాలని కోరుకున్నాడు",
+   "strength": "వెతికి సాధించే ఆసక్తి"
+  },
+  {
+   "key": "n06",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఆర్ద్ర నక్షత్రం. అధిదేవత రుద్రుడు. సకల పశువులకు అధిపతి కావాలని కోరుకున్నాడు. మీ బలం, కష్టం దాటి మారే ధైర్యం.",
+   "marks": [
+    "ఆర్ద్ర",
+    "సకల పశువులకు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "ఆర్ద్ర",
+   "god": "రుద్రుడు",
+   "wish": "సకల పశువులకు అధిపతి కావాలని కోరుకున్నాడు",
+   "strength": "కష్టం దాటి మారే ధైర్యం"
+  },
+  {
+   "key": "n07",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పునర్వసు నక్షత్రం. అధిదేవత అదితి దేవి. భూమిపై చెట్లు మొలవాలని కోరుకుంది. మీ బలం, మళ్ళీ లేచే ఆశ.",
+   "marks": [
+    "పునర్వసు",
+    "భూమిపై చెట్లు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "పునర్వసు",
+   "god": "అదితి దేవి",
+   "wish": "భూమిపై చెట్లు మొలవాలని కోరుకుంది",
+   "strength": "మళ్ళీ లేచే ఆశ"
+  },
+  {
+   "key": "n08",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పుష్యమి నక్షత్రం. అధిదేవత బృహస్పతి. బ్రహ్మ తేజస్సు కావాలని కోరుకున్నాడు. మీ బలం, అమ్మలా పోషించే గుణం.",
+   "marks": [
+    "పుష్యమి",
+    "బ్రహ్మ తేజస్సు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "పుష్యమి",
+   "god": "బృహస్పతి",
+   "wish": "బ్రహ్మ తేజస్సు కావాలని కోరుకున్నాడు",
+   "strength": "అమ్మలా పోషించే గుణం"
+  },
+  {
+   "key": "n09",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఆశ్లేష నక్షత్రం. అధిదేవత సర్ప దేవతలు. రాక్షసులను తరమాలని దేవతలు వీరిని పూజించారు. మీ బలం, మనసు చదివే తెలివి.",
+   "marks": [
+    "ఆశ్లేష",
+    "రాక్షసులను తరమాలని",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "ఆశ్లేష",
+   "god": "సర్ప దేవతలు",
+   "wish": "రాక్షసులను తరమాలని దేవతలు వీరిని పూజించారు",
+   "strength": "మనసు చదివే తెలివి"
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మిగతా నక్షత్రాలు రెండవ భాగంలో. సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మిగతా",
+    "సబ్‌స్క్రైబ్"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "p1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మిగతా నక్షత్రాలు రెండవ భాగంలో. ఫాలో అవ్వండి.",
+   "marks": [
+    "మిగతా",
+    "ఫాలో"
+   ],
+   "hold": 0.0
+  }
+ ]
+}

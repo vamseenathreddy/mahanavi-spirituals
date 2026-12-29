@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -24,7 +25,8 @@ from channels.stories.toon.cast import FLAT
 from channels.stories.toon.engine import Soup, ball, bead, rgb, v3
 from channels.stories.toon.film import Shot, ease, mix, put
 
-STORY = Path(__file__).parents[1] / "nakshatra_wives.json"
+STORY = Path(__file__).parents[1] / f"nakshatra_p{os.environ.get('NAK_PART', '1')}.json"
+PART = int(os.environ.get("NAK_PART", "1"))
 WHITE, YELLOW, PINK = vf.WHITE, vf.YELLOW, rk.PINK
 SAREES = ((196, 40, 48), (40, 120, 90), (46, 76, 160), (232, 140, 30), (120, 46, 130), (200, 40, 110), (20, 130, 140),
           (236, 180, 30), (150, 30, 40))
@@ -52,11 +54,18 @@ def wife(t, i: int, **kw):
                         smile=1.0, **kw)
 
 
-def star_card(n: int, name: str, strength: str):
+def star_card(name: str, label: str, line: str, colour):
+    """the star's name stays; under it the god, then the god's wish, then the strength"""
     def paint(d):
-        for text, size, colour, y in ((name, 138, YELLOW, 1290), (strength, 88, WHITE, 1430)):
-            f, fit = vf.fitted(text, size, 800)
-            d.text((540, y), text, font=f, fill=colour, anchor="mm", stroke_width=max(5, fit // 10), stroke_fill=vf.INKED)
+        f, fit = vf.fitted(name, 128, 800)
+        d.text((540, 1235), name, font=f, fill=YELLOW, anchor="mm", stroke_width=max(5, fit // 10), stroke_fill=vf.INKED)
+        words, lines = line.split(), [line]
+        if vf.font(76, 800).getlength(line) > 820:
+            cut = min(range(1, len(words)), key=lambda i: max(len(" ".join(words[:i])), len(" ".join(words[i:]))))
+            lines = [" ".join(words[:cut]), " ".join(words[cut:])]
+        for text, size, fill, y in ((label, 58, PINK, 1335), *((t, 76, colour, 1415 + 82 * i) for i, t in enumerate(lines))):
+            f, fit = vf.fitted(text, size, 830)
+            d.text((540, y), text, font=f, fill=fill, anchor="mm", stroke_width=max(5, fit // 10), stroke_fill=vf.INKED)
 
     return vf.layer(paint)
 
@@ -67,23 +76,33 @@ class Film(rk.Film):
     def texts(self) -> None:
         m, say, chain = self.mark, self.say, self.chain_of
         words = spoken()
-        say("hook", 0.0, None, af.title("మీ నక్షత్ర బలం", 0))
-        chain("hook", [(0.0, "చంద్రుడికి\n27 భార్యలు!", 124, YELLOW), (m("hook", 1) - 0.1, "మీరు పుట్టినప్పుడు\nఆయన ఎక్కడ?", 92, WHITE),
-                       (m("hook", 2) - 0.1, "ఆమే\nమీ నక్షత్రం", 116, PINK), (m("hook", 3) - 0.1, "ఆమె ఇచ్చిన\nబలం ఏంటి?", 116, YELLOW)])
+        say("hook", 0.0, None, af.title(f"భాగం {PART} / 3", 0))
+        first = ([(0.0, "చంద్రుడికి\n27 భార్యలు!", 124, YELLOW), (m("hook", 1) - 0.1, "మీరు పుట్టినప్పుడు\nఆయన ఎక్కడ?", 92, WHITE),
+                  (m("hook", 2) - 0.1, "ఆమే\nమీ నక్షత్రం", 116, PINK), (m("hook", 3) - 0.1, "ఒక్కో నక్షత్రానికి\nఒక అధిదేవత!", 96, YELLOW)]
+                 if PART == 1 else
+                 [(0.0, f"చంద్రుడి భార్యలు\nభాగం {PART}", 104, YELLOW), (m("hook", 1) - 0.1, "మీ అధిదేవత\nఎవరు?", 116, WHITE),
+                  (m("hook", 2) - 0.1, "ఎందుకు\nఅయ్యారు?", 120, PINK)])
+        chain("hook", first)
         for i in range(27):
             key = f"n{i + 1:02d}"
-            name, strength = words[key]["name"], words[key]["strength"]
+            if key not in self.order:
+                continue
+            w = words[key]
             say(key, 0.0, None, af.title(f"{i + 1} / 27", 0))
-            say(key, 0.0, None, star_card(i + 1, name, strength))
-        say("twist", 0.0, None, af.title("ఇంకొక రహస్యం", 0))
-        chain("twist", [(0.0, "చంద్రుడి\nరహస్యం!", 120, YELLOW), (m("twist", 1) - 0.1, "రోహిణి అంటేనే\nఎక్కువ ఇష్టం", 100, PINK),
+            say(key, 0.0, m(key, 1) - 0.1, star_card(w["name"], "అధిదేవత", w["god"], WHITE))
+            say(key, m(key, 1) - 0.1, m(key, 2) - 0.1, star_card(w["name"], w["god"], w["wish"], WHITE))
+            say(key, m(key, 2) - 0.1, None, star_card(w["name"], "మీ బలం", w["strength"], YELLOW))
+        if "twist" in self.order:
+            say("twist", 0.0, None, af.title("ఇంకొక రహస్యం", 0))
+            chain("twist", [(0.0, "చంద్రుడి\nరహస్యం!", 120, YELLOW), (m("twist", 1) - 0.1, "రోహిణి అంటేనే\nఎక్కువ ఇష్టం", 100, PINK),
                         (m("twist", 2) - 0.1, "దక్షుడి\nశాపం!", 130, WHITE), (m("twist", 3) - 0.1, "శివుడి\nఅనుగ్రహం", 116, YELLOW),
                         (m("twist", 4) - 0.1, "అందుకే చంద్రుడు\nతరుగుతాడు,\nపెరుగుతాడు!", 88, WHITE)])
         for end, youtube in (("end_yt", True), ("end_meta", False)):
             if end not in self.order:
                 continue
             say(end, 0.0, None, af.title("మీ నక్షత్రం" if youtube else "మహానవి", 0))
-            say(end, 0.0, m(end, 1) - 0.1, vf.caption("మీ నక్షత్రం ఏది?\nకామెంట్ చేయండి" if youtube else "మరిన్ని\nవిశేషాల కోసం", 96, WHITE))
+            ask = ("మీ నక్షత్రం ఏది?\nకామెంట్ చేయండి" if youtube else "మరిన్ని\nవిశేషాల కోసం") if PART == 3 else f"మిగతా నక్షత్రాలు\nభాగం {PART + 1} లో"
+            say(end, 0.0, m(end, 1) - 0.1, vf.caption(ask, 96, WHITE))
             say(end, m(end, 1) - 0.1, None, vf.caption("సబ్‌స్క్రైబ్\nచేయండి" if youtube else "ఫాలో\nఅవ్వండి", 120, YELLOW))
 
     # ------------------------------------------------ set
@@ -183,12 +202,17 @@ def soundtrack(film: Film) -> tuple[np.ndarray, int]:
 
     bright, dark = ("F", "C", "Dm", "Bb"), ("Dm", "Bb", "Gm", "Am")
     p = trance.Part
-    curse, shiva = cut("twist") + film.mark("twist", 2), cut("twist") + film.mark("twist", 3)
-    parts = [p(0.0, cut("n01"), dark, pad=1.0, bright=(0.3, 0.7), arp=0.4, bass=0.6, beat="build"),
-             p(cut("n01"), curse, bright, pad=1.0, bright=(0.4, 0.7), arp=0.45, step=2),
-             p(curse, shiva, dark, pad=1.1, bright=(0.2, 0.5), arp=0.25, step=2),
-             p(shiva, n / rate, bright, pad=1.1, bright=(0.45, 0.85), arp=0.6, bass=0.4)]
-    hits = [("impact", 0.02, 0.6), ("impact", curse, 0.6), ("swell", shiva - 0.8, 1.2)]
+    first = cut(film.order[1])
+    end = n / rate
+    calm_to = cut("twist") + film.mark("twist", 2) if PART == 3 else end
+    parts = [p(0.0, first, dark, pad=1.0, bright=(0.3, 0.7), arp=0.4, bass=0.6, beat="build"),
+             p(first, calm_to, bright, pad=1.0, bright=(0.4, 0.7), arp=0.45, step=2)]
+    hits = [("impact", 0.02, 0.6)]
+    if PART == 3:
+        shiva = cut("twist") + film.mark("twist", 3)
+        parts += [p(calm_to, shiva, dark, pad=1.1, bright=(0.2, 0.5), arp=0.25, step=2),
+                  p(shiva, end, bright, pad=1.1, bright=(0.45, 0.85), arp=0.6, bass=0.4)]
+        hits += [("impact", calm_to, 0.6), ("swell", shiva - 0.8, 1.2)]
     music = trance.render(n / rate, parts, hits)[:n]
     music = np.pad(music, ((0, n - len(music)), (0, 0)))
     music = music * (10 ** (-21.0 / 20) / (float(np.sqrt(np.mean(music**2))) or 1.0))

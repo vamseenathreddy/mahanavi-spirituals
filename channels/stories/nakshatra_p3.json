@@ -1,0 +1,213 @@
+{
+ "title": "చంద్రుడి 27 భార్యలు: భాగం 3",
+ "part": 3,
+ "note": "Owner 2026-12-29 12:18-19: each star with its adhidevata and why, in three parts. Why = the wish in Taittiriya Brahmana 3.1. Post only after his yes.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "చంద్రుడి భార్యలు, మూడవ భాగం! మీ నక్షత్రానికి అధిదేవత ఎవరో, ఎందుకు అయ్యారో తెలుసుకోండి.",
+   "marks": [
+    "చంద్రుడి",
+    "మీ",
+    "ఎందుకు",
+    "తెలుసుకోండి"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "n19",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మూల నక్షత్రం. అధిదేవత నిరృతి. సంతానానికి మూలం కోరి ప్రజాపతి ఇక్కడ యజ్ఞం చేశాడు. మీ బలం, లోతుకు వెళ్ళే పరిశోధన.",
+   "marks": [
+    "మూల",
+    "సంతానానికి మూలం",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "మూల",
+   "god": "నిరృతి",
+   "wish": "సంతానానికి మూలం కోరి ప్రజాపతి ఇక్కడ యజ్ఞం చేశాడు",
+   "strength": "లోతుకు వెళ్ళే పరిశోధన"
+  },
+  {
+   "key": "n20",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పూర్వాషాఢ నక్షత్రం. అధిదేవత జలదేవతలు. సముద్రాన్ని చేరాలని కోరుకున్నారు. మీ బలం, ఓటమి ఒప్పుకోని ధీమా.",
+   "marks": [
+    "పూర్వాషాఢ",
+    "సముద్రాన్ని చేరాలని",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "పూర్వాషాఢ",
+   "god": "జలదేవతలు",
+   "wish": "సముద్రాన్ని చేరాలని కోరుకున్నారు",
+   "strength": "ఓటమి ఒప్పుకోని ధీమా"
+  },
+  {
+   "key": "n21",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఉత్తరాషాఢ నక్షత్రం. అధిదేవత విశ్వేదేవతలు. ఎప్పటికీ చెదరని విజయం కోరుకున్నారు. మీ బలం, నిజాయితీతో గెలుపు.",
+   "marks": [
+    "ఉత్తరాషాఢ",
+    "ఎప్పటికీ చెదరని",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "ఉత్తరాషాఢ",
+   "god": "విశ్వేదేవతలు",
+   "wish": "ఎప్పటికీ చెదరని విజయం కోరుకున్నారు",
+   "strength": "నిజాయితీతో గెలుపు"
+  },
+  {
+   "key": "n22",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "శ్రవణం నక్షత్రం. అధిదేవత విష్ణువు. మంచి పేరు నిలవాలని కోరుకున్నాడు. మీ బలం, విని నేర్చుకునే జ్ఞానం.",
+   "marks": [
+    "శ్రవణం",
+    "మంచి పేరు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "శ్రవణం",
+   "god": "విష్ణువు",
+   "wish": "మంచి పేరు నిలవాలని కోరుకున్నాడు",
+   "strength": "విని నేర్చుకునే జ్ఞానం"
+  },
+  {
+   "key": "n23",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ధనిష్ఠ నక్షత్రం. అధిదేవత అష్ట వసువులు. దేవతల్లో అగ్రస్థానం కోరుకున్నారు. మీ బలం, లయ, సంపద.",
+   "marks": [
+    "ధనిష్ఠ",
+    "దేవతల్లో అగ్రస్థానం",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "ధనిష్ఠ",
+   "god": "అష్ట వసువులు",
+   "wish": "దేవతల్లో అగ్రస్థానం కోరుకున్నారు",
+   "strength": "లయ, సంపద"
+  },
+  {
+   "key": "n24",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "శతభిషం నక్షత్రం. అధిదేవత వరుణుడు. చలించని స్థిరత్వం కోరుకున్నాడు. మీ బలం, బాధ నయం చేసే శక్తి.",
+   "marks": [
+    "శతభిషం",
+    "చలించని స్థిరత్వం",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "శతభిషం",
+   "god": "వరుణుడు",
+   "wish": "చలించని స్థిరత్వం కోరుకున్నాడు",
+   "strength": "బాధ నయం చేసే శక్తి"
+  },
+  {
+   "key": "n25",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పూర్వాభాద్ర నక్షత్రం. అధిదేవత అజైకపాదుడు. తేజస్సు, బ్రహ్మ జ్ఞానం కోరుకున్నాడు. మీ బలం, ఆదర్శం కోసం తపన.",
+   "marks": [
+    "పూర్వాభాద్ర",
+    "తేజస్సు, బ్రహ్మ",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "పూర్వాభాద్ర",
+   "god": "అజైకపాదుడు",
+   "wish": "తేజస్సు, బ్రహ్మ జ్ఞానం కోరుకున్నాడు",
+   "strength": "ఆదర్శం కోసం తపన"
+  },
+  {
+   "key": "n26",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఉత్తరాభాద్ర నక్షత్రం. అధిదేవత అహిర్బుధ్న్యుడు. గట్టి పునాది కావాలని కోరుకున్నాడు. మీ బలం, కదలని ప్రశాంతత.",
+   "marks": [
+    "ఉత్తరాభాద్ర",
+    "గట్టి పునాది",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "ఉత్తరాభాద్ర",
+   "god": "అహిర్బుధ్న్యుడు",
+   "wish": "గట్టి పునాది కావాలని కోరుకున్నాడు",
+   "strength": "కదలని ప్రశాంతత"
+  },
+  {
+   "key": "n27",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "రేవతి నక్షత్రం. అధిదేవత పూషుడు. పశు సంపదకు అధిపతి కావాలని కోరుకున్నాడు. మీ బలం, దారి చూపే దయ.",
+   "marks": [
+    "రేవతి",
+    "పశు సంపదకు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "రేవతి",
+   "god": "పూషుడు",
+   "wish": "పశు సంపదకు అధిపతి కావాలని కోరుకున్నాడు",
+   "strength": "దారి చూపే దయ"
+  },
+  {
+   "key": "twist",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఇంకొక రహస్యం! చంద్రుడు రోహిణి ఇంట్లోనే ఎక్కువగా ఉండేవాడు. అది చూసి దక్షుడు, క్షీణించిపో అని శపించాడు. శివుడి అనుగ్రహంతో మళ్ళీ పెరిగాడు. అందుకే చంద్రుడు తరుగుతాడు, పెరుగుతాడు!",
+   "marks": [
+    "ఇంకొక",
+    "చంద్రుడు",
+    "అది",
+    "శివుడి",
+    "అందుకే"
+   ],
+   "hold": 0.4
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మీ నక్షత్రం ఏది? కామెంట్ చేయండి. సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మీ",
+    "సబ్‌స్క్రైబ్"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "p3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మరిన్ని విశేషాల కోసం, ఫాలో అవ్వండి.",
+   "marks": [
+    "మరిన్ని",
+    "ఫాలో"
+   ],
+   "hold": 0.0
+  }
+ ]
+}
