@@ -68,10 +68,10 @@
    "take": "a",
    "key": "hook",
    "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
-   "say": "2027లో ఏ రాశికి ఏ గండం? భయపడొద్దు, ముందే తెలిస్తే జాగ్రత్త పడొచ్చు!",
+   "say": "2027లో ప్రతి రాశికీ రెండు నెలలు పరీక్ష! మీ నెలలు ఏవో ముందే తెలుసుకోండి.",
    "marks": [
     "2027లో",
-    "భయపడొద్దు",
+    "మీ",
     "ముందే"
    ]
   },
@@ -224,10 +224,10 @@
    "take": "a",
    "key": "end_yt",
    "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
-   "say": "పరిహారం: శనివారం నువ్వుల నూనె దీపం, హనుమాన్ చాలీసా. మీ రాశి కామెంట్ చేసి, సబ్‌స్క్రైబ్ చేయండి.",
+   "say": "పరిహారం: శనివారం నువ్వుల నూనె దీపం, హనుమాన్ చాలీసా. ఇది మీ వాళ్లకు పంపండి, సబ్‌స్క్రైబ్ చేయండి.",
    "marks": [
     "పరిహారం",
-    "మీ రాశి కామెంట్",
+    "ఇది",
     "సబ్‌స్క్రైబ్"
    ]
   },
@@ -236,10 +236,10 @@
    "take": "a",
    "key": "end_meta",
    "style": "an energetic, caring Telugu woman: bright clear voice, high energy from the first word, warm and reassuring, never frightening, lively rise and fall, crisp and brisk, never slow or flat",
-   "say": "పరిహారం: శనివారం నువ్వుల నూనె దీపం, హనుమాన్ చాలీసా. మరిన్ని విశేషాల కోసం ఫాలో అవ్వండి.",
+   "say": "పరిహారం: శనివారం నువ్వుల నూనె దీపం, హనుమాన్ చాలీసా. ఇలాంటి ముందస్తు సూచనల కోసం ఫాలో అవ్వండి.",
    "marks": [
     "పరిహారం",
-    "మరిన్ని",
+    "ఇలాంటి",
     "ఫాలో"
    ]
   }

@@ -29,7 +29,7 @@ class Film(ff.Film):
         self.tips = [mf.words(t, 56, mf.CREAM, 840) for _, _, t in lf.TRAITS]
         self.h1 = mf.words("2027లో గండాలు", 124, mf.CREAM, 900)
         self.h2 = mf.words("ఏ రాశికి ఎలా?", 116, mf.GOLD, 900)
-        self.laugh = mf.words("భయం వద్దు, జాగ్రత్త చాలు", 74, lf.ROSE, 860)
+        self.laugh = mf.words("మీ నెలలు ముందే చూడండి", 74, lf.ROSE, 860)
         self.ask = mf.words("మీ రాశి ఏది?", 108, mf.CREAM, 860)
 
     def rashi(self, f, i, key, t, begin, end, out):

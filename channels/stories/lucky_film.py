@@ -31,7 +31,7 @@ class Film(ff.Film):
         self.lines = [mf.words(t, 60, mf.CREAM, 840) for _, _, t in lf.TRAITS]
         self.h1 = mf.words("2027 అదృష్టం", 132, mf.CREAM, 880)
         self.h2 = mf.words("టాప్ 5 రాశులు", 124, mf.GOLD, 900)
-        self.laugh = mf.words("నంబర్ 1 ఎవరు?", 100, lf.ROSE, 840)
+        self.laugh = mf.words("నంబర్ 1 ఊహించలేరు!", 100, lf.ROSE, 840)
         self.ask = mf.words("మీ రాశి ఏది?", 108, mf.CREAM, 860)
 
     def rashi(self, f, i, key, t, begin, end, out):
