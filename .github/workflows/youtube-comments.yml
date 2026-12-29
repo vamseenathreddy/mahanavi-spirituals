@@ -1,0 +1,52 @@
+name: YouTube | answer comments
+
+# Owner 2026-12-30: the same reply rules as Instagram. Logs are public: only counts are printed.
+on:
+  schedule:
+    - cron: "19,49 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        default: preview
+        options: [preview, live]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube-comments
+  cancel-in-progress: false
+
+jobs:
+  comments:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install google-auth google-api-python-client requests
+
+      - name: Restore the YouTube key from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+
+      - uses: actions/cache@v4
+        with:
+          path: out/comments
+          key: youtube-comments-${{ github.run_id }}
+          restore-keys: youtube-comments-
+
+      - name: Read and answer
+        env:
+          PYTHONPATH: src:.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode || 'preview' }}
+        run: python -m channels.comments.youtube "$MODE"
