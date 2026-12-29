@@ -7,13 +7,13 @@
    "key": "hook",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
-   "say": "చంద్రుడి భార్యలు, రెండవ భాగం! మీ నక్షత్రానికి అధిదేవత ఎవరో, ఎందుకు అయ్యారో తెలుసుకోండి.",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
+   "say": "చంద్రుడికి ఇరవై ఏడు మంది భార్యలు! మీరు పుట్టినప్పుడు ఆయన ఎవరింట్లో ఉంటే, వాళ్ళే మీ నక్షత్రం. మొదటి తొమ్మిది నక్షత్రాలు మునుపటి వీడియోలో ఉన్నాయి. ఇప్పుడు రెండవ భాగం!",
    "marks": [
-    "చంద్రుడి",
-    "మీ",
-    "ఎందుకు",
-    "తెలుసుకోండి"
+    "చంద్రుడికి",
+    "మీరు",
+    "వాళ్ళే",
+    "మొదటి"
    ],
    "hold": 0.3
   },
@@ -21,7 +21,7 @@
    "key": "n10",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "ఇక మఖ నక్షత్రం. అధిదేవత పితృదేవతలు. పితృలోకంలో వర్ధిల్లాలని కోరుకున్నారు. మీ బలం, పెద్దరికం, గౌరవం.",
    "marks": [
     "ఇక",
@@ -38,7 +38,7 @@
    "key": "n11",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "పుబ్బా నక్షత్రం. అధిదేవత భగుడు. దేవతల్లో శ్రేష్ఠమైన భాగం కోరుకున్నాడు. మీ బలం, నవ్వులు పంచే ఉల్లాసం.",
    "marks": [
     "పుబ్బా",
@@ -55,7 +55,7 @@
    "key": "n12",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "ఉత్తర నక్షత్రం. అధిదేవత అర్యముడు. పశు సంపదకు అధిపతి కావాలని కోరుకున్నాడు. మీ బలం, మాట నిలిపే నమ్మకం.",
    "marks": [
     "ఉత్తర",
@@ -72,7 +72,7 @@
    "key": "n13",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "హస్త నక్షత్రం. అధిదేవత సవితృ సూర్యుడు. దేవతలు తనను నమ్మాలని కోరుకున్నాడు. మీ బలం, చేతిలోనే నైపుణ్యం.",
    "marks": [
     "హస్త",
@@ -89,7 +89,7 @@
    "key": "n14",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "చిత్తా నక్షత్రం. అధిదేవత త్వష్ట. అద్భుతమైన సంతానం కావాలని కోరుకున్నాడు. మీ బలం, అందంగా మలిచే కళ.",
    "marks": [
     "చిత్తా",
@@ -106,7 +106,7 @@
    "key": "n15",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "స్వాతి నక్షత్రం. అధిదేవత వాయు దేవుడు. లోకాలన్నీ స్వేచ్ఛగా తిరగాలని కోరుకున్నాడు. మీ బలం, సొంతంగా ఎదిగే స్వేచ్ఛ.",
    "marks": [
     "స్వాతి",
@@ -123,7 +123,7 @@
    "key": "n16",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "విశాఖ నక్షత్రం. అధిదేవత ఇంద్రాగ్నులు. గొప్ప తేజస్సు కావాలని కోరుకున్నారు. మీ బలం, లక్ష్యం వదలని పట్టు.",
    "marks": [
     "విశాఖ",
@@ -140,7 +140,7 @@
    "key": "n17",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "అనూరాధ నక్షత్రం. అధిదేవత మిత్రుడు. లోకమంతా స్నేహితుడిగా చూడాలని కోరుకున్నాడు. మీ బలం, స్నేహం నిలిపే ప్రేమ.",
    "marks": [
     "అనూరాధ",
@@ -157,7 +157,7 @@
    "key": "n18",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "జ్యేష్ఠ నక్షత్రం. అధిదేవత ఇంద్రుడు. దేవతల్లో పెద్దవాడు కావాలని కోరుకున్నాడు. మీ బలం, అందరినీ కాపాడే బాధ్యత.",
    "marks": [
     "జ్యేష్ఠ",
@@ -174,7 +174,7 @@
    "key": "end_yt",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "మిగతా నక్షత్రాలు మూడవ భాగంలో. సబ్‌స్క్రైబ్ చేయండి.",
    "marks": [
     "మిగతా",
@@ -186,7 +186,7 @@
    "key": "end_meta",
    "voice": "Aoede",
    "take": "p2",
-   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "style": "an energetic, excited Telugu woman storyteller: bright smiling voice, high energy from the very first word, lively rise and fall, crisp and brisk, never slow, flat or drawn out",
    "say": "మిగతా నక్షత్రాలు మూడవ భాగంలో. ఫాలో అవ్వండి.",
    "marks": [
     "మిగతా",

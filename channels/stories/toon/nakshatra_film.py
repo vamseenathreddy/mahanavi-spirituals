@@ -77,11 +77,10 @@ class Film(rk.Film):
         m, say, chain = self.mark, self.say, self.chain_of
         words = spoken()
         say("hook", 0.0, None, af.title(f"భాగం {PART} / 3", 0))
-        first = ([(0.0, "చంద్రుడికి\n27 భార్యలు!", 124, YELLOW), (m("hook", 1) - 0.1, "మీరు పుట్టినప్పుడు\nఆయన ఎక్కడ?", 92, WHITE),
-                  (m("hook", 2) - 0.1, "ఆమే\nమీ నక్షత్రం", 116, PINK), (m("hook", 3) - 0.1, "ఒక్కో నక్షత్రానికి\nఒక అధిదేవత!", 96, YELLOW)]
-                 if PART == 1 else
-                 [(0.0, f"చంద్రుడి భార్యలు\nభాగం {PART}", 104, YELLOW), (m("hook", 1) - 0.1, "మీ అధిదేవత\nఎవరు?", 116, WHITE),
-                  (m("hook", 2) - 0.1, "ఎందుకు\nఅయ్యారు?", 120, PINK)])
+        last = ("ఒక్కో నక్షత్రానికి\nఒక అధిదేవత!" if PART == 1 else
+                f"మొదటి {9 * (PART - 1)} నక్షత్రాలు\nమునుపటి వీడియోలో")
+        first = [(0.0, "చంద్రుడికి\n27 భార్యలు!", 124, YELLOW), (m("hook", 1) - 0.1, "ఆయన\nఎవరింట్లో ఉంటే", 100, WHITE),
+                 (m("hook", 2) - 0.1, "వాళ్ళే\nమీ నక్షత్రం", 116, PINK), (m("hook", 3) - 0.1, last, 92, YELLOW)]
         chain("hook", first)
         for i in range(27):
             key = f"n{i + 1:02d}"
