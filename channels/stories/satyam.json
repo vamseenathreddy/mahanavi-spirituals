@@ -1,0 +1,253 @@
+{
+ "title": "నిజం ఎందుకు చెప్పాలి",
+ "note": "Owner 2026-12-29: motivational video, growth-prompt rules. Source: Skanda Purana, Nagara Khanda 50-51.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "an energetic, warm female Telugu storyteller giving a powerful motivational story: gripping from the first word, strong feeling, suspense and pauses before reveals, expressive rise and fall, never slow or flat",
+   "say": "ఒక్క అబద్ధం చెబితే ప్రాణం దక్కేది. అయినా ఆ ఆవు నిజమే చెప్పింది. ఎందుకు?",
+   "marks": [
+    "ఒక్క",
+    "అయినా",
+    "నిజమే"
+   ],
+   "head": "నిజం ఎందుకు చెప్పాలి?",
+   "caps": [
+    [
+     "ఒక్క అబద్ధం\nప్రాణం దక్కేది",
+     "W"
+    ],
+    [
+     "అయినా...",
+     "P"
+    ],
+    [
+     "నిజమే\nచెప్పింది!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "trap",
+   "style": "an energetic, warm female Telugu storyteller giving a powerful motivational story: gripping from the first word, strong feeling, suspense and pauses before reveals, expressive rise and fall, never slow or flat",
+   "say": "అడవిలో నందిని అనే ఆవుకు ఆకలితో ఉన్న పులి అడ్డొచ్చింది. తప్పించుకునే దారే లేదు.",
+   "marks": [
+    "అడవిలో",
+    "ఆకలితో",
+    "తప్పించుకునే"
+   ],
+   "head": "నందిని",
+   "caps": [
+    [
+     "అడవిలో\nనందిని",
+     "W"
+    ],
+    [
+     "ఆకలితో\nపులి!",
+     "P"
+    ],
+    [
+     "దారే\nలేదు",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "plea",
+   "style": "an energetic, warm female Telugu storyteller giving a powerful motivational story: gripping from the first word, strong feeling, suspense and pauses before reveals, expressive rise and fall, never slow or flat",
+   "say": "నా దూడకు పాలిచ్చి తిరిగొస్తాను, అని వేడుకుంది. పులి నవ్వింది. చావడానికి ఎవరైనా తిరిగొస్తారా?",
+   "marks": [
+    "నా",
+    "పులి",
+    "చావడానికి"
+   ],
+   "head": "ఒక్క మాట",
+   "caps": [
+    [
+     "పాలిచ్చి\nతిరిగొస్తాను",
+     "W"
+    ],
+    [
+     "పులి\nనవ్వింది",
+     "P"
+    ],
+    [
+     "తిరిగి\nవస్తుందా?",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "calf",
+   "style": "an energetic, warm female Telugu storyteller giving a powerful motivational story: gripping from the first word, strong feeling, suspense and pauses before reveals, expressive rise and fall, never slow or flat",
+   "say": "దూడకు చివరిసారి పాలిచ్చింది. అమ్మా, నీ బదులు నేను వెళ్తాను, అని ఆ దూడ ఏడ్చింది.",
+   "marks": [
+    "దూడకు",
+    "అమ్మా,",
+    "ఏడ్చింది."
+   ],
+   "head": "అమ్మ మనసు",
+   "caps": [
+    [
+     "చివరిసారి\nపాలు",
+     "W"
+    ],
+    [
+     "అమ్మా,\nనేను వెళ్తాను",
+     "P"
+    ],
+    [
+     "దూడ\nఏడ్చింది",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "stop",
+   "style": "an energetic, warm female Telugu storyteller giving a powerful motivational story: gripping from the first word, strong feeling, suspense and pauses before reveals, expressive rise and fall, never slow or flat",
+   "say": "తోటి ఆవులు ఆపాయి. కానీ నందిని, ఇచ్చిన మాట తప్పలేను, అంటూ బయలుదేరింది.",
+   "marks": [
+    "తోటి",
+    "ఇచ్చిన",
+    "బయలుదేరింది."
+   ],
+   "head": "ఇచ్చిన మాట",
+   "caps": [
+    [
+     "అందరూ\nఆపారు",
+     "W"
+    ],
+    [
+     "మాట\nతప్పలేను",
+     "Y"
+    ],
+    [
+     "బయలుదేరింది",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "back",
+   "style": "an energetic, warm female Telugu storyteller giving a powerful motivational story: gripping from the first word, strong feeling, suspense and pauses before reveals, expressive rise and fall, never slow or flat",
+   "say": "ఆమెను చూసి పులి నివ్వెరపోయింది! చంపాలనుకున్న పులే, ధర్మం చెప్పమని తలవంచింది.",
+   "marks": [
+    "ఆమెను",
+    "చంపాలనుకున్న",
+    "తలవంచింది."
+   ],
+   "head": "తిరిగొచ్చింది!",
+   "caps": [
+    [
+     "పులి\nనివ్వెరపోయింది!",
+     "W"
+    ],
+    [
+     "చంపాలనుకున్న\nపులే",
+     "P"
+    ],
+    [
+     "తలవంచింది",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "free",
+   "style": "an energetic, warm female Telugu storyteller giving a powerful motivational story: gripping from the first word, strong feeling, suspense and pauses before reveals, expressive rise and fall, never slow or flat",
+   "say": "నందిని చూపిన శివలింగాన్ని దర్శించగానే పులికి శాపం తీరింది. అతను కలశ మహారాజు!",
+   "marks": [
+    "నందిని",
+    "పులికి",
+    "అతను"
+   ],
+   "head": "శాపం తీరింది",
+   "caps": [
+    [
+     "శివలింగ\nదర్శనం",
+     "W"
+    ],
+    [
+     "శాపం\nతీరింది",
+     "P"
+    ],
+    [
+     "కలశ\nమహారాజు!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "why",
+   "style": "an energetic, warm female Telugu storyteller giving a powerful motivational story: gripping from the first word, strong feeling, suspense and pauses before reveals, expressive rise and fall, never slow or flat",
+   "say": "అందుకే నిజం చెప్పాలి. అబద్ధం ఆ ఒక్క క్షణమే కాపాడుతుంది. నిజం జీవితాంతం తల ఎత్తుకుని నిలబెడుతుంది.",
+   "marks": [
+    "అందుకే",
+    "అబద్ధం",
+    "నిజం"
+   ],
+   "head": "అందుకే నిజం",
+   "caps": [
+    [
+     "నిజం\nచెప్పాలి",
+     "Y"
+    ],
+    [
+     "అబద్ధం\nఒక్క క్షణమే",
+     "W"
+    ],
+    [
+     "నిజం\nజీవితాంతం",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "an energetic, warm female Telugu storyteller giving a powerful motivational story: gripping from the first word, strong feeling, suspense and pauses before reveals, expressive rise and fall, never slow or flat",
+   "say": "ఇలాంటి పురాణ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "ఆధారం: స్కాంద పురాణం",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ],
+ "cover": [
+  "నందిని - పులి",
+  "నిజం ఎందుకు",
+  "చెప్పాలి?"
+ ]
+}
