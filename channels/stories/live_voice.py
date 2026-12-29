@@ -35,6 +35,7 @@ TENS = {"ఇరవై": 20, "ముప్పై": 30, "ముప్ఫై": 30, 
 
 def telugu(text: str) -> str:
     """Sanskrit is often written back in Devanagari: its letters sit 0x300 below the same Telugu ones"""
+    text = text.replace("\u093c", "").replace("\u0901", "\u0902")  # Hindi: nukta and chandrabindu are written loosely
     return "".join(chr(ord(c) + 0x300) if "\u0901" <= c <= "\u0963" else c for c in text)
 
 
@@ -102,7 +103,9 @@ def as_wav(pcm: bytes) -> bytes:
     return buf.getvalue()
 
 
-def heard(client, pcm: bytes) -> str:
+def heard(client, pcm: bytes, hindi: bool = False) -> str:
+    how = ("Devanagari script, word for word. Write numbers as words." if hindi
+           else "Telugu script, word for word. Write numbers and clock times as digits.")
     from google.genai import types
 
     clip = types.Part.from_bytes(data=as_wav(bytes(RATE) + pcm), mime_type="audio/wav")  # half a second of quiet first
@@ -111,7 +114,7 @@ def heard(client, pcm: bytes) -> str:
         for model in CHECKERS:
             try:
                 return client.models.generate_content(model=model, contents=[
-                    clip, "Write exactly what is spoken, in Telugu script, word for word. Write numbers and clock times as digits. Nothing else."
+                    clip, f"Write exactly what is spoken, in {how} Nothing else."
                 ]).text or ""
             except Exception as exc:  # noqa: BLE001
                 problem = type(exc).__name__
@@ -132,7 +135,7 @@ def line(client, model: str, voice: str, style: str, text: str, tries: int = 3) 
     for _ in range(tries):
         try:
             pcm = asyncio.run(asyncio.wait_for(_say(client, model, voice, style, text), 120))
-            words = heard(client, pcm)
+            words = heard(client, pcm, hindi=bool(re.search("[\u0915-\u0939]", text)))
             ok, score = check(text, words)
             if ok:
                 return trim(np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0)
