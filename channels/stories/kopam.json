@@ -1,0 +1,327 @@
+{
+ "title": "ఒక్క నిమిషం కోపం",
+ "note": "Script approved by owner 2026-12-29. Show before posting.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఒక్క ప్రశ్న. మీరు కోపంలో అన్న ఒక మాట, ఇప్పటికీ మిమ్మల్ని వెంటాడుతోందా?",
+   "marks": [
+    "ఒక్క",
+    "మీరు",
+    "ఇప్పటికీ"
+   ],
+   "head": "ఒక్క నిమిషం",
+   "caps": [
+    [
+     "ఒక్క ప్రశ్న",
+     "W"
+    ],
+    [
+     "కోపంలో\nఅన్న మాట",
+     "P"
+    ],
+    [
+     "ఇంకా\nవెంటాడుతోందా?",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "భాగవతంలో పరీక్షిత్తు మహారాజు గొప్ప ధర్మాత్ముడు. ఒక రోజు వేటలో దాహంతో శమీక మహర్షి ఆశ్రమానికి వెళ్ళాడు.",
+   "marks": [
+    "భాగవతంలో",
+    "ఒక"
+   ],
+   "head": "భాగవతం",
+   "caps": [
+    [
+     "పరీక్షిత్తు\nమహారాజు",
+     "W"
+    ],
+    [
+     "దాహంతో\nఆశ్రమానికి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana2",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ధ్యానంలో ఉన్న ముని పలకలేదు. ఒక్క క్షణం కోపంలో, చచ్చిన పామును ఆయన మెడలో వేశాడు.",
+   "marks": [
+    "ధ్యానంలో",
+    "ఒక్క",
+    "చచ్చిన"
+   ],
+   "head": "ఒక్క క్షణం",
+   "caps": [
+    [
+     "ముని\nపలకలేదు",
+     "W"
+    ],
+    [
+     "ఒక్క క్షణం\nకోపం!",
+     "Y"
+    ],
+    [
+     "మెడలో\nపాము",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana3",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ముని కొడుకు అంతకంటే కోపంతో శపించాడు: ఏడు రోజుల్లో తక్షకుడి కాటుతో మరణిస్తావు! ఒక్క నిమిషం కోపం, ఒక మహారాజు ప్రాణం!",
+   "marks": [
+    "ముని",
+    "ఏడు",
+    "ఒక్క"
+   ],
+   "head": "శాపం",
+   "caps": [
+    [
+     "కొడుకు\nశపించాడు",
+     "W"
+    ],
+    [
+     "ఏడు రోజుల్లో\nమరణం!",
+     "Y"
+    ],
+    [
+     "ఒక్క కోపం\nఒక ప్రాణం",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "nanna",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "మార్కులు తక్కువ వచ్చాయని నాన్న అందరి ముందు అన్నాడు, నీ వల్ల ఏదీ కాదు. నాన్న ఆ మాట మర్చిపోయాడు. కొడుకు ఇరవై ఏళ్ళైనా మర్చిపోలేదు.",
+   "marks": [
+    "మార్కులు",
+    "నీ",
+    "కొడుకు"
+   ],
+   "head": "నాన్న · కొడుకు",
+   "caps": [
+    [
+     "అందరి\nముందు",
+     "W"
+    ],
+    [
+     "\"నీ వల్ల\nఏదీ కాదు\"",
+     "Y"
+    ],
+    [
+     "ఇరవై ఏళ్ళైనా\nమర్చిపోలేదు",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "bharya",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "చిన్న గొడవలో రవి అన్నాడు, నిన్ను పెళ్ళి చేసుకోవడమే నా తప్పు. తర్వాత సారీ చెప్పాడు. ఆమె సరే అంది, కానీ ఆ మాట మనసులోనే ఉండిపోయింది.",
+   "marks": [
+    "చిన్న",
+    "నిన్ను",
+    "తర్వాత",
+    "కానీ"
+   ],
+   "head": "భార్యాభర్తలు",
+   "caps": [
+    [
+     "చిన్న\nగొడవ",
+     "W"
+    ],
+    [
+     "\"నిన్ను చేసుకోవడమే\nతప్పు\"",
+     "Y"
+    ],
+    [
+     "సారీ\nచెప్పాడు",
+     "W"
+    ],
+    [
+     "మాట\nమనసులోనే",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "road",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "బండి కొంచెం తగిలింది. సర్దుకుంటే రెండు నిమిషాలు. కోపం తెచ్చుకుంటే పోలీస్ స్టేషన్, కోర్టు, ఏళ్ళ తరబడి తిరుగుడు.",
+   "marks": [
+    "బండి",
+    "సర్దుకుంటే",
+    "కోపం"
+   ],
+   "head": "రోడ్డు మీద",
+   "caps": [
+    [
+     "బండి\nతగిలింది",
+     "W"
+    ],
+    [
+     "సర్దుకుంటే\n2 నిమిషాలు",
+     "Y"
+    ],
+    [
+     "కోర్టు చుట్టూ\nఏళ్ళు",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "turn",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "కోపం రావడం తప్పు కాదు. ఆ కోపంలో నిర్ణయం తీసుకోవడమే తప్పు.",
+   "marks": [
+    "కోపం",
+    "ఆ"
+   ],
+   "head": "గుర్తుంచుకోండి",
+   "caps": [
+    [
+     "కోపం\nతప్పు కాదు",
+     "W"
+    ],
+    [
+     "ఆ కోపంలో\nనిర్ణయమే తప్పు",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "calm",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "మాట అనే ముందు పది లెక్కపెట్టండి, గ్లాసు నీళ్ళు తాగండి, అక్కడి నుంచి కాసేపు పక్కకు వెళ్ళండి.",
+   "marks": [
+    "మాట",
+    "గ్లాసు",
+    "అక్కడి"
+   ],
+   "head": "ఇలా చేయండి",
+   "caps": [
+    [
+     "పది\nలెక్కపెట్టండి",
+     "Y"
+    ],
+    [
+     "నీళ్ళు\nతాగండి",
+     "W"
+    ],
+    [
+     "కాసేపు\nపక్కకు",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "stay",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "కోపం ఒక్క నిమిషం ఉంటుంది, దాని ఫలితం జీవితాంతం ఉంటుంది.",
+   "marks": [
+    "కోపం",
+    "దాని"
+   ],
+   "head": "జీవితాంతం",
+   "caps": [
+    [
+     "కోపం\nఒక్క నిమిషం",
+     "W"
+    ],
+    [
+     "ఫలితం\nజీవితాంతం",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "bless",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఈ రోజు మీ మాటకి బాధపడిన వాళ్ళు ఉంటే, ఒక్కసారి ప్రేమగా పలకరించండి. జై శ్రీరామ్!",
+   "marks": [
+    "ఈ",
+    "ఒక్కసారి",
+    "జై"
+   ],
+   "head": "పలకరించండి",
+   "caps": [
+    [
+     "బాధపడ్డారా?",
+     "W"
+    ],
+    [
+     "ప్రేమగా\nపలకరించండి",
+     "Y"
+    ],
+    [
+     "జై శ్రీరామ్!",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఇలాంటి పురాణ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "Mahanavi Spirituals",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ],
+ "cover": [
+  "ఒక్క నిమిషం కోపం",
+  "ఆ ఒక్క మాట",
+  "గుర్తుందా?"
+ ]
+}
