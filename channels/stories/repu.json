@@ -1,0 +1,281 @@
+{
+ "title": "రేపు చేద్దాంలే",
+ "note": "Script approved by owner 2026-12-29. Show before posting.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఈ మాట ఈ వారంలో ఎన్నిసార్లు అన్నారు? రేపు చేద్దాంలే. ఆ రేపు ఎప్పుడైనా వచ్చిందా?",
+   "marks": [
+    "ఈ",
+    "రేపు",
+    "ఆ"
+   ],
+   "head": "రేపు చేద్దాం",
+   "caps": [
+    [
+     "ఎన్నిసార్లు\nఅన్నారు?",
+     "W"
+    ],
+    [
+     "\"రేపు\nచేద్దాంలే\"",
+     "Y"
+    ],
+    [
+     "ఆ రేపు\nవచ్చిందా?",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "పెద్దలు చెప్పే ఒక కథ ఉంది. రావణుడు చివరి క్షణాల్లో ఉన్నప్పుడు, రాముడు లక్ష్మణుడిని ఆయన దగ్గరకి పంపాడు.",
+   "marks": [
+    "పెద్దలు",
+    "రావణుడు",
+    "రాముడు"
+   ],
+   "head": "పెద్దల మాట",
+   "caps": [
+    [
+     "పెద్దలు\nచెప్పే కథ",
+     "W"
+    ],
+    [
+     "రావణుడి\nచివరి క్షణాలు",
+     "P"
+    ],
+    [
+     "లక్ష్మణుడు\nవెళ్ళాడు",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana2",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "మహా పండితుడు రావణుడు చెప్పిన పాఠం ఒక్కటే: మంచి పనిని వెంటనే చెయ్యి. చెడు పనిని వాయిదా వెయ్యి. నేను తిరగేసి చేశాను, అందుకే ఇలా పడి ఉన్నాను.",
+   "marks": [
+    "మహా",
+    "మంచి",
+    "చెడు",
+    "నేను"
+   ],
+   "head": "రావణుడి పాఠం",
+   "caps": [
+    [
+     "ఒక్కటే\nపాఠం",
+     "W"
+    ],
+    [
+     "మంచిది\nవెంటనే",
+     "Y"
+    ],
+    [
+     "చెడుది\nవాయిదా",
+     "P"
+    ],
+    [
+     "\"నేను తిరగేసి\nచేశాను\"",
+     "W"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "amma",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "రవికి అమ్మ ఫోన్ చేసింది. బిజీగా ఉన్నా, రేపు చేస్తా. అలా వారాలు గడిచాయి. ఒక రోజు ఫోన్ చేద్దామంటే, అటు ఎత్తే గొంతు లేదు.",
+   "marks": [
+    "రవికి",
+    "బిజీగా",
+    "ఒక"
+   ],
+   "head": "అమ్మ ఫోన్",
+   "caps": [
+    [
+     "అమ్మ\nఫోన్",
+     "W"
+    ],
+    [
+     "\"రేపు\nచేస్తా\"",
+     "Y"
+    ],
+    [
+     "ఎత్తే గొంతు\nలేదు",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "health",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "వచ్చే నెల నుంచి నడక మొదలుపెడతా. ఆ నెల ఐదేళ్ళుగా రాలేదు. చివరికి రిపోర్ట్స్ చూశాక నడవవలసి వచ్చింది.",
+   "marks": [
+    "వచ్చే",
+    "ఆ",
+    "చివరికి"
+   ],
+   "head": "ఆరోగ్యం",
+   "caps": [
+    [
+     "\"వచ్చే నెల\nనుంచి నడక\"",
+     "W"
+    ],
+    [
+     "ఐదేళ్ళు\nరాలేదు",
+     "P"
+    ],
+    [
+     "రిపోర్ట్స్\nనడిపించాయి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "save",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "జీతం పెరిగాక దాచుకుందాం. జీతం పెరిగింది, ఖర్చులూ పెరిగాయి. అవసరం వచ్చిన రోజు చేతిలో ఏమీ లేదు.",
+   "marks": [
+    "జీతం",
+    "ఖర్చులూ",
+    "అవసరం"
+   ],
+   "head": "పొదుపు",
+   "caps": [
+    [
+     "\"తర్వాత\nదాచుకుందాం\"",
+     "W"
+    ],
+    [
+     "ఖర్చులూ\nపెరిగాయి",
+     "P"
+    ],
+    [
+     "చేతిలో\nఏమీ లేదు",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "turn",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "పెద్ద పని అని భయపడకండి. ఈ రోజే చిన్నగా మొదలుపెట్టండి. ఒక్క ఫోన్, పది నిమిషాల నడక, వంద రూపాయల పొదుపు చాలు.",
+   "marks": [
+    "పెద్ద",
+    "ఈ",
+    "ఒక్క"
+   ],
+   "head": "ఈ రోజే",
+   "caps": [
+    [
+     "భయం\nవద్దు",
+     "W"
+    ],
+    [
+     "ఈ రోజే\nమొదలు",
+     "Y"
+    ],
+    [
+     "చిన్న అడుగు\nచాలు",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "stay",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "డబ్బు పోతే మళ్ళీ సంపాదించుకోవచ్చు, పోయిన సమయం ఎప్పటికీ తిరిగి రాదు.",
+   "marks": [
+    "డబ్బు",
+    "పోయిన"
+   ],
+   "head": "సమయం",
+   "caps": [
+    [
+     "డబ్బు\nవస్తుంది",
+     "W"
+    ],
+    [
+     "సమయం\nరాదు",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "bless",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "మీరు వాయిదా వేస్తున్న ఆ ఒక్క మంచి పని ఈ రోజే చేయండి. జై శ్రీరామ్!",
+   "marks": [
+    "మీరు",
+    "ఈ",
+    "జై"
+   ],
+   "head": "ఈ రోజే",
+   "caps": [
+    [
+     "ఆ ఒక్క పని",
+     "W"
+    ],
+    [
+     "ఈ రోజే\nచేయండి",
+     "Y"
+    ],
+    [
+     "జై శ్రీరామ్!",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఇలాంటి పురాణ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "Mahanavi Spirituals",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ],
+ "cover": [
+  "రేపు చేద్దాంలే",
+  "ఆ రేపు",
+  "వచ్చిందా?"
+ ]
+}

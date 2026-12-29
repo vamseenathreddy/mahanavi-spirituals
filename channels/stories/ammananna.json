@@ -1,0 +1,299 @@
+{
+ "title": "అమ్మానాన్న",
+ "note": "Script approved by owner 2026-12-29. Show before posting.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "లోకమంతా తిరుగుతున్నారు. ఇంట్లో అమ్మానాన్నలతో మనసు పెట్టి పది నిమిషాలు మాట్లాడి ఎన్ని రోజులైంది?",
+   "marks": [
+    "లోకమంతా",
+    "ఇంట్లో",
+    "ఎన్ని"
+   ],
+   "head": "అమ్మానాన్న",
+   "caps": [
+    [
+     "లోకమంతా\nతిరుగుతున్నారు",
+     "W"
+    ],
+    [
+     "అమ్మానాన్నతో\n10 నిమిషాలు",
+     "Y"
+    ],
+    [
+     "ఎన్ని\nరోజులైంది?",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "శివ పార్వతులు పిల్లలకి ఒక పోటీ పెట్టారు: లోకాన్ని చుట్టి ముందు వచ్చినవారే గెలుస్తారు. కుమారస్వామి నెమలి ఎక్కి బయలుదేరాడు.",
+   "marks": [
+    "శివ",
+    "లోకాన్ని",
+    "కుమారస్వామి"
+   ],
+   "head": "పోటీ",
+   "caps": [
+    [
+     "శివ పార్వతుల\nపోటీ",
+     "W"
+    ],
+    [
+     "లోకం చుట్టి\nరావాలి",
+     "Y"
+    ],
+    [
+     "నెమలిపై\nకుమారుడు",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana2",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "గణపతి మాత్రం తల్లిదండ్రుల చుట్టూ భక్తితో ప్రదక్షిణ చేశాడు. నా లోకం మీరే అన్నాడు. గెలుపు గణపతిదే!",
+   "marks": [
+    "గణపతి",
+    "నా",
+    "గెలుపు"
+   ],
+   "head": "గణపతి",
+   "caps": [
+    [
+     "అమ్మానాన్న\nచుట్టూ",
+     "W"
+    ],
+    [
+     "\"నా లోకం\nమీరే\"",
+     "P"
+    ],
+    [
+     "గెలుపు\nగణపతిదే!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "food",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "అమ్మ వేడిగా వడ్డిస్తోంది, ఏదో చెప్పాలని చూస్తోంది. కొడుకు కళ్ళు మాత్రం ఫోన్‌లోనే. ఆమె మాట మనసులోనే ఉండిపోయింది.",
+   "marks": [
+    "అమ్మ",
+    "కొడుకు",
+    "ఆమె"
+   ],
+   "head": "భోజనం దగ్గర",
+   "caps": [
+    [
+     "అమ్మ ఏదో\nచెప్పాలని",
+     "W"
+    ],
+    [
+     "కళ్ళు\nఫోన్‌లోనే",
+     "Y"
+    ],
+    [
+     "మాట\nమనసులోనే",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "nanna",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "నాన్న అడిగాడు, బాబూ, ఫోన్‌లో ఫోటో ఎలా పంపాలి? ఒకసారి చెప్పాం. ఆయన మర్చిపోయి మళ్ళీ అడిగాడు. ఎన్నిసార్లు చెప్పాలి నాన్నా! అని విసుక్కున్నాం.",
+   "marks": [
+    "నాన్న",
+    "ఆయన",
+    "ఎన్నిసార్లు"
+   ],
+   "head": "మళ్ళీ అడిగితే",
+   "caps": [
+    [
+     "\"ఫోటో ఎలా\nపంపాలి?\"",
+     "W"
+    ],
+    [
+     "మళ్ళీ\nఅడిగాడు",
+     "P"
+    ],
+    [
+     "\"ఎన్నిసార్లు\nచెప్పాలి!\"",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "child",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "కానీ చిన్నప్పుడు మనం ఒకే ప్రశ్న వందసార్లు అడిగినా, ఆయన ప్రతిసారీ నవ్వుతూ చెప్పాడు.",
+   "marks": [
+    "కానీ",
+    "ఆయన"
+   ],
+   "head": "చిన్నప్పుడు",
+   "caps": [
+    [
+     "చిన్నప్పుడు\nమనం",
+     "W"
+    ],
+    [
+     "ఆయన నవ్వుతూ\nచెప్పాడు",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "money",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "నెలనెలా డబ్బు పంపుతున్నా కదా. వాళ్ళు ఎదురుచూసేది డబ్బు కోసం కాదు, మీ గొంతు కోసం, మీ రాక కోసం.",
+   "marks": [
+    "నెలనెలా",
+    "వాళ్ళు",
+    "మీ"
+   ],
+   "head": "డబ్బు కాదు",
+   "caps": [
+    [
+     "\"డబ్బు\nపంపుతున్నా\"",
+     "W"
+    ],
+    [
+     "ఎదురుచూపు\nడబ్బుకి కాదు",
+     "P"
+    ],
+    [
+     "మీ గొంతు\nమీ రాక",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "turn",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "వాళ్ళకి ఖరీదైన బహుమతులు అక్కర్లేదు. తిన్నావా అమ్మా? ఎలా ఉన్నావు నాన్నా? ఈ రెండు మాటలు చాలు.",
+   "marks": [
+    "వాళ్ళకి",
+    "తిన్నావా",
+    "ఎలా"
+   ],
+   "head": "రెండు మాటలు",
+   "caps": [
+    [
+     "బహుమతులు\nవద్దు",
+     "W"
+    ],
+    [
+     "\"తిన్నావా\nఅమ్మా?\"",
+     "Y"
+    ],
+    [
+     "\"ఎలా ఉన్నావు\nనాన్నా?\"",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "stay",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "మనం ఎదిగే తొందరలో, వాళ్ళు ముసలివాళ్ళు అవుతున్నారని మర్చిపోతాం. ఈ రోజే ఫోన్ పక్కన పెట్టి వాళ్ళ దగ్గర కూర్చోండి. దూరంగా ఉంటే ఇప్పుడే కాల్ చేయండి.",
+   "marks": [
+    "మనం",
+    "ఈ",
+    "దూరంగా"
+   ],
+   "head": "వాళ్ళ దగ్గర",
+   "caps": [
+    [
+     "వాళ్ళు\nముసలివాళ్ళవుతున్నారు",
+     "W"
+    ],
+    [
+     "దగ్గర\nకూర్చోండి",
+     "Y"
+    ],
+    [
+     "ఇప్పుడే\nకాల్ చేయండి",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "bless",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "అమ్మానాన్నల ఆశీస్సు ఉన్న ఇల్లు ఎప్పుడూ పచ్చగా ఉంటుంది. జై శ్రీరామ్!",
+   "marks": [
+    "అమ్మానాన్నల",
+    "జై"
+   ],
+   "head": "ఆశీస్సు",
+   "caps": [
+    [
+     "ఆశీస్సు ఉంటే\nఇల్లు పచ్చన",
+     "Y"
+    ],
+    [
+     "జై శ్రీరామ్!",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఇలాంటి పురాణ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "Mahanavi Spirituals",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ],
+ "cover": [
+  "అమ్మానాన్న",
+  "10 నిమిషాలు",
+  "ఇచ్చారా?"
+ ]
+}
