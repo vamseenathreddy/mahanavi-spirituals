@@ -45,7 +45,7 @@ REPLIES = {  # short and plain, the way a person types (the owner, 30 Dec)
 }
 # A reply goes out only when EVERY word of the comment is in this list.
 WORDS = {
-    "rama": "ram rama raam sriram srirama shriram రామ్ రామ శ్రీరామ్ శ్రీరామ జైశ్రీరామ్",
+    "rama": "ram rama raam siya sriram srirama shriram రామ్ రామ శ్రీరామ్ శ్రీరామ జైశ్రీరామ్",
     "shiva": "shiva siva sivaya shivaya namah namaha mahadev mahadeva శివ శివాయ శివయ్య నమః నమశ్శివాయ మహాదేవ",
     "govinda": "govinda govinda venkatesaya venkateswara గోవిందా గోవింద వేంకటేశాయ వెంకటేశ్వర",
     "krishna": "krishna krisna radhe కృష్ణ కృష్ణా రాధే",
