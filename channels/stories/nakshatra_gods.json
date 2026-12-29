@@ -1,0 +1,248 @@
+{
+ "title": "మీ నక్షత్రంలో ఏ దేవుడు",
+ "note": "Owner 2026-12-29: post at 10 PM.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "hook",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "మీ నక్షత్రంలో పుట్టిన దేవుడు ఎవరో తెలుసా? మీది ఉందో లేదో చివరి వరకు చూడండి!",
+   "marks": [
+    "మీ",
+    "మీది",
+    "చివరి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r0",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "పునర్వసు, శ్రీరాముడు పుట్టిన నక్షత్రం. ధర్మానికి మారుపేరు.",
+   "marks": [
+    "పునర్వసు,",
+    "శ్రీరాముడు",
+    "ధర్మానికి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r1",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "రోహిణి, శ్రీకృష్ణుడి జన్మ నక్షత్రం. గీత బోధించిన గురువు.",
+   "marks": [
+    "రోహిణి,",
+    "శ్రీకృష్ణుడి",
+    "బోధించిన"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r2",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "పుష్యమి, భరతుడు పుట్టిన నక్షత్రం. అన్న పాదుకలతో రాజ్యం నడిపాడు.",
+   "marks": [
+    "పుష్యమి,",
+    "భరతుడు",
+    "రాజ్యం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r3",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "ఆశ్లేష, లక్ష్మణ శత్రుఘ్నుల నక్షత్రం. సేవకు ప్రతిరూపాలు.",
+   "marks": [
+    "ఆశ్లేష,",
+    "లక్ష్మణ",
+    "సేవకు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r4",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "పుబ్బ, గోదాదేవి అవతరించిన నక్షత్రం. తిరుప్పావై పాడిన తల్లి.",
+   "marks": [
+    "పుబ్బ,",
+    "గోదాదేవి",
+    "పాడిన"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r5",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "ఉత్తర, అయ్యప్ప స్వామి జన్మ నక్షత్రం. శబరిమల దైవం.",
+   "marks": [
+    "ఉత్తర,",
+    "అయ్యప్ప",
+    "శబరిమల"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r6",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "స్వాతి, నరసింహ స్వామి నక్షత్రం. ప్రహ్లాదుని కాపాడిన ప్రభువు.",
+   "marks": [
+    "స్వాతి,",
+    "నరసింహ",
+    "కాపాడిన"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r7",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "విశాఖ, సుబ్రహ్మణ్య స్వామి నక్షత్రం. దేవతల సేనాధిపతి.",
+   "marks": [
+    "విశాఖ,",
+    "సుబ్రహ్మణ్య",
+    "దేవతల"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r8",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "మూల, కొన్ని సంప్రదాయాల ప్రకారం హనుమంతుడి నక్షత్రం.",
+   "marks": [
+    "మూల,",
+    "కొన్ని",
+    "హనుమంతుడి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r9",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "మృగశిర, దత్తాత్రేయుడి నక్షత్రం. త్రిమూర్తి స్వరూపం.",
+   "marks": [
+    "మృగశిర,",
+    "దత్తాత్రేయుడి",
+    "త్రిమూర్తి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r10",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "ఆరుద్ర, పరమశివుడికి ప్రీతికరమైన నక్షత్రం. ఆరుద్ర దర్శనం ఆ రోజే.",
+   "marks": [
+    "ఆరుద్ర,",
+    "పరమశివుడికి",
+    "ఆ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r11",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "ఇక శ్రవణం! తిరుమల వేంకటేశ్వర స్వామి నక్షత్రం. వామనుడిదీ ఇదే.",
+   "marks": [
+    "ఇక",
+    "శ్రవణం!",
+    "వామనుడిదీ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_yt",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "ఇరవై ఏడు నక్షత్రాలకూ ఒక్కో అధిదేవత ఉన్నారు. మీ నక్షత్రం కామెంట్ చేయండి, సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ఇరవై",
+    "మీ",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_meta",
+   "style": "a warm, lively female Telugu storyteller sharing something devotees love to discover: full of energy and wonder, crisp, expressive, never slow or flat",
+   "say": "ఇరవై ఏడు నక్షత్రాలకూ ఒక్కో అధిదేవత ఉన్నారు. ఇలాంటి విశేషాల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇరవై",
+    "ఇలాంటి",
+    "ఫాలో"
+   ]
+  }
+ ],
+ "traits": [
+  [
+   "పునర్వసు",
+   "శ్రీరాముడు",
+   "ధర్మానికి మారుపేరు"
+  ],
+  [
+   "రోహిణి",
+   "శ్రీకృష్ణుడు",
+   "గీతను బోధించిన గురువు"
+  ],
+  [
+   "పుష్యమి",
+   "భరతుడు",
+   "అన్న పాదుకలే రాజ్యం"
+  ],
+  [
+   "ఆశ్లేష",
+   "లక్ష్మణ శత్రుఘ్నులు",
+   "సేవకు ప్రతిరూపాలు"
+  ],
+  [
+   "పుబ్బ",
+   "గోదాదేవి",
+   "తిరుప్పావై పాడిన తల్లి"
+  ],
+  [
+   "ఉత్తర",
+   "అయ్యప్ప స్వామి",
+   "శబరిమల దైవం"
+  ],
+  [
+   "స్వాతి",
+   "నరసింహ స్వామి",
+   "ప్రహ్లాదుని కాచిన ప్రభువు"
+  ],
+  [
+   "విశాఖ",
+   "సుబ్రహ్మణ్య స్వామి",
+   "దేవ సేనాధిపతి"
+  ],
+  [
+   "మూల",
+   "హనుమంతుడు",
+   "కొన్ని సంప్రదాయాల ప్రకారం"
+  ],
+  [
+   "మృగశిర",
+   "దత్తాత్రేయుడు",
+   "త్రిమూర్తి స్వరూపం"
+  ],
+  [
+   "ఆరుద్ర",
+   "పరమశివుడు",
+   "ఆరుద్ర దర్శనం"
+  ],
+  [
+   "శ్రవణం",
+   "వేంకటేశ్వర స్వామి",
+   "వామనుడి నక్షత్రం కూడా"
+  ]
+ ]
+}
