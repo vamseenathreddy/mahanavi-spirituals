@@ -40,6 +40,9 @@ def waiting(yt, me: str, since: datetime) -> list[dict]:
     rows = yt.commentThreads().list(part="snippet,replies", allThreadsRelatedToChannelId=me,
                                     order="time", maxResults=100, textFormat="plainText").execute()
     out = []
+    stamps = [t["snippet"]["topLevelComment"]["snippet"]["publishedAt"] for t in rows.get("items", [])]
+    print(f"threads read: {len(stamps)} | newer than the window: "
+          f"{sum(datetime.fromisoformat(x.replace('Z', '+00:00')) >= since for x in stamps)}")
     for t in rows.get("items", []):
         top = t["snippet"]["topLevelComment"]
         s = top["snippet"]
