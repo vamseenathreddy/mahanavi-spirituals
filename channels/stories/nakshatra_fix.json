@@ -1,0 +1,57 @@
+{
+ "title": "చంద్రుడి 27 భార్యలు: మీ నక్షత్ర బలం",
+ "scenes": [
+  {
+   "key": "n08",
+   "voice": "Aoede",
+   "take": "5",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పుష్యమి నక్షత్రం, అమ్మలా పోషించే గుణం.",
+   "marks": [
+    "పుష్యమి"
+   ],
+   "hold": 0.0,
+   "name": "పుష్యమి",
+   "strength": "అమ్మలా పోషించే గుణం"
+  },
+  {
+   "key": "n09",
+   "voice": "Aoede",
+   "take": "5",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఆశ్లేష నక్షత్రం, మనసు చదివే తెలివి.",
+   "marks": [
+    "ఆశ్లేష"
+   ],
+   "hold": 0.0,
+   "name": "ఆశ్లేష",
+   "strength": "మనసు చదివే తెలివి"
+  },
+  {
+   "key": "n11",
+   "voice": "Aoede",
+   "take": "5",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పుబ్బా నక్షత్రం, నవ్వులు పంచే ఉల్లాసం.",
+   "marks": [
+    "పుబ్బా"
+   ],
+   "hold": 0.0,
+   "name": "పుబ్బ",
+   "strength": "నవ్వులు పంచే ఉల్లాసం"
+  },
+  {
+   "key": "n14",
+   "voice": "Aoede",
+   "take": "5",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "చిత్తా నక్షత్రం, అందంగా మలిచే కళ.",
+   "marks": [
+    "చిత్తా"
+   ],
+   "hold": 0.0,
+   "name": "చిత్త",
+   "strength": "అందంగా మలిచే కళ"
+  }
+ ]
+}
