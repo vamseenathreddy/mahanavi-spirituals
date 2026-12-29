@@ -1,0 +1,417 @@
+{
+ "format": 2,
+ "publish_at": "2026-12-30T06:52:00Z",
+ "title": "Stop a looping AI agent with a LiteLLM session budget",
+ "youtube_title": "Stop a looping AI agent: LiteLLM budget cap for every session #Shorts",
+ "length": "reel",
+ "headline": [
+  "**Agent loop?**",
+  "Cap the bill"
+ ],
+ "sub": "Cap one AI agent run in LiteLLM with max_iterations and max_budget_per_session.",
+ "about": "LiteLLM, an open source LLM gateway, can limit one agent session. Set max_iterations (LLM calls) and max_budget_per_session (dollars) in the agent's litellm_params, turn on require_trace_id_on_calls_by_agent, and send the same x-litellm-trace-id header on every call of a run. Over a limit the request gets 429 Too Many Requests. Cost is added after each call, so spend can end slightly above the cap. Session counters expire after 1 hour by default (LITELLM_MAX_ITERATIONS_TTL, LITELLM_MAX_BUDGET_PER_SESSION_TTL). The 25 calls and 5 dollars in the video are the example values from the docs.",
+ "category": "AI tools",
+ "ask": "What budget would you give one agent run? Tell us in the comments.",
+ "hashtags": [
+  "#LiteLLM",
+  "#AIagents",
+  "#LLMOps",
+  "#Shorts"
+ ],
+ "comment": "What spending cap would you give one agent run?",
+ "tags": [
+  "ai agent budget",
+  "litellm",
+  "litellm proxy",
+  "agent loop",
+  "llm cost control",
+  "max_budget_per_session",
+  "max_iterations",
+  "ai agents",
+  "llm gateway",
+  "rate limit",
+  "429 too many requests",
+  "llmops",
+  "devops ai",
+  "reddy linux",
+  "shorts"
+ ],
+ "accent": "#4dd8ff",
+ "warm": "#ffb14d",
+ "say_as": {
+  "LiteLLM": "Lite L L M",
+  "429": "four twenty nine",
+  "ID": "I D"
+ },
+ "thumb": {
+  "scene": 0,
+  "beat": 0,
+  "at": 0.9,
+  "text": [
+   "AGENT",
+   "**LOOPING?**",
+   "CAP IT"
+  ],
+  "width": 900
+ },
+ "assets": {
+  "photos": {
+   "wheel": {
+    "commons": "File:Hamster on Wheel.jpg",
+    "author": "unknown author"
+   },
+   "taxi": {
+    "commons": "File:Uber e táxis em São Paulo (26094519045).jpg",
+    "author": "Núcleo Editorial"
+   },
+   "breaker": {
+    "commons": "File:Eaton BR circuit breaker panel without cover.jpg",
+    "author": "4300streetcar"
+   }
+  },
+  "pages": {
+   "docs": {
+    "url": "https://docs.litellm.ai/docs/a2a_iteration_budgets",
+    "device": "phone",
+    "find": [
+     "429 Too Many Requests"
+    ],
+    "show": "docs.litellm.ai/docs",
+    "wait": 8
+   }
+  },
+  "terminals": {
+   "cfg": {
+    "run": "cat content/tech_3d/2026-12-30-agent.sh",
+    "show": "cat agent-limits"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "set": "photo",
+   "data": {
+    "image": "wheel"
+   },
+   "beats": [
+    {
+     "say": "Your AI agent can get stuck in a loop, and every lap is another model call you pay for.",
+     "shot": {
+      "u": 0.45,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.2
+     },
+     "do": [
+      {
+       "act": "key",
+       "at": "loop",
+       "text": "Stuck in a loop?\n**Every lap costs**"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "tree",
+    "lift": 0.14,
+    "items": [
+     {
+      "id": "a",
+      "icon": "bot",
+      "title": "Agent",
+      "sub": "one run",
+      "level": 0
+     },
+     {
+      "id": "g",
+      "icon": "shield-check",
+      "title": "LiteLLM",
+      "sub": "gateway",
+      "level": 1,
+      "color": "#4dffa6"
+     },
+     {
+      "id": "m",
+      "icon": "brain",
+      "title": "Model",
+      "sub": "paid calls",
+      "level": 2
+     }
+    ],
+    "links": [
+     [
+      "a",
+      "g"
+     ],
+     [
+      "g",
+      "m"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "say": "LiteLLM, an open source gateway between agents and models, can cap each single run.",
+     "shot": {
+      "view": "front",
+      "dist": 1.3,
+      "angle": 7
+     },
+     "do": [
+      {
+       "act": "show",
+       "at": 0.05,
+       "on": [
+        "a"
+       ]
+      },
+      {
+       "act": "show",
+       "at": "gateway",
+       "on": [
+        "g"
+       ]
+      },
+      {
+       "act": "link",
+       "from": "a",
+       "to": "g",
+       "at": "gateway"
+      },
+      {
+       "act": "show",
+       "at": "models",
+       "on": [
+        "m"
+       ]
+      },
+      {
+       "act": "link",
+       "from": "g",
+       "to": "m",
+       "at": "models"
+      },
+      {
+       "act": "light",
+       "at": "cap",
+       "on": "g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "laptop",
+    "terminal": {
+     "title": "reddy@linux: ~/gateway",
+     "size": 40
+    },
+    "room": "studio"
+   },
+   "beats": [
+    {
+     "say": "In the agent's settings, max iterations limits the calls, and max budget per session limits the dollars.",
+     "shot": {
+      "view": "screen",
+      "u": 0.36,
+      "v": 0.3,
+      "zoom": 1.7,
+      "angle": 0
+     },
+     "do": [
+      {
+       "act": "type",
+       "asset": "cfg",
+       "dur": 0.6,
+       "at": 0.1
+      },
+      {
+       "act": "out",
+       "asset": "cfg",
+       "every": 0.08,
+       "at": 0.8
+      },
+      {
+       "act": "mark",
+       "find": "max_iterations",
+       "at": "iterations"
+      },
+      {
+       "act": "mark",
+       "find": "max_budget_per_session",
+       "at": "budget"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "datacenter",
+   "data": {
+    "racks": [
+     {
+      "id": "a",
+      "label": "Agent",
+      "side": "l",
+      "slot": 10,
+      "color": "#4dd8ff"
+     },
+     {
+      "id": "g",
+      "label": "LiteLLM",
+      "side": "r",
+      "slot": 10,
+      "color": "#4dffa6"
+     },
+     {
+      "id": "m",
+      "label": "Model",
+      "side": "l",
+      "slot": 7,
+      "color": "#ffb14d"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Every call carries the same trace ID, so the gateway knows which run it is counting.",
+     "shot": {
+      "z": 0,
+      "walk": 1
+     },
+     "do": [
+      {
+       "act": "light",
+       "at": 0.1,
+       "on": "a"
+      },
+      {
+       "act": "packet",
+       "from": "a",
+       "to": "g",
+       "at": "trace",
+       "dur": 1.0
+      },
+      {
+       "act": "light",
+       "at": "gateway",
+       "on": "g"
+      },
+      {
+       "act": "key",
+       "at": "trace",
+       "text": "Same run,\n**same trace ID**"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "phone",
+    "page": "docs",
+    "time": "evening"
+   },
+   "beats": [
+    {
+     "say": "Go over either limit and the next call gets error 429, too many requests.",
+     "shot": {
+      "from": "device",
+      "hold": 0.8,
+      "mark": 0,
+      "zoom": 1.3
+     },
+     "do": [
+      {
+       "act": "mark",
+       "at": "429",
+       "n": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "taxi"
+   },
+   "beats": [
+    {
+     "say": "One catch. Cost is added after each call, so the last one can slip slightly past your cap.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.2
+     },
+     "do": [
+      {
+       "act": "key",
+       "at": "slip",
+       "text": "Last call can\n**pass the cap**"
+      }
+     ]
+    },
+    {
+     "say": "And the counters expire after one hour by default.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.4
+     },
+     "do": [
+      {
+       "act": "key",
+       "at": "hour",
+       "text": "Counters expire\n**after 1 hour**"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "breaker"
+   },
+   "beats": [
+    {
+     "say": "So, what cap would you give your agent? Subscribe to Reddy Linux.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.45,
+      "zoom": 1.16,
+      "slide": 0.2
+     },
+     "do": [
+      {
+       "act": "subscribe",
+       "at": "Subscribe"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "fact": "max_iterations and max_budget_per_session are set in the agent's litellm_params; require_trace_id_on_calls_by_agent enables tracking; x-litellm-trace-id header or metadata session_id; 429 Too Many Requests over either limit; cost added after each successful call and checked before each call; counters expire after 1 hour by default",
+   "url": "https://docs.litellm.ai/docs/a2a_iteration_budgets"
+  },
+  {
+   "fact": "LiteLLM is an open source AI gateway (proxy) to many model providers",
+   "url": "https://docs.litellm.ai/"
+  },
+  {
+   "fact": "Budgets on virtual keys, for comparison: requests fail once spend reaches max_budget",
+   "url": "https://docs.litellm.ai/docs/proxy/key_budgets"
+  }
+ ]
+}
