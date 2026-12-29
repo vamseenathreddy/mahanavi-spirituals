@@ -1,0 +1,128 @@
+{
+ "title": "2027 టాప్ 5 అదృష్ట రాశులు",
+ "traits": [
+  [
+   "కుంభం",
+   "సెప్టెంబర్ · జూలై · ఆగస్టు",
+   "భాగస్వామ్యాలకు గురుబలం"
+  ],
+  [
+   "తుల",
+   "జనవరి · నవంబర్ · డిసెంబర్",
+   "లాభాలకు మంచి సమయం"
+  ],
+  [
+   "మకరం",
+   "మార్చి · డిసెంబర్ · ఏప్రిల్",
+   "ధైర్యంగా ముందడుగు"
+  ],
+  [
+   "మీనం",
+   "జూన్ · మే · ఫిబ్రవరి",
+   "పిల్లలు, చదువుల సంతోషం"
+  ],
+  [
+   "వృశ్చికం",
+   "జూన్ · జూలై · సెప్టెంబర్",
+   "భాగ్యం, పనిలో పురోగతి"
+  ]
+ ],
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "hook",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "2027లో అదృష్టం ఎవరిది? టాప్ ఐదు రాశులు! మొదటి స్థానం ఎవరిదో చివరి వరకు చూడండి.",
+   "marks": [
+    "2027లో",
+    "టాప్",
+    "మొదటి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r0",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "ఐదో స్థానం, కుంభ రాశి. సెప్టెంబర్, జూలై, ఆగస్టు నెలలు బాగా కలిసొస్తాయి. గురుబలం భాగస్వామ్యాలకు తోడు.",
+   "marks": [
+    "ఐదో",
+    "సెప్టెంబర్,",
+    "గురుబలం"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r1",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "నాలుగో స్థానం, తుల రాశి. జనవరి, నవంబర్, డిసెంబర్ నెలలు మీవే. లాభాలకు మంచి సమయం.",
+   "marks": [
+    "నాలుగో",
+    "జనవరి,",
+    "లాభాలకు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r2",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మూడో స్థానం, మకర రాశి. మార్చి, డిసెంబర్, ఏప్రిల్ నెలలు అనుకూలం. ధైర్యంగా ముందడుగు వేయండి.",
+   "marks": [
+    "మూడో",
+    "మార్చి,",
+    "ధైర్యంగా"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r3",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "రెండో స్థానం, మీన రాశి. జూన్, మే, ఫిబ్రవరి నెలలు శుభం. పిల్లలు, చదువుల విషయంలో సంతోషం.",
+   "marks": [
+    "రెండో",
+    "జూన్,",
+    "పిల్లలు,"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r4",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మొదటి స్థానం, వృశ్చిక రాశి! జూన్, జూలై, సెప్టెంబర్ నెలలు అద్భుతం. భాగ్యం, పనిలో పురోగతి.",
+   "marks": [
+    "మొదటి",
+    "జూన్,",
+    "భాగ్యం,"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_yt",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీ రాశి లేదా? దిగులు వద్దు, ప్రతి రాశికీ మంచి నెలలు ఉంటాయి. మీ రాశి కామెంట్ చేసి, సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మీ రాశి లేదా?",
+    "మీ రాశి కామెంట్",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_meta",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీ రాశి లేదా? దిగులు వద్దు, ప్రతి రాశికీ మంచి నెలలు ఉంటాయి. మరిన్ని విశేషాల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "మీ రాశి లేదా?",
+    "మరిన్ని",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
