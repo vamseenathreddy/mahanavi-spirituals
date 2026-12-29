@@ -10,6 +10,7 @@ import datetime as dt
 import sys
 from zoneinfo import ZoneInfo
 
+from channels import text_posts
 from channels.engine import state as state_mod
 from channels.engine import upload as eng_upload
 from mahanavi.config import get_settings
@@ -29,16 +30,20 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--public", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--meta-only", action="store_true", help="only make the Facebook and Instagram photo and caption")
     ap.add_argument("--date", default="")
     a = ap.parse_args(argv)
     settings = get_settings()
     day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(IST).date()
+    if day < text_posts.FIRST_DAY and not (a.dry_run or a.meta_only):
+        print("SKIP: the text cards start on 30 Dec.")
+        return 0
     seo = rd.build_seo(day)
     print(f"{day}: {seo.title}\n{seo.description[:600]}\n")
     out = settings.output_dir / f"rashi_daily_{day.isoformat()}.mp4"
     try:
         uploader = YouTubeShortsUploader(settings)
-        yt = None if a.dry_run else uploader._build_service()  # noqa: SLF001
+        yt = None if a.dry_run or a.meta_only else uploader._build_service()  # noqa: SLF001
         if yt is not None:
             try:
                 post_ledger.check(settings.youtube_token_file, brand_title(seo.title), seo.description)
@@ -48,10 +53,11 @@ def main(argv: list[str] | None = None) -> int:
             except post_ledger.DuplicatePost as dup:
                 print(f"SKIP: {dup}")
                 return 0
-        card.render(day, out)
-        thumb = card.thumbnail(day, out.with_suffix(".jpg"))
+        thumb = text_posts.still_card("rasi", day, out.with_suffix(".jpg"))
+        text_posts.still_video(thumb, out)
+        text_posts.prepare("rasi", thumb, seo.title, seo.description)
         print(f"Rendered {out}")
-        if a.dry_run:
+        if a.dry_run or a.meta_only:
             return 0
         res = uploader.upload(out, seo, privacy_status="public" if a.public else "private", language="te", localizations=rd.localizations(day))
         if not res.success:
