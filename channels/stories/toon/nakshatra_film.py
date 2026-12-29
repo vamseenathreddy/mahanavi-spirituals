@@ -64,7 +64,7 @@ def star_card(name: str, label: str, line: str, colour):
             cut = min(range(1, len(words)), key=lambda i: max(len(" ".join(words[:i])), len(" ".join(words[i:]))))
             lines = [" ".join(words[:cut]), " ".join(words[cut:])]
         for text, size, fill, y in ((label, 58, PINK, 1268), *((t, 74, colour, 1345 + 78 * i) for i, t in enumerate(lines))):
-            f, fit = vf.fitted(text, size, 830)
+            f, fit = vf.fitted(text, size, 810)
             d.text((540, y), text, font=f, fill=fill, anchor="mm", stroke_width=max(5, fit // 10), stroke_fill=vf.INKED)
 
     return vf.layer(paint)

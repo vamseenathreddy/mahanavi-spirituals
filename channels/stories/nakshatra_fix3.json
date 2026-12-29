@@ -1,0 +1,22 @@
+{
+ "title": "చంద్రుడి 27 భార్యలు: భాగం 3",
+ "scenes": [
+  {
+   "key": "n27",
+   "voice": "Aoede",
+   "take": "p3b",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "రేవతి నక్షత్రం. అధిదేవత పూషుడు. పశు సంపదకు అధిపతి కావాలని కోరుకున్నాడు. మీ బలం, దారి చూపే దయ.",
+   "marks": [
+    "రేవతి",
+    "పశు సంపదకు",
+    "మీ బలం"
+   ],
+   "hold": 0.1,
+   "name": "రేవతి",
+   "god": "పూషుడు",
+   "wish": "పశు సంపదకు అధిపతి కావాలని కోరుకున్నాడు",
+   "strength": "దారి చూపే దయ"
+  }
+ ]
+}
