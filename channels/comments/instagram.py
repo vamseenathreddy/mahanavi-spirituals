@@ -28,17 +28,17 @@ GAP = 3  # seconds between replies, so a burst does not look like a bot flood
 HOURS = 48
 DAYS = 7  # Instagram looks this far back, so a late run never loses a comment
 
-REPLIES = {
-    "rama": ["జై శ్రీరామ్ 🙏", "జై శ్రీరామ్! శ్రీరాముని ఆశీస్సులు మీకు ఉండాలి 🙏", "శ్రీరామ జయరామ జయజయ రామ 🙏"],
-    "shiva": ["ఓం నమః శివాయ 🙏", "హర హర మహాదేవ! శివయ్య దీవెనలు మీకు ఉండాలి 🙏"],
-    "govinda": ["గోవిందా గోవిందా 🙏", "ఓం నమో వేంకటేశాయ 🙏"],
-    "krishna": ["హరే కృష్ణ 🙏", "కృష్ణం వందే జగద్గురుం 🙏"],
+REPLIES = {  # short and plain, the way a person types (the owner, 30 Dec)
+    "rama": ["జై శ్రీరామ్ 🙏"],
+    "shiva": ["ఓం నమః శివాయ 🙏"],
+    "govinda": ["గోవిందా గోవింద 🙏"],
+    "krishna": ["హరే కృష్ణ 🙏"],
     "hanuman": ["జై హనుమాన్ 🙏"],
     "amma": ["ఓం శ్రీ మాత్రే నమః 🙏"],
-    "ganesha": ["ఓం గం గణపతయే నమః 🙏"],
+    "ganesha": ["జై గణేశ 🙏"],
     "surya": ["ఓం సూర్యాయ నమః 🙏"],
-    "thanks": ["ధన్యవాదాలు 🙏 మీకు శుభం కలగాలి", "మీ ఆదరణకు ధన్యవాదాలు 🙏", "ధన్యవాదాలండి 🌸"],
-    "namaste": ["🙏🌸", "శుభమస్తు 🙏", "సర్వేజనా సుఖినోభవంతు 🙏"],
+    "thanks": ["థాంక్స్ అండి 🙏", "ధన్యవాదాలు అండి 🙏"],
+    "namaste": ["🙏", "🙏🙏"],
 }
 # A reply goes out only when EVERY word of the comment is in this list.
 WORDS = {
