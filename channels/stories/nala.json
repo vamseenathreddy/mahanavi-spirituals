@@ -1,0 +1,187 @@
+{
+ "title": "నల దమయంతి",
+ "note": "Source: Mahabharata, Vana Parva (Nalopakhyana).",
+ "cover": [
+  "నల దమయంతి",
+  "ఐదుగురు నలులు!",
+  "అసలు ఎవరు?"
+ ],
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "a warm, lively female Telugu storyteller telling a sweet romantic story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "ఒకరినొకరు చూడకుండానే ప్రేమించుకున్నారు! మధ్యలో ఒక బంగారు హంస.",
+   "marks": [
+    "ఒకరినొకరు",
+    "మధ్యలో"
+   ],
+   "head": "నల దమయంతి",
+   "caps": [
+    [
+     "చూడకుండానే\nప్రేమ!",
+     "P"
+    ],
+    [
+     "మధ్యలో\nబంగారు హంస",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "swan",
+   "style": "a warm, lively female Telugu storyteller telling a sweet romantic story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "నిషధ రాజు నలుడు ఒక బంగారు హంసను పట్టుకుని, జాలిపడి వదిలేశాడు. కృతజ్ఞతగా అది దమయంతి దగ్గరికి వెళ్ళింది.",
+   "marks": [
+    "నిషధ",
+    "జాలిపడి",
+    "కృతజ్ఞతగా"
+   ],
+   "head": "హంస రాయబారం",
+   "caps": [
+    [
+     "నిషధ రాజు\nనలుడు",
+     "W"
+    ],
+    [
+     "జాలిపడి\nవదిలేశాడు",
+     "P"
+    ],
+    [
+     "దమయంతి\nదగ్గరికి!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "message",
+   "style": "a warm, lively female Telugu storyteller telling a sweet romantic story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "విదర్భ రాకుమారి దమయంతికి, నలుడి గుణాలు వర్ణించింది. అంతే, ఆమె మనసు అతనిదైపోయింది.",
+   "marks": [
+    "విదర్భ",
+    "నలుడి",
+    "అంతే,"
+   ],
+   "head": "ప్రేమ సందేశం",
+   "caps": [
+    [
+     "విదర్భ రాకుమారి\nదమయంతి",
+     "P"
+    ],
+    [
+     "నలుడి గుణాలు\nవర్ణించింది",
+     "W"
+    ],
+    [
+     "మనసు\nఅతనిదే!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "gods",
+   "style": "a warm, lively female Telugu storyteller telling a sweet romantic story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "స్వయంవరానికి ఇంద్రుడు, అగ్ని, వరుణుడు, యముడు కూడా వచ్చారు. నలుగురూ అచ్చం నలుడి రూపం దాల్చారు!",
+   "marks": [
+    "స్వయంవరానికి",
+    "నలుగురూ"
+   ],
+   "head": "స్వయంవరం",
+   "caps": [
+    [
+     "దేవతలు కూడా\nవచ్చారు",
+     "W"
+    ],
+    [
+     "ఐదుగురు\nనలులు!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "test",
+   "style": "a warm, lively female Telugu storyteller telling a sweet romantic story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "దమయంతి మనసారా ప్రార్థించింది. అప్పుడు గమనించింది. దేవతలు రెప్ప వేయరు, వారి పాదాలు నేలను తాకవు. నీడ పడింది ఒక్కరికే!",
+   "marks": [
+    "దమయంతి",
+    "దేవతలు",
+    "నీడ"
+   ],
+   "head": "ఎవరు అసలు నలుడు?",
+   "caps": [
+    [
+     "ఆమె\nప్రార్థించింది",
+     "P"
+    ],
+    [
+     "రెప్ప వేయరు,\nనేల తాకరు",
+     "W"
+    ],
+    [
+     "నీడ\nఒక్కరికే!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "garland",
+   "style": "a warm, lively female Telugu storyteller telling a sweet romantic story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "ఆమె వరమాల నలుడి మెడలోనే వేసింది. ఆమె ప్రేమకు మెచ్చి, దేవతలూ దీవించారు. తర్వాత కలి పెట్టిన కష్టాలను కూడా ఆ ప్రేమే గెలిచింది.",
+   "marks": [
+    "ఆమె వరమాల",
+    "ఆమె ప్రేమకు",
+    "తర్వాత"
+   ],
+   "head": "ప్రేమ గెలిచింది",
+   "caps": [
+    [
+     "వరమాల\nనలుడికే!",
+     "Y"
+    ],
+    [
+     "దేవతలూ\nదీవించారు",
+     "W"
+    ],
+    [
+     "కష్టాలనూ\nగెలిచిన ప్రేమ",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "a warm, lively female Telugu storyteller telling a sweet romantic story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "ఇలాంటి పురాణ ప్రేమ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "ఆధారం: మహాభారతం",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ]
+}
