@@ -135,9 +135,9 @@ def run(live: bool, token: str) -> None:
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     now = datetime.now(timezone.utc)
     since = now - timedelta(hours=HOURS)
-    if live:  # only comments written after the first live run
-        state.setdefault("start", now.isoformat())
-        since = max(since, datetime.fromisoformat(state["start"]) - timedelta(hours=1))
+    if live:  # from two days before the first live run onwards
+        state.setdefault("start", since.isoformat())
+        since = max(since, datetime.fromisoformat(state["start"]))
     done = set(state.get("done", []))
     found = [c for c in waiting(ig_id, posting, since) if c["id"] not in done]
     lines, counts = [], {"reply": 0, "hide": 0, "owner": 0, "failed": 0}

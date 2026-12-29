@@ -30,8 +30,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: out/comments
-          key: insta-comments-${{ github.run_id }}
-          restore-keys: insta-comments-
+          key: insta-comments-v2-${{ github.run_id }}
+          restore-keys: insta-comments-v2-
 
       - name: Read and answer
         env:
