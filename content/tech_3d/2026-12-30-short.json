@@ -91,24 +91,18 @@
   {
    "set": "photo",
    "data": {
-    "image": "wheel"
+    "image": "wheel",
+    "fit": "card"
    },
    "beats": [
     {
      "say": "Your AI agent can get stuck in a loop, and every lap is another model call you pay for.",
      "shot": {
-      "u": 0.45,
+      "u": 0.5,
       "v": 0.5,
-      "zoom": 1.14,
-      "slide": 0.2
+      "zoom": 1.14
      },
-     "do": [
-      {
-       "act": "key",
-       "at": "loop",
-       "text": "Stuck in a loop?\n**Every lap costs**"
-      }
-     ]
+     "do": []
     }
    ]
   },
