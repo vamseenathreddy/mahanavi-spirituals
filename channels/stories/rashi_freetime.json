@@ -1,0 +1,247 @@
+{
+ "title": "రాశి: ఖాళీ సమయంలో",
+ "traits": [
+  [
+   "మేషం",
+   "ఆటలు, బైక్ రైడ్",
+   "ఊరికే కూర్చోవడం అస్సలు రాదు!"
+  ],
+  [
+   "వృషభం",
+   "మంచి భోజనం, నిద్ర",
+   "హాయిగా ఉండటమే వీళ్ల పండగ!"
+  ],
+  [
+   "మిథునం",
+   "ఫోన్, కబుర్లు",
+   "మాటలు మొదలైతే ఆగవు!"
+  ],
+  [
+   "కర్కాటకం",
+   "ఇల్లు, వంట",
+   "ఇల్లే వీళ్ల స్వర్గం!"
+  ],
+  [
+   "సింహం",
+   "షాపింగ్, ఫోటోలు",
+   "అందరి చూపు వీళ్ల మీదే!"
+  ],
+  [
+   "కన్య",
+   "సర్దడం, చదవడం",
+   "ఖాళీలోనూ పని వెతుక్కుంటారు!"
+  ],
+  [
+   "తుల",
+   "సంగీతం, అలంకరణ",
+   "అందమైనదంతా వీళ్లకి ఇష్టం!"
+  ],
+  [
+   "వృశ్చికం",
+   "రహస్యాలు, సినిమాలు",
+   "ప్రతి విషయం లోతుగా తవ్వుతారు!"
+  ],
+  [
+   "ధనుస్సు",
+   "ప్రయాణాలు",
+   "ఇంట్లో కాలు నిలవదు!"
+  ],
+  [
+   "మకరం",
+   "రేపటి ప్లాన్లు",
+   "ఖాళీ సమయం కూడా వృథా కానివ్వరు!"
+  ],
+  [
+   "కుంభం",
+   "టెక్నాలజీ, కొత్త ఐడియాలు",
+   "బుర్ర ఎప్పుడూ కొత్తదే వెతుకుతుంది!"
+  ],
+  [
+   "మీనం",
+   "పాటలు, కలలు",
+   "కలల లోకంలో విహారం!"
+  ]
+ ],
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "hook",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "పని లేనప్పుడు, ఖాళీ సమయంలో మీ రాశి వాళ్లు ఏం చేస్తారు? మీ రాశి వచ్చేసరికి నవ్వకుండా ఉండలేరు!",
+   "marks": [
+    "పని",
+    "మీ రాశి వాళ్లు",
+    "నవ్వకుండా"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r0",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మేషం రాశి. ఖాళీ దొరికితే ఆటలు, బైక్ రైడ్. ఊరికే కూర్చోవడం అస్సలు రాదు!",
+   "marks": [
+    "మేషం",
+    "ఖాళీ",
+    "ఊరికే"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r1",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "వృషభం రాశి. మంచి భోజనం చేసి, హాయిగా ఓ కునుకు. హాయిగా ఉండటమే వీళ్ల పండగ!",
+   "marks": [
+    "వృషభం",
+    "మంచి",
+    "హాయిగా"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r2",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మిథునం రాశి. ఫోన్ పట్టుకుని గంటల కొద్దీ కబుర్లు. మాటలు మొదలైతే ఆగవు!",
+   "marks": [
+    "మిథునం",
+    "ఫోన్",
+    "మాటలు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r3",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "కర్కాటకం రాశి. ఇంట్లోనే ఉండి, ఇష్టమైన వంట, ఇంటివాళ్లతో ముచ్చట్లు. ఇల్లే వీళ్ల స్వర్గం!",
+   "marks": [
+    "కర్కాటకం",
+    "ఇంట్లోనే",
+    "ఇల్లే"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r4",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "సింహం రాశి. చక్కగా తయారై షాపింగ్, ఫోటోలు. అందరి చూపు వీళ్ల మీదే!",
+   "marks": [
+    "సింహం",
+    "చక్కగా",
+    "అందరి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r5",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "కన్య రాశి. ఇల్లు సర్దడం, లేదా ఓ మంచి పుస్తకం. ఖాళీలోనూ పని వెతుక్కుంటారు!",
+   "marks": [
+    "కన్య",
+    "ఇల్లు",
+    "ఖాళీలోనూ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r6",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "తుల రాశి. మంచి పాటలు, అందంగా ముస్తాబు. అందమైనదంతా వీళ్లకి ఇష్టం!",
+   "marks": [
+    "తుల",
+    "మంచి",
+    "అందమైనదంతా"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r7",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "వృశ్చికం రాశి. సస్పెన్స్ సినిమా, లేదా ఏదో రహస్యం మీద ఆరా. ప్రతి విషయం లోతుగా తవ్వుతారు!",
+   "marks": [
+    "వృశ్చికం",
+    "సస్పెన్స్",
+    "ప్రతి"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r8",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "ధనుస్సు రాశి. బండి తీసి కొత్త చోటుకి ప్రయాణం. ఇంట్లో కాలు నిలవదు!",
+   "marks": [
+    "ధనుస్సు",
+    "బండి",
+    "ఇంట్లో"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r9",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మకరం రాశి. రేపటి పనులు, డబ్బు లెక్కలు, కొత్త ప్లాన్లు. ఖాళీ సమయం కూడా వృథా కానివ్వరు!",
+   "marks": [
+    "మకరం",
+    "రేపటి",
+    "ఖాళీ"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r10",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "కుంభం రాశి. కొత్త ఫోన్లు, వీడియోలు, కొత్త ఐడియాలు. బుర్ర ఎప్పుడూ కొత్తదే వెతుకుతుంది!",
+   "marks": [
+    "కుంభం",
+    "కొత్త",
+    "బుర్ర"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r11",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీనం రాశి. చెవిలో పాటలు పెట్టుకుని ఊహల్లోకి. కలల లోకంలో విహారం!",
+   "marks": [
+    "మీనం",
+    "చెవిలో",
+    "కలల"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_yt",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీరు ఖాళీగా ఉంటే ఏం చేస్తారు? కామెంట్ చేయండి. సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మీరు",
+    "కామెంట్",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_meta",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీరు ఖాళీగా ఉంటే ఏం చేస్తారు? మరిన్ని సరదా విషయాల కోసం, ఫాలో అవ్వండి.",
+   "marks": [
+    "మీరు",
+    "మరిన్ని",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
