@@ -77,15 +77,15 @@ class Film(Base):
         down = ease((u - fall - 0.5) / 1.6)
         sat = satyavan(t, "hold", "chest", closed=down > 0.6)
         lay = sat.moved(self.tip(down * 1.45))
-        shot.add(put(lay, (0.40, 0.10 * down, 0.35), -0.15, 1.0))
-        shot.add(put(savitri(t, sad=1.0 if u > fall else 0.0), (-0.55, 0, 0.40), 0.45, 1.04))
+        shot.add(put(lay, (0.40 + 0.40 * down, 0.06 * down, 0.35), -0.15 * (1 - down), 1.0 - 0.12 * down))
+        shot.add(put(savitri(t, sad=1.0 if u > fall else 0.0), (-0.55 - 0.30 * down, 0, 0.40 - 0.55 * down), 0.45, 1.04))
         if u > come - 0.2:
             shot.add(put(yama(t), (0.25, 0, -1.0), -0.1, 1.15), vc.halo(t, (0.25, 2.0, -1.4), 0.6))
         return shot
 
     def tip(self, angle):
         from channels.stories.toon.cast import about
-        return about((0.1, 0.05, 0.0), rz(-angle))
+        return about((0.0, 0.1, 0.0), rz(angle))
 
     def shot_follow(self, t, u, d):
         walk, boons = self.mark("follow", 1), self.mark("follow", 2)
