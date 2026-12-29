@@ -9,10 +9,13 @@ only counts are printed, never a name or a comment.
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -189,14 +192,51 @@ def run(live: bool, token: str) -> None:
         STATE.write_text(json.dumps(state))
 
 
+def pending(token: str) -> None:
+    """Unanswered comments, encrypted to REPLY_CERT: the log is public, so no name or text goes in it."""
+    where = meta.targets(token)
+    since = datetime.now(timezone.utc) - timedelta(hours=HOURS)
+    rows = [{k: c.get(k, "") for k in ("id", "username", "text", "link")}
+            for c in waiting(where["instagram"], where["token"], since)]
+    with tempfile.NamedTemporaryFile("wb") as cert:
+        cert.write(base64.b64decode(os.environ["REPLY_CERT"]))
+        cert.flush()
+        sealed = subprocess.run(["openssl", "cms", "-encrypt", "-binary", "-aes-256-cbc", "-outform", "DER", cert.name],
+                                input=json.dumps(rows).encode(), capture_output=True, check=True).stdout
+    print(f"comments waiting: {len(rows)}")
+    print("SEALED " + base64.b64encode(sealed).decode())
+
+
+def reply_to(token: str) -> None:
+    """Send the replies the owner approved: REPLIES_JSON is {comment id: text}."""
+    posting = meta.targets(token)["token"]
+    sent = failed = 0
+    for comment_id, text in json.loads(os.environ["REPLIES_JSON"]).items():
+        try:
+            if not comment_id.isdigit():
+                raise meta.MetaError("not a comment id")
+            meta.call("POST", f"{meta.GRAPH}/{comment_id}/replies", posting, {"message": text})
+            sent += 1
+            time.sleep(GAP)
+        except meta.MetaError as err:
+            failed += 1
+            print(f"one reply failed: {err}")
+    print(f"approved replies: sent {sent}, failed {failed}")
+
+
 def main() -> int:
     mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
     token = os.environ.get(meta.TOKEN_ENV, "").strip()
-    if mode not in ("preview", "live") or not token:
+    if mode not in ("preview", "live", "pending", "send") or not token:
         print("usage: python -m channels.comments.instagram preview|live (needs the Meta key)")
         return 2
     try:
-        run(mode == "live", token)
+        if mode == "pending":
+            pending(token)
+        elif mode == "send":
+            reply_to(token)
+        else:
+            run(mode == "live", token)
     except meta.MetaError as err:
         print(f"COMMENTS: FAILED ({err})")
         return 1
