@@ -1,0 +1,220 @@
+{
+ "title": "సావిత్రి సత్యవంతుడు",
+ "note": "Owner 2026-12-29: love stories every 2 hours on Instagram. Source: Mahabharata, Vana Parva.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "a warm, lively female Telugu storyteller telling a moving love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "ప్రేమ యముడినే ఓడించగలదా? సావిత్రి చేసి చూపించింది!",
+   "marks": [
+    "ప్రేమ",
+    "ఓడించగలదా?",
+    "సావిత్రి"
+   ],
+   "head": "సావిత్రి ప్రేమ",
+   "caps": [
+    [
+     "ప్రేమ\nయముడినే",
+     "Y"
+    ],
+    [
+     "ఓడించగలదా?",
+     "W"
+    ],
+    [
+     "సావిత్రి\nచేసి చూపింది!",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "choose",
+   "style": "a warm, lively female Telugu storyteller telling a moving love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "అశ్వపతి మహారాజు కూతురు సావిత్రి, అడవిలో ఉంటున్న సత్యవంతుడిని మనసారా ప్రేమించింది.",
+   "marks": [
+    "అశ్వపతి",
+    "అడవిలో",
+    "మనసారా"
+   ],
+   "head": "ఆమె ఎంచుకున్నది",
+   "caps": [
+    [
+     "రాకుమారి\nసావిత్రి",
+     "P"
+    ],
+    [
+     "అడవిలో\nసత్యవంతుడు",
+     "W"
+    ],
+    [
+     "మనసారా\nప్రేమించింది",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "narada",
+   "style": "a warm, lively female Telugu storyteller telling a moving love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "నారదుడు హెచ్చరించాడు, అతనికి ఒక్క ఏడాదే ఆయుష్షు అని. అయినా ఆమె మనసు మారలేదు.",
+   "marks": [
+    "నారదుడు",
+    "అతనికి",
+    "అయినా"
+   ],
+   "head": "నారదుడి హెచ్చరిక",
+   "caps": [
+    [
+     "నారదుడు\nహెచ్చరించాడు",
+     "W"
+    ],
+    [
+     "ఒక్క ఏడాదే\nఆయుష్షు!",
+     "Y"
+    ],
+    [
+     "అయినా\nమనసు మారలేదు",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "day",
+   "style": "a warm, lively female Telugu storyteller telling a moving love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "ఏడాది గడిచింది. కట్టెలు కొడుతూ సత్యవంతుడు ఆమె ఒడిలో ఒరిగిపోయాడు. యముడు వచ్చి ప్రాణాలు తీసుకెళ్ళాడు.",
+   "marks": [
+    "ఏడాది",
+    "కట్టెలు",
+    "యముడు"
+   ],
+   "head": "ఆ రోజు",
+   "caps": [
+    [
+     "ఏడాది\nగడిచింది",
+     "W"
+    ],
+    [
+     "ఒడిలో\nఒరిగిపోయాడు",
+     "P"
+    ],
+    [
+     "యముడు\nవచ్చాడు!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "follow",
+   "style": "a warm, lively female Telugu storyteller telling a moving love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "సావిత్రి ఆగలేదు. యముడి వెంటే నడిచింది. ఆమె ధర్మ వాక్కులకు మెచ్చి, యముడు వరాలు ఇవ్వసాగాడు.",
+   "marks": [
+    "సావిత్రి",
+    "యముడి",
+    "ఆమె"
+   ],
+   "head": "వెంటే సావిత్రి",
+   "caps": [
+    [
+     "సావిత్రి\nఆగలేదు!",
+     "P"
+    ],
+    [
+     "యముడి వెంటే\nనడిచింది",
+     "W"
+    ],
+    [
+     "వరాలు\nఇవ్వసాగాడు",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "boon",
+   "style": "a warm, lively female Telugu storyteller telling a moving love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "మామగారికి చూపు, రాజ్యం అడిగింది. చివరగా, నాకు నూరుగురు కుమారులు కలగాలి అంది. యముడు తథాస్తు అన్నాడు!",
+   "marks": [
+    "మామగారికి",
+    "చివరగా,",
+    "యముడు"
+   ],
+   "head": "తెలివైన వరం",
+   "caps": [
+    [
+     "మామగారికి\nచూపు, రాజ్యం",
+     "W"
+    ],
+    [
+     "నూరుగురు\nకుమారులు!",
+     "P"
+    ],
+    [
+     "తథాస్తు!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "win",
+   "style": "a warm, lively female Telugu storyteller telling a moving love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "భర్త లేకుండా ఆ వరం ఎలా నిజమవుతుంది? యముడు చిరునవ్వుతో సత్యవంతుడి ప్రాణం తిరిగిచ్చాడు.",
+   "marks": [
+    "భర్త",
+    "యముడు"
+   ],
+   "head": "ప్రేమే గెలిచింది",
+   "caps": [
+    [
+     "భర్త లేకుండా\nఎలా?",
+     "W"
+    ],
+    [
+     "ప్రాణం\nతిరిగిచ్చాడు!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "a warm, lively female Telugu storyteller telling a moving love story: full of feeling and energy from the first word, expressive rise and fall, crisp, never slow or flat",
+   "say": "ఇలాంటి పురాణ ప్రేమ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "ఆధారం: మహాభారతం",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ],
+ "cover": [
+  "సావిత్రి సత్యవంతుడు",
+  "ప్రేమ యముడినే",
+  "ఓడించిందా?"
+ ]
+}
