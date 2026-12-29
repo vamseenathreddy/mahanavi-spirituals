@@ -58,12 +58,12 @@ def star_card(name: str, label: str, line: str, colour):
     """the star's name stays; under it the god, then the god's wish, then the strength"""
     def paint(d):
         f, fit = vf.fitted(name, 128, 800)
-        d.text((540, 1235), name, font=f, fill=YELLOW, anchor="mm", stroke_width=max(5, fit // 10), stroke_fill=vf.INKED)
+        d.text((540, 1170), name, font=f, fill=YELLOW, anchor="mm", stroke_width=max(5, fit // 10), stroke_fill=vf.INKED)
         words, lines = line.split(), [line]
         if vf.font(76, 800).getlength(line) > 820:
             cut = min(range(1, len(words)), key=lambda i: max(len(" ".join(words[:i])), len(" ".join(words[i:]))))
             lines = [" ".join(words[:cut]), " ".join(words[cut:])]
-        for text, size, fill, y in ((label, 58, PINK, 1335), *((t, 76, colour, 1415 + 82 * i) for i, t in enumerate(lines))):
+        for text, size, fill, y in ((label, 58, PINK, 1268), *((t, 74, colour, 1345 + 78 * i) for i, t in enumerate(lines))):
             f, fit = vf.fitted(text, size, 830)
             d.text((540, y), text, font=f, fill=fill, anchor="mm", stroke_width=max(5, fit // 10), stroke_fill=vf.INKED)
 
