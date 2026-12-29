@@ -1,0 +1,32 @@
+{
+ "title": "సత్య హరిశ్చంద్రుడు",
+ "scenes": [
+  {
+   "key": "reason",
+   "voice": "Aoede",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "take": "3",
+   "say": "విశ్వామిత్రుడు ఎందుకు అడిగాడో తెలుసా? వేటలో ఒక స్త్రీ ఆర్తనాదం విని, కాపాడాలని వెళ్ళిన రాజు, ఋషి తపస్సుకు భంగం కలిగించాడు. క్షమించమని వేడుకుని, ఏది అడిగినా ఇస్తానని మాట ఇచ్చాడు. దేవీ భాగవతం ప్రకారం, వసిష్ఠుడు ఈ రాజును పొగిడితే, పరీక్షిస్తానని విశ్వామిత్రుడు ఇలా చేశాడు.",
+   "marks": [
+    "విశ్వామిత్రుడు",
+    "వేటలో",
+    "క్షమించమని",
+    "దేవీ"
+   ],
+   "hold": 0.5
+  },
+  {
+   "key": "daanam",
+   "voice": "Aoede",
+   "style": "a warm Telugu woman storyteller telling a great old story: clear, full of feeling, curious at the start, tender and heavy in the sad parts, proud at the end, natural pauses, lively and not rushed",
+   "take": "3",
+   "say": "విశ్వామిత్రుడు దక్షిణగా రాజ్యాన్నే అడిగాడు. ఇచ్చిన మాట కోసం హరిశ్చంద్రుడు రాజ్యమంతా ఇచ్చేశాడు.",
+   "marks": [
+    "విశ్వామిత్రుడు",
+    "ఇచ్చిన",
+    "రాజ్యమంతా"
+   ],
+   "hold": 0.3
+  }
+ ]
+}

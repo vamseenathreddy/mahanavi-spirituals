@@ -93,7 +93,9 @@ class Film(rk.Film):
                                    (2, "పురాణాల్లో\nఉన్నాడు!", 116, YELLOW), (3, "గ్రంథాన్ని బట్టి\nపేర్లలో తేడా", 92, WHITE)])
         plate("family", "అయోధ్య", [(None, "భార్య\nచంద్రమతి", 108, WHITE), (1, "ప్రాణమైన కొడుకు\nరోహితుడు", 92, WHITE),
                                    (2, "సంతోషమైన\nరాజ్యం", 108, YELLOW)])
-        plate("daanam", "మాట", [(None, "విశ్వామిత్రుడు\nదానం అడిగాడు", 92, WHITE), (1, "ఇచ్చిన మాట!", 124, YELLOW),
+        plate("reason", "ఎందుకు అడిగాడు?", [(None, "విశ్వామిత్రుడు\nఎందుకు అడిగాడు?", 88, PINK), (1, "తపస్సుకు\nభంగం!", 120, WHITE),
+                                          (2, "\"ఏది అడిగినా\nఇస్తాను\"", 104, YELLOW), (3, "ఇది ఒక పరీక్ష\n(దేవీ భాగవతం)", 84, WHITE)])
+        plate("daanam", "మాట", [(None, "రాజ్యాన్నే\nఅడిగాడు!", 116, WHITE), (1, "ఇచ్చిన మాట!", 124, YELLOW),
                                (2, "రాజ్యమంతా\nఇచ్చేశాడు", 108, WHITE)])
         plate("kashi", "కాశీ", [(None, "దక్షిణ\nఇంకా బాకీ", 112, PINK), (1, "గడువు\nఒక్క నెల", 120, YELLOW),
                                (2, "కట్టుబట్టలతో\nనడక...", 104, WHITE)])
@@ -210,6 +212,32 @@ class Film(rk.Film):
             shot.add(put(boy(t, "raise", "raise", open_mouth=0.3), (0.0, 0.03 * abs(math.sin(t * 6)), 0.75), 0.0, 0.3 + 0.28 * k))
         if u >= land - 0.2:
             shot.add(cast.petals(u - land))
+        return shot
+
+    def shot_reason(self, t, u, d):
+        hunt, sorry, devi = self.mark("reason", 1), self.mark("reason", 2), self.mark("reason", 3)
+        if u < hunt - 0.2:  # the question
+            shot = self.stage(ease(u / d), vf.BLOOD, (0.0, 1.6, 6.0), (0.0, 1.5, 5.0), 1.05)
+            self.palace(shot, t)
+            shot.add(put(vc.rishi(t, "point", "hold", angry=True), (0.0, 0, 0.4), 0.0, 1.05))
+        elif u < sorry - 0.2:  # the hunt: a woman's cry, and the king runs into the sage's penance
+            k = ease((u - hunt + 0.2) / max(sorry - hunt, 0.1))
+            shot = self.stage(k, vf.BLOOD, (0.0, 1.8, 7.0), (0.0, 1.5, 5.8), 1.05)
+            self.night(shot, t, fires=False)
+            ram = king(t, "hold", "raise", open_mouth=0.2)
+            ram.extend(vc.bow(t))
+            shot.add(put(ram, (-1.0 + 0.55 * k, 0.04 * abs(math.sin(t * 7)), 0.4), 0.5, 0.92))
+            shot.add(put(vc.rishi(t, "fold", "fold", closed=True), (0.75, 0, 0.0), -0.4, 0.92), vc.halo(t, (0.75, 1.35, -0.4), 0.6))
+        elif u < devi - 0.2:  # the apology and the promise
+            shot = self.stage(ease(u / d), vf.BLOOD, (0.1, 1.7, 6.4), (0.0, 1.4, 5.2), 1.0)
+            self.night(shot, t, fires=False)
+            shot.add(put(vc.rishi(t, "raise", "hold", angry=True), (-0.68, 0, 0.3), 0.55, 0.98))
+            shot.add(put(king(t, "fold", "fold", nod=0.3), (0.66, 0, 0.35), -0.55, 0.92))
+        else:  # the two sages in heaven
+            shot = self.stage(ease(u / d), vf.GOLDEN, (0.0, 1.7, 6.6), (0.0, 1.5, 5.4), 1.05)
+            shot.add(self.kept("cloud-v", lambda: vc.clouds_under(0.0, -0.02, 17, 24, -0.2, 2.2)))
+            shot.add(put(vc.rishi(t, "bless", "hold", open_mouth=0.3 * abs(math.sin(t * 8))), (-0.65, 0, 0.3), 0.45, 0.95))
+            shot.add(put(vc.rishi(t, "point", "hold", angry=True), (0.65, 0, 0.3), -0.45, 0.95))
         return shot
 
     def shot_daanam(self, t, u, d):
