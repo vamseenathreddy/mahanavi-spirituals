@@ -1,0 +1,276 @@
+{
+ "title": "అసూయ",
+ "note": "Script approved by owner 2026-12-29. Show before posting.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "నిజం చెప్పండి. పక్కవాడు కొత్త కారు కొన్నాడని తెలిసిన రోజు, మీకు ప్రశాంతంగా నిద్ర పట్టిందా?",
+   "marks": [
+    "నిజం",
+    "పక్కవాడు",
+    "మీకు"
+   ],
+   "head": "అసూయ",
+   "caps": [
+    [
+     "నిజం\nచెప్పండి",
+     "W"
+    ],
+    [
+     "పక్కవాడి\nకొత్త కారు",
+     "Y"
+    ],
+    [
+     "నిద్ర\nపట్టిందా?",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "మహాభారతంలో దుర్యోధనుడికి రాజ్యం ఉంది, సంపద ఉంది, సైన్యం ఉంది. అయినా పాండవుల రాజసూయ వైభవం, మయసభ చూశాక నిద్ర పోలేదు.",
+   "marks": [
+    "మహాభారతంలో",
+    "సంపద",
+    "అయినా"
+   ],
+   "head": "మహాభారతం",
+   "caps": [
+    [
+     "దుర్యోధనుడు",
+     "W"
+    ],
+    [
+     "అన్నీ\nఉన్నాయి",
+     "Y"
+    ],
+    [
+     "మయసభ చూసి\nనిద్ర లేదు",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana2",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "తనకి ఉన్నది కనిపించలేదు, వాళ్ళకి ఉన్నదే కనిపించింది. ఆ అసూయ జూదంగా మారింది, జూదం కురుక్షేత్రంగా మారింది. చివరికి ఉన్నదంతా పోయింది.",
+   "marks": [
+    "తనకి",
+    "ఆ",
+    "జూదం",
+    "చివరికి"
+   ],
+   "head": "చివరికి",
+   "caps": [
+    [
+     "వాళ్ళదే\nకనిపించింది",
+     "W"
+    ],
+    [
+     "అసూయ\nజూదమైంది",
+     "P"
+    ],
+    [
+     "జూదం\nయుద్ధమైంది",
+     "Y"
+    ],
+    [
+     "అంతా\nపోయింది",
+     "W"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "car",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "సురేష్ బండి బాగానే నడుస్తోంది. పక్కింట్లో కారు వచ్చింది. పోటీకి అప్పు చేసి పెద్ద కారు కొన్నాడు. ఇప్పుడు కారు ఇంటి ముందు ఉంది, నిద్ర మాత్రం EMI లో పోయింది.",
+   "marks": [
+    "సురేష్",
+    "పోటీకి",
+    "నిద్ర"
+   ],
+   "head": "పక్కింటి కారు",
+   "caps": [
+    [
+     "బండి\nబాగానే ఉంది",
+     "W"
+    ],
+    [
+     "అప్పు చేసి\nపెద్ద కారు",
+     "Y"
+    ],
+    [
+     "నిద్ర\nEMI లో!",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "marks",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "చూడు, మీ మామయ్య కూతురికి ఎన్ని మార్కులో! మన అసూయ పిల్లల మీద పడుతుంది. ఆ పసి మనసు అనుకుంటుంది, నేను ఎప్పటికీ సరిపోను అని.",
+   "marks": [
+    "చూడు,",
+    "మన",
+    "నేను"
+   ],
+   "head": "పిల్లల మార్కులు",
+   "caps": [
+    [
+     "\"ఎన్ని\nమార్కులో చూడు!\"",
+     "Y"
+    ],
+    [
+     "పిల్లల మీద\nబరువు",
+     "W"
+    ],
+    [
+     "\"నేను\nసరిపోను\"",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "phone",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ప్రియ స్నేహితురాలి విహారయాత్ర ఫోటోలు చూసి బాధపడింది. ఆ ఫోటో వెనక ఉన్న అప్పులు, గొడవలు, కన్నీళ్ళు ఎవరూ పోస్ట్ చేయరు. మనం పోల్చుకునేది వాళ్ళ జీవితంతో కాదు, వాళ్ళ ఫోటోతో.",
+   "marks": [
+    "ప్రియ",
+    "ఆ",
+    "మనం"
+   ],
+   "head": "ఫోన్‌లో జీవితాలు",
+   "caps": [
+    [
+     "ఫోటోలు చూసి\nబాధ",
+     "W"
+    ],
+    [
+     "వెనక కథ\nకనిపించదు",
+     "P"
+    ],
+    [
+     "పోలిక\nఫోటోతో!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "turn",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఎదుటివాడు ఎదిగితే బాధపడకండి, ఎలా ఎదిగాడో నేర్చుకోండి. పోల్చుకోవాలంటే నిన్నటి మీతో పోల్చుకోండి.",
+   "marks": [
+    "ఎదుటివాడు",
+    "ఎలా",
+    "పోల్చుకోవాలంటే"
+   ],
+   "head": "ఇలా చూడండి",
+   "caps": [
+    [
+     "బాధ\nవద్దు",
+     "W"
+    ],
+    [
+     "నేర్చుకోండి",
+     "Y"
+    ],
+    [
+     "నిన్నటి\nమీతో",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "stay",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "అసూయ ఎదుటివాడి ఇంటిని ఏమీ చేయదు, మీ మనశ్శాంతినే కాల్చేస్తుంది. ఈ రోజు మీకు ఉన్న మూడు మంచి విషయాలు గుర్తు చేసుకోండి.",
+   "marks": [
+    "అసూయ",
+    "ఈ"
+   ],
+   "head": "మనశ్శాంతి",
+   "caps": [
+    [
+     "కాలేది\nమీ శాంతే",
+     "P"
+    ],
+    [
+     "మీకున్న 3\nమంచి విషయాలు",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "bless",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "తృప్తి ఉన్నవాడే నిజమైన ధనవంతుడు. జై శ్రీరామ్!",
+   "marks": [
+    "తృప్తి",
+    "జై"
+   ],
+   "head": "తృప్తి",
+   "caps": [
+    [
+     "తృప్తే\nఅసలు ధనం",
+     "Y"
+    ],
+    [
+     "జై శ్రీరామ్!",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఇలాంటి పురాణ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "Mahanavi Spirituals",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ],
+ "cover": [
+  "అసూయ",
+  "పక్కవాడి కారు",
+  "నిద్ర పోనిచ్చిందా?"
+ ]
+}
