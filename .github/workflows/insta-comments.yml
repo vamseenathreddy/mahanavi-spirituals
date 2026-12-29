@@ -1,9 +1,11 @@
 name: Instagram | answer comments
 
 # Owner 2026-12-30. "preview" only sends a sample to the owner's Telegram and changes
-# nothing. "live" replies and hides. The timer is added after he approves the sample.
+# nothing. "live" replies and hides; the timer runs live.
 # Logs are public: only counts are printed.
 on:
+  schedule:
+    - cron: "7,37 * * * *"  # every 30 minutes; the owner approved going live on 30 Dec
   workflow_dispatch:
     inputs:
       mode:
@@ -36,5 +38,5 @@ jobs:
           META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          MODE: ${{ inputs.mode || 'preview' }}
+          MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode || 'preview' }}
         run: python3 -m channels.comments.instagram "$MODE"
