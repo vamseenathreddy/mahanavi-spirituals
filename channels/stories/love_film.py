@@ -68,9 +68,9 @@ def cover(d: Path) -> None:
     f = mf.Frame(lf.cv2.addWeighted(film.night, 0.45, film.dawn, 0.55, 0))
     f.put(mf.words("2027లో ప్రేమ", 140, mf.CREAM, 900), 540, 500)
     f.put(mf.words("మీ రాశి", 150, mf.GOLD, 900), 540, 665)
-    film.wheel(f, 0.0, 970, 225, 1.0)
-    f.put(heart(230), 540, 975)
-    f.put(mf.words("ఎలా ఉంటుంది?", 140, lf.WHITE, 900), 540, 1320)
+    film.wheel(f, 0.0, 1015, 215, 1.0)
+    f.put(heart(230), 540, 1020)
+    f.put(mf.words("ఎలా ఉంటుంది?", 140, lf.WHITE, 900), 540, 1360)
     Image.fromarray(f.img).save(d / "thumb.jpg", quality=93)
 
 
