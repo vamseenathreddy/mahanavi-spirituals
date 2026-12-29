@@ -1,0 +1,247 @@
+{
+ "title": "2027: ప్రేమలో మీ రాశి",
+ "traits": [
+  [
+   "మేషం",
+   "వెంటనే ప్రేమలో పడతారు",
+   "పంతం తగ్గిస్తే బంధం బలం"
+  ],
+  [
+   "వృషభం",
+   "ప్రాణంగా ప్రేమిస్తారు",
+   "నమ్మకమే మీ వరం"
+  ],
+  [
+   "మిథునం",
+   "మాటలతో మాయ చేస్తారు",
+   "మనసు విప్పి చెప్పండి"
+  ],
+  [
+   "కర్కాటకం",
+   "అమ్మలా చూసుకుంటారు",
+   "మీ గురించీ శ్రద్ధ తీసుకోండి"
+  ],
+  [
+   "సింహం",
+   "రాజులా ప్రేమిస్తారు",
+   "మెచ్చుకోవడం మరవకండి"
+  ],
+  [
+   "కన్య",
+   "పనులతో ప్రేమ చూపిస్తారు",
+   "ఆలోచన తగ్గించి నవ్వండి"
+  ],
+  [
+   "తుల",
+   "జంటగా ఉండటమే ఇష్టం",
+   "మీ మాట కూడా చెప్పండి"
+  ],
+  [
+   "వృశ్చికం",
+   "లోతుగా ప్రేమిస్తారు",
+   "అనుమానం కాదు, అడగండి"
+  ],
+  [
+   "ధనుస్సు",
+   "స్వేచ్ఛ, నిజాయితీ",
+   "కలిసి ప్రయాణం చేయండి"
+  ],
+  [
+   "మకరం",
+   "చేతల్లో చూపిస్తారు",
+   "ఇష్టం మాటల్లోనూ చెప్పండి"
+  ],
+  [
+   "కుంభం",
+   "ముందు స్నేహం",
+   "మీ వాళ్లకు సమయం ఇవ్వండి"
+  ],
+  [
+   "మీనం",
+   "నిజమైన ప్రేమను నమ్ముతారు",
+   "మాటలు మనసుకు పట్టించుకోకండి"
+  ]
+ ],
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "hook",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "2027లో ప్రేమలో మీ రాశి ఎలా ఉంటుంది? మీ స్వభావం, మీకో చిన్న సలహా. మీ వాళ్ల రాశి కూడా తప్పకుండా చూడండి!",
+   "marks": [
+    "2027లో",
+    "మీ స్వభావం",
+    "మీ వాళ్ల"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r0",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మేషం రాశి. వెంటనే ప్రేమలో పడతారు. మనసులో మాట ఆలస్యం లేకుండా చెప్పేస్తారు. కొత్త ఏడాదిలో, పంతం తగ్గిస్తే బంధం బలం!",
+   "marks": [
+    "మేషం",
+    "వెంటనే",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r1",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "వృషభం రాశి. ప్రాణంగా ప్రేమిస్తారు. ఒక్కసారి నమ్మితే జీవితాంతం తోడుంటారు. కొత్త ఏడాదిలో, నమ్మకమే మీ వరం!",
+   "marks": [
+    "వృషభం",
+    "ప్రాణంగా",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r2",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మిథునం రాశి. మాటలతో మాయ చేస్తారు. నవ్విస్తారు, కానీ లోతైన భావాలు దాచుకుంటారు. కొత్త ఏడాదిలో, మనసు విప్పి చెప్పండి!",
+   "marks": [
+    "మిథునం",
+    "మాటలతో",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r3",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "కర్కాటకం రాశి. అమ్మలా చూసుకుంటారు. ప్రతి చిన్న విషయం పట్టించుకుంటారు. కొత్త ఏడాదిలో, మీ గురించీ శ్రద్ధ తీసుకోండి!",
+   "marks": [
+    "కర్కాటకం",
+    "అమ్మలా",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r4",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "సింహం రాశి. రాజులా ప్రేమిస్తారు. పైకి గంభీరం, లోపల వెన్నలాంటి మనసు. కొత్త ఏడాదిలో, మెచ్చుకోవడం మరవకండి!",
+   "marks": [
+    "సింహం",
+    "రాజులా",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r5",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "కన్య రాశి. పనులతో ప్రేమ చూపిస్తారు. అన్నీ సరిగ్గా ఉండాలని ఎక్కువగా ఆలోచిస్తారు. కొత్త ఏడాదిలో, ఆలోచన తగ్గించి నవ్వండి!",
+   "marks": [
+    "కన్య",
+    "పనులతో",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r6",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "తుల రాశి. జంటగా ఉండటమే ఇష్టం. గొడవ లేకుండా అన్నీ సర్దుకుంటారు. కొత్త ఏడాదిలో, మీ మాట కూడా చెప్పండి!",
+   "marks": [
+    "తుల",
+    "జంటగా",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r7",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "వృశ్చికం రాశి. లోతుగా ప్రేమిస్తారు. పైకి చెప్పరు, లోపల మాత్రం సముద్రమంత ప్రేమ. కొత్త ఏడాదిలో, అనుమానం కాదు, అడగండి!",
+   "marks": [
+    "వృశ్చికం",
+    "లోతుగా",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r8",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "ధనుస్సు రాశి. స్వేచ్ఛ, నిజాయితీ. సరైన మనిషి దొరికితే పూర్తిగా కట్టుబడతారు. కొత్త ఏడాదిలో, కలిసి ప్రయాణం చేయండి!",
+   "marks": [
+    "ధనుస్సు",
+    "స్వేచ్ఛ,",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r9",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మకరం రాశి. చేతల్లో చూపిస్తారు. మాటలు తక్కువ, బాధ్యత ఎక్కువ. కొత్త ఏడాదిలో, ఇష్టం మాటల్లోనూ చెప్పండి!",
+   "marks": [
+    "మకరం",
+    "చేతల్లో",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r10",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "కుంభం రాశి. ముందు స్నేహం. కొత్తగా ఆలోచిస్తారు, అందుకే అర్థం కావడానికి సమయం పడుతుంది. కొత్త ఏడాదిలో, మీ వాళ్లకు సమయం ఇవ్వండి!",
+   "marks": [
+    "కుంభం",
+    "ముందు",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r11",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీనం రాశి. నిజమైన ప్రేమను నమ్ముతారు. చాలా సున్నితం, చిన్న మాటకే నొచ్చుకుంటారు. కొత్త ఏడాదిలో, మాటలు మనసుకు పట్టించుకోకండి!",
+   "marks": [
+    "మీనం",
+    "నిజమైన",
+    "కొత్త"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_yt",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీ రాశికి ఇది సరిపోయిందా? కామెంట్ చేయండి. సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మీ",
+    "కామెంట్",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_meta",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and playful, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీ రాశికి ఇది సరిపోయిందా? మరిన్ని విశేషాల కోసం, ఫాలో అవ్వండి.",
+   "marks": [
+    "మీ",
+    "మరిన్ని",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
