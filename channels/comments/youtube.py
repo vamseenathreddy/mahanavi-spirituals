@@ -43,16 +43,20 @@ def waiting(yt, me: str, since: datetime) -> list[dict]:
     stamps = [t["snippet"]["topLevelComment"]["snippet"]["publishedAt"] for t in rows.get("items", [])]
     print(f"threads read: {len(stamps)} | newer than the window: "
           f"{sum(datetime.fromisoformat(x.replace('Z', '+00:00')) >= since for x in stamps)}")
+    others = []
     for t in rows.get("items", []):
         top = t["snippet"]["topLevelComment"]
         s = top["snippet"]
         replies = (t.get("replies") or {}).get("comments", [])
         mine = lambda x: (x.get("authorChannelId") or {}).get("value") == me
+        if not mine(s):
+            others.append(t)
         written = datetime.fromisoformat(s["publishedAt"].replace("Z", "+00:00"))
         if mine(s) or any(mine(r["snippet"]) for r in replies) or written < since:
             continue
         out.append({"id": top["id"], "text": s.get("textDisplay", ""), "who": s.get("authorDisplayName", "?"),
                     "link": f"https://youtube.com/watch?v={s.get('videoId', '')}&lc={top['id']}"})
+    print(f"by other people: {len(others)} | of those waiting for a reply: {len(out)}")
     return out
 
 
