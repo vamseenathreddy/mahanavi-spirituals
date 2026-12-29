@@ -100,7 +100,7 @@ class Film(rk.Film):
             if end not in self.order:
                 continue
             say(end, 0.0, None, af.title("మీ నక్షత్రం" if youtube else "మహానవి", 0))
-            ask = ("మీ నక్షత్రం ఏది?\nకామెంట్ చేయండి" if youtube else "మరిన్ని\nవిశేషాల కోసం") if PART == 3 else f"మిగతా నక్షత్రాలు\nభాగం {PART + 1} లో"
+            ask = ("మీ నక్షత్రం ఏది?\nకామెంట్ చేయండి" if youtube else "మరిన్ని\nవిశేషాల కోసం") if PART == 3 else f"తర్వాతి నక్షత్రాలు\nభాగం {PART + 1} లో"
             say(end, 0.0, m(end, 1) - 0.1, vf.caption(ask, 96, WHITE))
             say(end, m(end, 1) - 0.1, None, vf.caption("సబ్‌స్క్రైబ్\nచేయండి" if youtube else "ఫాలో\nఅవ్వండి", 120, YELLOW))
 
