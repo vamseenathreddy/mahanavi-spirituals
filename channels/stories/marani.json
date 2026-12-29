@@ -1,0 +1,81 @@
+{
+ "title": "ఎంత దెబ్బ తిన్నా మారని రాశులు",
+ "note": "Owner 2026-12-29 21:50: post 30th 5:15 AM without further permission.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "an energetic, warm Telugu woman storyteller: lively from the first word, playful and confident, punchy pauses before the rashi names, never slow or flat",
+   "say": "ఎంత దెబ్బ తిన్నా మారని రాశులు! ఇందులో మీది ఏ గుంపు?",
+   "marks": [
+    "ఎంత",
+    "ఇందులో"
+   ],
+   "hold": 0.3
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "g0",
+   "style": "an energetic, warm Telugu woman storyteller: lively from the first word, playful and confident, punchy pauses before the rashi names, never slow or flat",
+   "say": "తప్పని తెలిసినా వెనక్కి తగ్గరు: వృషభం, సింహం, వృశ్చికం. కానీ ఒకసారి మాట ఇస్తే ప్రాణం పెట్టి నిలబడతారు.",
+   "marks": [
+    "తప్పని",
+    "వృషభం,",
+    "కానీ"
+   ],
+   "hold": 0.3
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "g1",
+   "style": "an energetic, warm Telugu woman storyteller: lively from the first word, playful and confident, punchy pauses before the rashi names, never slow or flat",
+   "say": "ఎవరి సలహా వినరు, నా దారి నాదే అంటారు: మేషం, ధనుస్సు, కుంభం. కానీ ఎవరూ వెళ్ళని దారి వేసేది వీళ్ళే.",
+   "marks": [
+    "ఎవరి",
+    "మేషం,",
+    "కానీ"
+   ],
+   "hold": 0.3
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "g2",
+   "style": "an energetic, warm Telugu woman storyteller: lively from the first word, playful and confident, punchy pauses before the rashi names, never slow or flat",
+   "say": "అన్నీ శ్రద్ధగా వింటారు, చేసేది మాత్రం తమ లెక్క ప్రకారమే: మిథునం, కన్య, మకరం. కానీ వీళ్ళ లెక్క అరుదుగా తప్పుతుంది.",
+   "marks": [
+    "అన్నీ",
+    "మిథునం,",
+    "కానీ"
+   ],
+   "hold": 0.3
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "g3",
+   "style": "an energetic, warm Telugu woman storyteller: lively from the first word, playful and confident, punchy pauses before the rashi names, never slow or flat",
+   "say": "ఎన్నిసార్లు మోసపోయినా మళ్ళీ నమ్ముతారు: కర్కాటకం, తుల, మీనం. ఆ మంచితనమే వీళ్ళ అసలు బలం.",
+   "marks": [
+    "ఎన్నిసార్లు",
+    "కర్కాటకం,",
+    "ఆ"
+   ],
+   "hold": 0.3
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "an energetic, warm Telugu woman storyteller: lively from the first word, playful and confident, punchy pauses before the rashi names, never slow or flat",
+   "say": "ఇలాంటి విశేషాల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "hold": 0.3
+  }
+ ]
+}

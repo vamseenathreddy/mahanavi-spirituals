@@ -408,12 +408,12 @@ class Ahamkaram(Story):
         fall, pride = self.mark("purana3", 1), self.mark("purana3", 2)
         shot = self.view(t, u, d, vf.NIGHT)
         self.forest_set(shot)
-        shot.add(put(vc.rishi(t, "raise", "down", open_mouth=0.5 if u < fall else 0.0), (-0.75, 0, 0.3), 0.6, 1.02))
+        shot.add(put(vc.rishi(t, "raise", "down", open_mouth=0.5 if u < fall else 0.0), (-0.5, 0, 0.3), 0.6, 1.02))
         if u < fall - 0.2:
-            shot.add(put(self.nahusha(t, "raise", "raise"), (0.6, max(0.0, 0.9 - u * 0.5), 0.3), -0.4, 0.95))
+            shot.add(put(self.nahusha(t, "raise", "raise"), (0.45, max(0.0, 0.9 - u * 0.5), 0.3), -0.4, 0.95))
         else:
             from channels.stories.toon.garuda_film import naga
-            shot.add(naga(t, (0.6, 0.0, 0.45), rgb(70, 110, 60), 0.0, 1.25))
+            shot.add(naga(t, (0.42, 0.0, 0.55), rgb(70, 110, 60), 0.0, 1.25))
         return shot
 
     def shot_boss(self, t, u, d):
