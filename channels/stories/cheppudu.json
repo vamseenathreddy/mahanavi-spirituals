@@ -1,0 +1,388 @@
+{
+ "title": "చెప్పుడు మాటలు",
+ "note": "Script approved by owner 2026-12-29. Show before posting.",
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "hook",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఒక్కసారి ఆలోచించండి. మీ ఇంట్లో జరిగిన పెద్ద గొడవ నిజంగా మీదేనా? లేక ఎవరో నెమ్మదిగా మీ చెవిలో నూరిపోసిందా?",
+   "marks": [
+    "ఒక్కసారి",
+    "మీ",
+    "లేక"
+   ],
+   "head": "చెప్పుడు మాటలు",
+   "caps": [
+    [
+     "ఒక్కసారి\nఆలోచించండి",
+     "W"
+    ],
+    [
+     "ఆ గొడవ\nమీదేనా?",
+     "Y"
+    ],
+    [
+     "ఎవరో\nనూరిపోశారా?",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "రామాయణంలో కైకేయిని చూడండి. రాముడికి పట్టాభిషేకం అని వినగానే సంతోషంతో మంథరకి నగ బహుమతిగా ఇచ్చింది.",
+   "marks": [
+    "రామాయణంలో",
+    "రాముడికి",
+    "సంతోషంతో"
+   ],
+   "head": "రామాయణం",
+   "caps": [
+    [
+     "కైకేయి",
+     "W"
+    ],
+    [
+     "రాముడికి\nపట్టాభిషేకం!",
+     "Y"
+    ],
+    [
+     "మంథరకి\nబహుమతి",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana2",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "అంత ప్రేమించిన తల్లి, కొన్ని మాటలు పదే పదే విన్నాక, అదే రాముడిని అడవికి పంపమంది.",
+   "marks": [
+    "అంత",
+    "కొన్ని",
+    "అదే"
+   ],
+   "head": "ఆ మాటలు",
+   "caps": [
+    [
+     "అంత ప్రేమించిన\nతల్లి",
+     "W"
+    ],
+    [
+     "పదే పదే\nవిన్నాక",
+     "P"
+    ],
+    [
+     "రాముడు\nఅడవికి!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "purana3",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "చివరికి ఏమైంది? భర్త దూరమయ్యాడు, కన్న కొడుకే ఛీ కొట్టాడు. ఇలాంటి మంథరలు మన చుట్టూ కూడా ఉన్నారు.",
+   "marks": [
+    "చివరికి",
+    "భర్త",
+    "ఇలాంటి"
+   ],
+   "head": "చివరికి",
+   "caps": [
+    [
+     "చివరికి\nఏమైంది?",
+     "W"
+    ],
+    [
+     "భర్తా పోయాడు\nకొడుకూ ఛీ!",
+     "P"
+    ],
+    [
+     "మంథరలు\nమన చుట్టూ!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "atta",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "లక్ష్మి గారికి కోడలంటే చాలా ఇష్టం. ఒక రోజు పక్కింటావిడ అంది, మీ కోడలు మిమ్మల్ని లెక్కే చేయదమ్మా.",
+   "marks": [
+    "లక్ష్మి",
+    "ఒక",
+    "మీ"
+   ],
+   "head": "అత్తాకోడళ్ళు",
+   "caps": [
+    [
+     "కోడలంటే\nచాలా ఇష్టం",
+     "W"
+    ],
+    [
+     "పక్కింటావిడ\nఅంది",
+     "P"
+    ],
+    [
+     "\"లెక్కే\nచేయదమ్మా!\"",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "atta2",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "అంతే! ఆ రోజు నుంచి కోడలు టీ ఆలస్యంగా ఇచ్చినా, ఫోన్‌లో నవ్వినా తప్పే కనిపించింది. కోడలు మారలేదు, చూసే కళ్ళు మారాయి.",
+   "marks": [
+    "అంతే!",
+    "కోడలు",
+    "చూసే"
+   ],
+   "head": "అత్తాకోడళ్ళు",
+   "caps": [
+    [
+     "ప్రతిదీ\nతప్పే!",
+     "P"
+    ],
+    [
+     "కోడలు\nమారలేదు",
+     "W"
+    ],
+    [
+     "చూసే కళ్ళు\nమారాయి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "bharya",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "స్వాతితో స్నేహితురాలు అంది, మీ ఆయన ఫోన్ ఎప్పుడూ బిజీనే, కాస్త జాగ్రత్తగా ఉండు.",
+   "marks": [
+    "స్వాతితో",
+    "మీ"
+   ],
+   "head": "భార్యాభర్తలు",
+   "caps": [
+    [
+     "స్నేహితురాలు\nఅంది",
+     "W"
+    ],
+    [
+     "\"ఫోన్ ఎప్పుడూ\nబిజీనే!\"",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "bharya2",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఆ ఒక్క మాటతో నిద్ర పోయింది, నవ్వు పోయింది. అడగాల్సింది భర్తని కదా? కానీ మనం నమ్మేది బయటివాళ్ళని.",
+   "marks": [
+    "ఆ",
+    "అడగాల్సింది",
+    "కానీ"
+   ],
+   "head": "భార్యాభర్తలు",
+   "caps": [
+    [
+     "నిద్ర, నవ్వు\nపోయాయి",
+     "P"
+    ],
+    [
+     "అడగాల్సింది\nభర్తని",
+     "Y"
+    ],
+    [
+     "నమ్మేది\nబయటివాళ్ళని",
+     "W"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "office",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "అనిల్‌కి సహోద్యోగి చెప్పాడు, సార్ నీ గురించి చెడ్డగా మాట్లాడుతున్నారు. కోపంలో అనిల్ రాజీనామా చేశాడు.",
+   "marks": [
+    "అనిల్‌కి",
+    "సార్",
+    "కోపంలో"
+   ],
+   "head": "ఆఫీస్",
+   "caps": [
+    [
+     "సహోద్యోగి\nచెప్పాడు",
+     "W"
+    ],
+    [
+     "\"సార్ నిన్ను\nతిడుతున్నారు\"",
+     "P"
+    ],
+    [
+     "రాజీనామా!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "office2",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "కొన్ని రోజులకు తెలిసింది, ఆ సీటు మీద కన్నేసింది చెప్పినవాడేనని!",
+   "marks": [
+    "కొన్ని",
+    "ఆ"
+   ],
+   "head": "ఆఫీస్",
+   "caps": [
+    [
+     "తర్వాత\nతెలిసింది",
+     "W"
+    ],
+    [
+     "సీటు కోసమే\nచెప్పాడు!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "turn",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "అందుకే, ఎవరు ఏం చెప్పినా మిమ్మల్ని మీరు ఒక్క ప్రశ్న అడగండి: ఇది నేను స్వయంగా చూశానా? గుర్తుంచుకోండి, నిప్పు పెట్టేవాడు దూరంగా నిలబడి చూస్తాడు. కాలిపోయేది మీ ఇల్లే.",
+   "marks": [
+    "అందుకే,",
+    "ఇది",
+    "గుర్తుంచుకోండి,",
+    "కాలిపోయేది"
+   ],
+   "head": "ఒక్క ప్రశ్న",
+   "caps": [
+    [
+     "ఒక్క ప్రశ్న\nఅడగండి",
+     "W"
+    ],
+    [
+     "\"నేను స్వయంగా\nచూశానా?\"",
+     "Y"
+    ],
+    [
+     "నిప్పు పెట్టేవాడు\nదూరంగా",
+     "P"
+    ],
+    [
+     "కాలేది\nమీ ఇల్లే!",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "stay",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "మంచి సంబంధం ఏర్పడటానికి ఏళ్ళు పడుతుంది, కూలిపోవడానికి ఒక్క మాట చాలు. విన్నది నమ్మే ముందు మీ వాళ్ళతో మనసు విప్పి మాట్లాడండి.",
+   "marks": [
+    "మంచి",
+    "కూలిపోవడానికి",
+    "విన్నది"
+   ],
+   "head": "మాట్లాడండి",
+   "caps": [
+    [
+     "బంధానికి\nఏళ్ళు",
+     "W"
+    ],
+    [
+     "కూలడానికి\nఒక్క మాట",
+     "P"
+    ],
+    [
+     "మనసు విప్పి\nమాట్లాడండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "bless",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "మాట్లాడితే పోయేదేమీ లేదు, మిగిలేది మీ కుటుంబమే. జై శ్రీరామ్!",
+   "marks": [
+    "మాట్లాడితే",
+    "మిగిలేది",
+    "జై"
+   ],
+   "head": "కుటుంబం",
+   "caps": [
+    [
+     "పోయేదేమీ\nలేదు",
+     "W"
+    ],
+    [
+     "మిగిలేది\nకుటుంబమే",
+     "Y"
+    ],
+    [
+     "జై శ్రీరామ్!",
+     "P"
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Aoede",
+   "take": "s",
+   "key": "end_meta",
+   "style": "a warm Telugu woman storyteller speaking straight to the listener: motivational, heartfelt and dramatic, act out each person's words in their own tone, meaningful pauses, lively, never flat",
+   "say": "ఇలాంటి పురాణ కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి"
+   ],
+   "head": "Mahanavi Spirituals",
+   "caps": [
+    [
+     "ఫాలో\nఅవ్వండి",
+     "Y"
+    ]
+   ],
+   "hold": 0.2
+  }
+ ],
+ "cover": [
+  "చెప్పుడు మాటలు",
+  "ఆ గొడవ",
+  "మీదేనా?"
+ ]
+}
