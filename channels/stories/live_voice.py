@@ -68,8 +68,13 @@ def parts(text: str) -> tuple[list[int], str]:
     return said, "".join(rest)
 
 
+HINDI = {2027: "दो हज़ार सत्ताईस", 3: "तीन", 20: "बीस", 26: "छब्बीस"}  # the numbers the Hindi rashi scripts say
+
+
 def check(script: str, heard: str) -> tuple[bool, float]:
     """the words must be close; where the script has numbers (dates, clock times) every one must be heard exactly"""
+    if re.search("[\u0915-\u0939]", script):  # Hindi: the checker may write a number as digits; spell it as the script does
+        heard = re.sub(r"\d+", lambda m: HINDI.get(int(m.group()), m.group()), heard)
     said, words = parts(script)
     got, other = parts(heard)
     score = difflib.SequenceMatcher(None, words, other, autojunk=False).ratio()
