@@ -31,7 +31,7 @@ SAREES = ((196, 40, 48), (40, 120, 90), (46, 76, 160), (232, 140, 30), (120, 46,
 
 
 def spoken() -> dict:
-    return {s["key"]: s["say"] for s in json.loads(STORY.read_text(encoding="utf-8"))["scenes"]}
+    return {s["key"]: s for s in json.loads(STORY.read_text(encoding="utf-8"))["scenes"]}
 
 
 def moon(at, r: float) -> Soup:
@@ -72,7 +72,7 @@ class Film(rk.Film):
                        (m("hook", 2) - 0.1, "ఆమే\nమీ నక్షత్రం", 116, PINK), (m("hook", 3) - 0.1, "ఆమె ఇచ్చిన\nబలం ఏంటి?", 116, YELLOW)])
         for i in range(27):
             key = f"n{i + 1:02d}"
-            name, strength = words[key].rstrip(".").split(", ", 1)
+            name, strength = words[key]["name"], words[key]["strength"]
             say(key, 0.0, None, af.title(f"{i + 1} / 27", 0))
             say(key, 0.0, None, star_card(i + 1, name, strength))
         say("twist", 0.0, None, af.title("ఇంకొక రహస్యం", 0))

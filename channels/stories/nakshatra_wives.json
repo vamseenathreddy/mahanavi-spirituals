@@ -23,9 +23,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "అశ్విని, పడినవారిని లేపే చేయి.",
    "marks": [
-    "అశ్విని"
+    "అశ్విని,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "అశ్విని",
+   "strength": "పడినవారిని లేపే చేయి"
   },
   {
    "key": "n02",
@@ -34,9 +36,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "భరణి, భారం మోసే ఓర్పు.",
    "marks": [
-    "భరణి"
+    "భరణి,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "భరణి",
+   "strength": "భారం మోసే ఓర్పు"
   },
   {
    "key": "n03",
@@ -45,9 +49,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "కృత్తిక, నిజం తేల్చే నిప్పు.",
    "marks": [
-    "కృత్తిక"
+    "కృత్తిక,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "కృత్తిక",
+   "strength": "నిజం తేల్చే నిప్పు"
   },
   {
    "key": "n04",
@@ -56,9 +62,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "రోహిణి, మనసు దోచే ఆకర్షణ.",
    "marks": [
-    "రోహిణి"
+    "రోహిణి,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "రోహిణి",
+   "strength": "మనసు దోచే ఆకర్షణ"
   },
   {
    "key": "n05",
@@ -67,9 +75,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "మృగశిర, వెతికి సాధించే ఆసక్తి.",
    "marks": [
-    "మృగశిర"
+    "మృగశిర,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "మృగశిర",
+   "strength": "వెతికి సాధించే ఆసక్తి"
   },
   {
    "key": "n06",
@@ -78,9 +88,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "ఆర్ద్ర, కష్టం దాటి మారే ధైర్యం.",
    "marks": [
-    "ఆర్ద్ర"
+    "ఆర్ద్ర,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "ఆర్ద్ర",
+   "strength": "కష్టం దాటి మారే ధైర్యం"
   },
   {
    "key": "n07",
@@ -89,9 +101,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "పునర్వసు, మళ్ళీ లేచే ఆశ.",
    "marks": [
-    "పునర్వసు"
+    "పునర్వసు,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "పునర్వసు",
+   "strength": "మళ్ళీ లేచే ఆశ"
   },
   {
    "key": "n08",
@@ -100,9 +114,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "పుష్యమి, అమ్మలా పోషించే గుణం.",
    "marks": [
-    "పుష్యమి"
+    "పుష్యమి,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "పుష్యమి",
+   "strength": "అమ్మలా పోషించే గుణం"
   },
   {
    "key": "n09",
@@ -111,20 +127,24 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "ఆశ్లేష, మనసు చదివే తెలివి.",
    "marks": [
-    "ఆశ్లేష"
+    "ఆశ్లేష,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "ఆశ్లేష",
+   "strength": "మనసు చదివే తెలివి"
   },
   {
    "key": "n10",
    "voice": "Aoede",
    "take": "3",
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
-   "say": "మఖ, పెద్దరికం, గౌరవం.",
+   "say": "ఇక మఖ నక్షత్రం, పెద్దరికం, గౌరవం.",
    "marks": [
-    "మఖ"
+    "ఇక"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "మఖ",
+   "strength": "పెద్దరికం, గౌరవం"
   },
   {
    "key": "n11",
@@ -133,9 +153,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "పుబ్బ, నవ్వులు పంచే ఉల్లాసం.",
    "marks": [
-    "పుబ్బ"
+    "పుబ్బ,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "పుబ్బ",
+   "strength": "నవ్వులు పంచే ఉల్లాసం"
   },
   {
    "key": "n12",
@@ -144,9 +166,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "ఉత్తర, మాట నిలిపే నమ్మకం.",
    "marks": [
-    "ఉత్తర"
+    "ఉత్తర,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "ఉత్తర",
+   "strength": "మాట నిలిపే నమ్మకం"
   },
   {
    "key": "n13",
@@ -155,9 +179,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "హస్త, చేతిలోనే నైపుణ్యం.",
    "marks": [
-    "హస్త"
+    "హస్త,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "హస్త",
+   "strength": "చేతిలోనే నైపుణ్యం"
   },
   {
    "key": "n14",
@@ -166,9 +192,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "చిత్త, అందంగా మలిచే కళ.",
    "marks": [
-    "చిత్త"
+    "చిత్త,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "చిత్త",
+   "strength": "అందంగా మలిచే కళ"
   },
   {
    "key": "n15",
@@ -177,9 +205,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "స్వాతి, సొంతంగా ఎదిగే స్వేచ్ఛ.",
    "marks": [
-    "స్వాతి"
+    "స్వాతి,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "స్వాతి",
+   "strength": "సొంతంగా ఎదిగే స్వేచ్ఛ"
   },
   {
    "key": "n16",
@@ -188,9 +218,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "విశాఖ, లక్ష్యం వదలని పట్టు.",
    "marks": [
-    "విశాఖ"
+    "విశాఖ,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "విశాఖ",
+   "strength": "లక్ష్యం వదలని పట్టు"
   },
   {
    "key": "n17",
@@ -199,9 +231,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "అనూరాధ, స్నేహం నిలిపే ప్రేమ.",
    "marks": [
-    "అనూరాధ"
+    "అనూరాధ,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "అనూరాధ",
+   "strength": "స్నేహం నిలిపే ప్రేమ"
   },
   {
    "key": "n18",
@@ -210,9 +244,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "జ్యేష్ఠ, అందరినీ కాపాడే బాధ్యత.",
    "marks": [
-    "జ్యేష్ఠ"
+    "జ్యేష్ఠ,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "జ్యేష్ఠ",
+   "strength": "అందరినీ కాపాడే బాధ్యత"
   },
   {
    "key": "n19",
@@ -221,9 +257,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "మూల, లోతుకు వెళ్ళే పరిశోధన.",
    "marks": [
-    "మూల"
+    "మూల,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "మూల",
+   "strength": "లోతుకు వెళ్ళే పరిశోధన"
   },
   {
    "key": "n20",
@@ -232,9 +270,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "పూర్వాషాఢ, ఓటమి ఒప్పుకోని ధీమా.",
    "marks": [
-    "పూర్వాషాఢ"
+    "పూర్వాషాఢ,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "పూర్వాషాఢ",
+   "strength": "ఓటమి ఒప్పుకోని ధీమా"
   },
   {
    "key": "n21",
@@ -243,9 +283,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "ఉత్తరాషాఢ, నిజాయితీతో గెలుపు.",
    "marks": [
-    "ఉత్తరాషాఢ"
+    "ఉత్తరాషాఢ,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "ఉత్తరాషాఢ",
+   "strength": "నిజాయితీతో గెలుపు"
   },
   {
    "key": "n22",
@@ -254,9 +296,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "శ్రవణం, విని నేర్చుకునే జ్ఞానం.",
    "marks": [
-    "శ్రవణం"
+    "శ్రవణం,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "శ్రవణం",
+   "strength": "విని నేర్చుకునే జ్ఞానం"
   },
   {
    "key": "n23",
@@ -265,9 +309,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "ధనిష్ఠ, లయ, సంపద.",
    "marks": [
-    "ధనిష్ఠ"
+    "ధనిష్ఠ,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "ధనిష్ఠ",
+   "strength": "లయ, సంపద"
   },
   {
    "key": "n24",
@@ -276,9 +322,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "శతభిషం, బాధ నయం చేసే శక్తి.",
    "marks": [
-    "శతభిషం"
+    "శతభిషం,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "శతభిషం",
+   "strength": "బాధ నయం చేసే శక్తి"
   },
   {
    "key": "n25",
@@ -287,9 +335,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "పూర్వాభాద్ర, ఆదర్శం కోసం తపన.",
    "marks": [
-    "పూర్వాభాద్ర"
+    "పూర్వాభాద్ర,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "పూర్వాభాద్ర",
+   "strength": "ఆదర్శం కోసం తపన"
   },
   {
    "key": "n26",
@@ -298,9 +348,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "ఉత్తరాభాద్ర, కదలని ప్రశాంతత.",
    "marks": [
-    "ఉత్తరాభాద్ర"
+    "ఉత్తరాభాద్ర,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "ఉత్తరాభాద్ర",
+   "strength": "కదలని ప్రశాంతత"
   },
   {
    "key": "n27",
@@ -309,9 +361,11 @@
    "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
    "say": "రేవతి, దారి చూపే దయ.",
    "marks": [
-    "రేవతి"
+    "రేవతి,"
    ],
-   "hold": 0.0
+   "hold": 0.0,
+   "name": "రేవతి",
+   "strength": "దారి చూపే దయ"
   },
   {
    "key": "twist",
