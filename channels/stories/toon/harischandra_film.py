@@ -236,7 +236,7 @@ class Film(rk.Film):
         else:  # the two sages in heaven
             shot = self.stage(ease(u / d), vf.GOLDEN, (0.0, 1.7, 6.6), (0.0, 1.5, 5.4), 1.05)
             shot.add(self.kept("cloud-v", lambda: vc.clouds_under(0.0, -0.02, 17, 24, -0.2, 2.2)))
-            shot.add(put(vc.rishi(t, "bless", "hold", open_mouth=0.3 * abs(math.sin(t * 8))), (-0.65, 0, 0.3), 0.45, 0.95))
+            shot.add(put(vc.rishi(t, "bless", "hold", dhoti=rgb(244, 240, 232), open_mouth=0.3 * abs(math.sin(t * 8))), (-0.65, 0, 0.3), 0.45, 0.95))
             shot.add(put(vc.rishi(t, "point", "hold", angry=True), (0.65, 0, 0.3), -0.45, 0.95))
         return shot
 
