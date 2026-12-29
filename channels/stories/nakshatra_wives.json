@@ -1,0 +1,356 @@
+{
+ "title": "చంద్రుడి 27 భార్యలు: మీ నక్షత్ర బలం",
+ "note": "Owner 2026-12-29 11:37: nakshatra video, sample only; post only after his yes. Strength words are our own general wording.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "చంద్రుడికి ఇరవై ఏడు మంది భార్యలు! మీరు పుట్టినప్పుడు ఆయన ఎవరి ఇంట్లో ఉన్నాడో తెలుసా? ఆమే మీ నక్షత్రం. మరి ఆమె మీకు ఇచ్చిన బలం ఏంటి?",
+   "marks": [
+    "చంద్రుడికి",
+    "మీరు",
+    "ఆమే",
+    "మరి"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "n01",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "అశ్విని, పడినవారిని లేపే చేయి.",
+   "marks": [
+    "అశ్విని"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n02",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "భరణి, భారం మోసే ఓర్పు.",
+   "marks": [
+    "భరణి"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n03",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "కృత్తిక, నిజం తేల్చే నిప్పు.",
+   "marks": [
+    "కృత్తిక"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n04",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "రోహిణి, మనసు దోచే ఆకర్షణ.",
+   "marks": [
+    "రోహిణి"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n05",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మృగశిర, వెతికి సాధించే ఆసక్తి.",
+   "marks": [
+    "మృగశిర"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n06",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఆర్ద్ర, కష్టం దాటి మారే ధైర్యం.",
+   "marks": [
+    "ఆర్ద్ర"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n07",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పునర్వసు, మళ్ళీ లేచే ఆశ.",
+   "marks": [
+    "పునర్వసు"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n08",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పుష్యమి, అమ్మలా పోషించే గుణం.",
+   "marks": [
+    "పుష్యమి"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n09",
+   "voice": "Aoede",
+   "take": "2",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఆశ్లేష, మనసు చదివే తెలివి.",
+   "marks": [
+    "ఆశ్లేష"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n10",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మఖ, పెద్దరికం, గౌరవం.",
+   "marks": [
+    "మఖ"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n11",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పుబ్బ, నవ్వులు పంచే ఉల్లాసం.",
+   "marks": [
+    "పుబ్బ"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n12",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఉత్తర, మాట నిలిపే నమ్మకం.",
+   "marks": [
+    "ఉత్తర"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n13",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "హస్త, చేతిలోనే నైపుణ్యం.",
+   "marks": [
+    "హస్త"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n14",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "చిత్త, అందంగా మలిచే కళ.",
+   "marks": [
+    "చిత్త"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n15",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "స్వాతి, సొంతంగా ఎదిగే స్వేచ్ఛ.",
+   "marks": [
+    "స్వాతి"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n16",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "విశాఖ, లక్ష్యం వదలని పట్టు.",
+   "marks": [
+    "విశాఖ"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n17",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "అనూరాధ, స్నేహం నిలిపే ప్రేమ.",
+   "marks": [
+    "అనూరాధ"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n18",
+   "voice": "Aoede",
+   "take": "3",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "జ్యేష్ఠ, అందరినీ కాపాడే బాధ్యత.",
+   "marks": [
+    "జ్యేష్ఠ"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n19",
+   "voice": "Aoede",
+   "take": "4",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మూల, లోతుకు వెళ్ళే పరిశోధన.",
+   "marks": [
+    "మూల"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n20",
+   "voice": "Aoede",
+   "take": "4",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పూర్వాషాఢ, ఓటమి ఒప్పుకోని ధీమా.",
+   "marks": [
+    "పూర్వాషాఢ"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n21",
+   "voice": "Aoede",
+   "take": "4",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఉత్తరాషాఢ, నిజాయితీతో గెలుపు.",
+   "marks": [
+    "ఉత్తరాషాఢ"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n22",
+   "voice": "Aoede",
+   "take": "4",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "శ్రవణం, విని నేర్చుకునే జ్ఞానం.",
+   "marks": [
+    "శ్రవణం"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n23",
+   "voice": "Aoede",
+   "take": "4",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ధనిష్ఠ, లయ, సంపద.",
+   "marks": [
+    "ధనిష్ఠ"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n24",
+   "voice": "Aoede",
+   "take": "4",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "శతభిషం, బాధ నయం చేసే శక్తి.",
+   "marks": [
+    "శతభిషం"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n25",
+   "voice": "Aoede",
+   "take": "4",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "పూర్వాభాద్ర, ఆదర్శం కోసం తపన.",
+   "marks": [
+    "పూర్వాభాద్ర"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n26",
+   "voice": "Aoede",
+   "take": "4",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఉత్తరాభాద్ర, కదలని ప్రశాంతత.",
+   "marks": [
+    "ఉత్తరాభాద్ర"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "n27",
+   "voice": "Aoede",
+   "take": "4",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "రేవతి, దారి చూపే దయ.",
+   "marks": [
+    "రేవతి"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "twist",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "ఇంకొక రహస్యం! చంద్రుడు రోహిణి ఇంట్లోనే ఎక్కువగా ఉండేవాడు. అది చూసి దక్షుడు, క్షీణించిపో అని శపించాడు. శివుడి అనుగ్రహంతో మళ్ళీ పెరిగాడు. అందుకే చంద్రుడు తరుగుతాడు, పెరుగుతాడు!",
+   "marks": [
+    "ఇంకొక",
+    "చంద్రుడు",
+    "అది",
+    "శివుడి",
+    "అందుకే"
+   ],
+   "hold": 0.4
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మీ నక్షత్రం ఏది? కామెంట్ చేయండి. సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మీ",
+    "సబ్‌స్క్రైబ్"
+   ],
+   "hold": 0.0
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a warm Telugu woman storyteller: clear, lively, curious and full of wonder, natural short pauses, not rushed",
+   "say": "మరిన్ని విశేషాల కోసం, ఫాలో అవ్వండి.",
+   "marks": [
+    "మరిన్ని",
+    "ఫాలో"
+   ],
+   "hold": 0.0
+  }
+ ]
+}
