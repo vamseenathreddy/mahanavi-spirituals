@@ -1,0 +1,368 @@
+{
+ "format": 2,
+ "publish_at": "2026-12-31T01:44:00Z",
+ "title": "Give your AI agent a memory with LiteLLM /v1/memory",
+ "youtube_title": "Give your AI agent a memory: LiteLLM /v1/memory explained #Shorts",
+ "length": "reel",
+ "headline": [
+  "**AI forgets?**",
+  "Add memory"
+ ],
+ "sub": "LiteLLM has a memory store in the gateway: save notes with POST /v1/memory and read them back.",
+ "about": "LiteLLM, an open source AI gateway, has a key value memory store at /v1/memory. It needs a connected PostgreSQL database and no config changes (since v1.83.10). Entries are scoped to a user or a team: team members can read team entries, and only admins can change them. LiteLLM v1.116.0 adds beta content search. Turn it on with beta_memory_features_enabled: true under litellm_settings, after applying the memory database migration. Keyword search needs no embedding model. The note in the video is an example.",
+ "category": "AI tools",
+ "ask": "What should your AI agent remember? Tell us in the comments.",
+ "hashtags": [
+  "#LiteLLM",
+  "#AIagents",
+  "#AgentMemory",
+  "#Shorts"
+ ],
+ "comment": "What is the first thing your AI agent should remember?",
+ "tags": [
+  "ai agent memory",
+  "litellm",
+  "litellm memory",
+  "/v1/memory",
+  "litellm proxy",
+  "ai agents",
+  "llm gateway",
+  "agent context",
+  "litellm 1.116.0",
+  "postgresql",
+  "llmops",
+  "devops ai",
+  "open source ai",
+  "reddy linux",
+  "shorts"
+ ],
+ "accent": "#ffd34d",
+ "warm": "#7dffb0",
+ "say_as": {
+  "LiteLLM": "Lite L L M",
+  "v1": "v one",
+  "1.116": "one point one sixteen",
+  "Postgres": "post gress"
+ },
+ "thumb": {
+  "scene": 0,
+  "beat": 0,
+  "at": 0.9,
+  "text": [
+   "AGENT",
+   "**FORGETS?**",
+   "GIVE MEMORY"
+  ],
+  "width": 900
+ },
+ "assets": {
+  "photos": {
+   "notes": {
+    "commons": "File:Sticky notes on the wall of the Wikimedia Foundation office, 2010-10-26.jpg",
+    "author": "Ragesoss"
+   },
+   "drawer": {
+    "commons": "File:Copyright Card Catalog Drawer.jpg",
+    "author": "Michael Holley Swtpc6800"
+   },
+   "cabinet": {
+    "commons": "File:Wooden Card Catalog Furniture.jpg",
+    "author": "MarkBuckawicki"
+   }
+  },
+  "pages": {
+   "docs": {
+    "url": "https://docs.litellm.ai/docs/proxy/memory",
+    "device": "phone",
+    "find": [
+     "No config changes needed"
+    ],
+    "show": "docs.litellm.ai/docs",
+    "wait": 8
+   }
+  },
+  "terminals": {
+   "cmd": {
+    "run": "cat content/tech_3d/2026-12-31-memory.sh",
+    "show": "cat memory-note"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "set": "photo",
+   "data": {
+    "image": "notes"
+   },
+   "beats": [
+    {
+     "say": "Your AI agent can start every run with a blank page. Your gateway can give it a notebook.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.2
+     },
+     "do": []
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "phone",
+    "page": "docs",
+    "room": "apartment"
+   },
+   "beats": [
+    {
+     "say": "LiteLLM, an open source AI gateway, has a memory store. With a Postgres database, no config changes are needed.",
+     "shot": {
+      "from": "device",
+      "hold": 1.2,
+      "mark": 0,
+      "zoom": 1.3
+     },
+     "do": [
+      {
+       "act": "mark",
+       "at": "config",
+       "n": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "laptop",
+    "room": "lobby",
+    "terminal": {
+     "title": "reddy@linux: ~/gateway",
+     "size": 40
+    }
+   },
+   "beats": [
+    {
+     "say": "Post a key and a value to v1 memory. Later, your agent reads the note back by its key.",
+     "shot": {
+      "view": "screen",
+      "u": 0.36,
+      "v": 0.35,
+      "zoom": 1.7,
+      "angle": 0
+     },
+     "do": [
+      {
+       "act": "type",
+       "asset": "cmd",
+       "dur": 0.6,
+       "at": 0.1
+      },
+      {
+       "act": "out",
+       "asset": "cmd",
+       "every": 0.06,
+       "at": 0.8
+      },
+      {
+       "act": "mark",
+       "find": "/v1/memory",
+       "at": "memory"
+      },
+      {
+       "act": "mark",
+       "find": "team:deploy",
+       "at": "note"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "tree",
+    "lift": 0.14,
+    "items": [
+     {
+      "id": "t",
+      "icon": "database",
+      "title": "Team note",
+      "sub": "staging first",
+      "level": 0
+     },
+     {
+      "id": "r",
+      "icon": "users",
+      "title": "Members",
+      "sub": "can read",
+      "level": 1,
+      "color": "#7dffb0"
+     },
+     {
+      "id": "a",
+      "icon": "key-round",
+      "title": "Admins",
+      "sub": "can change",
+      "level": 1,
+      "color": "#ff9d5c"
+     }
+    ],
+    "links": [
+     [
+      "t",
+      "r"
+     ],
+     [
+      "t",
+      "a"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "say": "Notes belong to a user or a team. Team members can read team notes, but only admins can change them.",
+     "shot": {
+      "view": "front",
+      "dist": 1.3,
+      "angle": -7
+     },
+     "do": [
+      {
+       "act": "show",
+       "at": 0.05,
+       "on": [
+        "t"
+       ]
+      },
+      {
+       "act": "show",
+       "at": "read",
+       "on": [
+        "r"
+       ]
+      },
+      {
+       "act": "link",
+       "from": "t",
+       "to": "r",
+       "at": "read"
+      },
+      {
+       "act": "show",
+       "at": "admins",
+       "on": [
+        "a"
+       ]
+      },
+      {
+       "act": "link",
+       "from": "t",
+       "to": "a",
+       "at": "admins"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "drawer",
+    "fit": "card"
+   },
+   "beats": [
+    {
+     "say": "New this week: version 1.116 adds a beta search, so agents can find notes by their content.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.2
+     },
+     "do": [
+      {
+       "act": "key",
+       "at": "search",
+       "text": "v1.116.0\n**beta search**"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "keys",
+   "data": {
+    "items": [
+     "F",
+     "I",
+     "N",
+     "D"
+    ],
+    "caseText": "beta",
+    "rows": 1
+   },
+   "beats": [
+    {
+     "say": "Turn on beta memory features enabled, after the database migration. Keyword search needs no embedding model.",
+     "shot": "front",
+     "do": [
+      {
+       "act": "drop",
+       "at": 0.1,
+       "dur": 1.6
+      },
+      {
+       "act": "key",
+       "at": "Turn",
+       "text": "**beta_memory_features_enabled**\ntrue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "cabinet"
+   },
+   "beats": [
+    {
+     "say": "So, what should your agent remember? Subscribe to Reddy Linux.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.18,
+      "slide": 0.2
+     },
+     "do": [
+      {
+       "act": "subscribe",
+       "at": "Subscribe"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "fact": "Beta content search: litellm_settings.beta_memory_features_enabled: true, apply the memory migration first; keyword search uses PostgreSQL without an embedding model; key-value memory needs PostgreSQL and no config changes, since v1.83.10",
+   "url": "https://docs.litellm.ai/docs/proxy/memory"
+  },
+  {
+   "fact": "POST /v1/memory with key and value, GET /v1/memory/{key}; user and team scope; team members read team entries, only team admins and org or proxy admins change them",
+   "url": "https://docs.litellm.ai/docs/memory_management"
+  },
+  {
+   "fact": "v1.116.0 (29 Dec 2026) adds beta memory with content search and native MCP tools",
+   "url": "https://docs.litellm.ai/release_notes/v1.116.0/v1-116-0"
+  },
+  {
+   "fact": "LiteLLM is an open source AI gateway",
+   "url": "https://docs.litellm.ai/"
+  }
+ ]
+}
