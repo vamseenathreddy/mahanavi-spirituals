@@ -42,6 +42,7 @@ jobs:
       - name: Read and answer
         env:
           META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+          MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           REPLY_CERT: ${{ inputs.cert }}

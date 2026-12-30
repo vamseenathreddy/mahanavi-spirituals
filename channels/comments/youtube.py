@@ -20,8 +20,8 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
-from channels.comments import nakshatra, rashi
-from channels.comments.instagram import HOURS, answer, classify, dressed, send
+from channels.comments import nakshatra, rashi, writer
+from channels.comments.instagram import HOURS, classify, final, send
 from channels.engine import meta
 
 STATE = Path("out/comments/youtube_state.json")
@@ -61,6 +61,16 @@ def waiting(yt, me: str, since: datetime) -> list[dict]:
     return out
 
 
+def caption(yt, link: str) -> str:
+    """The title and description of the video a comment sits under."""
+    video = link.partition("v=")[2].partition("&")[0]
+    try:
+        items = yt.videos().list(part="snippet", id=video).execute().get("items") or []
+    except HttpError:
+        return ""
+    return f"{items[0]['snippet']['title']}\n{items[0]['snippet']['description']}" if items else ""
+
+
 def run(live: bool) -> None:
     yt = service()
     me = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
@@ -71,7 +81,7 @@ def run(live: bool) -> None:
         since = max(since, datetime.fromisoformat(state["start"]))
     done = set(state.get("done", []))
     found = [c for c in waiting(yt, me, since) if c["id"] not in done]
-    lines, counts = [], {"reply": 0, "hide": 0, "owner": 0, "failed": 0}
+    lines, counts = [], {"reply": 0, "hide": 0, "skip": 0, "failed": 0}
     for c in found:
         action, kind = classify(c["text"])
         special = nakshatra.reply(c["text"]) if any(v in c["link"] for v in nakshatra.VIDEOS) else ""
@@ -81,12 +91,19 @@ def run(live: bool) -> None:
         if special and action != "hide":
             action = "reply"
         who = f"YouTube {c['who']}: {c['text'][:300]}"
-        if action == "reply" and counts["reply"] >= MAX_REPLIES:
+        if action in ("reply", "owner") and counts["reply"] >= MAX_REPLIES:
             continue  # next run
+        written, care = "", False
+        if action == "owner":
+            action, written = writer.write(c["text"], caption(yt, c["link"]))
+            if action == "later":
+                counts["failed"] += 1
+                continue  # tried again in the next run
+            care, action = action == "care", "reply" if action == "care" else action
         try:
             if live and action == "reply":
                 yt.comments().insert(part="snippet", body={"snippet": {
-                    "parentId": c["id"], "textOriginal": (dressed(special, topic, True) if special else answer(c["id"], kind, True))}}).execute()
+                    "parentId": c["id"], "textOriginal": final(c, kind, special, topic, written, care, True)}}).execute()
             elif live and action == "hide":
                 yt.comments().setModerationStatus(id=c["id"], moderationStatus="heldForReview").execute()
         except HttpError as err:
@@ -95,15 +112,13 @@ def run(live: bool) -> None:
             continue
         counts[action] += 1
         done.add(c["id"])
-        if action == "owner":
-            lines.append(f"❓ మీ reply కావాలి\n{who}\n{c['link']}")
-        elif action == "hide":
+        if action == "hide":
             lines.append(f"🚫 {'Held' if live else 'Would hold'}\n{who}")
-        elif not live:
-            lines.append(f"💬 {who}\n↳ {dressed(special, topic, True) if special else answer(c['id'], kind, True)}")
+        elif not live and action == "reply":
+            lines.append(f"💬 {who}\n↳ {final(c, kind, special, topic, written, care, True)}")
     if not live:
         lines.insert(0, f"YouTube SAMPLE: {len(found)} comments, reply {counts['reply']}, "
-                        f"మీకు {counts['owner']}, hide {counts['hide']}")
+                        f"skip {counts['skip']}, hide {counts['hide']}")
     send(lines)
     print(f"comments waiting: {len(found)} | " + " | ".join(f"{k} {v}" for k, v in counts.items()))
     if live:

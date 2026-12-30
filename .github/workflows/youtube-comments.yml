@@ -46,6 +46,7 @@ jobs:
       - name: Read and answer
         env:
           PYTHONPATH: src:.
+          MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode || 'preview' }}

@@ -1,7 +1,7 @@
 """Instagram comment replies for Mahanavi Spirituals (owner, 2026-12-30).
 
 Simple devotional comments get a short Telugu reply, abuse and link spam are hidden
-(never deleted), and everything else goes to the owner on Telegram. Logs are public:
+(never deleted), and everything else gets a reply written from the video's caption (writer.py). Logs are public:
 only counts are printed, never a name or a comment.
 
     python -m channels.comments.instagram preview   # Telegram only, changes nothing
@@ -23,7 +23,7 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from channels.comments import nakshatra, rashi
+from channels.comments import nakshatra, rashi, writer
 from channels.engine import meta
 
 STATE = Path(os.environ.get("COMMENT_STATE", "out/comments/state.json"))
@@ -93,6 +93,13 @@ def classify(text: str) -> tuple[str, str]:
 TAGS = {"rama": "#జైశ్రీరామ్", "shiva": "#హరహరమహాదేవ", "govinda": "#గోవిందా", "krishna": "#హరేకృష్ణ",
         "hanuman": "#జైహనుమాన్", "amma": "#అమ్మవారు", "ganesha": "#గణపతి", "surya": "#సూర్యభగవాన్",
         "nakshatra": "#నక్షత్రం", "rashi": "#రాశులు"}
+
+
+def final(c: dict, kind: str, special: str, topic: str, written: str, care: bool, youtube: bool = False) -> str:
+    """The text to post: a fixed rule's answer, or the written one. No follow line under someone in distress."""
+    if written:
+        return written if care else dressed(written, "general", youtube)
+    return dressed(special, topic, youtube) if special else answer(c["id"], kind, youtube)
 
 
 def dressed(base: str, kind: str, youtube: bool = False) -> str:
@@ -174,7 +181,7 @@ def run(live: bool, token: str) -> None:
         since = max(since, datetime.fromisoformat(state["start"]))
     done = set(state.get("done", []))
     found = [c for c in waiting(ig_id, posting, since) if c["id"] not in done]
-    lines, counts = [], {"reply": 0, "hide": 0, "owner": 0, "failed": 0}
+    lines, counts = [], {"reply": 0, "hide": 0, "skip": 0, "failed": 0}
     for c in found:
         action, kind = classify(c.get("text", ""))
         special = nakshatra.reply(c.get("text", "")) if any(v in c["link"] for v in nakshatra.VIDEOS) else ""
@@ -184,11 +191,19 @@ def run(live: bool, token: str) -> None:
         if special and action != "hide":
             action = "reply"
         who = f"@{c.get('username', '?')}: {c.get('text', '')[:300]}"
-        if action == "reply" and counts["reply"] >= MAX_REPLIES:
+        if action in ("reply", "owner") and counts["reply"] >= MAX_REPLIES:
             continue  # next run
+        written, care = "", False
+        if action == "owner":
+            action, written = writer.write(c.get("text", ""), c.get("caption", ""))
+            if action == "later":
+                counts["failed"] += 1
+                continue  # tried again in the next run
+            care, action = action == "care", "reply" if action == "care" else action
         try:
             if live and action == "reply":
-                meta.call("POST", f"{meta.GRAPH}/{c['id']}/replies", posting, {"message": (dressed(special, topic) if special else answer(c["id"], kind))})
+                meta.call("POST", f"{meta.GRAPH}/{c['id']}/replies", posting,
+                          {"message": final(c, kind, special, topic, written, care)})
                 time.sleep(GAP)
             elif live and action == "hide":
                 meta.call("POST", f"{meta.GRAPH}/{c['id']}", posting, {"hide": "true"})
@@ -198,15 +213,13 @@ def run(live: bool, token: str) -> None:
             continue
         counts[action] += 1
         done.add(c["id"])
-        if action == "owner":
-            lines.append(f"❓ మీ reply కావాలి\n{who}\n{c['link']}")
-        elif action == "hide":
+        if action == "hide":
             lines.append(f"🚫 {'Hidden' if live else 'Would hide'}\n{who}")
-        elif not live:
-            lines.append(f"💬 {who}\n↳ {dressed(special, topic) if special else answer(c['id'], kind)}")
+        elif not live and action == "reply":
+            lines.append(f"💬 {who}\n↳ {final(c, kind, special, topic, written, care)}")
     if not live:
         lines.insert(0, f"SAMPLE (ఏమీ post కాలేదు): {len(found)} comments, reply {counts['reply']}, "
-                        f"మీకు {counts['owner']}, hide {counts['hide']}")
+                        f"skip {counts['skip']}, hide {counts['hide']}")
     send(lines)
     print(f"comments waiting: {len(found)} | " + " | ".join(f"{k} {v}" for k, v in counts.items()))
     if live:
