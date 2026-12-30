@@ -212,19 +212,46 @@ def run(live: bool, token: str) -> None:
         STATE.write_text(json.dumps(state))
 
 
-def pending(token: str) -> None:
-    """Unanswered comments, encrypted to REPLY_CERT: the log is public, so no name or text goes in it."""
-    where = meta.targets(token)
-    since = datetime.now(timezone.utc) - timedelta(hours=HOURS)
-    rows = [{k: c.get(k, "") for k in ("id", "username", "text", "link")}
-            for c in waiting(where["instagram"], where["token"], since)]
+def seal(rows: list) -> str:
+    """The rows encrypted to REPLY_CERT: the log is public, so no name or text may go in it as it is."""
     with tempfile.NamedTemporaryFile("wb") as cert:
         cert.write(base64.b64decode(os.environ["REPLY_CERT"]))
         cert.flush()
         sealed = subprocess.run(["openssl", "cms", "-encrypt", "-binary", "-aes-256-cbc", "-outform", "DER", cert.name],
                                 input=json.dumps(rows).encode(), capture_output=True, check=True).stdout
+    return base64.b64encode(sealed).decode()
+
+
+def everything(token: str) -> None:
+    """Every comment on the last 200 posts with the replies under it, sealed (for the owner to read)."""
+    where = meta.targets(token)
+    posting, ig_id = where["token"], where["instagram"]
+    me = (meta.get(ig_id, posting, fields="username").get("username") or "").lower()
+    fields = "id,text,username,timestamp,hidden,replies{username,text,timestamp}"
+    rows = []
+    for media in pages(f"{ig_id}/media", posting, meta.get, 4, limit=50, fields="id,permalink,caption,comments_count"):
+        if not media.get("comments_count"):
+            continue
+        for c in pages(f"{media['id']}/comments", posting, meta.get, 20, limit=50, fields=fields):
+            if (c.get("username") or "").lower() == me:
+                continue
+            rows.append({"user": c.get("username", "?"), "text": c.get("text", ""), "at": c.get("timestamp", ""),
+                         "hidden": bool(c.get("hidden")), "link": media.get("permalink", ""),
+                         "post": (media.get("caption") or "").split("\n")[0][:80],
+                         "replies": [{"mine": (r.get("username") or "").lower() == me, "user": r.get("username", "?"),
+                                      "text": r.get("text", "")} for r in (c.get("replies") or {}).get("data", [])]})
+    print(f"comments read: {len(rows)}")
+    print("SEALED " + seal(rows))
+
+
+def pending(token: str) -> None:
+    """Unanswered comments, sealed."""
+    where = meta.targets(token)
+    since = datetime.now(timezone.utc) - timedelta(hours=HOURS)
+    rows = [{k: c.get(k, "") for k in ("id", "username", "text", "link")}
+            for c in waiting(where["instagram"], where["token"], since)]
     print(f"comments waiting: {len(rows)}")
-    print("SEALED " + base64.b64encode(sealed).decode())
+    print("SEALED " + seal(rows))
 
 
 def reply_to(token: str) -> None:
@@ -247,11 +274,13 @@ def reply_to(token: str) -> None:
 def main() -> int:
     mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
     token = os.environ.get(meta.TOKEN_ENV, "").strip()
-    if mode not in ("preview", "live", "pending", "send") or not token:
+    if mode not in ("preview", "live", "pending", "send", "all") or not token:
         print("usage: python -m channels.comments.instagram preview|live (needs the Meta key)")
         return 2
     try:
-        if mode == "pending":
+        if mode == "all":
+            everything(token)
+        elif mode == "pending":
             pending(token)
         elif mode == "send":
             reply_to(token)
