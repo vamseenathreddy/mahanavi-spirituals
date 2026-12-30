@@ -272,12 +272,6 @@
        "act": "light",
        "at": "change",
        "on": "a"
-      },
-      {
-       "act": "key",
-       "at": "Team",
-       "text": "**Team note:**\nstaging first",
-       "pos": "top"
       }
      ]
     }
