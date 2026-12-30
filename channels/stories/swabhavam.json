@@ -33,7 +33,7 @@
   ],
   [
    "కన్య",
-   "తెలివి",
+   "తెలివితేటలు",
    91,
    "ఎంత చిన్న తప్పైనా పట్టేస్తారు."
   ],
@@ -79,112 +79,112 @@
    "key": "hook",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "మీ రాశిలో దాగి ఉన్న అసలు శక్తి ఏంటో తెలుసా? ఎనిమిదో రాశి వింటే ఆశ్చర్యపోతారు!"
   },
   {
    "key": "r0",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "మేషం. ధైర్యం! వెనకడుగు అనే మాటే వీరికి తెలియదు."
   },
   {
    "key": "r1",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "వృషభం. సహనం! ఆలస్యమైనా పని పూర్తి చేసే తీరతారు."
   },
   {
    "key": "r2",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "మిథునం. మాటకారితనం! మాటలతోనే మనసులు గెలుస్తారు."
   },
   {
    "key": "r3",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "కర్కాటకం. మమకారం! తమవాళ్ళ కోసం ఏదైనా చేస్తారు."
   },
   {
    "key": "r4",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "సింహం. నాయకత్వం! గుంపులో ఉన్నా ముందే నిలబడతారు."
   },
   {
    "key": "r5",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
-   "say": "కన్య. తెలివి! ఎంత చిన్న తప్పైనా పట్టేస్తారు."
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "కన్య. తెలివితేటలు! ఎంత చిన్న తప్పైనా పట్టేస్తారు."
   },
   {
    "key": "r6",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "తుల. న్యాయ బుద్ధి! ఇద్దరి మాటా విన్నాకే తీర్పు చెప్తారు."
   },
   {
    "key": "r7",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "వృశ్చికం. పట్టుదల! అనుకున్నది సాధించేదాకా వదలరు."
   },
   {
    "key": "r8",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "ధనుస్సు. ఆశావాదం! కష్టంలోనూ చిరునవ్వు వదలరు."
   },
   {
    "key": "r9",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "మకరం. కష్టపడే గుణం! నిశ్శబ్దంగా పైకి ఎదుగుతారు."
   },
   {
    "key": "r10",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "కుంభం. సేవా గుణం! తమకంటే పదిమంది బాగు కోరతారు."
   },
   {
    "key": "r11",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "మీనం. జాలి గుణం! ఎదుటివారి బాధను తమదిగా భావిస్తారు."
   },
   {
    "key": "wish",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "బలం ఏదైనా, కోపం తగ్గించి ఓర్పు పెంచితే ప్రతి రాశికీ విజయమే!"
   },
   {
    "key": "end_yt",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "మీ రాశి శక్తి నిజమేనా? కామెంట్ చేయండి, సబ్‌స్క్రైబ్ చేయండి."
   },
   {
    "key": "end_meta",
    "voice": "Aoede",
    "take": "1",
-   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, a short suspense pause before each quality, clear, never flat, not rushed",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
    "say": "ఇలాంటి విశేషాల కోసం ఫాలో అవ్వండి."
   }
  ]
