@@ -21,7 +21,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
 from channels.comments import nakshatra, rashi, writer
-from channels.comments.instagram import HOURS, classify, final, send
+from channels.comments.instagram import HOURS, classify, final, send, told
 from channels.engine import meta
 
 STATE = Path("out/comments/youtube_state.json")
@@ -59,6 +59,35 @@ def waiting(yt, me: str, since: datetime) -> list[dict]:
                     "link": f"https://youtube.com/watch?v={s.get('videoId', '')}&lc={top['id']}"})
     print(f"by other people: {len(others)} | of those waiting for a reply: {len(out)}")
     return out
+
+
+def digest() -> None:
+    """The channel's latest 200 comment threads and our replies, to the owner's Telegram, oldest first."""
+    yt = service()
+    me = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+    threads, page = [], None
+    for _ in range(2):
+        got = yt.commentThreads().list(part="snippet,replies", allThreadsRelatedToChannelId=me, order="time",
+                                       maxResults=100, textFormat="plainText", pageToken=page).execute()
+        threads += got.get("items", [])
+        page = got.get("nextPageToken")
+        if not page:
+            break
+    mine = lambda x: (x.get("authorChannelId") or {}).get("value") == me
+    rows = []
+    for t in threads:
+        s = t["snippet"]["topLevelComment"]["snippet"]
+        if mine(s):
+            continue
+        ours = [r["snippet"].get("textDisplay", "") for r in (t.get("replies") or {}).get("comments", [])
+                if mine(r["snippet"])]
+        rows.append({"user": s.get("authorDisplayName", "?").lstrip("@"), "text": s.get("textDisplay", ""),
+                     "at": s["publishedAt"], "hidden": False,
+                     "link": f"https://youtube.com/watch?v={s.get('videoId', '')}&lc={t['snippet']['topLevelComment']['id']}",
+                     "replies": [{"mine": True, "text": x} for x in ours]})
+    rows.sort(key=lambda r: r["at"])
+    send([f"📒 YouTube: {len(rows)} comments, పాతవి ముందు"] + [told(r) for r in rows])
+    print(f"comments sent to Telegram: {len(rows)}")
 
 
 def caption(yt, link: str) -> str:
@@ -114,8 +143,9 @@ def run(live: bool) -> None:
         done.add(c["id"])
         if action == "hide":
             lines.append(f"🚫 {'Held' if live else 'Would hold'}\n{who}")
-        elif not live and action == "reply":
-            lines.append(f"💬 {who}\n↳ {final(c, kind, special, topic, written, care, True)}")
+        elif action == "reply":  # the owner reads every one on Telegram
+            head = "✅ YouTube reply posted" if live else "💬"
+            lines.append(f"{head}\n{who}\n↳ {final(c, kind, special, topic, written, care, True)}\n{c['link']}")
     if not live:
         lines.insert(0, f"YouTube SAMPLE: {len(found)} comments, reply {counts['reply']}, "
                         f"skip {counts['skip']}, hide {counts['hide']}")
@@ -129,11 +159,14 @@ def run(live: bool) -> None:
 
 def main() -> int:
     mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
-    if mode not in ("preview", "live"):
+    if mode not in ("preview", "live", "digest"):
         print("usage: python -m channels.comments.youtube preview|live")
         return 2
     try:
-        run(mode == "live")
+        if mode == "digest":
+            digest()
+        else:
+            run(mode == "live")
     except HttpError as err:
         print(f"YOUTUBE COMMENTS: FAILED (HTTP {err.resp.status})")
         return 1

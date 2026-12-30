@@ -164,6 +164,7 @@ def send(lines: list[str]) -> None:
     for line in lines:
         if len(block) + len(line) > 3500 and block:
             telegram(block)
+            time.sleep(GAP)  # Telegram refuses a burst
             block = ""
         block += line + "\n\n"
     if block:
@@ -215,8 +216,9 @@ def run(live: bool, token: str) -> None:
         done.add(c["id"])
         if action == "hide":
             lines.append(f"🚫 {'Hidden' if live else 'Would hide'}\n{who}")
-        elif not live and action == "reply":
-            lines.append(f"💬 {who}\n↳ {final(c, kind, special, topic, written, care)}")
+        elif action == "reply":  # the owner reads every one on Telegram
+            head = "✅ Instagram reply posted" if live else "💬"
+            lines.append(f"{head}\n{who}\n↳ {final(c, kind, special, topic, written, care)}\n{c['link']}")
     if not live:
         lines.insert(0, f"SAMPLE (ఏమీ post కాలేదు): {len(found)} comments, reply {counts['reply']}, "
                         f"skip {counts['skip']}, hide {counts['hide']}")
@@ -238,8 +240,8 @@ def seal(rows: list) -> str:
     return base64.b64encode(sealed).decode()
 
 
-def everything(token: str) -> None:
-    """Every comment on the last 200 posts with the replies under it, sealed (for the owner to read)."""
+def history(token: str) -> list[dict]:
+    """Every comment on the last 200 posts with the replies under it."""
     where = meta.targets(token)
     posting, ig_id = where["token"], where["instagram"]
     me = (meta.get(ig_id, posting, fields="username").get("username") or "").lower()
@@ -256,10 +258,30 @@ def everything(token: str) -> None:
                          "post": (media.get("caption") or "").split("\n")[0][:80],
                          "replies": [{"mine": (r.get("username") or "").lower() == me, "user": r.get("username", "?"),
                                       "text": r.get("text", "")} for r in (c.get("replies") or {}).get("data", [])]})
+    return rows
+
+
+def everything(token: str) -> None:
+    """The history, sealed (the log is public)."""
+    rows = history(token)
     print(f"comments read: {len(rows)}")
     sealed = seal(rows)
     for i in range(0, len(sealed), 4000):  # the log drops a very long line
         print("SEALED " + sealed[i:i + 4000])
+
+
+def told(row: dict) -> str:
+    """One comment and what we replied, as the owner reads it."""
+    ours = [r["text"].split("\n")[0] for r in row["replies"] if r["mine"]]
+    reply = "\n".join(f"↳ {t}" for t in ours) or ("↳ (hidden)" if row["hidden"] else "↳ (reply ఇవ్వలేదు)")
+    return f"@{row['user']}: {row['text'][:300]}\n{reply}\n{row['link']}"
+
+
+def digest(token: str) -> None:
+    """All comments and our replies to the owner's Telegram, oldest first."""
+    rows = sorted(history(token), key=lambda r: r["at"])
+    send([f"📒 Instagram: {len(rows)} comments, పాతవి ముందు"] + [told(r) for r in rows])
+    print(f"comments sent to Telegram: {len(rows)}")
 
 
 def pending(token: str) -> None:
@@ -294,12 +316,14 @@ def reply_to(token: str) -> None:
 def main() -> int:
     mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
     token = os.environ.get(meta.TOKEN_ENV, "").strip()
-    if mode not in ("preview", "live", "pending", "send", "all") or not token:
+    if mode not in ("preview", "live", "pending", "send", "all", "digest") or not token:
         print("usage: python -m channels.comments.instagram preview|live (needs the Meta key)")
         return 2
     try:
         if mode == "all":
             everything(token)
+        elif mode == "digest":
+            digest(token)
         elif mode == "pending":
             pending(token)
         elif mode == "send":
