@@ -1,0 +1,128 @@
+{
+ "title": "2027 డబ్బు కలిసొచ్చే టాప్ 5 రాశులు",
+ "traits": [
+  [
+   "సింహం",
+   "సెప్టెంబర్ నుంచి డిసెంబర్",
+   "నవంబర్‌లో ధన స్థానంలో గురువు"
+  ],
+  [
+   "కన్య",
+   "ఫిబ్రవరి · మార్చి · జూన్",
+   "జూన్ లోపే పొదుపు చేయండి"
+  ],
+  [
+   "కర్కాటకం",
+   "జూలై నుంచి నవంబర్",
+   "ధన స్థానంలో గురువు"
+  ],
+  [
+   "తుల",
+   "ఆగస్టు · నవంబర్ · డిసెంబర్",
+   "లాభ స్థానంలో గురువు"
+  ],
+  [
+   "మిథునం",
+   "ఏప్రిల్ · మే · జూన్",
+   "ధన, లాభ బలం"
+  ]
+ ],
+ "scenes": [
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "hook",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "2027లో డబ్బు బాగా కలిసొచ్చే ఐదు రాశులు ఇవే! మీ రాశి ఉందా? నంబర్ వన్ ఎవరో ఊహించలేరు!",
+   "marks": [
+    "2027లో",
+    "మీ",
+    "నంబర్"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r0",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "ఐదో స్థానం, సింహం. సెప్టెంబర్ నుంచి డిసెంబర్ వరకు ఆదాయం మెరుగవుతుంది. నవంబర్‌లో గురువు ధన స్థానంలోకి వస్తాడు.",
+   "marks": [
+    "ఐదో",
+    "సెప్టెంబర్",
+    "నవంబర్‌లో"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r1",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "నాలుగో స్థానం, కన్య. ఫిబ్రవరి, మార్చి, జూన్ లాభాల నెలలు. జూన్ లోపే పొదుపు చేసుకోండి.",
+   "marks": [
+    "నాలుగో",
+    "ఫిబ్రవరి,",
+    "లోపే"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r2",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మూడో స్థానం, కర్కాటకం. జూలై నుంచి నవంబర్ వరకు డబ్బు కుదురుకుంటుంది. గురువు మీ ధన స్థానంలో ఉంటాడు.",
+   "marks": [
+    "మూడో",
+    "జూలై",
+    "గురువు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r3",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "రెండో స్థానం, తుల. ఆగస్టు, నవంబర్, డిసెంబర్ లాభాల నెలలు. గురువు లాభ స్థానంలోకి వస్తాడు. మరి మొదటి స్థానం?",
+   "marks": [
+    "రెండో",
+    "ఆగస్టు,",
+    "గురువు"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "r4",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మొదటి స్థానం, మిథునం! ఏప్రిల్, మే, జూన్ అద్భుతం. జూన్‌లో ధన స్థానంలో గురువు, లాభ స్థానంలో శని.",
+   "marks": [
+    "మొదటి",
+    "ఏప్రిల్,",
+    "ధన"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_yt",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీ రాశి లేదా? దిగులు వద్దు, అనవసర ఖర్చు తగ్గిస్తే అదే లాభం. మీ రాశి కామెంట్ చేయండి. తర్వాత ఉద్యోగ రాశులు, సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "మీ రాశి లేదా?",
+    "మీ రాశి కామెంట్",
+    "తర్వాత"
+   ]
+  },
+  {
+   "voice": "Aoede",
+   "take": "a",
+   "key": "end_meta",
+   "style": "an energetic, cheerful Telugu woman: bright smiling voice, high energy from the very first word, warm and exciting like announcing winners, lively rise and fall, crisp and brisk, never slow or flat",
+   "say": "మీ రాశి లేదా? దిగులు వద్దు, అనవసర ఖర్చు తగ్గిస్తే అదే లాభం. తర్వాతి వీడియోలో ఉద్యోగం కలిసొచ్చే రాశులు, ఫాలో అవ్వండి.",
+   "marks": [
+    "మీ రాశి లేదా?",
+    "తర్వాతి",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
