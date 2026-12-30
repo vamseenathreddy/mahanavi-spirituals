@@ -156,7 +156,7 @@ class Film(dv.Film):
             run = ease((u - dawn + 0.2) / max(0.6, call - dawn))
             step = 0.04 * abs(np.sin(t * 11)) * (run < 0.99)
             shot.add(put(king(t, "raise" if u >= call - 0.2 else "out", "out", open_mouth=0.5 if u >= call - 0.2 else 0.0),
-                         (-1.6 + 1.6 * run, step, 0.3), 0.3, 1.05))
+                         (-0.75 + 0.75 * run, step, 0.3), 0.3, 1.05))
         return shot
 
     def shot_answer(self, t, u, d):
