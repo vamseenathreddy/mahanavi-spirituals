@@ -23,7 +23,7 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from channels.comments import nakshatra
+from channels.comments import nakshatra, rashi
 from channels.engine import meta
 
 STATE = Path(os.environ.get("COMMENT_STATE", "out/comments/state.json"))
@@ -92,7 +92,7 @@ def classify(text: str) -> tuple[str, str]:
 # never a like, share or comment ask.
 TAGS = {"rama": "#జైశ్రీరామ్", "shiva": "#హరహరమహాదేవ", "govinda": "#గోవిందా", "krishna": "#హరేకృష్ణ",
         "hanuman": "#జైహనుమాన్", "amma": "#అమ్మవారు", "ganesha": "#గణపతి", "surya": "#సూర్యభగవాన్",
-        "nakshatra": "#నక్షత్రం"}
+        "nakshatra": "#నక్షత్రం", "rashi": "#రాశులు"}
 
 
 def dressed(base: str, kind: str, youtube: bool = False) -> str:
@@ -130,14 +130,14 @@ def waiting(ig_id: str, posting: str, since: datetime, get=meta.get) -> list[dic
     me = (get(ig_id, posting, fields="username").get("username") or "").lower()
     out = []
     fields = "id,text,username,timestamp,hidden,replies{username}"
-    for media in pages(f"{ig_id}/media", posting, get, 4, limit=50, fields="id,permalink,comments_count"):
+    for media in pages(f"{ig_id}/media", posting, get, 4, limit=50, fields="id,permalink,caption,comments_count"):
         if not media.get("comments_count"):
             continue
         for c in pages(f"{media['id']}/comments", posting, get, 20, limit=50, fields=fields):
             replied = any((r.get("username") or "").lower() == me for r in (c.get("replies") or {}).get("data", []))
             if c.get("hidden") or replied or (c.get("username") or "").lower() == me or when(c["timestamp"]) < since:
                 continue
-            out.append({**c, "link": media.get("permalink", "")})
+            out.append({**c, "link": media.get("permalink", ""), "caption": media.get("caption") or ""})
     return sorted(out, key=lambda c: when(c["timestamp"]))  # oldest first
 
 
@@ -178,6 +178,9 @@ def run(live: bool, token: str) -> None:
     for c in found:
         action, kind = classify(c.get("text", ""))
         special = nakshatra.reply(c.get("text", "")) if any(v in c["link"] for v in nakshatra.VIDEOS) else ""
+        topic = "nakshatra"
+        if not special and rashi.ours(c["link"], c.get("caption", "")):
+            special, topic = rashi.reply(c.get("text", "")), "rashi"
         if special and action != "hide":
             action = "reply"
         who = f"@{c.get('username', '?')}: {c.get('text', '')[:300]}"
@@ -185,7 +188,7 @@ def run(live: bool, token: str) -> None:
             continue  # next run
         try:
             if live and action == "reply":
-                meta.call("POST", f"{meta.GRAPH}/{c['id']}/replies", posting, {"message": (dressed(special, "nakshatra") if special else answer(c["id"], kind))})
+                meta.call("POST", f"{meta.GRAPH}/{c['id']}/replies", posting, {"message": (dressed(special, topic) if special else answer(c["id"], kind))})
                 time.sleep(GAP)
             elif live and action == "hide":
                 meta.call("POST", f"{meta.GRAPH}/{c['id']}", posting, {"hide": "true"})
@@ -200,7 +203,7 @@ def run(live: bool, token: str) -> None:
         elif action == "hide":
             lines.append(f"🚫 {'Hidden' if live else 'Would hide'}\n{who}")
         elif not live:
-            lines.append(f"💬 {who}\n↳ {dressed(special, 'nakshatra') if special else answer(c['id'], kind)}")
+            lines.append(f"💬 {who}\n↳ {dressed(special, topic) if special else answer(c['id'], kind)}")
     if not live:
         lines.insert(0, f"SAMPLE (ఏమీ post కాలేదు): {len(found)} comments, reply {counts['reply']}, "
                         f"మీకు {counts['owner']}, hide {counts['hide']}")
