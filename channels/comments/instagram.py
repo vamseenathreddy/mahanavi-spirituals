@@ -23,6 +23,7 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from channels.comments import nakshatra
 from channels.engine import meta
 
 STATE = Path(os.environ.get("COMMENT_STATE", "out/comments/state.json"))
@@ -160,12 +161,15 @@ def run(live: bool, token: str) -> None:
     lines, counts = [], {"reply": 0, "hide": 0, "owner": 0, "failed": 0}
     for c in found:
         action, kind = classify(c.get("text", ""))
+        special = nakshatra.reply(c.get("text", "")) if any(v in c["link"] for v in nakshatra.VIDEOS) else ""
+        if special and action != "hide":
+            action = "reply"
         who = f"@{c.get('username', '?')}: {c.get('text', '')[:300]}"
         if action == "reply" and counts["reply"] >= MAX_REPLIES:
             continue  # next run
         try:
             if live and action == "reply":
-                meta.call("POST", f"{meta.GRAPH}/{c['id']}/replies", posting, {"message": answer(c["id"], kind)})
+                meta.call("POST", f"{meta.GRAPH}/{c['id']}/replies", posting, {"message": special or answer(c["id"], kind)})
                 time.sleep(GAP)
             elif live and action == "hide":
                 meta.call("POST", f"{meta.GRAPH}/{c['id']}", posting, {"hide": "true"})
@@ -180,7 +184,7 @@ def run(live: bool, token: str) -> None:
         elif action == "hide":
             lines.append(f"🚫 {'Hidden' if live else 'Would hide'}\n{who}")
         elif not live:
-            lines.append(f"💬 {who}\n↳ {answer(c['id'], kind)}")
+            lines.append(f"💬 {who}\n↳ {special or answer(c['id'], kind)}")
     if not live:
         lines.insert(0, f"SAMPLE (ఏమీ post కాలేదు): {len(found)} comments, reply {counts['reply']}, "
                         f"మీకు {counts['owner']}, hide {counts['hide']}")

@@ -20,6 +20,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
+from channels.comments import nakshatra
 from channels.comments.instagram import HOURS, answer, classify, send
 from channels.engine import meta
 
@@ -73,13 +74,16 @@ def run(live: bool) -> None:
     lines, counts = [], {"reply": 0, "hide": 0, "owner": 0, "failed": 0}
     for c in found:
         action, kind = classify(c["text"])
+        special = nakshatra.reply(c["text"]) if any(v in c["link"] for v in nakshatra.VIDEOS) else ""
+        if special and action != "hide":
+            action = "reply"
         who = f"YouTube {c['who']}: {c['text'][:300]}"
         if action == "reply" and counts["reply"] >= MAX_REPLIES:
             continue  # next run
         try:
             if live and action == "reply":
                 yt.comments().insert(part="snippet", body={"snippet": {
-                    "parentId": c["id"], "textOriginal": answer(c["id"], kind)}}).execute()
+                    "parentId": c["id"], "textOriginal": special or answer(c["id"], kind)}}).execute()
             elif live and action == "hide":
                 yt.comments().setModerationStatus(id=c["id"], moderationStatus="heldForReview").execute()
         except HttpError as err:
@@ -93,7 +97,7 @@ def run(live: bool) -> None:
         elif action == "hide":
             lines.append(f"🚫 {'Held' if live else 'Would hold'}\n{who}")
         elif not live:
-            lines.append(f"💬 {who}\n↳ {answer(c['id'], kind)}")
+            lines.append(f"💬 {who}\n↳ {special or answer(c['id'], kind)}")
     if not live:
         lines.insert(0, f"YouTube SAMPLE: {len(found)} comments, reply {counts['reply']}, "
                         f"మీకు {counts['owner']}, hide {counts['hide']}")
