@@ -359,7 +359,10 @@ def main() -> int:
         elif mode == "send":
             reply_to(token)
         else:
-            run(mode == "live", token)
+            if mode == "live" and os.path.exists(os.path.join(os.path.dirname(__file__), "auto_reply_paused.txt")):
+                print("auto reply is paused by the owner, nothing read or sent")
+            else:
+                run(mode == "live", token)
     except meta.MetaError as err:
         print(f"COMMENTS: FAILED ({err})")
         return 1

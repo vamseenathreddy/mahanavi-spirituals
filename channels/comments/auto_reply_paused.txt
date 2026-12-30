@@ -1,0 +1,1 @@
+Owner 2026-12-30: comment auto replies are OFF until he says to turn them on. Delete this file to turn them on.

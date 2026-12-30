@@ -176,7 +176,10 @@ def main() -> int:
         elif mode == "digest":
             digest()
         else:
-            run(mode == "live")
+            if mode == "live" and os.path.exists(os.path.join(os.path.dirname(__file__), "auto_reply_paused.txt")):
+                print("auto reply is paused by the owner, nothing read or sent")
+            else:
+                run(mode == "live")
     except HttpError as err:
         print(f"YOUTUBE COMMENTS: FAILED (HTTP {err.resp.status})")
         return 1
