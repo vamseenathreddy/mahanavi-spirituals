@@ -1,0 +1,145 @@
+{
+ "title": "మంచి సమరయుడు",
+ "note": "Owner 2026-12-28: a Bible story Short every day 8 to 9 AM. Luke 10:25-37. For 31 Dec.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ప్రియమైన వారలారా! దారిలో గాయపడి పడి ఉన్న ఒక మనిషిని, ఇద్దరు భక్తులు చూసి కూడా వెళ్ళిపోయారు. మరి ఎవరు ఆగారు?",
+   "marks": [
+    "దారిలో",
+    "ఇద్దరు",
+    "మరి"
+   ],
+   "hold": 0.5
+  },
+  {
+   "key": "rob",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఒకాయన యెరూషలేము నుంచి యెరికోకు వెళ్తున్నాడు. దొంగలు అతన్ని కొట్టి, అంతా దోచుకుని, దారి పక్కన పడేశారు.",
+   "marks": [
+    "ఒకాయన",
+    "దొంగలు",
+    "దారి"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "priest",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఆ దారిలో ఒక యాజకుడు వచ్చాడు. అతన్ని చూశాడు, పక్కకు తప్పుకుని వెళ్ళిపోయాడు.",
+   "marks": [
+    "ఆ",
+    "అతన్ని",
+    "పక్కకు"
+   ],
+   "hold": 0.2
+  },
+  {
+   "key": "levite",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "తరువాత ఒక లేవీయుడు వచ్చాడు. అతను కూడా చూసి, అలాగే వెళ్ళిపోయాడు.",
+   "marks": [
+    "తరువాత",
+    "అతను",
+    "అలాగే"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "stop",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "అప్పుడు ఒక సమరయుడు వచ్చాడు. సమరయులంటే ఆ ప్రజలకు చిన్నచూపు. కానీ అతని మనసు కరిగిపోయింది!",
+   "marks": [
+    "అప్పుడు",
+    "సమరయులంటే",
+    "కానీ"
+   ],
+   "hold": 0.4
+  },
+  {
+   "key": "heal",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "గాయాలకు నూనె రాసి, కట్లు కట్టాడు. తన గాడిద మీద ఎక్కించుకుని సత్రానికి తీసుకెళ్ళాడు.",
+   "marks": [
+    "గాయాలకు",
+    "కట్లు",
+    "తన"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "inn",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "సత్రం యజమానికి రెండు దేనారములు ఇచ్చి, ఇతన్ని చూసుకో, ఇంకా ఖర్చయితే నేనే ఇస్తాను అన్నాడు.",
+   "marks": [
+    "సత్రం",
+    "ఇతన్ని",
+    "ఇంకా"
+   ],
+   "hold": 0.6
+  },
+  {
+   "key": "moral",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "యేసు అడిగాడు: ఈ ముగ్గురిలో నిజమైన పొరుగువాడు ఎవరు? కరుణ చూపినవాడే. నువ్వు కూడా వెళ్ళి అలాగే చెయ్యి అన్నాడు.",
+   "marks": [
+    "యేసు",
+    "కరుణ",
+    "నువ్వు"
+   ],
+   "hold": 0.4
+  },
+  {
+   "key": "pray",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఈ రోజు సహాయం కావలసిన ఒక్కరిని చూస్తే, పక్కకు తప్పుకోకండి. ఆమేన్!",
+   "marks": [
+    "ఈ",
+    "పక్కకు",
+    "ఆమేన్!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ఇలాంటి",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
