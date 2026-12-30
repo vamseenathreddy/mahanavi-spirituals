@@ -1,0 +1,139 @@
+name: Mantra Sangam | Long stotra videos (manual)
+
+# Owner 2026-12-30: ten 8+ minute Hindi stotra videos, two a day. build makes them; upload schedules a build's videos.
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        type: choice
+        default: build
+        options: [build, upload, after, report]
+      slugs:
+        description: "build: slugs separated by spaces"
+        required: false
+        default: ""
+      run_id:
+        description: "upload: the build run whose videos to upload"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build:
+    if: inputs.what == 'build'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      PYTHONPATH: src:.
+      PYTHONUNBUFFERED: "1"
+      SLUGS: ${{ inputs.slugs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - uses: actions/cache/restore@v4
+        with:
+          path: out/long/*/voice
+          key: longvoice-${{ github.run_id }}
+          restore-keys: longvoice-
+      - name: Install
+        run: |
+          bash scripts/ci/apt_install.sh ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+          pip install -r requirements.txt google-genai soundfile numpy scipy opencv-python-headless
+          pip install -e .
+      - name: Voices
+        env:
+          MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
+        run: |
+          mkdir -p out
+          for s in $SLUGS; do python -m channels.mantra_long.voice "$s" "out/long/$s" || echo "$s" >> out/voice_failed; done
+          [ ! -f out/voice_failed ] || cat out/voice_failed
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: out/long/*/voice
+          key: longvoice-${{ github.run_id }}
+      - name: Videos
+        run: |
+          for s in $SLUGS; do
+            grep -qx "$s" out/voice_failed 2>/dev/null && continue
+            python -m channels.mantra_long.render "$s" "out/long/$s" --stills
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-videos
+          path: |
+            out/long/*/video.mp4
+            out/long/*/thumb.jpg
+            out/long/*/chapters.txt
+          retention-days: 7
+      - name: Stills to a branch for checking
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          D=$(mktemp -d)
+          for s in $SLUGS; do [ -d out/long/$s/stills ] || continue; mkdir -p "$D/$s"; cp out/long/$s/stills/*.jpg out/long/$s/thumb.jpg out/long/$s/chapters.txt "$D/$s/"; done
+          cd "$D"; git init -q -b mantra-long-stills
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A; git commit -qm "stills" || exit 0
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" mantra-long-stills
+      - name: All asked for were made
+        run: for s in $SLUGS; do test -s "out/long/$s/video.mp4" || { echo "missing $s"; exit 1; }; done
+
+  youtube:
+    if: inputs.what != 'build'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    concurrency:
+      group: post-mantra-anim
+      cancel-in-progress: false
+    env:
+      STATE_FILE: data/beej_state_sangam.json
+      PYTHONPATH: src:.
+      MAHANAVI_IMAGES_ROOT: ./Images
+      MAHANAVI_ASSETS_DIR: ./assets
+      MAHANAVI_OUTPUT_DIR: ./data/generated
+      MAHANAVI_DATABASE_PATH: ./data/mahanavi.db
+      MAHANAVI_LOG_DIR: ./data/logs
+      MAHANAVI_TIMEZONE: Asia/Kolkata
+      MAHANAVI_YOUTUBE_TOKEN_FILE: ./data/youtube_token_mantra_sangam.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install -e .
+      - uses: actions/download-artifact@v4
+        if: inputs.what == 'upload'
+        with:
+          name: long-videos
+          path: out/long
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore persistent state from Google Drive
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py pull
+      - name: Do it
+        env:
+          WHAT: ${{ inputs.what }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "$WHAT" = upload ]; then python -m channels.mantra_long.publish upload out/long; else python -m channels.mantra_long.publish "$WHAT"; fi
+      - name: Push state to Drive
+        if: always()
+        env:
+          GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/ci/drive_state_sync.py push
