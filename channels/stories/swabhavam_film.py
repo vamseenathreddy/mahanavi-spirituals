@@ -57,7 +57,7 @@ class Film(g.Film):
             if i < shown or big:
                 d.text((930, y), f"{pct}%", font=g.font(46), fill=ink if on else (120, 255, 170), anchor="rm")
             else:
-                d.text((930, y), "?", font=g.font(46), fill=(255, 255, 255, 120), anchor="rm")
+                d.text((930, y), "??%", font=g.font(46), fill=(255, 255, 255, 150), anchor="rm")
         return image
 
     def foot(self, image: Image.Image, times: list, t: float) -> None:
@@ -111,7 +111,7 @@ def soundtrack(film: Film):
 
 
 def thumb(film: Film, out: Path) -> None:
-    image = film.board(0.0, 7, 12, True)
+    image = film.board(0.0, None, 0, False)  # the cover must not give the percentages away
     d = ImageDraw.Draw(image, "RGBA")
     d.rounded_rectangle([90, 1415, 920, 1550], radius=65, fill=(214, 24, 24), outline=g.WHITE, width=7)
     d.text((505, 1482), "మీ రాశికి ఎంత శాతం?", font=g.fit("మీ రాశికి ఎంత శాతం?", 74, 770), fill=g.WHITE, anchor="mm")
