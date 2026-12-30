@@ -9,7 +9,7 @@ on:
         default: build
         options: [build, upload, after, report]
       slugs:
-        description: "build: slugs separated by spaces"
+        description: "build: slugs separated by spaces; upload: only these (blank: all)"
         required: false
         default: ""
       run_id:
@@ -127,10 +127,11 @@ jobs:
       - name: Do it
         env:
           WHAT: ${{ inputs.what }}
+          SLUGS: ${{ inputs.slugs }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          if [ "$WHAT" = upload ]; then python -m channels.mantra_long.publish upload out/long; else python -m channels.mantra_long.publish "$WHAT"; fi
+          if [ "$WHAT" = upload ]; then python -m channels.mantra_long.publish upload out/long $SLUGS; else python -m channels.mantra_long.publish "$WHAT"; fi
       - name: Push state to Drive
         if: always()
         env:

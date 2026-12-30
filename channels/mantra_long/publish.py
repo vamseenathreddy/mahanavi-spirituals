@@ -26,7 +26,7 @@ def _channel():
     return _youtube_for(get_settings(), vs.SERIES["sangam_top_hi"])
 
 
-def upload(folder: str) -> int:
+def upload(folder: str, only: list[str]) -> int:
     from googleapiclient.http import MediaFileUpload
 
     from channels.engine import gate, state
@@ -36,7 +36,7 @@ def upload(folder: str) -> int:
     print(f"Channel: {channel}")
     data = state.load()
     done = data.setdefault("mantra_long", {})
-    specs = sorted((plan.load(p.name) for p in Path(folder).iterdir() if (p / "video.mp4").exists()), key=lambda s: (s["date"], s["time"]))
+    specs = sorted((plan.load(p.name) for p in Path(folder).iterdir() if (p / "video.mp4").exists() and (not only or p.name in only)), key=lambda s: (s["date"], s["time"]))
     failed = 0
     for spec in specs:
         slug = spec["slug"]
@@ -128,4 +128,4 @@ def report() -> int:
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    sys.exit(upload(sys.argv[2]) if cmd == "upload" else after() if cmd == "after" else report())
+    sys.exit(upload(sys.argv[2], sys.argv[3:]) if cmd == "upload" else after() if cmd == "after" else report())

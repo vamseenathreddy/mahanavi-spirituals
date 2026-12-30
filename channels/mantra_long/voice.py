@@ -18,6 +18,22 @@ from channels.stories import narration
 VOICE = "Aoede"
 
 
+def longest(text):
+    """more seconds than this means the reader repeated a part or sat silent"""
+    return 6 + 0.22 * len(text)
+
+
+def pauses(x):
+    """silences longer than 0.7 s cut down to it"""
+    hop = int(0.02 * lv.RATE)
+    keep, run = np.ones(len(x), bool), 0
+    for i in range(0, len(x), hop):
+        run = run + 1 if np.sqrt(np.mean(x[i:i + hop] ** 2)) < 0.01 else 0
+        if run > 35:
+            keep[i:i + hop] = False
+    return x[keep]
+
+
 def one(client, style, text):
     """the first reading that passes; a verse may be a little looser (Sanskrit is often written back differently)"""
     chant = style == plan.CHANT
@@ -28,8 +44,12 @@ def one(client, style, text):
                 pcm = asyncio.run(asyncio.wait_for(lv._say(client, model, VOICE, style, narration.words_only(text)), 150))  # noqa: SLF001
                 heard = lv.heard(client, pcm, hindi=True)
                 ok, score = lv.check(text, heard)
+                x = pauses(lv.trim(np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0))
+                if len(x) / lv.RATE > longest(text):
+                    print(f"check: {model} too long {len(x) / lv.RATE:.0f}s | {text}")
+                    continue
                 if ok or score > best_score:
-                    best, best_score = lv.trim(np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0), score
+                    best, best_score = x, score
                 if ok:
                     return best, score
                 print(f"check: {model} {score:.2f} | {text} | heard: {' '.join(heard.split())}")
@@ -51,7 +71,7 @@ def main(slug, out):
     for key, (style, text) in plan.clips(plan.load(slug)).items():
         path = out / f"{key}.flac"
         tag = out / f"{key}.txt"
-        if path.exists() and tag.exists() and tag.read_text(encoding="utf-8") == text:
+        if path.exists() and tag.exists() and tag.read_text(encoding="utf-8") == text and sf.info(path).duration <= longest(text):
             continue
         try:
             x, score = one(client, style, text)
