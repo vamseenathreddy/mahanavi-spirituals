@@ -40,6 +40,7 @@ def scene3d(folder: str, k: int) -> np.ndarray:
 class Film(lk.Film):
     def __init__(self, cues):
         super().__init__(cues)
+        self.ranked = [mf.words(f"{5 - i}. {n}", 112, mf.GOLD, 800) for i, (n, _, _) in enumerate(lf.TRAITS)]
         self.h1 = mf.words("2027 డబ్బు యోగం", 132, mf.CREAM, 880)
         self.h2 = mf.words("టాప్ 5 రాశులు", 124, mf.GOLD, 900)
         self.laugh = mf.words("మీ రాశి ఉందా?", 108, lf.WHITE, 840)
@@ -51,9 +52,8 @@ class Film(lk.Film):
 
     def rashi(self, f, i, key, t, begin, end, out):
         _, months_at, line_at = self.c[key]
-        f.put(self.places[i], 540, 300, 1.0, out)
         s, o = mf.pop(t, begin + 0.02)
-        f.put(self.names[i], 540, 970, s, o * out)
+        f.put(self.ranked[i], 540, 965, s, o * out)
         s, o = mf.pop(t, months_at - 0.1, 0.55)
         f.put(self.months[i], lf.CX, 1110, s, o * out)
         s, o = mf.pop(t, line_at - 0.1)
