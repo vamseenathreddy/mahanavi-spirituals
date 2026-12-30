@@ -42,7 +42,7 @@ def service(token_file: Path):
         Path(token_file).write_text(credentials.to_json(), encoding="utf-8")
     from mahanavi.publishers.desc_clean import wrap
 
-    yt = wrap(build("youtube", "v3", credentials=credentials, cache_discovery=False))
+    yt = wrap(build("youtube", "v3", credentials=credentials, cache_discovery=False), token_file)
     yt._token_file = str(token_file)  # used by the duplicate ledger
     return yt
 

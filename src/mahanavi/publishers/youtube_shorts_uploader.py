@@ -337,4 +337,4 @@ class YouTubeShortsUploader:
 
         from mahanavi.publishers.desc_clean import wrap
 
-        return wrap(build("youtube", "v3", credentials=credentials))
+        return wrap(build("youtube", "v3", credentials=credentials), token_file)

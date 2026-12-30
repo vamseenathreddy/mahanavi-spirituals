@@ -5,6 +5,7 @@ on-screen card text are not touched."""
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 _S = r"[\s‌‍]*"
 _END = r"[\s.!।🙏]*"
@@ -30,10 +31,30 @@ def clean(text: str) -> str:
     return out.strip() if out != text else text
 
 
-def clean_body(body: dict) -> dict:
+# Owner 2026-12-30: point Mahanavi viewers to Instagram. The name only, never a link (no links in descriptions,
+# 2026-11-01). Only for the Mahanavi channel's token: no other channel may be tied to this account.
+MAHANAVI_TOKEN = "youtube_token.json"
+INSTAGRAM_LINE = "📸 Instagram లో ఫాలో అవ్వండి: mahanavispirituals"
+
+
+def add_instagram(text: str) -> str:
+    """The line goes above the closing hashtag line, once."""
+    if "Instagram లో ఫాలో" in text:
+        return text
+    head, sep, tail = text.rstrip().rpartition("\n")
+    if sep and tail.lstrip().startswith("#"):
+        out = f"{head.rstrip()}\n\n{INSTAGRAM_LINE}\n\n{tail}"
+    else:
+        out = f"{text.rstrip()}\n\n{INSTAGRAM_LINE}".lstrip()
+    return out if len(out.encode("utf-8")) <= 4900 else text  # YouTube counts the description limit in bytes
+
+
+def clean_body(body: dict, mahanavi: bool = False) -> dict:
     sn = body.get("snippet") or {}
     if "description" in sn:
         sn["description"] = clean(sn["description"])
+        if mahanavi:
+            sn["description"] = add_instagram(sn["description"])
     for loc in (body.get("localizations") or {}).values():
         if isinstance(loc, dict) and "description" in loc:
             loc["description"] = clean(loc["description"])
@@ -41,24 +62,25 @@ def clean_body(body: dict) -> dict:
 
 
 class _Videos:
-    def __init__(self, inner):
-        self._inner = inner
+    def __init__(self, inner, mahanavi=False):
+        self._inner, self._mahanavi = inner, mahanavi
 
     def insert(self, *args, **kwargs):
         if isinstance(kwargs.get("body"), dict):
-            clean_body(kwargs["body"])
+            clean_body(kwargs["body"], self._mahanavi)
         return self._inner.insert(*args, **kwargs)
 
     def __getattr__(self, name):
         return getattr(self._inner, name)
 
 
-def wrap(yt):
+def wrap(yt, token_file=""):
     """Return the same client with videos().insert cleaning the description."""
     real = yt.videos
+    mahanavi = Path(token_file).name == MAHANAVI_TOKEN
 
     def videos():
-        return _Videos(real())
+        return _Videos(real(), mahanavi)
 
     yt.videos = videos
     return yt
