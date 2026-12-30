@@ -241,7 +241,9 @@ def everything(token: str) -> None:
                          "replies": [{"mine": (r.get("username") or "").lower() == me, "user": r.get("username", "?"),
                                       "text": r.get("text", "")} for r in (c.get("replies") or {}).get("data", [])]})
     print(f"comments read: {len(rows)}")
-    print("SEALED " + seal(rows))
+    sealed = seal(rows)
+    for i in range(0, len(sealed), 4000):  # the log drops a very long line
+        print("SEALED " + sealed[i:i + 4000])
 
 
 def pending(token: str) -> None:
@@ -251,7 +253,9 @@ def pending(token: str) -> None:
     rows = [{k: c.get(k, "") for k in ("id", "username", "text", "link")}
             for c in waiting(where["instagram"], where["token"], since)]
     print(f"comments waiting: {len(rows)}")
-    print("SEALED " + seal(rows))
+    sealed = seal(rows)
+    for i in range(0, len(sealed), 4000):  # the log drops a very long line
+        print("SEALED " + sealed[i:i + 4000])
 
 
 def reply_to(token: str) -> None:
