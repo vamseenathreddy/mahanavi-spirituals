@@ -1,0 +1,249 @@
+{
+ "title": "అసూయ (short movie)",
+ "note": "Owner 2026-12-30: movie style, show first, do not post.",
+ "scenes": [
+  {
+   "key": "cold",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "రాత్రి రెండు గంటలు. ఇల్లంతా నిద్రపోతోంది. ఒక్క సురేష్‌కి మాత్రం నిద్ర పట్టడం లేదు.",
+   "hold": 0.4
+  },
+  {
+   "key": "why",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "జబ్బు కాదు, అప్పు కాదు. పక్కింటివాడి కొత్త కారు!",
+   "hold": 0.6
+  },
+  {
+   "key": "car",
+   "voice": "Orus",
+   "take": "r",
+   "who": "రమేష్",
+   "style": "a cheerful, slightly showing off Telugu neighbour man in a film, loud and happy",
+   "say": "సురేష్ అన్నా! కొత్త కారు కొన్నాను. ఇదిగో, స్వీట్ తీసుకో!",
+   "hold": 0.2
+  },
+  {
+   "key": "glad",
+   "voice": "Puck",
+   "take": "su",
+   "who": "సురేష్",
+   "style": "a middle class Telugu man in a film, natural acting, real emotion, conversational",
+   "say": "అవునా రమేష్? చాలా సంతోషం. బాగుంది కారు.",
+   "hold": 0.2
+  },
+  {
+   "key": "burn",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "పెదాల మీద నవ్వు. గుండెల్లో మాత్రం మంట.",
+   "hold": 0.4
+  },
+  {
+   "key": "vow",
+   "voice": "Puck",
+   "take": "su",
+   "who": "సురేష్",
+   "style": "a middle class Telugu man in a film, natural acting, real emotion, conversational",
+   "say": "నేనేం తక్కువా? వాడికంటే పెద్ద కారు కొంటాను!",
+   "hold": 0.3
+  },
+  {
+   "key": "wife",
+   "voice": "Kore",
+   "take": "w",
+   "who": "లక్ష్మి",
+   "style": "a gentle, sensible Telugu wife in a film, caring and worried, natural conversation",
+   "say": "ఏమండీ, మన బండి బాగానే నడుస్తోంది కదా. ఇప్పుడు అప్పు దేనికి?",
+   "hold": 0.2
+  },
+  {
+   "key": "pride",
+   "voice": "Puck",
+   "take": "su",
+   "who": "సురేష్",
+   "style": "a middle class Telugu man in a film, natural acting, real emotion, conversational",
+   "say": "నీకు తెలియదు లక్ష్మీ. వీధిలో మన పరువు ముఖ్యం!",
+   "hold": 0.3
+  },
+  {
+   "key": "loan",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "బ్యాంకులో సంతకం పెట్టాడు. ఇంటి ముందుకి పెద్ద కారు వచ్చింది.",
+   "hold": 0.4
+  },
+  {
+   "key": "emi",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "నెల తిరిగేసరికి కిస్తీలు వచ్చాయి. కారు ఇంటి ముందు ఉంది, నిద్ర మాత్రం అప్పుల్లో పోయింది.",
+   "hold": 0.5
+  },
+  {
+   "key": "marks",
+   "voice": "Puck",
+   "take": "su",
+   "who": "సురేష్",
+   "style": "a middle class Telugu man in a film, natural acting, real emotion, conversational",
+   "say": "చూడు! రమేష్ అంకుల్ కూతురికి ఎన్ని మార్కులో. నీకేమైంది?",
+   "hold": 0.3
+  },
+  {
+   "key": "child",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "ఆ పసి మనసు తలదించుకుంది. నేను ఎప్పటికీ సరిపోను అనుకుంది.",
+   "hold": 0.5
+  },
+  {
+   "key": "phone",
+   "voice": "Kore",
+   "take": "w",
+   "who": "లక్ష్మి",
+   "style": "a gentle, sensible Telugu wife in a film, caring and worried, natural conversation",
+   "say": "చూడండి, నా స్నేహితురాలు విహారయాత్రకి వెళ్ళింది. మన బతుకే ఇలా ఉంది.",
+   "hold": 0.3
+  },
+  {
+   "key": "behind",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "ఆ ఫోటో వెనక ఉన్న అప్పులు, గొడవలు, కన్నీళ్ళు ఎవరూ పోస్ట్ చేయరు.",
+   "hold": 0.5
+  },
+  {
+   "key": "thatha",
+   "voice": "Charon",
+   "take": "g",
+   "who": "తాతయ్య",
+   "style": "a wise, loving old Telugu grandfather telling a story slowly, deep and warm",
+   "say": "సురేషూ, ఇలా కూర్చో నాయనా. నీకు ఒక రాజు కథ చెప్తాను.",
+   "hold": 0.4
+  },
+  {
+   "key": "sabha",
+   "voice": "Charon",
+   "take": "g",
+   "who": "తాతయ్య",
+   "style": "a wise, loving old Telugu grandfather telling a story slowly, deep and warm",
+   "say": "దుర్యోధనుడికి రాజ్యం ఉంది, సంపద ఉంది, సైన్యం ఉంది. అయినా పాండవుల మయసభ చూశాక నిద్ర పోలేదు.",
+   "hold": 0.3
+  },
+  {
+   "key": "envy",
+   "voice": "Fenrir",
+   "take": "d",
+   "who": "దుర్యోధనుడు",
+   "style": "an angry jealous ancient prince in a mythological film, intense and dramatic",
+   "say": "పాండవులకి ఇంత వైభవమా? ఇది వాళ్ళకి ఉండకూడదు!",
+   "hold": 0.4
+  },
+  {
+   "key": "dice",
+   "voice": "Charon",
+   "take": "g",
+   "who": "తాతయ్య",
+   "style": "a wise, loving old Telugu grandfather telling a story slowly, deep and warm",
+   "say": "ఆ అసూయ జూదంగా మారింది.",
+   "hold": 0.3
+  },
+  {
+   "key": "war",
+   "voice": "Charon",
+   "take": "g",
+   "who": "తాతయ్య",
+   "style": "a wise, loving old Telugu grandfather telling a story slowly, deep and warm",
+   "say": "జూదం కురుక్షేత్రంగా మారింది. చివరికి ఉన్నదంతా పోయింది.",
+   "hold": 0.6
+  },
+  {
+   "key": "lesson",
+   "voice": "Charon",
+   "take": "g",
+   "who": "తాతయ్య",
+   "style": "a wise, loving old Telugu grandfather telling a story slowly, deep and warm",
+   "say": "ఎదుటివాడు ఎదిగితే బాధపడకు, ఎలా ఎదిగాడో నేర్చుకో. పోల్చుకోవాలంటే నిన్నటి నీతో పోల్చుకో.",
+   "hold": 0.6
+  },
+  {
+   "key": "sorry",
+   "voice": "Puck",
+   "take": "su",
+   "who": "సురేష్",
+   "style": "a middle class Telugu man in a film, natural acting, real emotion, conversational",
+   "say": "అమ్మా, నన్ను క్షమించు. నిన్నటి కంటే ఈ రోజు బాగా చదివితే చాలు.",
+   "hold": 0.4
+  },
+  {
+   "key": "ask",
+   "voice": "Puck",
+   "take": "su",
+   "who": "సురేష్",
+   "style": "a middle class Telugu man in a film, natural acting, real emotion, conversational",
+   "say": "రమేష్, నువ్వు అంత పొదుపు ఎలా చేశావు? నాకూ నేర్పవా?",
+   "hold": 0.3
+  },
+  {
+   "key": "sleep",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "ఆ రాత్రి సురేష్ ప్రశాంతంగా నిద్రపోయాడు.",
+   "hold": 0.6
+  },
+  {
+   "key": "stay",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "అసూయ ఎదుటివాడి ఇంటిని ఏమీ చేయదు, మీ మనశ్శాంతినే కాల్చేస్తుంది. ఈ రోజు మీకు ఉన్న మూడు మంచి విషయాలు గుర్తు చేసుకోండి.",
+   "hold": 0.4
+  },
+  {
+   "key": "bless",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "తృప్తి ఉన్నవాడే నిజమైన ధనవంతుడు. జై శ్రీరామ్!",
+   "hold": 0.3
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "ఇలాంటి కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "hold": 0.0
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "ఇలాంటి కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "hold": 0.0
+  }
+ ]
+}
