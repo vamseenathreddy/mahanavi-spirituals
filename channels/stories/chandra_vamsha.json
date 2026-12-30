@@ -1,0 +1,188 @@
+{
+ "title": "చంద్ర వంశం",
+ "note": "Owner 2026-12-29: one family tree every 6 hours. Source: Mahabharata Adi Parva; Bhagavatam, 9th skandha.",
+ "scenes": [
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "hook",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "శ్రీకృష్ణుడు, పాండవులు ఒకే వంశం వాళ్ళని తెలుసా? ఆ వంశం చంద్రుడితో మొదలైంది! చివరి వరకు చూడండి!",
+   "marks": [
+    "శ్రీకృష్ణుడు,",
+    "ఆ",
+    "చివరి"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "chandra",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "బ్రహ్మదేవుడి మానస పుత్రుడు అత్రి మహర్షి. అత్రి, అనసూయల కుమారుడే చంద్రుడు. అందుకే ఇది చంద్ర వంశం.",
+   "marks": [
+    "బ్రహ్మదేవుడి",
+    "అత్రి,",
+    "అందుకే"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "budha",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "చంద్రుడికి, తారకు పుట్టినవాడు బుధుడు. బుధుడికి, ఇళకు పుట్టినవాడు పురూరవుడు.",
+   "marks": [
+    "చంద్రుడికి,",
+    "బుధుడికి,",
+    "పురూరవుడు."
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "urvashi",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "పురూరవుడి అందం, పరాక్రమం విని అప్సరస ఊర్వశి మనసు ఇచ్చింది. వారి కుమారుడు ఆయువు.",
+   "marks": [
+    "పురూరవుడి",
+    "అప్సరస",
+    "వారి"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "nahusha",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "ఆయువు కుమారుడు నహుషుడు. ఇంద్ర పదవే దక్కింది! కానీ అహంకారంతో అగస్త్యుడిని తన్ని, శాపంతో సర్పమయ్యాడు.",
+   "marks": [
+    "ఆయువు",
+    "ఇంద్ర",
+    "కానీ",
+    "శాపంతో"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "yayati",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "నహుషుడి కుమారుడు యయాతి. భార్యలు దేవయాని, శర్మిష్ఠ. దేవయానికి యదువు, తుర్వసుడు. శర్మిష్ఠకు ద్రుహ్యుడు, అనువు, పూరుడు.",
+   "marks": [
+    "నహుషుడి",
+    "భార్యలు",
+    "దేవయానికి",
+    "శర్మిష్ఠకు"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "puru",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "శుక్రాచార్యుడి శాపంతో యయాతికి ముసలితనం వచ్చింది. తండ్రి కోసం తన యవ్వనం ఇచ్చింది చిన్నవాడు పూరుడు ఒక్కడే!",
+   "marks": [
+    "శుక్రాచార్యుడి",
+    "తండ్రి",
+    "పూరుడు"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "yadu",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "యదువు నుంచి యాదవ వంశం వచ్చింది. ఆ వంశంలోనే శ్రీకృష్ణుడు అవతరించాడు!",
+   "marks": [
+    "యదువు",
+    "ఆ",
+    "శ్రీకృష్ణుడు"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "bharata",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "పూరుడి వంశంలో దుష్యంతుడు, శకుంతలల కుమారుడు భరతుడు. ఆయన పేరు మీదే మనది భారతదేశం!",
+   "marks": [
+    "పూరుడి",
+    "భరతుడు.",
+    "ఆయన"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "kuru",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "భరతుడి వంశంలో కురు మహారాజు, ఆ తర్వాత శంతనుడు. శంతనుడు, గంగల కుమారుడే భీష్ముడు.",
+   "marks": [
+    "భరతుడి",
+    "శంతనుడు.",
+    "భీష్ముడు."
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "pandava",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "సత్యవతి కుమారుడు విచిత్రవీర్యుడి వారసులే ధృతరాష్ట్రుడు, పాండురాజు. వారి కుమారులే కౌరవులు, పాండవులు!",
+   "marks": [
+    "సత్యవతి",
+    "ధృతరాష్ట్రుడు,",
+    "వారి"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "tree",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "ఇదిగో చంద్ర వంశవృక్షం. గుర్తుంచుకోండి, పదవి కాదు, త్యాగమే మనిషిని నిలబెడుతుంది!",
+   "marks": [
+    "ఇదిగో",
+    "పదవి",
+    "త్యాగమే"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "end_yt",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "ఇలాంటి పురాణ కథలు ఇంకా వినాలంటే సబ్‌స్క్రైబ్ చేయండి. కామెంట్‌లో జై శ్రీకృష్ణ అని రాయండి.",
+   "marks": [
+    "ఇలాంటి",
+    "కామెంట్‌లో"
+   ],
+   "hold": 0.2
+  },
+  {
+   "voice": "Charon",
+   "take": "c",
+   "key": "end_meta",
+   "style": "an energetic, gripping male Telugu storyteller: high energy from the very first word, bold, dramatic rise and fall, crisp and brisk, never slow or flat",
+   "say": "ఇలాంటి పురాణ కథలు ఇంకా ఎన్నో వినాలంటే, మమ్మల్ని ఫాలో అవ్వండి. జై శ్రీకృష్ణ!",
+   "marks": [
+    "ఇలాంటి",
+    "జై"
+   ],
+   "hold": 0.2
+  }
+ ]
+}
