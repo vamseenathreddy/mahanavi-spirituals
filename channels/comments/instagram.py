@@ -313,10 +313,38 @@ def reply_to(token: str) -> None:
     print(f"approved replies: sent {sent}, failed {failed}")
 
 
+def comment_on(token: str) -> None:
+    """A comment of our own on a post, for the owner to pin, and corrections under a viewer's comment.
+    REPLIES_JSON is [{"post": shortcode, "text": ...}], with "under": username and "has": words for a reply."""
+    where = meta.targets(token)
+    posting, ig_id = where["token"], where["instagram"]
+    media = {m.get("permalink", "").rstrip("/").split("/")[-1]: m["id"]
+             for m in pages(f"{ig_id}/media", posting, meta.get, 4, limit=50, fields="id,permalink")}
+    sent = failed = 0
+    for row in json.loads(os.environ["REPLIES_JSON"]):
+        try:
+            if row["post"] not in media:
+                raise meta.MetaError("no such post")
+            target = f"{media[row['post']]}/comments"
+            if row.get("under"):
+                found = [c for c in pages(target, posting, meta.get, 20, limit=50, fields="id,text,username")
+                         if c.get("username") == row["under"] and row["has"] in c.get("text", "")]
+                if not found:
+                    raise meta.MetaError("no such comment")
+                target = f"{found[0]['id']}/replies"
+            meta.call("POST", f"{meta.GRAPH}/{target}", posting, {"message": row["text"]})
+            sent += 1
+            time.sleep(GAP)
+        except meta.MetaError as err:
+            failed += 1
+            print(f"one comment failed: {err}")
+    print(f"own comments: sent {sent}, failed {failed}")
+
+
 def main() -> int:
     mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
     token = os.environ.get(meta.TOKEN_ENV, "").strip()
-    if mode not in ("preview", "live", "pending", "send", "all", "digest") or not token:
+    if mode not in ("preview", "live", "pending", "send", "all", "digest", "comment") or not token:
         print("usage: python -m channels.comments.instagram preview|live (needs the Meta key)")
         return 2
     try:
@@ -326,6 +354,8 @@ def main() -> int:
             digest(token)
         elif mode == "pending":
             pending(token)
+        elif mode == "comment":
+            comment_on(token)
         elif mode == "send":
             reply_to(token)
         else:

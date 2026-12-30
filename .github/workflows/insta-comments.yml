@@ -11,7 +11,7 @@ on:
       mode:
         type: choice
         default: live  # cron-job.org dispatches with no inputs
-        options: [preview, live, pending, send, all, digest]
+        options: [preview, live, pending, send, all, digest, comment]
       cert:
         description: "pending: base64 certificate to encrypt the list to"
         default: ""
