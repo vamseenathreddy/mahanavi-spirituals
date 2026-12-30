@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--spec", required=True, type=Path)
     ap.add_argument("--dir", required=True, type=Path)
-    ap.add_argument("--to", default="all", choices=("all", "youtube", "meta", "instagram"))
+    ap.add_argument("--to", default="all", choices=("all", "youtube", "meta", "instagram", "facebook"))
     ap.add_argument("--meta-url", default="", help="public address of meta.mp4, for Instagram if the upload is refused")
     ap.add_argument("--cover-url", default="", help="public address of a JPEG to use as the Instagram cover")
     ap.add_argument("--dry-run", action="store_true", help="print what would be posted, post nothing")
@@ -127,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.to != "youtube":
         token = os.environ.get(meta.TOKEN_ENV, "").strip()
         extra = {"cover": a.cover_url} if a.cover_url else {}
-        only = {"to": ("instagram",)} if a.to == "instagram" else {}
+        only = {"to": (a.to,)} if a.to in ("instagram", "facebook") else {}
         # A spec with its own cover picture: Facebook is given the file, Instagram the address in --cover-url.
         pic = {"thumb": a.dir / THUMB_FILE} if spec.get("cover") and (a.dir / THUMB_FILE).is_file() else {}
         if not token:
@@ -135,13 +135,14 @@ def main(argv: list[str] | None = None) -> int:
             ok = False
         elif split:
             failed = 0
-            if not only:
+            if a.to != "instagram":
                 words = caption_for(spec, "facebook")
                 # The whole video first where the spec allows it: the shorter cut is for when that is refused.
                 whole = bool(spec.get("facebook_full") and a.meta_url) and meta.post_full(a.meta_url, words, token, ai=ai, **pic)
                 if not whole:
                     failed = meta.post(a.dir / FACEBOOK_FILE, words, token, to=("facebook",), ai=ai, **pic)
-            failed += meta.post(a.dir / META_FILE, caption, token, to=("instagram",), ai=ai, url=a.meta_url, **extra)
+            if a.to != "facebook":
+                failed += meta.post(a.dir / META_FILE, caption, token, to=("instagram",), ai=ai, url=a.meta_url, **extra)
             ok = ok and not failed
         elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url, **only, **extra, **pic):
             ok = False

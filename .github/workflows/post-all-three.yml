@@ -24,6 +24,7 @@ on:
           - youtube
           - meta
           - instagram
+          - facebook
       cover:
         description: "Optional branch that holds only thumb.jpg, used as the Instagram cover."
         required: false
