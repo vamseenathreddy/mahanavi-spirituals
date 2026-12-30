@@ -26,7 +26,7 @@
    "take": "r",
    "who": "రమేష్",
    "style": "a cheerful, slightly showing off Telugu neighbour man in a film, loud and happy",
-   "say": "సురేష్ అన్నా! కొత్త కారు కొన్నాను. ఇదిగో, స్వీట్ తీసుకో!",
+   "say": "సురేష్ అన్నా! కొత్త కారు తీసుకున్నాను. ఇదిగో, స్వీట్ తీసుకో!",
    "hold": 0.2
   },
   {
@@ -107,7 +107,7 @@
    "take": "n",
    "who": "",
    "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
-   "say": "ఆ పసి మనసు తలదించుకుంది. నేను ఎప్పటికీ సరిపోను అనుకుంది.",
+   "say": "ఆ చిన్న మనసు బాధతో తలదించుకుంది. నేను ఎప్పటికీ సరిపోను అనుకుంది.",
    "hold": 0.5
   },
   {
@@ -161,7 +161,7 @@
    "take": "g",
    "who": "తాతయ్య",
    "style": "a wise, loving old Telugu grandfather telling a story slowly, deep and warm",
-   "say": "ఆ అసూయ జూదంగా మారింది.",
+   "say": "అదే అసూయ జూదంగా మారింది.",
    "hold": 0.3
   },
   {
@@ -197,7 +197,7 @@
    "take": "su",
    "who": "సురేష్",
    "style": "a middle class Telugu man in a film, natural acting, real emotion, conversational",
-   "say": "రమేష్, నువ్వు అంత పొదుపు ఎలా చేశావు? నాకూ నేర్పవా?",
+   "say": "రమేష్, డబ్బు అంత బాగా ఎలా దాచావు? నాకూ నేర్పవా?",
    "hold": 0.3
   },
   {
