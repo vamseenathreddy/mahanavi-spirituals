@@ -27,6 +27,10 @@ BRANCH = os.environ.get("QUEUE_STATE", "y2027-state")
 FIRST = dt.time.fromisoformat(os.environ.get("QUEUE_FIRST", "06:00"))
 LAST = dt.time.fromisoformat(os.environ.get("QUEUE_LAST", "14:55"))
 MAX_TRIES = 4
+# Facebook answers error 368 when the Page posts too much (30 Dec). Knocking again every ten minutes only makes the
+# block longer, so Facebook is left alone for a while and the missed posts then go out a few hours apart.
+FB_HOLD = dt.timedelta(hours=18)
+FB_GAP = dt.timedelta(hours=3)
 
 
 def items() -> list[dict]:
@@ -100,6 +104,11 @@ def pick(now: dt.datetime, status: dict, ready: set[str]) -> dict | None:
     stamp = now.replace(tzinfo=None).isoformat(timespec="minutes")
     due = [i for i in items() if i["at"] <= stamp and i["branch"] in ready]
     due = [i for i in due if status.get(i["id"], {}).get("left") != "" and status.get(i["id"], {}).get("tries", 0) < MAX_TRIES]
+    moment = now.replace(tzinfo=None).isoformat()
+    held = status.get("_facebook_held_until", "")[:19] > moment
+    soon = status.get("_facebook_backlog_at", "")[:19] > (now.replace(tzinfo=None) - FB_GAP).isoformat()
+    if held or soon:
+        due = [i for i in due if status.get(i["id"], {}).get("left") != "facebook"]
     return min(due, key=lambda i: (status.get(i["id"], {}).get("tries", 0), i["at"]), default=None)
 
 
@@ -122,7 +131,7 @@ def left_after(to: str, log: str) -> str:
     if fb and ig:
         return "" if yt else "youtube"
     if yt:
-        return "instagram" if fb else "meta"
+        return "instagram" if fb else "facebook" if done["instagram"] else "meta"
     return "all"
 
 
@@ -142,7 +151,10 @@ def run() -> int:
         return 0
     if held and to == "all":
         to = "meta"
-    print(f"posting {item['id']} ({to})")
+    fb_held = status.get("_facebook_held_until", "") > now.isoformat()
+    if to == "facebook":
+        status["_facebook_backlog_at"] = now.isoformat()
+    print(f"posting {item['id']} ({to}){' without Facebook' if fb_held else ''}")
     # written down before posting: if this run dies, the item counts as tried
     status[item["id"]] = {**mark, "tries": mark.get("tries", 0) + 1, "at": now.isoformat(timespec="minutes")}
     write_status(status)
@@ -150,7 +162,7 @@ def run() -> int:
     base = f"https://cdn.jsdelivr.net/gh/{os.environ['GITHUB_REPOSITORY']}@{item['sha']}"
     cmd = [sys.executable, "-m", "channels.post_all", "--spec", item["spec"], "--dir", "data/generated/post", "--to", to,
            "--meta-url", f"{base}/meta.mp4", "--cover-url", f"{base}/thumb.jpg"]
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, "SKIP_FACEBOOK": "1" if fb_held else ""})
     log = res.stdout + res.stderr
     print(log)
     left = left_after(to, log)
@@ -159,13 +171,19 @@ def run() -> int:
     if "uploadLimitExceeded" in log or "quotaExceeded" in log or "exceeded the number of videos" in log:
         status["_youtube_held_until"] = (now + dt.timedelta(hours=2)).isoformat()
         print("::warning::YouTube refused more uploads for now; holding YouTube for two hours")
+    if "HTTP 400 368" in log and "facebook failed" in log:
+        fb_held = True
+        status["_facebook_held_until"] = (now + FB_HOLD).isoformat()
+        print("::warning::Facebook refused (too many posts); leaving Facebook alone for a while")
     status[item["id"]]["left"] = left
-    if left != "":
+    if left == "facebook" and fb_held:
+        status[item["id"]]["tries"] = 0  # owed, not failed
+    elif left != "":
         print(f"::warning::{item['id']}: still to post: {left}")
     else:
         status[item["id"]]["tries"] = 0
     write_status(status)
-    return 0 if left == "" or held else 1
+    return 0 if left == "" or held or (left == "facebook" and fb_held) else 1
 
 
 def show() -> None:

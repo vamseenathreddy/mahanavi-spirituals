@@ -128,6 +128,10 @@ def main(argv: list[str] | None = None) -> int:
         token = os.environ.get(meta.TOKEN_ENV, "").strip()
         extra = {"cover": a.cover_url} if a.cover_url else {}
         only = {"to": (a.to,)} if a.to in ("instagram", "facebook") else {}
+        # Set by the queues while Facebook is refusing posts: Instagram goes, Facebook waits.
+        skip_fb = bool(os.environ.get("SKIP_FACEBOOK")) and a.to != "facebook"
+        if skip_fb:
+            only = {"to": ("instagram",)}
         # A spec with its own cover picture: Facebook is given the file, Instagram the address in --cover-url.
         pic = {"thumb": a.dir / THUMB_FILE} if spec.get("cover") and (a.dir / THUMB_FILE).is_file() else {}
         if not token:
@@ -135,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
             ok = False
         elif split:
             failed = 0
-            if a.to != "instagram":
+            if a.to != "instagram" and not skip_fb:
                 words = caption_for(spec, "facebook")
                 # The whole video first where the spec allows it: the shorter cut is for when that is refused.
                 whole = bool(spec.get("facebook_full") and a.meta_url) and meta.post_full(a.meta_url, words, token, ai=ai, **pic)
