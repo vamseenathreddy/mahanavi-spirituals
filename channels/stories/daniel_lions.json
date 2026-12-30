@@ -1,0 +1,142 @@
+{
+ "title": "సింహాల గుహలో దానియేలు",
+ "note": "Owner 2026-12-28: a Bible story Short every day 8 to 9 AM. Daniel 6. For 30 Dec.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ప్రియమైన వారలారా! ఆకలితో ఉన్న సింహాల గుహలో ఒక రాత్రంతా ఉన్నా, ఒక్క గాయం కూడా లేదు. ఎలాగో తెలుసా?",
+   "marks": [
+    "ఆకలితో",
+    "ఒక్క",
+    "ఎలాగో"
+   ],
+   "hold": 0.5
+  },
+  {
+   "key": "envy",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "దానియేలు, దర్యావేషు రాజు దగ్గర నమ్మకమైన అధికారి. అది చూసి మిగతా అధికారులు అసూయతో రగిలిపోయారు.",
+   "marks": [
+    "దానియేలు,",
+    "అది",
+    "అసూయతో"
+   ]
+  },
+  {
+   "key": "law",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "రాజుకు తప్ప ఇంకెవరికీ ప్రార్థన చేయకూడదని, రాజుతోనే శాసనం చేయించారు.",
+   "marks": [
+    "రాజుకు",
+    "శాసనం"
+   ]
+  },
+  {
+   "key": "kneel",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "అయినా దానియేలు భయపడలేదు. కిటికీలు తెరిచి, ఎప్పటిలాగే మోకరించి, తన దేవుడిని ప్రార్థించాడు.",
+   "marks": [
+    "అయినా",
+    "కిటికీలు",
+    "మోకరించి,"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "den",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "రాజు చాలా బాధపడ్డాడు, కానీ శాసనం మార్చలేకపోయాడు. దానియేలును సింహాల గుహలో వేసి, రాతితో మూసేశారు.",
+   "marks": [
+    "రాజు",
+    "కానీ",
+    "దానియేలును",
+    "రాతితో"
+   ],
+   "hold": 0.6
+  },
+  {
+   "key": "night",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఆ రాత్రి రాజుకు నిద్ర పట్టలేదు. తెల్లవారగానే పరుగున వచ్చి, దానియేలూ! నీ దేవుడు నిన్ను రక్షించాడా? అని పిలిచాడు.",
+   "marks": [
+    "ఆ",
+    "తెల్లవారగానే",
+    "దానియేలూ!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "key": "answer",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "లోపలి నుంచి స్వరం వినిపించింది! నా దేవుడు తన దూతను పంపి, సింహాల నోళ్ళు మూయించాడు.",
+   "marks": [
+    "లోపలి",
+    "నా",
+    "సింహాల"
+   ],
+   "hold": 0.5
+  },
+  {
+   "key": "moral",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "మీ చుట్టూ కూడా సింహాల్లాంటి సమస్యలు ఉన్నాయా? ప్రార్థన మానకండి. నోళ్ళు మూయించే దేవుడు మీతో ఉన్నాడు.",
+   "marks": [
+    "మీ",
+    "ప్రార్థన",
+    "నోళ్ళు"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "pray",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "భయపడకండి. ఈ రోజు ఒక్కసారి మోకరించి, ఆయనతో మాట్లాడండి. ఆమేన్!",
+   "marks": [
+    "భయపడకండి.",
+    "ఆమేన్!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ఇలాంటి",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
