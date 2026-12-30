@@ -9,7 +9,13 @@ on:
       mode:
         type: choice
         default: preview
-        options: [preview, live, digest]
+        options: [preview, live, digest, comment]
+      video:
+        description: "comment: video id"
+        default: ""
+      text:
+        description: "comment: our comment"
+        default: ""
 
 permissions:
   contents: read
@@ -49,5 +55,7 @@ jobs:
           MAHANAVI_GEMINI_API_KEY: ${{ secrets.MAHANAVI_GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COMMENT_VIDEO: ${{ inputs.video }}
+          COMMENT_TEXT: ${{ inputs.text }}
           MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode || 'preview' }}
         run: python -m channels.comments.youtube "$MODE"

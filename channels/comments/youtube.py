@@ -157,13 +157,23 @@ def run(live: bool) -> None:
         STATE.write_text(json.dumps(state))
 
 
+def comment_on() -> None:
+    """A top comment of our own for the owner to pin: COMMENT_VIDEO and COMMENT_TEXT."""
+    body = {"snippet": {"videoId": os.environ["COMMENT_VIDEO"],
+                        "topLevelComment": {"snippet": {"textOriginal": os.environ["COMMENT_TEXT"]}}}}
+    service().commentThreads().insert(part="snippet", body=body).execute()
+    print("own comment: posted")
+
+
 def main() -> int:
     mode = sys.argv[1] if len(sys.argv) > 1 else "preview"
-    if mode not in ("preview", "live", "digest"):
+    if mode not in ("preview", "live", "digest", "comment"):
         print("usage: python -m channels.comments.youtube preview|live")
         return 2
     try:
-        if mode == "digest":
+        if mode == "comment":
+            comment_on()
+        elif mode == "digest":
             digest()
         else:
             run(mode == "live")
