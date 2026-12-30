@@ -196,16 +196,16 @@
      {
       "id": "r",
       "icon": "users",
-      "title": "Members",
-      "sub": "can read",
+      "title": "Read",
+      "sub": "members",
       "level": 1,
       "color": "#7dffb0"
      },
      {
       "id": "a",
       "icon": "key-round",
-      "title": "Admins",
-      "sub": "can change",
+      "title": "Edit",
+      "sub": "admins",
       "level": 1,
       "color": "#ff9d5c"
      }
@@ -226,8 +226,8 @@
      "say": "Notes belong to a user or a team. Team members can read team notes, but only admins can change them.",
      "shot": {
       "view": "front",
-      "dist": 1.3,
-      "angle": -7
+      "dist": 0.95,
+      "angle": -5
      },
      "do": [
       {
@@ -262,6 +262,22 @@
        "from": "t",
        "to": "a",
        "at": "admins"
+      },
+      {
+       "act": "light",
+       "at": "read",
+       "on": "r"
+      },
+      {
+       "act": "light",
+       "at": "change",
+       "on": "a"
+      },
+      {
+       "act": "key",
+       "at": "Team",
+       "text": "**Team note:**\nstaging first",
+       "pos": "top"
       }
      ]
     }
@@ -317,7 +333,7 @@
       {
        "act": "key",
        "at": "Turn",
-       "text": "**beta_memory_features_enabled**\ntrue"
+       "text": "**beta_memory_features_**\n**enabled: true**"
       }
      ]
     }
