@@ -1,0 +1,204 @@
+{
+ "title": "తల్లికి అదృష్టం తెచ్చే కొడుకు (short movie)",
+ "note": "Owner 2026-12-30: movie style, post 1 Jan before 11 AM. Cover must not reveal the rasis.",
+ "scenes": [
+  {
+   "key": "cold",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "అర్ధరాత్రి పన్నెండు గంటలు. ఒక అమ్మ ఇంకా ఫోన్ వైపే చూస్తోంది.",
+   "hold": 0.5
+  },
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "కొన్ని రాశుల కొడుకులు అమ్మకి అదృష్టం తెస్తారట. మరి మీ ఇంట్లో ఉన్నాడా? చివరి దాకా చూడండి.",
+   "hold": 0.4
+  },
+  {
+   "key": "birth",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "పాతికేళ్ళ క్రితం. కార్తీక్ పుట్టిన రోజు, ఆ ఇంట్లో పండగ వచ్చింది.",
+   "hold": 0.3
+  },
+  {
+   "key": "joy",
+   "voice": "Kore",
+   "take": "w",
+   "who": "అమ్మ",
+   "style": "a loving middle aged Telugu mother in a film, tender and emotional, natural conversation",
+   "say": "నా బంగారు కొండ వచ్చాడు. ఇక నాకు ఏ భయమూ లేదు.",
+   "hold": 0.4
+  },
+  {
+   "key": "moon",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "జ్యోతిష్యంలో తల్లికి కారకుడు చంద్రుడు. అందుకే పెద్దలు మూడు రాశులని ప్రత్యేకంగా చెప్తారు.",
+   "hold": 0.3
+  },
+  {
+   "key": "one",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "మొదటిది వృషభం. చంద్రుడికి ఉచ్చ స్థానం. ఈ కొడుకు అమ్మకి సుఖం ఇవ్వాలని కష్టపడతాడు.",
+   "hold": 0.3
+  },
+  {
+   "key": "two",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "రెండోది కర్కాటకం. చంద్రుడి సొంత ఇల్లు. అమ్మ ముఖం చూసి మనసు చదివేస్తాడు.",
+   "hold": 0.3
+  },
+  {
+   "key": "three",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "మూడోది మీనం. గురువు రాశి. అమ్మ మాటని దీవెనలా తీసుకుంటాడు.",
+   "hold": 0.5
+  },
+  {
+   "key": "turn",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "మీ అబ్బాయి రాశి ఇందులో లేదా? ఒక్క నిమిషం ఆగండి. అసలు కథ ఇప్పుడే మొదలవుతుంది.",
+   "hold": 0.4
+  },
+  {
+   "key": "city",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "కార్తీక్ రాశి ఈ మూడింటిలో లేదు. ఉద్యోగం కోసం పట్నం వెళ్ళాడు.",
+   "hold": 0.3
+  },
+  {
+   "key": "call",
+   "voice": "Kore",
+   "take": "w",
+   "who": "అమ్మ",
+   "style": "a loving middle aged Telugu mother in a film, tender and emotional, natural conversation",
+   "say": "కన్నా, అన్నం తిన్నావా?",
+   "hold": 0.3
+  },
+  {
+   "key": "busy",
+   "voice": "Puck",
+   "take": "so",
+   "who": "కార్తీక్",
+   "style": "a young Telugu man in a film, natural acting, real emotion, conversational",
+   "say": "అమ్మా, మీటింగ్ లో ఉన్నాను. తర్వాత చేస్తాను.",
+   "hold": 0.4
+  },
+  {
+   "key": "never",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "ఆ తర్వాత అనేది రాలేదు. అమ్మ ఫోన్ పక్కనే పెట్టుకుని నిద్రపోయింది.",
+   "hold": 0.6
+  },
+  {
+   "key": "message",
+   "voice": "Kore",
+   "take": "w",
+   "who": "అమ్మ",
+   "style": "a loving middle aged Telugu mother in a film, tender and emotional, natural conversation",
+   "say": "పర్వాలేదు కన్నా. పని చూసుకో. నీ గొంతు ఒక్కసారి వింటే చాలు.",
+   "hold": 0.6
+  },
+  {
+   "key": "break",
+   "voice": "Puck",
+   "take": "so",
+   "who": "కార్తీక్",
+   "style": "a young Telugu man in a film, natural acting, real emotion, conversational",
+   "say": "అయ్యో అమ్మా! ఎన్నిసార్లు నీ ఫోన్ కట్ చేశాను!",
+   "hold": 0.5
+  },
+  {
+   "key": "go",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "ఆ రాత్రే కార్తీక్ బస్సు ఎక్కాడు.",
+   "hold": 0.4
+  },
+  {
+   "key": "door",
+   "voice": "Puck",
+   "take": "so",
+   "who": "కార్తీక్",
+   "style": "a young Telugu man in a film, natural acting, real emotion, conversational",
+   "say": "అమ్మా! నేను వచ్చాను.",
+   "hold": 0.4
+  },
+  {
+   "key": "luck",
+   "voice": "Kore",
+   "take": "w",
+   "who": "అమ్మ",
+   "style": "a loving middle aged Telugu mother in a film, tender and emotional, natural conversation",
+   "say": "కన్నా! వచ్చావా? నా అదృష్టం అంటే ఇదే నాయనా.",
+   "hold": 0.8
+  },
+  {
+   "key": "lesson",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "అమ్మకి అదృష్టం కొడుకు రాశిలో లేదు. కొడుకు ఇచ్చే సమయంలో ఉంది.",
+   "hold": 0.6
+  },
+  {
+   "key": "engage",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "ఈ రోజే అమ్మకి ఫోన్ చేయండి. అమ్మ మిమ్మల్ని ఏమని పిలుస్తుందో కామెంట్‌లో చెప్పండి.",
+   "hold": 0.3
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "ఇలాంటి కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "hold": 0.0
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "n",
+   "who": "",
+   "style": "a warm Telugu woman film narrator: intimate, emotional, cinematic, meaningful pauses, lively, never flat",
+   "say": "ఇలాంటి కథల కోసం మమ్మల్ని ఫాలో అవ్వండి.",
+   "hold": 0.0
+  }
+ ]
+}
