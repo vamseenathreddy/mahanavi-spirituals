@@ -392,6 +392,19 @@ def facebook_video(url: str, caption: str, page_id: str, posting: str, call=call
     return link if state == "ready" else f"{link} (still processing)"
 
 
+# Owner 2026-12-30: no Facebook posting until the time written in this file (Facebook was refusing for too many
+# posts). Instagram and YouTube carry on. After that time, or without the file, Facebook posts again.
+PAUSE_FILE = Path(__file__).with_name("facebook_pause.txt")
+
+
+def facebook_paused(now: datetime | None = None) -> bool:
+    try:
+        until = datetime.fromisoformat(PAUSE_FILE.read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return False
+    return (now or datetime.now(timezone.utc)) < until
+
+
 def post_full(url: str, caption: str, token: str, say=print, get=get, call=call, sleep=time.sleep,
               ai: bool = False, thumb: Path | None = None) -> bool:
     """The whole video on the Page, past the 90 seconds a Reel upload allows.
@@ -399,6 +412,9 @@ def post_full(url: str, caption: str, token: str, say=print, get=get, call=call,
     True: it is there (or may be, so nothing else should be posted). False: nothing was published.
     """
     title = caption.split("\n")[0].strip()
+    if facebook_paused():
+        say("facebook: paused by the owner, nothing sent")
+        return True  # so the shorter cut is not tried either
     try:
         where = targets(token, get)
     except MetaError as err:
@@ -494,6 +510,9 @@ def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook
             "instagram": (where["instagram"], on_instagram, instagram_reel)}
     failed = 0
     for name in to:
+        if name == "facebook" and facebook_paused():
+            say("facebook: paused by the owner, nothing sent")
+            continue
         ident, seen, publish = plan[name]
         try:
             if not ident:

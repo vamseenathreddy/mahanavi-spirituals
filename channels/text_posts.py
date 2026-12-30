@@ -100,6 +100,9 @@ def post_photo(url: str, caption: str, token: str, say=print, get=meta.get, call
     page, ig, posting = where["page"], where["instagram"], where["token"]
     failed = 0
     for name in ("facebook", "instagram"):
+        if name == "facebook" and meta.facebook_paused():
+            say("facebook: paused by the owner, nothing sent")
+            continue
         try:
             if name == "instagram" and not ig:
                 raise meta.MetaError("no account is linked")

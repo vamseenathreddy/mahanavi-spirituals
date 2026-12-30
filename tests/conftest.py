@@ -30,3 +30,11 @@ def _isolated_post_ledger(tmp_path, monkeypatch):
 import os
 
 os.environ.setdefault("POST_JITTER", "off")   # no random pause before uploads in tests
+
+
+@pytest.fixture(autouse=True)
+def no_facebook_pause(monkeypatch, tmp_path):
+    """The owner's pause file is about the real Page, not about the tests."""
+    from channels.engine import meta
+
+    monkeypatch.setattr(meta, "PAUSE_FILE", tmp_path / "no_pause.txt")
