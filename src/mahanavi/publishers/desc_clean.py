@@ -31,10 +31,10 @@ def clean(text: str) -> str:
     return out.strip() if out != text else text
 
 
-# Owner 2026-12-30: point Mahanavi viewers to Instagram. The name only, never a link (no links in descriptions,
+# Owner 2026-12-30: point Mahanavi viewers to Instagram, with the link (his one exception to the no-links rule of
 # 2026-11-01). Only for the Mahanavi channel's token: no other channel may be tied to this account.
 MAHANAVI_TOKEN = "youtube_token.json"
-INSTAGRAM_LINE = "📸 Instagram లో ఫాలో అవ్వండి: mahanavispirituals"
+INSTAGRAM_LINE = "📸 Instagram లో ఫాలో అవ్వండి: https://www.instagram.com/mahanavispirituals"
 
 
 def add_instagram(text: str) -> str:
