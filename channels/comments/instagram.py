@@ -88,9 +88,25 @@ def classify(text: str) -> tuple[str, str]:
     return "reply", "thanks" if kinds else "namaste"
 
 
-def answer(comment_id: str, kind: str) -> str:
+# One short line that keeps the talk going, and two hashtags (the owner, 30 Dec). Follow or subscribe only,
+# never a like, share or comment ask.
+TAGS = {"rama": "#జైశ్రీరామ్", "shiva": "#హరహరమహాదేవ", "govinda": "#గోవిందా", "krishna": "#హరేకృష్ణ",
+        "hanuman": "#జైహనుమాన్", "amma": "#అమ్మవారు", "ganesha": "#గణపతి", "surya": "#సూర్యభగవాన్",
+        "nakshatra": "#నక్షత్రం"}
+
+
+def dressed(base: str, kind: str, youtube: bool = False) -> str:
+    if kind == "nakshatra":
+        line = "మీ ఇంట్లో వాళ్ళ నక్షత్రం ఏంటి? 😊"
+    else:
+        line = f"ఇలాంటి కథల కోసం {'సబ్‌స్క్రైబ్ చేయండి' if youtube else 'ఫాలో అవ్వండి'} 😊"
+    tags = " ".join(t for t in (TAGS.get(kind), "#MahanaviSpirituals") if t)
+    return f"{base}\n{line}\n{tags}"
+
+
+def answer(comment_id: str, kind: str, youtube: bool = False) -> str:
     rows = REPLIES[kind]
-    return rows[zlib.crc32(comment_id.encode()) % len(rows)]
+    return dressed(rows[zlib.crc32(comment_id.encode()) % len(rows)], kind, youtube)
 
 
 def when(stamp: str) -> datetime:
@@ -169,7 +185,7 @@ def run(live: bool, token: str) -> None:
             continue  # next run
         try:
             if live and action == "reply":
-                meta.call("POST", f"{meta.GRAPH}/{c['id']}/replies", posting, {"message": special or answer(c["id"], kind)})
+                meta.call("POST", f"{meta.GRAPH}/{c['id']}/replies", posting, {"message": (dressed(special, "nakshatra") if special else answer(c["id"], kind))})
                 time.sleep(GAP)
             elif live and action == "hide":
                 meta.call("POST", f"{meta.GRAPH}/{c['id']}", posting, {"hide": "true"})
@@ -184,7 +200,7 @@ def run(live: bool, token: str) -> None:
         elif action == "hide":
             lines.append(f"🚫 {'Hidden' if live else 'Would hide'}\n{who}")
         elif not live:
-            lines.append(f"💬 {who}\n↳ {special or answer(c['id'], kind)}")
+            lines.append(f"💬 {who}\n↳ {dressed(special, 'nakshatra') if special else answer(c['id'], kind)}")
     if not live:
         lines.insert(0, f"SAMPLE (ఏమీ post కాలేదు): {len(found)} comments, reply {counts['reply']}, "
                         f"మీకు {counts['owner']}, hide {counts['hide']}")
