@@ -40,7 +40,7 @@ ROWS = (
 NAMES = {spelling: row for row in ROWS for spelling in row[0].split()}
 SKIP = set("nakshatram nakshatra nakshathram nakshtram nakstram star na naa my mine is in where mam madam sir andi "
            "sri shri sree jai ram rama నక్షత్రం నక్షత్రము నక్షత్రంలో నక్షత్రo నా నాది మాది లో పుట్టిన దేవుడు ఎవరు ఎవరో "
-           "తెల తెలుపగలరు చెప్పండి అండి జై శ్రీ శ్రీరామ్ రామ్".split())
+           "తెల తెలుపగలరు చెప్పండి అండి జై శ్రీ శ్రీరామ్ రామ్ mari gurinchi cheppaledu brother bro మరి గురించి చెప్పలేదు".split())
 
 
 def reply(text: str) -> str:
