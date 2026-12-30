@@ -1,0 +1,179 @@
+{
+ "title": "2027లో మీ రాశి గెలుపు మంత్రం",
+ "rasis": [
+  [
+   "మేషం",
+   "ఓర్పు",
+   "కోపంలో అన్న ఒక్క మాట ఏళ్ళ బంధాన్ని దూరం చేస్తుంది. బదులిచ్చే ముందు ఒక్క క్షణం ఆగండి."
+  ],
+  [
+   "వృషభం",
+   "మార్పు",
+   "\"నాకు ఇదే అలవాటు\" అనకుండా కొత్త పని ఒకటి నేర్చుకోండి."
+  ],
+  [
+   "మిథునం",
+   "ఏకాగ్రత",
+   "పది పనులు మొదలుపెట్టడం కాదు, ఒకటి పూర్తి చేయండి."
+  ],
+  [
+   "కర్కాటకం",
+   "ధైర్యం",
+   "మనసులో దాచుకున్న మాట మర్యాదగా చెప్పేయండి."
+  ],
+  [
+   "సింహం",
+   "వినయం",
+   "\"నాకు తెలుసు\" అనే ముందు ఎదుటివాళ్ళ మాట పూర్తిగా వినండి."
+  ],
+  [
+   "కన్య",
+   "నమ్మకం",
+   "\"నా వల్ల కాదేమో\" అన్న భయమే అసలు అడ్డు. మీ మీద మీరు నమ్మకం పెట్టిన రోజే సగం గెలిచినట్టు."
+  ],
+  [
+   "తుల",
+   "నిర్ణయం",
+   "ఆలోచిస్తూ కూర్చుంటే అవకాశం ఇంకొకరి సొంతమవుతుంది. మంచి చెడు చూసి ధైర్యంగా తేల్చేయండి."
+  ],
+  [
+   "వృశ్చికం",
+   "క్షమించటం",
+   "పాత గొడవ వదిలి ఒక్కసారి మీరే పలకరించండి."
+  ],
+  [
+   "ధనుస్సు",
+   "క్రమశిక్షణ",
+   "ఒక్క రోజు ఉత్సాహం కాదు, రోజూ చేసే చిన్న పనే మిమ్మల్ని గెలిపిస్తుంది."
+  ],
+  [
+   "మకరం",
+   "విశ్రాంతి",
+   "పని ఎప్పుడూ ఉంటుంది, ఇంట్లోవాళ్ళతో భోజనం వాయిదా వేయకండి."
+  ],
+  [
+   "కుంభం",
+   "పట్టుదల",
+   "అందరూ \"ఇక వదిలేయ్\" అన్నప్పుడు ఇంకొక్క ప్రయత్నం చేయండి. గెలుపు అక్కడే ఉంటుంది."
+  ],
+  [
+   "మీనం",
+   "స్పష్టత",
+   "ఏం కావాలో మీకే తెలియకపోతే కష్టం వృథా అవుతుంది. ముందు మీ లక్ష్యం కాగితం మీద రాయండి."
+  ]
+ ],
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "రెండు వేల ఇరవై ఏడులో ఈ ఒక్క మాట పట్టుకుంటే గెలుపు మీదే! మీ రాశి గెలుపు మంత్రం ఏంటో తెలుసుకోండి."
+  },
+  {
+   "key": "r0",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "మేషం. ఓర్పు! కోపంలో అన్న ఒక్క మాట ఏళ్ళ బంధాన్ని దూరం చేస్తుంది. బదులిచ్చే ముందు ఒక్క క్షణం ఆగండి."
+  },
+  {
+   "key": "r1",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "వృషభం. మార్పు! \"నాకు ఇదే అలవాటు\" అనకుండా కొత్త పని ఒకటి నేర్చుకోండి."
+  },
+  {
+   "key": "r2",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "మిథునం. ఏకాగ్రత! పది పనులు మొదలుపెట్టడం కాదు, ఒకటి పూర్తి చేయండి."
+  },
+  {
+   "key": "r3",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "కర్కాటకం. ధైర్యం! మనసులో దాచుకున్న మాట మర్యాదగా చెప్పేయండి."
+  },
+  {
+   "key": "r4",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "సింహం. వినయం! \"నాకు తెలుసు\" అనే ముందు ఎదుటివాళ్ళ మాట పూర్తిగా వినండి."
+  },
+  {
+   "key": "r5",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "కన్య. నమ్మకం! \"నా వల్ల కాదేమో\" అన్న భయమే అసలు అడ్డు. మీ మీద మీరు నమ్మకం పెట్టిన రోజే సగం గెలిచినట్టు."
+  },
+  {
+   "key": "r6",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "తుల. నిర్ణయం! ఆలోచిస్తూ కూర్చుంటే అవకాశం ఇంకొకరి సొంతమవుతుంది. మంచి చెడు చూసి ధైర్యంగా తేల్చేయండి."
+  },
+  {
+   "key": "r7",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "వృశ్చికం. క్షమించటం! పాత గొడవ వదిలి ఒక్కసారి మీరే పలకరించండి."
+  },
+  {
+   "key": "r8",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "ధనుస్సు. క్రమశిక్షణ! ఒక్క రోజు ఉత్సాహం కాదు, రోజూ చేసే చిన్న పనే మిమ్మల్ని గెలిపిస్తుంది."
+  },
+  {
+   "key": "r9",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "మకరం. విశ్రాంతి! పని ఎప్పుడూ ఉంటుంది, ఇంట్లోవాళ్ళతో భోజనం వాయిదా వేయకండి."
+  },
+  {
+   "key": "r10",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "కుంభం. పట్టుదల! అందరూ \"ఇక వదిలేయ్\" అన్నప్పుడు ఇంకొక్క ప్రయత్నం చేయండి. గెలుపు అక్కడే ఉంటుంది."
+  },
+  {
+   "key": "r11",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "మీనం. స్పష్టత! ఏం కావాలో మీకే తెలియకపోతే కష్టం వృథా అవుతుంది. ముందు మీ లక్ష్యం కాగితం మీద రాయండి."
+  },
+  {
+   "key": "wish",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "మంత్రం వినడం కాదు, ఆచరించడమే గెలుపు. మీకూ, మీ కుటుంబానికీ నూతన సంవత్సర శుభాకాంక్షలు!"
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "ఇలాంటి వీడియోల కోసం సబ్‌స్క్రైబ్ చేయండి."
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, warm Telugu woman wishing her family a happy new year: cheerful, confident, clear, with feeling and natural pauses, never flat, not rushed",
+   "say": "ఇలాంటి వీడియోల కోసం ఫాలో అవ్వండి."
+  }
+ ]
+}
