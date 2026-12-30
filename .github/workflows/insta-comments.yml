@@ -1,7 +1,7 @@
 name: Instagram | answer comments
 
 # Owner 2026-12-30. "preview" only sends a sample to the owner's Telegram and changes
-# nothing. "live" replies and hides; the timer runs live.
+# nothing. "live" replies and hides; cron-job.org and the timer run live.
 # Logs are public: only counts are printed.
 on:
   schedule:
@@ -10,7 +10,7 @@ on:
     inputs:
       mode:
         type: choice
-        default: preview
+        default: live  # cron-job.org dispatches with no inputs
         options: [preview, live, pending, send]
       cert:
         description: "pending: base64 certificate to encrypt the list to"

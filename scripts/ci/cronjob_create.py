@@ -136,6 +136,8 @@ TARGETS = [
     # Queued 2027 rashi Shorts (owner 2026-12-25): one a day at a random minute from 8:00 to 8:22 IST, 26 Dec to 3 Jan.
     # The workflow turns this job off after the last one.
     ("post-rashi-2027-queue.yml", "Mahanavi - 2027 Rashi Short queue (8-8:30 AM, 26 Dec-3 Jan)", *_every_10(8, 0, 6)),
+    # Instagram comment replies, every 10 minutes all day (owner 2026-12-30): GitHub's own timer runs late.
+    ("insta-comments.yml", "Mahanavi - Instagram comment replies (every 10 minutes)", list(range(24)), [4, 14, 24, 34, 44, 54]),
     # Sri Krishna family line, once, 26 Dec 9:01 AM IST. The workflow checks the date and turns this job off.
     ("post-krishna-vamsha.yml", "Mahanavi - Sri Krishna family line (26 Dec 9:01 AM)", [8, 9], [52, 57]),
 ]
