@@ -1,0 +1,191 @@
+{
+ "title": "12 రాశుల పుణ్యక్షేత్రాలు 2027",
+ "rasis": [
+  [
+   "మేషం",
+   "శ్రీశైలం మల్లన్న",
+   0,
+   ""
+  ],
+  [
+   "వృషభం",
+   "తిరుమల వేంకటేశ్వరుడు",
+   0,
+   ""
+  ],
+  [
+   "మిథునం",
+   "కాణిపాకం వినాయకుడు",
+   0,
+   ""
+  ],
+  [
+   "కర్కాటకం",
+   "అరుణాచలేశ్వరుడు",
+   0,
+   ""
+  ],
+  [
+   "సింహం",
+   "అరసవల్లి సూర్యదేవుడు",
+   0,
+   ""
+  ],
+  [
+   "కన్య",
+   "శ్రీరంగం రంగనాథుడు",
+   0,
+   ""
+  ],
+  [
+   "తుల",
+   "బెజవాడ కనకదుర్గ",
+   0,
+   ""
+  ],
+  [
+   "వృశ్చికం",
+   "పళని సుబ్రహ్మణ్యుడు",
+   0,
+   ""
+  ],
+  [
+   "ధనుస్సు",
+   "బాసర సరస్వతి",
+   0,
+   ""
+  ],
+  [
+   "మకరం",
+   "శని శింగణాపూర్",
+   0,
+   ""
+  ],
+  [
+   "కుంభం",
+   "శ్రీకాళహస్తీశ్వరుడు",
+   0,
+   ""
+  ],
+  [
+   "మీనం",
+   "అన్నవరం సత్యదేవుడు",
+   0,
+   ""
+  ]
+ ],
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "జీవితంలో ఒక్కసారైనా మీ రాశి వారు దర్శించాల్సిన పుణ్యక్షేత్రం ఏదో తెలుసా?"
+  },
+  {
+   "key": "r0",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "మేషం. శ్రీశైలం మల్లన్న. జ్యోతిర్లింగం, శక్తిపీఠం ఒకే చోట."
+  },
+  {
+   "key": "r1",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "వృషభం. తిరుమల శ్రీవారు. కలియుగ ప్రత్యక్ష దైవం."
+  },
+  {
+   "key": "r2",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "మిథున రాశి. కాణిపాకం. బావిలో స్వయంభువుగా వెలసిన గణపతి."
+  },
+  {
+   "key": "r3",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "కర్కాటకం. అరుణాచలం. పంచభూతాల్లో అగ్ని లింగం."
+  },
+  {
+   "key": "r4",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "సింహం. అరసవల్లి. సూర్యనారాయణ స్వామి ప్రసిద్ధ ఆలయం."
+  },
+  {
+   "key": "r5",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "కన్య. శ్రీరంగం. నూట ఎనిమిది దివ్యదేశాల్లో మొదటిది."
+  },
+  {
+   "key": "r6",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "తుల. బెజవాడ. ఇంద్రకీలాద్రిపై వెలసిన కనకదుర్గమ్మ."
+  },
+  {
+   "key": "r7",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "వృశ్చికం. పళని. కొండపై దండం పట్టిన సుబ్రహ్మణ్యుడు."
+  },
+  {
+   "key": "r8",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "ధనుస్సు. బాసర. గోదావరి తీరాన జ్ఞాన సరస్వతి."
+  },
+  {
+   "key": "r9",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "మకరం. శని శింగణాపూర్. బహిరంగంగా వెలసిన శనీశ్వరుడు."
+  },
+  {
+   "key": "r10",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "కుంభం. శ్రీకాళహస్తి. పంచభూతాల్లో వాయు లింగం."
+  },
+  {
+   "key": "r11",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "మీనం. అన్నవరం. రత్నగిరిపై సత్యనారాయణ స్వామి."
+  },
+  {
+   "key": "wish",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "ఈ కొత్త ఏడాదిలో మీ క్షేత్రం దర్శించండి. స్వామి అనుగ్రహం మీపై ఉంటుంది!"
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "మీరు ఏ క్షేత్రం చూశారు? కామెంట్ చేయండి, సబ్‌స్క్రైబ్ చేయండి."
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, devotional Telugu woman guiding a pilgrimage: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "ఇలాంటి విశేషాల కోసం ఫాలో అవ్వండి."
+  }
+ ]
+}
