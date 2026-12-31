@@ -25,7 +25,7 @@ def main() -> int:
     args = ap.parse_args()
     voice, rate = narration.read(str(args.dir / "voice_meta.wav"))
     film = z.Film(voice, rate, json.loads((args.dir / "cues_meta.json").read_text(encoding="utf-8")), 2.0)
-    shot = Shot((0.2, 1.9, 6.0), (0.1, 1.55, 0.0), 40, focus=(0.3, 1.6, 0.3), reach=4.5)
+    shot = Shot((0.2, 1.9, 6.0), (0.1, 1.85, 0.0), 40, focus=(0.3, 1.6, 0.3), reach=4.5)
     shot.look = vf.GOLDEN
     film.road(shot)
     film.perch(shot, 1.0)
@@ -44,8 +44,8 @@ def main() -> int:
     d.rounded_rectangle([230, 440, 850, 600], radius=75, fill=vf.MAROON_T, outline=vf.GOLD_T, width=10)
     d.text((540, 520), "బైబిల్ కథ", font=vf.fitted("బైబిల్ కథ", 100, 540)[0], fill=vf.YELLOW, anchor="mm",
            stroke_width=4, stroke_fill=vf.INKED)
-    line("చెట్టెక్కిన మనిషి", 1215, 118, vf.WHITE)
-    line("యేసు ఏమన్నాడు?", 1360, 138, vf.YELLOW)
+    line("చెట్టెక్కిన మనిషి", 1340, 92, vf.WHITE)
+    line("యేసు ఏమన్నాడు?", 1440, 116, vf.YELLOW)
     image.convert("RGB").save(args.out, quality=93)
     return 0
 

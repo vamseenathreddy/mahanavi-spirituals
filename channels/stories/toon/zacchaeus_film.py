@@ -7,18 +7,21 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
+from scipy.signal import resample_poly
+
 from channels.stories.toon import after_film as af
-from channels.stories.toon import cast
+from channels.stories.toon import cast, trance
 from channels.stories.toon import david_film as dv
 from channels.stories.toon import samaritan_film as sm
 from channels.stories.toon import vamsha_cast as vc
 from channels.stories.toon import vamsha_film as vf
 from channels.stories.toon.engine import Soup, ball, box, capsule, frustum, rgb
-from channels.stories.toon.film import ease, put
+from channels.stories.toon.film import Shot, ease, put
 from channels.stories.toon.shore import DAY
 
 WHITE, YELLOW, PINK = dv.WHITE, dv.YELLOW, dv.PINK
-jesus, soundtrack = sm.jesus, sm.soundtrack
+jesus = sm.jesus
 SMALL = 0.68
 
 
@@ -129,7 +132,7 @@ class Film(dv.Film):
         self.road(shot)
         self.wall(shot, t, -0.9 + 0.7 * ease(u / d))
         hop = 0.22 * abs(math.sin((u - see) * 5.5)) if u >= see - 0.2 else 0.0
-        shot.add(put(zac(t, "raise" if u >= but - 0.2 else "chest", "down"), (0.95, hop, 0.65), -0.6, SMALL))
+        shot.add(put(zac(t, "raise" if u >= but - 0.2 else "chest", "down"), (0.72, hop, 0.65), -0.6, SMALL))
         return shot
 
     def shot_tree(self, t, u, d):
@@ -153,7 +156,9 @@ class Film(dv.Film):
         up, call = self.mark("look", 1), self.mark("look", 2)
         near = u >= call + 1.6
         if near:  # close on the man in the tree as he hears his name
-            shot = self.stage(ease((u - call - 1.6) / max(1.0, d - call - 1.6)), vf.GOLDEN, (0.55, 2.0, 3.9), (0.6, 2.0, 3.3), 1.9)
+            k = ease((u - call - 1.6) / max(1.0, d - call - 1.6))
+            shot = Shot((0.4, 1.9, 4.6 - 0.6 * k), (0.45, 1.85, 0.0), 40, focus=(0.6, 1.9, 0.3), reach=4.0)
+            shot.look = vf.GOLDEN
         else:
             shot = self.stage(ease(u / d), vf.GOLDEN, (-0.1, 1.5, 6.6), (0.0, 1.7, 5.8), 1.35)
         self.road(shot)
@@ -220,6 +225,33 @@ class Film(dv.Film):
         return shot
 
     shot_end_yt = shot_end_meta = ending
+
+
+def soundtrack(film: Film) -> tuple[np.ndarray, int]:
+    rate = trance.RATE
+    voice = resample_poly(film.voice, rate, film.rate).astype(np.float32)
+    n = len(voice)
+
+    def cut(name: str) -> float:
+        return film.cuts[film.order.index(name)]
+
+    dark, bright = ("Dm", "Bb", "Gm", "Am"), ("F", "C", "Dm", "Bb")
+    p = trance.Part
+    parts = [p(0.0, cut("who"), dark, pad=1.0, bright=(0.3, 0.6), arp=0.4, bass=0.6, beat="build"),
+             p(cut("who"), cut("look"), dark, pad=1.1, bright=(0.15, 0.4), arp=0.3, step=2),
+             p(cut("look"), cut("moral"), bright, pad=1.1, bright=(0.4, 0.8), arp=0.5, bass=0.4),
+             p(cut("moral"), n / rate, bright, pad=1.3, bright=(0.3, 0.55), arp=0.25, step=2)]
+    hits = [("impact", 0.02, 0.6), ("impact", cut("who") + film.mark("who", 2), 0.5), ("swell", cut("look"), 1.2),
+            ("crash", cut("look"), 0.4)]
+    tune = trance.render(n / rate, parts, hits)[:n]
+    tune = np.pad(tune, ((0, n - len(tune)), (0, 0)))
+    tune *= 10 ** (-23.0 / 20) / (float(np.sqrt(np.mean(tune**2))) or 1.0)
+    tune *= af.ducking(tune, voice, rate, under=10.0)[:, None]
+    track = tune + np.stack([voice + 0.10 * af.room(voice, rate, 41), voice + 0.10 * af.room(voice, rate, 42)], axis=1)
+    edge = int(0.7 * rate)
+    track[-edge:] *= (np.linspace(1, 0, edge, dtype=np.float32) ** 1.5)[:, None]
+    track *= min(1.0, 0.95 / (float(np.abs(track).max()) or 1.0))
+    return track.astype(np.float32), rate
 
 
 af.Film, af.soundtrack = Film, soundtrack
