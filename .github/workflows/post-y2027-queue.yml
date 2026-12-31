@@ -1,11 +1,11 @@
-name: Mahanavi | 2027 by-rasi queue (28-31 Dec, before 3 PM)
+name: Mahanavi | 2027 by-rasi queue (from 4 Jan, four a day)
 
 # Owner 2026-12-28: all the 2027 rasi Shorts and date lists by 31 Dec noon, random times, always before 3 PM, to
 # YouTube, Facebook and Instagram. List: channels/stories/y2027_queue.json. cron-job.org pings every 10 minutes.
 on:
   schedule:
     - cron: "17,47 1-9 28-31 12 *"
-    - cron: "17,47 1-9 1-2 1 *"
+    - cron: "17,47 1-13 1-20 1 *"
   workflow_dispatch: {}
 
 concurrency:
@@ -22,6 +22,7 @@ jobs:
     env:
       STATE_FILE: data/beej_state.json
       PYTHONPATH: src:.
+      QUEUE_LAST: "19:00"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
