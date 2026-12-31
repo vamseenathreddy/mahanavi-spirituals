@@ -42,8 +42,8 @@
   "beat": 0,
   "at": 0.9,
   "text": [
-   "YOUR AGE,",
-   "**PLEASE?**",
+   "ASKS YOUR",
+   "**AGE?**",
    "LINUX TOO?"
   ],
   "width": 900
@@ -75,7 +75,11 @@
      "copy, redistribute, and modify"
     ],
     "show": "kelleydrye.com",
-    "wait": 8
+    "wait": 8,
+    "close": [
+     "button:has-text('Dismiss')",
+     "text='Dismiss'"
+    ]
    }
   }
  },
