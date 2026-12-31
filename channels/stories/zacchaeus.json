@@ -1,0 +1,145 @@
+{
+ "title": "జక్కయ్య",
+ "note": "Daily Jesus Bible story Short. Luke 19:1-10. For 1 Jan 2027.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ప్రియమైన వారలారా! ఊరంతా పాపి అని దూరం పెట్టిన మనిషి ఇంటికి, యేసు తానే వస్తానన్నాడు. ఎందుకు?",
+   "marks": [
+    "ఊరంతా",
+    "యేసు",
+    "ఎందుకు?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "key": "who",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "యెరికోలో జక్కయ్య అనే ధనవంతుడు ఉండేవాడు. అతను పన్నులు వసూలు చేసేవాడు. ప్రజలకు అతనంటే కోపం.",
+   "marks": [
+    "యెరికోలో",
+    "అతను",
+    "ప్రజలకు"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "crowd",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఒకరోజు యేసు ఆ ఊరికి వచ్చాడు. జక్కయ్య చూడాలనుకున్నాడు, కానీ అతను పొట్టివాడు, జనం అడ్డుగా ఉన్నారు.",
+   "marks": [
+    "ఒకరోజు",
+    "జక్కయ్య",
+    "కానీ"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "tree",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "అందుకే ముందుకు పరుగెత్తి, ఒక మేడి చెట్టు ఎక్కి కూర్చున్నాడు.",
+   "marks": [
+    "అందుకే",
+    "ఒక",
+    "కూర్చున్నాడు."
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "look",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "యేసు ఆ చెట్టు దగ్గర ఆగి, పైకి చూశాడు. జక్కయ్యా, త్వరగా దిగు! ఈ రోజు నీ ఇంట్లో ఉండాలి, అన్నాడు.",
+   "marks": [
+    "యేసు",
+    "పైకి",
+    "జక్కయ్యా,"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "murmur",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "జక్కయ్య సంతోషంగా దిగివచ్చి ఆహ్వానించాడు. కానీ జనం, పాపి ఇంటికి వెళ్ళాడు, అని గొణిగారు.",
+   "marks": [
+    "జక్కయ్య",
+    "కానీ",
+    "పాపి"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "change",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "అప్పుడు జక్కయ్య లేచి, నా ఆస్తిలో సగం పేదలకు ఇస్తాను, ఎవరినైనా మోసం చేసి ఉంటే నాలుగు రెట్లు తిరిగి ఇస్తాను, అన్నాడు.",
+   "marks": [
+    "అప్పుడు",
+    "నా",
+    "ఎవరినైనా"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "moral",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "యేసు అన్నాడు: ఈ రోజు ఈ ఇంటికి రక్షణ వచ్చింది. తప్పిపోయిన దానిని వెదకి రక్షించడానికే నేను వచ్చాను.",
+   "marks": [
+    "యేసు",
+    "తప్పిపోయిన",
+    "నేను"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "pray",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "కొత్త సంవత్సరంలో మీ హృదయపు తలుపు ప్రభువుకు తెరవండి. కొత్త జీవితం మొదలవుతుంది. ఆమేన్!",
+   "marks": [
+    "కొత్త",
+    "కొత్త జీవితం",
+    "ఆమేన్!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ఇలాంటి",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
