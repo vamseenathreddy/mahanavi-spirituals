@@ -1,0 +1,365 @@
+{
+ "format": 2,
+ "publish_at": "2027-01-01T04:09:00Z",
+ "title": "California's 2027 age check and why open source Linux is left out",
+ "youtube_title": "California's 2027 age check: why open source Linux is left out #Shorts",
+ "length": "reel",
+ "headline": [
+  "**Age check**",
+  "on your PC?"
+ ],
+ "sub": "California's Digital Age Assurance Act starts on 1 January 2027. Here is why open source operating systems are largely left out.",
+ "about": "California's Digital Age Assurance Act (AB 1043) takes effect on 1 January 2027. Operating system providers must ask for a birth date, age or both at account setup and give apps an age bracket: under 13, 13 to 15, 16 to 17, or 18 and older. AB 1856, signed on 10 September 2026, excludes distributors of software under licenses that let recipients copy, redistribute and modify it from the definition of operating system provider. App developers are not excused by that exclusion. This is a news summary, not legal advice.",
+ "category": "Linux and tech news",
+ "ask": "Which operating system is on your main computer? Tell us in the comments.",
+ "hashtags": [
+  "#Linux",
+  "#OpenSource",
+  "#TechNews",
+  "#Shorts"
+ ],
+ "comment": "Which operating system is on your main computer?",
+ "tags": [
+  "linux age verification",
+  "california age check",
+  "digital age assurance act",
+  "ab 1856",
+  "ab 1043",
+  "open source",
+  "linux news",
+  "ubuntu",
+  "fedora",
+  "debian",
+  "android age range",
+  "tech news 2027",
+  "reddy linux",
+  "shorts"
+ ],
+ "accent": "#4dc3ff",
+ "warm": "#ffb454",
+ "thumb": {
+  "scene": 0,
+  "beat": 0,
+  "at": 0.9,
+  "text": [
+   "YOUR AGE,",
+   "**PLEASE?**",
+   "LINUX TOO?"
+  ],
+  "width": 900
+ },
+ "assets": {
+  "photos": {
+   "capitol": {
+    "commons": "File:California State Capitol building.jpg",
+    "author": "Quintin Soloviev"
+   },
+   "cake": {
+    "commons": "File:Birthday cake with seven candles.jpg",
+    "author": "Jeevan Singla"
+   },
+   "laptop": {
+    "commons": "File:T460 low frontal.jpg",
+    "author": "Albert György"
+   },
+   "phone": {
+    "commons": "File:Wikipedia mobile on Android.jpg",
+    "author": "Petar Milošević"
+   }
+  },
+  "pages": {
+   "law": {
+    "url": "https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/californias-2026-legislative-session-wraps-a-wave-of-privacy-and-ai-bills-reaches-the-governor-with-key-child-safety-and-ai-measures-signed-into-law",
+    "device": "phone",
+    "find": [
+     "copy, redistribute, and modify"
+    ],
+    "show": "kelleydrye.com",
+    "wait": 8
+   }
+  }
+ },
+ "scenes": [
+  {
+   "set": "photo",
+   "data": {
+    "image": "capitol"
+   },
+   "beats": [
+    {
+     "say": "A new California law makes computers ask your age. But open source Linux is largely left out.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.2
+     },
+     "do": []
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "cake",
+    "fit": "card"
+   },
+   "beats": [
+    {
+     "say": "From January first, twenty twenty seven, account setup asks for your birth date, your age, or both.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.2
+     },
+     "do": []
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "tree",
+    "lift": 0.14,
+    "items": [
+     {
+      "id": "t",
+      "icon": "user",
+      "title": "Apps get",
+      "sub": "an age range",
+      "level": 0
+     },
+     {
+      "id": "a",
+      "icon": "user",
+      "title": "Under 13",
+      "sub": "child",
+      "level": 1,
+      "color": "#7dffb0"
+     },
+     {
+      "id": "b",
+      "icon": "user",
+      "title": "13 to 15",
+      "sub": "teen",
+      "level": 1,
+      "color": "#ffd34d"
+     },
+     {
+      "id": "c",
+      "icon": "user",
+      "title": "16 to 17",
+      "sub": "teen",
+      "level": 2,
+      "color": "#ff9d5c"
+     },
+     {
+      "id": "e",
+      "icon": "user",
+      "title": "18+",
+      "sub": "adult",
+      "level": 2,
+      "color": "#4dc3ff"
+     }
+    ],
+    "links": [
+     [
+      "t",
+      "a"
+     ],
+     [
+      "t",
+      "b"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "say": "Apps get only a range: under thirteen, thirteen to fifteen, sixteen to seventeen, or eighteen plus.",
+     "shot": {
+      "view": "front",
+      "dist": 0.95,
+      "angle": -5
+     },
+     "do": [
+      {
+       "act": "show",
+       "at": 0.05,
+       "on": [
+        "t"
+       ]
+      },
+      {
+       "act": "show",
+       "at": "under",
+       "on": [
+        "a"
+       ]
+      },
+      {
+       "act": "link",
+       "from": "t",
+       "to": "a",
+       "at": "under"
+      },
+      {
+       "act": "show",
+       "at": "fifteen",
+       "on": [
+        "b"
+       ]
+      },
+      {
+       "act": "link",
+       "from": "t",
+       "to": "b",
+       "at": "fifteen"
+      },
+      {
+       "act": "show",
+       "at": "sixteen",
+       "on": [
+        "c"
+       ]
+      },
+      {
+       "act": "show",
+       "at": "eighteen",
+       "on": [
+        "e"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "phone",
+    "page": "law",
+    "room": "studio"
+   },
+   "beats": [
+    {
+     "say": "Then, in September, an amendment left out anyone who ships software that you may copy, share and change.",
+     "shot": {
+      "from": "device",
+      "hold": 1.2,
+      "mark": 0,
+      "zoom": 1.3
+     },
+     "do": [
+      {
+       "act": "mark",
+       "at": "copy",
+       "n": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "laptop",
+    "fit": "card"
+   },
+   "beats": [
+    {
+     "say": "So Ubuntu, Fedora and Debian are reported to be outside the rule. App makers still are not excused.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.2
+     },
+     "do": [
+      {
+       "act": "key",
+       "at": "Ubuntu",
+       "text": "Ubuntu, Fedora\n**Debian**"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "phone",
+    "fit": "card"
+   },
+   "beats": [
+    {
+     "say": "Android stays in. Google says signed in users in California cannot switch off age range sharing.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.2
+     },
+     "do": [
+      {
+       "act": "key",
+       "at": "Google",
+       "text": "Android:\n**still in**"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "keys",
+   "data": {
+    "items": [
+     "O",
+     "S",
+     "?"
+    ],
+    "caseText": "yours",
+    "rows": 1
+   },
+   "beats": [
+    {
+     "say": "So which system runs your computer? Subscribe to Reddy Linux.",
+     "shot": "front",
+     "do": [
+      {
+       "act": "drop",
+       "at": 0.1,
+       "dur": 1.4
+      },
+      {
+       "act": "subscribe",
+       "at": "Subscribe"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "fact": "Takes effect 1 January 2027; account setup asks for birth date, age or both; OS providers send an age bracket signal to developers",
+   "url": "https://en.wikipedia.org/wiki/California_Digital_Age_Assurance_Act"
+  },
+  {
+   "fact": "AB 1856 signed 10 September 2026; excludes distributors under licence terms that permit recipients to copy, redistribute and modify the software from 'operating system provider'",
+   "url": "https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/californias-2026-legislative-session-wraps-a-wave-of-privacy-and-ai-bills-reaches-the-governor-with-key-child-safety-and-ai-measures-signed-into-law"
+  },
+  {
+   "fact": "Age brackets under 13, 13 to 15, 16 to 17, 18 and older",
+   "url": "https://anoni.net/news/en/2026/10/california-ab1856-open-source-exemption/"
+  },
+  {
+   "fact": "Debian, Fedora, Ubuntu and Arch are out of scope; Android stays in scope",
+   "url": "https://www.tomshardware.com/software/linux/california-lawmakers-unanimously-pass-linux-exemption-from-age-verification-law-software-distributed-under-the-gpl-mit-bsd-and-apache-licenses-are-exempt"
+  },
+  {
+   "fact": "Google: California Android users signed into a Google Account cannot turn off age-range sharing; the exemption does not excuse app developers",
+   "url": "https://techtimes.com/articles/333220/20261231/california-age-law-starts-friday-android-users-cannot-switch-off-age-range-sharing.htm"
+  }
+ ]
+}
