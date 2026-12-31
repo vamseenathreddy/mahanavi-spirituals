@@ -1,0 +1,191 @@
+{
+ "title": "12 రాశుల భయంకర నిజం 2027",
+ "rasis": [
+  [
+   "మేషం",
+   "కోపం వెనక పసి మనసు",
+   0,
+   ""
+  ],
+  [
+   "వృషభం",
+   "మౌనం వెనక మొండితనం",
+   0,
+   ""
+  ],
+  [
+   "మిథునం",
+   "నవ్వు వెనక గందరగోళం",
+   0,
+   ""
+  ],
+  [
+   "కర్కాటకం",
+   "ఏదీ మరవని మనసు",
+   0,
+   ""
+  ],
+  [
+   "సింహం",
+   "గర్వం వెనక మెప్పు ఆశ",
+   0,
+   ""
+  ],
+  [
+   "కన్య",
+   "తనకు తానే కఠినం",
+   0,
+   ""
+  ],
+  [
+   "తుల",
+   "నవ్వుతూనే లెక్కలు",
+   0,
+   ""
+  ],
+  [
+   "వృశ్చికం",
+   "నమ్మకం పోతే అంతే",
+   0,
+   ""
+  ],
+  [
+   "ధనుస్సు",
+   "ముక్కుసూటి మాట",
+   0,
+   ""
+  ],
+  [
+   "మకరం",
+   "ఒంటరిగా బరువు మోత",
+   0,
+   ""
+  ],
+  [
+   "కుంభం",
+   "తెరవని మనసు తలుపు",
+   0,
+   ""
+  ],
+  [
+   "మీనం",
+   "మోసపోయినా మంచే",
+   0,
+   ""
+  ]
+ ],
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "బయటికి కనిపించేది ఒకటి, లోపల ఉండేది ఇంకొకటి. మీ రాశి లోపలి నిజం ఏంటో తెలుసా?"
+  },
+  {
+   "key": "r0",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "మేషం. కోపం ముందు, ఆలోచన తర్వాత. కానీ మనసులో పగ ఉంచుకోరు."
+  },
+  {
+   "key": "r1",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "వృషభం. పైకి ప్రశాంతం, లోపల మొండి పట్టు. ఒకసారి కాదంటే కాదే."
+  },
+  {
+   "key": "r2",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "మిథునం. నవ్వుతూ మాట్లాడతారు, కానీ మనసులో రెండు ఆలోచనలు పోరాడుతుంటాయి."
+  },
+  {
+   "key": "r3",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "కర్కాటకం. చిన్న మాట కూడా గుచ్చుకుంటుంది. ఏళ్ళు గడిచినా మర్చిపోరు."
+  },
+  {
+   "key": "r4",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "సింహం. గంభీరంగా కనిపిస్తారు, కానీ ఒక్క మెప్పు మాట కోసం ఎదురుచూస్తారు."
+  },
+  {
+   "key": "r5",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "కన్య. అందరి తప్పులూ పట్టేస్తారు, కానీ తమను తామే ఎక్కువగా తిట్టుకుంటారు."
+  },
+  {
+   "key": "r6",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "తుల. అందరికీ సరే అంటారు, లోపల మాత్రం అన్నీ తూకం వేస్తూనే ఉంటారు."
+  },
+  {
+   "key": "r7",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "వృశ్చికం. నమ్మితే ప్రాణమిస్తారు, నమ్మకం పోతే తిరిగి చూడరు."
+  },
+  {
+   "key": "r8",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "ధనుస్సు. మనసులో మాట ముఖం మీదే అంటారు. తర్వాత తామే బాధపడతారు."
+  },
+  {
+   "key": "r9",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "మకరం. భావాలు బయటపెట్టరు. ఒంటరిగానే అన్నీ మోస్తారు."
+  },
+  {
+   "key": "r10",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "కుంభం. అందరితో కలిసి ఉంటారు, కానీ తమ మనసు ఎవరికీ పూర్తిగా తెరవరు."
+  },
+  {
+   "key": "r11",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "మీనం. ఇట్టే నమ్మేస్తారు. మోసపోయినా మళ్ళీ మంచే చేస్తారు."
+  },
+  {
+   "key": "wish",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "కొత్త ఏడాదిలో మీ బలహీనతను మీరే గెలిస్తే, విజయం మీదే!"
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "ఇది మీ గురించి నిజమేనా? కామెంట్ చేయండి, సబ్‌స్క్రైబ్ చేయండి."
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, dramatic Telugu woman revealing a secret: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed",
+   "say": "ఇలాంటి విశేషాల కోసం ఫాలో అవ్వండి."
+  }
+ ]
+}
