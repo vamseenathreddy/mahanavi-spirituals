@@ -22,7 +22,7 @@ jobs:
     env:
       STATE_FILE: data/beej_state.json
       PYTHONPATH: src:.
-      QUEUE_LAST: "19:00"
+      QUEUE_LAST: "10:59"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

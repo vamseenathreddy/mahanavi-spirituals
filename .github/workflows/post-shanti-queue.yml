@@ -24,7 +24,7 @@ jobs:
       QUEUE_NAME: shanti_queue.json
       QUEUE_STATE: shanti-2027-state
       QUEUE_FIRST: "03:50"
-      QUEUE_LAST: "19:00"
+      QUEUE_LAST: "10:59"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
