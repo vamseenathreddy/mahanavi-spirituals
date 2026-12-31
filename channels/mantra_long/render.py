@@ -106,7 +106,7 @@ def page(spec, art, kind, idx, done_frac):
         write(d, [spec["question"]], 54, 800, CREAM, 230, 360)
         d.rounded_rectangle([TX + 250, 660, TX + TW - 250, 800], 40, fill=(190, 20, 30))
         write(d, ["सब्सक्राइब करें"], 62, 900, WHITE, 665, 130)
-        write(d, ["॥ जय श्री हरि ॥"], 52, 800, GOLD, 850, 110)
+        write(d, [spec.get("jai", "॥ जय श्री हरि ॥")], 52, 800, GOLD, 850, 110)
     d.rounded_rectangle([TX + 40, H - 70, TX + TW - 40, H - 62], 4, fill=(70, 48, 30))
     d.rounded_rectangle([TX + 40, H - 70, TX + 40 + max(8, int((TW - 80) * done_frac)), H - 62], 4, fill=GOLD)
     return np.array(im)

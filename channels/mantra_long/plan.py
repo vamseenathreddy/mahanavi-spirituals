@@ -33,8 +33,12 @@ def sequence(spec, seconds):
     seq += [(f"intro{i}", "intro", i, 0.7) for i in range(len(spec["intro"]))]
     for i in range(n):
         seq += [(f"v{i:02d}", "verse", i, 0.9), (f"m{i:02d}", "meaning", i, 1.1)]
-    seq += [("second", "bridge", 0, 0.8)] + [(f"v{i:02d}", "path2", i, 1.3) for i in range(n)]
-    total = sum(seconds[k] + gap for k, _, _, gap in seq) + seconds["ask"]
-    if total < 9 * 60:
+    def length(part):
+        return sum(seconds[k] + gap for k, _, _, gap in part)
+
+    again = [("second", "bridge", 0, 0.8)] + [(f"v{i:02d}", "path2", i, 1.3) for i in range(n)]
+    if length(seq + again) + seconds["ask"] <= 14.5 * 60:  # longer than 15 minutes may be refused at upload
+        seq += again
+    if length(seq) + seconds["ask"] < 9 * 60:
         seq += [("third", "bridge", 1, 0.8)] + [(f"v{i:02d}", "path3", i, 2.0) for i in range(n)]
     return seq + [("ask", "ask", 0, 4.0)]
