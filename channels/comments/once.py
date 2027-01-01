@@ -95,9 +95,11 @@ def pending() -> None:
 
 
 def send() -> None:
-    sent, failed = {}, 0
+    sent, failed, blocked = {}, 0, set()
     for key, text in json.loads(os.environ["REPLIES_JSON"]).items():
         kind, name, cid = key.split("|", 2)
+        if kind in blocked:
+            continue
         try:
             if kind == "yt":
                 if name not in TOKENS:
@@ -115,6 +117,9 @@ def send() -> None:
         except meta.MetaError as err:
             failed += 1
             print(f"one {kind} reply failed: {err}")
+            if "368" in str(err):  # Meta has blocked the action: stop, do not retry
+                blocked.add(kind)
+                print(f"{kind}: blocked by Meta, no more sent")
         except HttpError as err:
             failed += 1
             print(f"one {kind} reply failed: HTTP {err.resp.status}")
