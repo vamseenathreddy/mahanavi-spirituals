@@ -24,24 +24,23 @@ DATA = ROOT / "data"
 CHANNELS = {
     "mahanavi": dict(
         token="youtube_token.json", expect="mahanavi", lang="te",
-        keywords=['"Rahu Kalam today"', '"Durmuhurtham today"', '"Shubha Ghadiyalu"', '"rashi mantra"',
-                  '"Bhagavad Gita Telugu"', '"Purana stories Telugu"', '"telugu devotional"', '"telugu bhakthi"',
-                  '"daily mantra"', '"mahanavi spirituals"', '"vishnu songs"', '"shiva songs"', '"lakshmi mantra"',
-                  '"krishna bhajan"', '"telugu stotra"', '"devotional chants"', '"bhakti songs"',
-                  '"Ayyappa Songs"', '"karthika maasam songs"', '"Ammavari Songs"', '"powerful mantras"',
-                  '"telugu spiritual channel"'],
+        keywords=['"rasi phalalu"', '"నేటి రాశి ఫలాలు"', '"rasi phalalu 2027"', '"2027 రాశి ఫలాలు"',
+                  '"neti muhurtalu"', '"today panchangam telugu"', '"rahu kalam today"', '"shubha ghadiyalu"',
+                  '"durmuhurtham today"', '"pelli muhurtham 2027"', '"nakshatram telugu"', '"purana kathalu"',
+                  '"telugu devotional stories"', '"bhagavad gita telugu"', '"telugu mantras"', '"stotram telugu"',
+                  '"temple secrets telugu"', '"telugu bhakti"', '"mahanavi spirituals"', '"మహానవి స్పిరిచువల్స్"'],
         description=(
-            "Welcome to Mahanavi Spirituals, your sacred space for Telugu devotional music and daily bhakti. "
-            "| మహానవి స్పిరిచువల్స్\n\n"
-            "Devotional songs, bhajans, mantras and stotras (Vishnu, Shiva, Lakshmi, Hanuman, Ayyappa, Durga, "
-            "Venkateswara), plus daily Telugu Shorts: today's Rahu Kalam, Durmuhurtham and Shubha Ghadiyalu, "
-            "rashi mantras, Bhagavad Gita slokas with meaning, and Purana stories.\n\n"
-            "భక్తి పాటలు, భజనలు, మంత్రాలు, స్తోత్రాలు, అలాగే రోజూ తెలుగు షార్ట్స్: ఈరోజు రాహు కాలం, దుర్ముహూర్తం, "
-            "శుభ ఘడియలు, రాశి మంత్రాలు, భగవద్గీత శ్లోకాలు అర్థంతో, పురాణ కథలు.\n\n"
-            "Subscribe so you never miss a day's timings and mantra.\n"
-            "ప్రతి రోజు తెలుసుకోవాలంటే సబ్‌స్క్రైబ్ చేయండి.\n\n"
-            "Timings are for general guidance. For important events, please confirm with your family priest "
-            "or local panchangam."
+            "మహానవి స్పిరిచువల్స్ కు స్వాగతం 🙏 Mahanavi Spirituals: Telugu devotion, every day.\n\n"
+            "🕉️ నేటి రాశి ఫలాలు, ముహూర్తాలు, రాహు కాలం\n"
+            "✨ 2027 రాశి ఫలాలు, నక్షత్ర విశేషాలు, పెళ్లి ముహూర్తాలు\n"
+            "📖 పురాణ కథలు, వంశ వృక్షాలు యానిమేషన్‌లో\n"
+            "🪔 మంత్రాలు, స్తోత్రాలు, భగవద్గీత అర్థంతో, మంచి మాటలు\n\n"
+            "Daily rasi phalalu, muhurtham timings, 2027 predictions, animated Purana stories, mantras, "
+            "stotras and Bhagavad Gita with meaning, all in Telugu.\n\n"
+            "రోజూ కొత్త విషయం కోసం సబ్‌స్క్రైబ్ చేసి 🔔 నొక్కండి.\n"
+            "Instagram: https://www.instagram.com/mahanavispirituals/\n"
+            "Contact: mahanavispirituals@gmail.com\n\n"
+            "రాశి ఫలాలు, ముహూర్తాలు సాధారణ సమాచారం మాత్రమే. ముఖ్యమైన పనులకు మీ పురోహితులను సంప్రదించండి."
         ),
     ),
     "ramana": dict(
