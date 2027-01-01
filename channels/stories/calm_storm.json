@@ -1,0 +1,145 @@
+{
+ "title": "తుఫాను",
+ "note": "Daily Jesus Bible story Short. Mark 4:35-41. For 2 Jan 2027.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ప్రియమైన వారలారా! పడవ మునిగిపోతోంది. కానీ యేసు నిద్రపోతున్నాడు. ఎందుకు?",
+   "marks": [
+    "పడవ",
+    "కానీ",
+    "ఎందుకు?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "eve",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఒక సాయంత్రం యేసు శిష్యులతో, అవతలి ఒడ్డుకు వెళ్దాం, అన్నాడు. అందరూ పడవ ఎక్కారు.",
+   "marks": [
+    "ఒక",
+    "అవతలి",
+    "అందరూ"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "storm",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "అకస్మాత్తుగా పెద్ద తుఫాను లేచింది. అలలు పడవలోకి కొడుతున్నాయి.",
+   "marks": [
+    "అకస్మాత్తుగా",
+    "తుఫాను",
+    "అలలు"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "sleep",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "యేసు మాత్రం పడవ వెనుక భాగంలో, ప్రశాంతంగా నిద్రపోతున్నాడు.",
+   "marks": [
+    "యేసు",
+    "పడవ",
+    "ప్రశాంతంగా"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "wake",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "శిష్యులు భయంతో ఆయన్ని లేపారు. బోధకుడా, మేము నశించిపోతున్నాము, నీకు చింత లేదా? అన్నారు.",
+   "marks": [
+    "శిష్యులు",
+    "బోధకుడా,",
+    "నీకు"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "rebuke",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఆయన లేచి గాలిని గద్దించాడు. సముద్రంతో, నిశ్శబ్దమై ఊరకుండుము, అన్నాడు.",
+   "marks": [
+    "ఆయన",
+    "సముద్రంతో,",
+    "నిశ్శబ్దమై"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "calm",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "వెంటనే గాలి ఆగింది. సముద్రం పూర్తిగా నిమ్మళమైంది.",
+   "marks": [
+    "వెంటనే",
+    "సముద్రం",
+    "పూర్తిగా"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "ask",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "అప్పుడు ఆయన అడిగాడు, ఎందుకు భయపడుతున్నారు? మీకు ఇంకా విశ్వాసం లేదా?",
+   "marks": [
+    "అప్పుడు",
+    "ఎందుకు",
+    "మీకు"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "pray",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "మీ జీవితంలో తుఫాను ఉందా? ప్రభువు మీ పడవలోనే ఉన్నాడు. భయపడకండి. ఆమేన్!",
+   "marks": [
+    "మీ",
+    "ప్రభువు",
+    "ఆమేన్!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ఇలాంటి",
+    "సబ్‌స్క్రైబ్"
+   ]
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి",
+    "ఫాలో"
+   ]
+  }
+ ]
+}
