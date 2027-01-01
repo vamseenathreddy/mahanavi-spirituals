@@ -164,7 +164,7 @@ def words(kind: str, day: dt.date, story: dict, about) -> dict:
         return daily_spec.muhurta(day, story)
     if kind == "gita":
         return daily_spec.gita(about["chapter"], about["verse"], f"{about['first']} ।\n{about['second']} ॥",
-                               about["meaning"], about["lesson"], about["hook"])
+                               f"{about['meaning']} {about.get('explain', '')}".strip(), about["lesson"], about["hook"])
     if kind == "maata":
         return daily_spec.maata(about)
     verse = about["verse"]

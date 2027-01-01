@@ -137,7 +137,8 @@ def gita(day: dt.date) -> tuple[dict, dict]:
     # the day's question comes first, so the first seconds give a reason to stay (owner, 1 Jan 2027)
     ask = v["hook"] if v["hook"].endswith(("?", "!", ".")) else v["hook"] + "."
     hook = f"{ask} భగవద్గీత, {ORDINAL[v['chapter']]} అధ్యాయం, {ORDINAL[v['verse']]} శ్లోకం."
-    meaning = f"దీని అర్థం ఏంటంటే, {v['meaning']}"
+    # the meaning with its background, not only a bare translation (owner, 1 Jan 2027)
+    meaning = f"దీని అర్థం ఏంటంటే, {v['meaning']} {v.get('explain', '')}".strip()
     scenes = [
         elder("hook", hook, [{"head": "", "big": two(ask)}] + said(hook[len(ask):]), "intriguing, then reverent"),
         scene("sloka", f"{v['first']} । {v['second']} ॥", [{"head": "", "big": v[k], "hide": True} for k in ("first", "second")],
