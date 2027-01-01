@@ -147,9 +147,9 @@
      "say": "Want your price back? Turn on custom pricing overrides provider returned cost.",
      "shot": {
       "view": "screen",
-      "u": 0.42,
-      "v": 0.5,
-      "zoom": 1.5,
+      "u": 0.31,
+      "v": 0.32,
+      "zoom": 2.25,
       "angle": 0
      },
      "do": [
