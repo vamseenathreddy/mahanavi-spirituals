@@ -21,6 +21,7 @@ from channels.engine import meta
 
 META_KEYS = {"mahanavi": "META_SYSTEM_TOKEN", "jesus": "JWW_META_SYSTEM_TOKEN"}
 PAGES = {"mahanavi": "Mahanavi Spirituals", "jesus": "Jesus Worship Waves"}
+HIDE = "__hide__"
 TOKENS = ["youtube_token.json", "youtube_token_jesus.json", "youtube_token_ramana.json", "youtube_token_mantra_sangam.json",
           "youtube_token_trance_beats.json", "youtube_token_reddy_linux.json", "youtube_token_pulse_boosting.json"]
 
@@ -110,8 +111,12 @@ def send() -> None:
             else:
                 meta.PAGE_NAME = PAGES[name]
                 posting = meta.targets(os.environ[META_KEYS[name]].strip())["token"]
-                path = "replies" if kind == "ig" else "comments"
-                meta.call("POST", f"{meta.GRAPH}/{cid}/{path}", posting, {"message": text})
+                if text == HIDE:  # reversible: the comment stays, only others stop seeing it
+                    meta.call("POST", f"{meta.GRAPH}/{cid}", posting, {"hide": "true"} if kind == "ig" else {"is_hidden": "true"})
+                    kind = f"{kind} hidden"
+                else:
+                    path = "replies" if kind == "ig" else "comments"
+                    meta.call("POST", f"{meta.GRAPH}/{cid}/{path}", posting, {"message": text})
             sent[kind] = sent.get(kind, 0) + 1
             time.sleep(instagram.GAP)
         except meta.MetaError as err:
