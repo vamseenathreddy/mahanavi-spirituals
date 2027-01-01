@@ -1,0 +1,11 @@
+# LiteLLM: your own price (example)
+model_list:
+ - model_name: my-model
+   litellm_params:
+     model: openrouter/your-model
+     input_cost_per_token: 0.000001
+     output_cost_per_token: 0.000002
+
+litellm_settings:
+ # keep your price (1.116.0+)
+ custom_pricing_overrides_provider_returned_cost: true

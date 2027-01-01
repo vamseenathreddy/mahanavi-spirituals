@@ -1,0 +1,377 @@
+{
+ "format": 2,
+ "publish_at": "2027-01-02T02:29:00Z",
+ "title": "LiteLLM 1.116.0 can ignore your custom price",
+ "youtube_title": "LiteLLM 1.116.0 can ignore your custom model price: how to keep it #Shorts",
+ "length": "reel",
+ "headline": [
+  "**Your price**",
+  "ignored?"
+ ],
+ "sub": "Since LiteLLM 1.116.0, a cost returned by the provider beats the price you set on a deployment. Here is the setting that keeps your price.",
+ "about": "LiteLLM is an open source AI gateway. Since v1.116.0 (29 December 2026), when a provider returns its own total cost, that cost is billed instead of the price set on the deployment. Set litellm_settings.custom_pricing_overrides_provider_returned_cost: true to keep billing your own price. If you price only one side, input or output, the other side bills at the cost map rate when the map has one, not at $0. To keep a model free, set both input_cost_per_token and output_cost_per_token to 0, and keep the setting on if the provider returns a cost. The response header x-litellm-response-cost shows the cost LiteLLM billed. The prices on screen are examples.",
+ "category": "AI tools",
+ "ask": "Do you set your own model prices in your gateway? Tell us in the comments.",
+ "hashtags": [
+  "#LiteLLM",
+  "#LLMOps",
+  "#AIcost",
+  "#Shorts"
+ ],
+ "comment": "Do you set your own model prices, or use the default cost map?",
+ "tags": [
+  "litellm",
+  "litellm custom pricing",
+  "litellm 1.116.0",
+  "litellm cost tracking",
+  "litellm proxy",
+  "llm gateway",
+  "llm cost",
+  "ai gateway",
+  "input_cost_per_token",
+  "litellm budget",
+  "llmops",
+  "open source ai",
+  "openrouter cost",
+  "reddy linux",
+  "shorts"
+ ],
+ "accent": "#6ee787",
+ "warm": "#ff7a59",
+ "say_as": {
+  "LiteLLM": "Lite L L M",
+  "LiteLLM's": "Lite L L M's",
+  "1.116.0": "one point one sixteen"
+ },
+ "thumb": {
+  "scene": 0,
+  "beat": 0,
+  "at": 0.9,
+  "text": [
+   "YOUR PRICE",
+   "**IGNORED?**",
+   "LITELLM"
+  ],
+  "width": 900
+ },
+ "assets": {
+  "photos": {
+   "tag": {
+    "commons": "File:\"wow\" price tag.jpg",
+    "author": "Tessa Bury"
+   },
+   "coins": {
+    "commons": "File:Stacks of Canadian Coins (16269886909).jpg",
+    "author": "KMR Photography from Toronto, Canada"
+   },
+   "receipt": {
+    "commons": "File:Calculator (5639214967).jpg",
+    "author": "jakeandlindsay"
+   }
+  },
+  "pages": {
+   "rel": {
+    "url": "https://docs.litellm.ai/release_notes/v1.116.0/v1-116-0",
+    "device": "phone",
+    "find": [
+     "bill the total cost the provider returns"
+    ],
+    "show": "docs.litellm.ai",
+    "wait": 8
+   }
+  },
+  "terminals": {
+   "cfg": {
+    "run": "cat content/tech_3d/2027-01-02-prices.yaml",
+    "show": "cat config.yaml"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "set": "photo",
+   "data": {
+    "image": "tag"
+   },
+   "beats": [
+    {
+     "say": "Your AI gateway can now ignore the price you typed for a model.",
+     "shot": {
+      "u": 0.62,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.3
+     },
+     "do": []
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "phone",
+    "page": "rel",
+    "room": "city"
+   },
+   "beats": [
+    {
+     "say": "Since LiteLLM 1.116.0, if the provider returns its own total cost, that number is billed.",
+     "shot": {
+      "from": "device",
+      "hold": 1.2,
+      "mark": 0,
+      "zoom": 1.3
+     },
+     "do": [
+      {
+       "act": "mark",
+       "at": "provider",
+       "n": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "desk",
+   "data": {
+    "device": "laptop",
+    "room": "studio",
+    "terminal": {
+     "title": "reddy@linux: ~/gateway",
+     "size": 34
+    }
+   },
+   "beats": [
+    {
+     "say": "Want your price back? Turn on custom pricing overrides provider returned cost.",
+     "shot": {
+      "view": "screen",
+      "u": 0.42,
+      "v": 0.5,
+      "zoom": 1.5,
+      "angle": 0
+     },
+     "do": [
+      {
+       "act": "type",
+       "asset": "cfg",
+       "dur": 0.6,
+       "at": 0.1
+      },
+      {
+       "act": "out",
+       "asset": "cfg",
+       "every": 0.05,
+       "at": 0.8
+      },
+      {
+       "act": "mark",
+       "find": "custom_pricing_overrides",
+       "at": "custom"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cards",
+   "data": {
+    "layout": "tree",
+    "lift": 0.14,
+    "items": [
+     {
+      "id": "t",
+      "icon": "coins",
+      "title": "Your price",
+      "sub": "input only",
+      "level": 0
+     },
+     {
+      "id": "i",
+      "icon": "check",
+      "title": "Input",
+      "sub": "your rate",
+      "level": 1,
+      "color": "#7dffb0"
+     },
+     {
+      "id": "o",
+      "icon": "map",
+      "title": "Output",
+      "sub": "cost map",
+      "level": 1,
+      "color": "#ff7a59"
+     }
+    ],
+    "links": [
+     [
+      "t",
+      "i"
+     ],
+     [
+      "t",
+      "o"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "say": "Second change: price only the input, and output can be billed from LiteLLM's cost map, not zero.",
+     "shot": {
+      "view": "front",
+      "dist": 0.95,
+      "angle": -5
+     },
+     "do": [
+      {
+       "act": "show",
+       "at": 0.05,
+       "on": [
+        "t"
+       ]
+      },
+      {
+       "act": "show",
+       "at": "input",
+       "on": [
+        "i"
+       ]
+      },
+      {
+       "act": "link",
+       "from": "t",
+       "to": "i",
+       "at": "input"
+      },
+      {
+       "act": "show",
+       "at": "output",
+       "on": [
+        "o"
+       ]
+      },
+      {
+       "act": "link",
+       "from": "t",
+       "to": "o",
+       "at": "output"
+      },
+      {
+       "act": "light",
+       "on": "o",
+       "at": "map"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "coins",
+    "fit": "card"
+   },
+   "beats": [
+    {
+     "say": "To keep it free, write zero for input and output. If the provider sends a cost, turn that setting on too.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.14,
+      "slide": 0.2
+     },
+     "do": [
+      {
+       "act": "key",
+       "at": "zero",
+       "text": "input: **0**\noutput: **0**"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "photo",
+   "data": {
+    "image": "receipt",
+    "fit": "card"
+   },
+   "beats": [
+    {
+     "say": "Then check one reply. Its response cost header shows what LiteLLM billed.",
+     "shot": {
+      "u": 0.5,
+      "v": 0.5,
+      "zoom": 1.16,
+      "slide": 0.2
+     },
+     "do": [
+      {
+       "act": "key",
+       "at": "header",
+       "text": "**x-litellm-**\n**response-cost**"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "datacenter",
+   "data": {
+    "racks": [
+     {
+      "id": "g",
+      "label": "AI gateway",
+      "side": "l",
+      "slot": 9,
+      "color": "#6ee787"
+     },
+     {
+      "id": "p",
+      "label": "Provider",
+      "side": "r",
+      "slot": 9,
+      "color": "#ff7a59"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "say": "Do you set your own prices? Subscribe to Reddy Linux.",
+     "shot": {
+      "z": 0,
+      "walk": 2
+     },
+     "do": [
+      {
+       "act": "packet",
+       "from": "p",
+       "to": "g",
+       "dur": 1.6,
+       "at": 0.2
+      },
+      {
+       "act": "subscribe",
+       "at": "Subscribe"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "fact": "v1.116.0, released 29 December 2026: deployments with a custom price now bill the total cost the provider returns; custom_pricing_overrides_provider_returned_cost: true keeps the custom price; unset rates of a partial price bill at cost map rates instead of $0",
+   "url": "https://docs.litellm.ai/release_notes/v1.116.0/v1-116-0"
+  },
+  {
+   "fact": "A provider returned cost beats a deployment price by default; the unset side bills at the cost map rate, or $0 when the map has none; a free model needs both rates set to 0, and the override if the provider returns a cost; x-litellm-response-cost carries the billed cost",
+   "url": "https://docs.litellm.ai/docs/proxy/custom_pricing"
+  },
+  {
+   "fact": "LiteLLM is an open source AI gateway",
+   "url": "https://docs.litellm.ai/"
+  }
+ ]
+}
