@@ -44,7 +44,10 @@ EVENING = vf.look((86, 40, 110), (255, 146, 90), (214, 110, 110), sun=(0.62, 0.4
 
 
 # ---------------------------------------------------------------- words
-def words(head: str, big: str, small: str = "", big_max: int = 148, bottom: int = 880, top: int = 300, shade=(60, 990)):
+KURU_BIG = 150  # Gita words much bigger, over a darker picture (owner, 1 Jan 2027)
+KURU_DIM = 0.68
+def words(head: str, big: str, small: str = "", big_max: int = 148, bottom: int = 880, top: int = 300, shade=(60, 990),
+          wide: int = 800):
     """large letters straight on the picture, with a soft shade behind them (no card)"""
     def paint(d):
         mid, half = sum(shade) / 2, (shade[1] - shade[0]) / 2
@@ -52,7 +55,7 @@ def words(head: str, big: str, small: str = "", big_max: int = 148, bottom: int 
             a = int(135 * max(0.0, 1 - ((y - mid) / half) ** 2) ** 2)
             d.rectangle([0, y, W, y + 5], fill=(12, 6, 20, a))
 
-        def fit(text, top, height, width=800):
+        def fit(text, top, height, width=wide):
             for size in range(top, 33, -2):
                 f = font(size, 800)
                 lines = []
@@ -90,22 +93,22 @@ def words(head: str, big: str, small: str = "", big_max: int = 148, bottom: int 
 def sloka_layer(padas) -> object:
     """the whole verse in small letters, on screen from the first moment to the last"""
     def paint(d):
-        for y in range(270, 540, 6):
-            a = int(150 * max(0.0, 1 - ((y - 405) / 135) ** 4))
+        for y in range(270, 636, 6):
+            a = int(190 * max(0.0, 1 - ((y - 453) / 183) ** 4))
             d.rectangle([0, y, W, y + 5], fill=(12, 6, 20, a))
-        y = 334
+        y = 336
         for pada in padas:
-            size = 46
-            while size > 30 and font(size, 800).getlength(pada) > 900:
+            size = 62
+            while size > 30 and font(size, 800).getlength(pada) > 960:
                 size -= 2
             rows = [pada]
-            if size < 40:  # too long for one row: two rows read better than tiny letters
-                size, words_ = 46, pada.split()
+            if size < 56:  # too long for one row: two rows read better than tiny letters
+                size, words_ = 62, pada.split()
                 half = (len(words_) + 1) // 2
                 rows = [" ".join(words_[:half]), " ".join(words_[half:])]
             for row in rows:
-                d.text((540, y), row, font=font(size, 800), fill=YELLOW, anchor="mm", stroke_width=5, stroke_fill=INK)
-                y += 56
+                d.text((540, y), row, font=font(size, 800), fill=YELLOW, anchor="mm", stroke_width=6, stroke_fill=INK)
+                y += 78
 
     return vf.layer(paint)
 
@@ -145,7 +148,7 @@ class Film(vf.Film):
                     extra["big_max"] = part["big_max"]
                 if kind == "kuru":  # under the sloka, over the sky and the chariot's roof
                     if not part.get("hide"):
-                        self.say(name, times[i], until, words("", part["big"], big_max=76, bottom=765, top=470, shade=(200, 820)), 0.12)
+                        self.say(name, times[i], until, words("", part["big"], big_max=KURU_BIG, bottom=1080, top=630, shade=(470, 1160), wide=790), 0.12)
                     continue
                 self.say(name, times[i], until, words(part["head"], part["big"], part.get("small", ""), **extra), 0.35)
         if kind == "kuru":
@@ -286,7 +289,7 @@ class Film(vf.Film):
         u, d = t - self.cuts[k], self.cuts[k + 1] - self.cuts[k]
         if self.kind == "kuru":
             self.painting = getattr(self, "painting", None) or gita_art.Painting()
-            return self.painting.frame(t, self.shots)
+            return cv2.convertScaleAbs(self.painting.frame(t, self.shots), alpha=KURU_DIM)
         shot = getattr(self, self.kind)(k, t, u, d)
         vp = camera(shot.eye, shot.target, shot.fov)
         image = self.renderer.render([s.arrays() for s in shot.soups if s.items], vp, shot.eye, shot.focus, shot.reach, shot.look)

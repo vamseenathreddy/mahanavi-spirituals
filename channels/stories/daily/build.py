@@ -302,14 +302,18 @@ def main(argv: list[str] | None = None) -> int:
         shutil.copy(a.dir / "meta.mp4", a.dir / "facebook.mp4")  # so Facebook gets its own title
     video = made["youtube"][0]
     still = a.dir / "still.png"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i", str(video), "-frames:v", "1", str(still)],
+    # the Gita cover takes its picture from the chant, where no words lie over the people
+    at = made["youtube"][2]["starts"][1] + 2.0 if a.kind == "gita" else 1.2
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{at:.2f}", "-i", str(video), "-frames:v", "1", str(still)],
                    check=True)
     spec = words(a.kind, day, story, about)
     spec["cover"] = True
     if a.kind.startswith("jesus"):  # the opening picture, with its words
         cover.prayer(day, a.kind == "jesus_night", a.dir / "thumb.jpg")
     elif a.kind == "gita":
-        cover.make(a.kind, day, a.dir / "thumb.jpg", frame=still,
+        ask = about["hook"].split()  # the day's question, big, in two lines
+        half = (len(ask) + 1) // 2
+        cover.make(a.kind, day, a.dir / "thumb.jpg", frame=still, top=[" ".join(ask[:half]), " ".join(ask[half:])],
                    below=f"భగవద్గీత {about['chapter']}వ అధ్యాయం · {about['verse']}వ శ్లోకం")
     elif a.kind == "maata":
         cover.make(a.kind, day, a.dir / "thumb.jpg", top=story["scenes"][0]["show"][0]["big"].rstrip(".").split("\n")[:2],

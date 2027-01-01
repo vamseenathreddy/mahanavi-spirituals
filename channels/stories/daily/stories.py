@@ -131,13 +131,15 @@ def gita(day: dt.date) -> tuple[dict, dict]:
 
     def said(text, hide=False):
         """on screen exactly what is spoken, a few words at a time; hidden lines only move the camera on"""
-        return [{"head": "", "big": line, "hide": hide} for line in lines(text)]
+        return [{"head": "", "big": line, "hide": hide} for line in lines(text, 20)]  # short pieces, so the letters are big
 
     # no sound marks such as <short pause> here: the voice once read one out as words. Each part is its own reading.
-    hook = f"భగవద్గీత. {ORDINAL[v['chapter']]} అధ్యాయం, అర్జున విషాద యోగం. {ORDINAL[v['verse']]} శ్లోకం."
+    # the day's question comes first, so the first seconds give a reason to stay (owner, 1 Jan 2027)
+    ask = v["hook"] if v["hook"].endswith(("?", "!", ".")) else v["hook"] + "."
+    hook = f"{ask} భగవద్గీత, {ORDINAL[v['chapter']]} అధ్యాయం, {ORDINAL[v['verse']]} శ్లోకం."
     meaning = f"దీని అర్థం ఏంటంటే, {v['meaning']}"
     scenes = [
-        elder("hook", hook, said(hook), "reverent"),
+        elder("hook", hook, [{"head": "", "big": two(ask)}] + said(hook[len(ask):]), "intriguing, then reverent"),
         scene("sloka", f"{v['first']} । {v['second']} ॥", [{"head": "", "big": v[k], "hide": True} for k in ("first", "second")],
               voice="Algenib", style=PADYAM),
         elder("meaning", meaning, said(meaning, hide=True), "explaining gently"),
@@ -152,6 +154,13 @@ def gita(day: dt.date) -> tuple[dict, dict]:
     if approved.is_file():
         scenes[1]["recorded"] = str(approved)
     return {"title": "gita", "scenes": scenes, "sloka": [f"{v['first']} ।", f"{v['second']} ॥"]}, v
+
+
+def two(text: str) -> str:
+    """the opening question whole, in two lines of about the same length"""
+    w = text.split()
+    at = min(range(1, len(w)), key=lambda i: abs(len(" ".join(w[:i])) - len(" ".join(w[i:]))), default=len(w))
+    return "\n".join(filter(None, [" ".join(w[:at]), " ".join(w[at:])]))
 
 
 def lines(text: str, most: int = 34) -> list[str]:
