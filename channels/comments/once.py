@@ -20,6 +20,7 @@ from channels.comments import instagram, youtube
 from channels.engine import meta
 
 META_KEYS = {"mahanavi": "META_SYSTEM_TOKEN", "jesus": "JWW_META_SYSTEM_TOKEN"}
+PAGES = {"mahanavi": "Mahanavi Spirituals", "jesus": "Jesus Worship Waves"}
 TOKENS = ["youtube_token.json", "youtube_token_jesus.json", "youtube_token_ramana.json", "youtube_token_mantra_sangam.json",
           "youtube_token_trance_beats.json", "youtube_token_reddy_linux.json", "youtube_token_pulse_boosting.json"]
 
@@ -29,6 +30,7 @@ def since(days: float) -> datetime:
 
 
 def insta(name: str, token: str, days: float) -> list[dict]:
+    meta.PAGE_NAME = PAGES[name]
     where = meta.targets(token)
     return [{"key": f"ig|{name}|{c['id']}", "who": c.get("username", "?"), "text": c.get("text", ""),
              "link": c["link"], "post": c.get("caption", "")[:200], "at": c.get("timestamp", "")}
@@ -36,6 +38,7 @@ def insta(name: str, token: str, days: float) -> list[dict]:
 
 
 def facebook(name: str, token: str, days: float) -> list[dict]:
+    meta.PAGE_NAME = PAGES[name]
     where = meta.targets(token)
     page, posting, out = where["page"], where["token"], []
     fields = "id,message,permalink_url,comments.limit(50){id,message,from,created_time,comments.limit(20){from}}"
@@ -103,6 +106,7 @@ def send() -> None:
                 youtube.service().comments().insert(part="snippet", body={
                     "snippet": {"parentId": cid, "textOriginal": text}}).execute()
             else:
+                meta.PAGE_NAME = PAGES[name]
                 posting = meta.targets(os.environ[META_KEYS[name]].strip())["token"]
                 path = "replies" if kind == "ig" else "comments"
                 meta.call("POST", f"{meta.GRAPH}/{cid}/{path}", posting, {"message": text})
