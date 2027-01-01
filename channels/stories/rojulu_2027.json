@@ -1,0 +1,209 @@
+{
+ "title": "2027 అనుకూల రోజులు",
+ "rasis": [
+  [
+   "మేషం",
+   "178",
+   0,
+   ""
+  ],
+  [
+   "వృషభం",
+   "225",
+   0,
+   ""
+  ],
+  [
+   "మిథునం",
+   "269",
+   0,
+   ""
+  ],
+  [
+   "కర్కాటకం",
+   "178",
+   0,
+   ""
+  ],
+  [
+   "సింహం",
+   "35",
+   0,
+   ""
+  ],
+  [
+   "కన్య",
+   "152",
+   0,
+   ""
+  ],
+  [
+   "తుల",
+   "342",
+   0,
+   ""
+  ],
+  [
+   "వృశ్చికం",
+   "304",
+   0,
+   ""
+  ],
+  [
+   "ధనుస్సు",
+   "178",
+   0,
+   ""
+  ],
+  [
+   "మకరం",
+   "248",
+   0,
+   ""
+  ],
+  [
+   "కుంభం",
+   "201",
+   0,
+   ""
+  ],
+  [
+   "మీనం",
+   "187",
+   0,
+   ""
+  ]
+ ],
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "2027లో మీ రాశికి ఎన్ని రోజులు అనుకూలం? ఒక రాశికి మాత్రం 35 రోజులే!"
+  },
+  {
+   "key": "a",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "కన్య రాశి. 152 రోజులు.",
+   "show": [
+    "కన్య"
+   ]
+  },
+  {
+   "key": "b",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "మేషం, కర్కాటకం, ధనుస్సు. ఈ మూడింటికీ 178 రోజులు.",
+   "show": [
+    "ధనుస్సు",
+    "కర్కాటకం",
+    "మేషం"
+   ]
+  },
+  {
+   "key": "c",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "మీన రాశి. 187 రోజులు.",
+   "show": [
+    "మీనం"
+   ]
+  },
+  {
+   "key": "d",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "కుంభ రాశి. 201 రోజులు.",
+   "show": [
+    "కుంభం"
+   ]
+  },
+  {
+   "key": "e",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "వృషభ రాశి. 225 రోజులు.",
+   "show": [
+    "వృషభం"
+   ]
+  },
+  {
+   "key": "f",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "మకర రాశి. 248 రోజులు.",
+   "show": [
+    "మకరం"
+   ]
+  },
+  {
+   "key": "g",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "మిథున రాశి. 269 రోజులు.",
+   "show": [
+    "మిథునం"
+   ]
+  },
+  {
+   "key": "h",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "వృశ్చిక రాశి. 304 రోజులు.",
+   "show": [
+    "వృశ్చికం"
+   ]
+  },
+  {
+   "key": "i",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "అందరికంటే పైన, తుల రాశి. 342 రోజులు!",
+   "show": [
+    "తుల"
+   ]
+  },
+  {
+   "key": "j",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "ఇక 35 రోజుల రాశి, సింహం. భయపడకండి, మీ కృషే మీ బలం.",
+   "show": [
+    "సింహం"
+   ]
+  },
+  {
+   "key": "note",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "ఇది గురువు, శని గోచారం ఆధారంగా వేసిన స్థూల లెక్క మాత్రమే. మీ జాతకం వేరుగా ఉండవచ్చు."
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "మీ రాశికి ఎన్ని రోజులు? కామెంట్ చేయండి, సబ్‌స్క్రైబ్ చేయండి."
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "an energetic, lively Telugu woman presenting a year-ahead ranking: excited, confident, full of life, lively flowing pace with only brief pauses, clear, never flat, not rushed, reads every number in Telugu",
+   "say": "ఇలాంటి విశేషాల కోసం ఫాలో అవ్వండి."
+  }
+ ]
+}
