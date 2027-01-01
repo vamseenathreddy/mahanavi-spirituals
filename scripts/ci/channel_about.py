@@ -101,7 +101,7 @@ def apply(key):
     ch = branding.setdefault("channel", {})
     ch["description"], ch["keywords"] = c["description"], kw
     ch.setdefault("country", COUNTRY)                  # keep what the channel already has
-    ch.setdefault("defaultLanguage", c["lang"])
+    ch["defaultLanguage"] = c["lang"]
     yt.channels().update(part="brandingSettings", body={"id": r["id"], "brandingSettings": branding}).execute()
     print(f"updated {key}: {title} (description {len(c['description'])} chars, keywords {len(kw)} chars)")
     return True
