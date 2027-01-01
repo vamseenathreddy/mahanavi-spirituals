@@ -33,7 +33,8 @@ ARMS = {  # elbow, wrist on the figure's +x side
 
 
 def man(t: float, left="down", right="down", *, tunic=(214, 190, 150), belt=(130, 70, 40), skin=SKIN, hair=HAIR, beard=None,
-        cloak=None, open_mouth=0.0, angry=False, crown=0.0, armour=None, nod=0.0, turn=0.0) -> Soup:
+        cloak=None, open_mouth=0.0, angry=False, crown=0.0, armour=None, nod=0.0, turn=0.0,
+        closed=False) -> Soup:
     """a man of the Bible lands, about 1.6 tall: a tunic to the knees, a belt and sandals"""
     s = Soup()
     cloth = rgb(*tunic)
@@ -62,7 +63,7 @@ def man(t: float, left="down", right="down", *, tunic=(214, 190, 150), belt=(130
         s.add(capsule(b, c, 0.048, 0.038), skin, oid=oid)
         s.add(ball(c, (0.054, 0.054, 0.054)), skin, oid=oid)
     h = vc.head(skin, hair=hair, moustache=hair if beard is not None else None, beard=beard, beard_len=0.05, crown_k=crown,
-                angry=angry, open_mouth=open_mouth, tilak=False, earrings=False)
+                angry=angry, open_mouth=open_mouth, closed=closed, tilak=False, earrings=False)
     s.extend(vc.moved(h.moved(cast.about((0, -0.16, 0), ry(turn) @ rx(nod))), (0, 1.325, 0.018)))
     return s
 

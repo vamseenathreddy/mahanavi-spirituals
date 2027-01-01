@@ -102,8 +102,8 @@ class Film(dv.Film):
         """the boat with everyone in it; mode says what Jesus and the friends are doing"""
         s = self.boat_soup()
         if mode == "sleep":
-            s.add(box((-1.08, 0.66, 0.2), (0.34, 0.16, 0.34)), rgb(190, 60, 70))
-            s.extend(put(jesus(t, "chest", "chest").moved(cast.about((0, 0, 0), rz(math.pi / 2))), (0.0, 0.66, 0.24), 0.0, 0.72))
+            s.add(box((-0.9, 0.58, 0.02), (0.34, 0.16, 0.34)), rgb(190, 60, 70))
+            s.extend(put(jesus(t, "chest", "chest", closed=True).moved(cast.about((0, 0, 0), rz(math.pi / 2))), (0.24, 0.66, 0.24), 0.0, 0.72))
         elif mode == "command":
             s.extend(put(jesus(t, "raise", "out"), (-0.55, 0.22, 0.12), 0.15, 0.86))
         else:
@@ -111,7 +111,7 @@ class Film(dv.Film):
         scared = mode in ("scared", "sleep", "command")
         for i, x in enumerate((0.35, 0.72, 1.08)):
             pose = ("raise", "out") if scared else ("chest", "chest") if mode == "awe" else ("down", "out")
-            s.extend(put(friend(t * (2.2 if scared else 1.0), i, *pose), (x, 0.2, -0.12 + 0.14 * (i % 2)), -0.6 - 0.1 * i, 0.68))
+            s.extend(put(friend(t * (2.2 if scared else 1.0), i, *pose), (x + (0.18 if mode == "sleep" else 0.0), 0.2, -0.12 + 0.14 * (i % 2)), -0.6 - 0.1 * i, 0.68))
         return s
 
     def boat_soup(self) -> Soup:
@@ -140,7 +140,7 @@ class Film(dv.Film):
         jes = self.mark("hook", 1)
         if u < jes - 0.2:
             return self.rough(t, u, d, mode="scared")
-        return self.rough(t, u, d, wild=0.8, mode="sleep", a=(-0.5, 2.0, 6.0), b=(-0.5, 1.8, 5.0), aim=1.0)
+        return self.rough(t, u, d, wild=0.8, mode="sleep", a=(-0.4, 2.2, 7.2), b=(-0.4, 2.0, 6.2), aim=1.05)
 
     def shot_eve(self, t, u, d):
         shot = self.sky(t, u, d, vf.GOLDEN)
@@ -156,7 +156,7 @@ class Film(dv.Film):
         return self.rough(t, u, d, wild=1.25)
 
     def shot_sleep(self, t, u, d):
-        return self.rough(t, u, d, wild=0.8, mode="sleep", a=(-0.6, 2.1, 6.2), b=(-0.7, 1.7, 4.6), aim=0.95)
+        return self.rough(t, u, d, wild=0.8, mode="sleep", a=(-0.4, 2.2, 7.2), b=(-0.4, 1.9, 5.9), aim=1.0)
 
     def shot_wake(self, t, u, d):
         call = self.mark("wake", 1)
@@ -208,8 +208,8 @@ def soundtrack(film: Film) -> tuple[np.ndarray, int]:
     p = trance.Part
     parts = [p(0.0, cut("storm"), dark, pad=1.0, bright=(0.3, 0.6), arp=0.4, bass=0.6, beat="build"),
              p(cut("storm"), cut("calm"), dark, pad=1.1, bright=(0.15, 0.4), arp=0.3, step=2),
-             p(cut("calm"), cut("moral"), bright, pad=1.1, bright=(0.4, 0.8), arp=0.5, bass=0.4),
-             p(cut("moral"), n / rate, bright, pad=1.3, bright=(0.3, 0.55), arp=0.25, step=2)]
+             p(cut("calm"), cut("ask"), bright, pad=1.1, bright=(0.4, 0.8), arp=0.5, bass=0.4),
+             p(cut("ask"), n / rate, bright, pad=1.3, bright=(0.3, 0.55), arp=0.25, step=2)]
     hits = [("impact", 0.02, 0.6), ("impact", cut("storm") + film.mark("storm", 2), 0.5), ("swell", cut("calm"), 1.2),
             ("crash", cut("calm"), 0.4)]
     tune = trance.render(n / rate, parts, hits)[:n]

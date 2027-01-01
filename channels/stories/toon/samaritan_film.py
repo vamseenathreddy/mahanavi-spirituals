@@ -42,9 +42,9 @@ def keeper(t, left="out", right="down"):
     return dv.man(t, left, right, tunic=(90, 110, 140), belt=(120, 90, 60), hair=dv.GREY, beard=dv.GREY)
 
 
-def jesus(t, left="out", right="chest"):
+def jesus(t, left="out", right="chest", closed=False):
     return dv.man(t, left, right, tunic=(244, 240, 232), belt=(180, 40, 50), hair=dv.BROWN_HAIR, beard=dv.BROWN_HAIR,
-                  cloak=(170, 40, 50))
+                  cloak=(170, 40, 50), closed=closed)
 
 
 def lying(soup: Soup, at) -> Soup:
