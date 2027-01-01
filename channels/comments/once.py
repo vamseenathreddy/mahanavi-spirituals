@@ -101,6 +101,15 @@ def send() -> None:
         kind, name, cid = key.split("|", 2)
         if kind in blocked:
             continue
+        if text == "__state__":  # Facebook only: is it hidden, may it be hidden; no name or text in the log
+            posting = meta.targets(os.environ[META_KEYS[name]].strip())["token"]
+            try:
+                got = meta.get(cid, posting, fields="is_hidden,can_hide")
+                print(f"state: hidden={got.get('is_hidden')} can_hide={got.get('can_hide')}")
+            except meta.MetaError as err:
+                print(f"state: failed ({err})")
+            continue
+        meta.PAGE_NAME = PAGES.get(name, meta.PAGE_NAME)
         try:
             if kind == "yt":
                 if name not in TOKENS:
