@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: run
-        run: echo "id=$(cat film3d/COLLECT)" >> "$GITHUB_OUTPUT"
+        run: echo "id=$(tr -d " " < film3d/COLLECT)" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           run-id: ${{ steps.run.outputs.id }}
@@ -21,9 +21,10 @@ jobs:
           path: fr
           merge-multiple: true
       - run: |
-          ls fr | wc -l
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls fr | wc -l; ls fr | grep -vE "^[0-9]{4}\.jpg$" | head; for i in $(seq -f %04g 0 652); do [ -s fr/$i.jpg ] || echo "missing $i"; done
+          command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
           mkdir out && ffmpeg -v error -framerate 24 -i fr/%04d.jpg -c:v libx264 -preset slow -crf 11 -pix_fmt yuv444p out/frames.mp4 && ls -la out
+          ffprobe -v error -count_frames -show_entries stream=nb_read_frames,width,height out/frames.mp4
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
