@@ -18,10 +18,11 @@ from PIL import Image, ImageDraw
 from channels.stories import narration
 from channels.stories.toon.engine import Renderer, Soup, ball, box, camera, capsule, lathe, project, rgb, torus, v3
 from channels.stories.toon.scenic_film import MUSIC as BED
-from channels.stories.toon.temple_cutaway import GOLD, INK, WHITE, ease, linga
+from channels.stories.toon.temple_cutaway import GOLD, INK, WHITE, ease, linga, offerings, temple
 from mahanavi.video.rashi_2027_table import font
 
 W, H, FPS = 1080, 1920, 30
+CZ = 1.4  # how far forward the cucumber vine stands, clear of the linga behind
 FLAT = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], np.float32)  # turns a ring to face the camera
 
 
@@ -84,30 +85,74 @@ def cucumber(s: Soup, ripe: float, gap: float):
     green, gold = np.array((96, 160, 62)), np.array((246, 196, 56))
     colour = rgb(*(green + (gold - green) * ripe).astype(int))
     x, y = 0.2 + 1.1 * gap, 0.9
-    s.add(ball((x, y, 0.3), (1.15, 0.9, 0.9), detail=(28, 20)), colour)
+    s.add(ball((x, y, CZ), (1.15, 0.9, 0.9), detail=(28, 20)), colour)
     for k in range(-2, 3):  # the stripes of a dosakaya
-        s.add(torus((x + k * 0.38, y, 0.3), 0.9 * math.sqrt(1 - (k * 0.38 / 1.15) ** 2), 0.022,
+        s.add(torus((x + k * 0.38, y, CZ), 0.9 * math.sqrt(1 - (k * 0.38 / 1.15) ** 2), 0.022,
                     m=np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]], np.float32) @ FLAT), rgb(250, 226, 130))
     stalk = rgb(90, 130, 50)
-    s.add(capsule((-1.6, 1.25, 0.3), (-1.08, 0.98, 0.3), 0.1), stalk)
+    s.add(capsule((-1.6, 1.25, CZ), (-1.08, 0.98, CZ), 0.1), stalk)
     if gap < 0.05:
-        s.add(capsule((-1.12, 1.0, 0.3), (-0.9, 0.92, 0.3), 0.1), stalk)
+        s.add(capsule((-1.12, 1.0, CZ), (-0.9, 0.92, CZ), 0.1), stalk)
     pts = [(-4.6, 0.15), (-3.6, 0.8), (-2.6, 0.75), (-1.6, 1.25)]
     for a, b in zip(pts, pts[1:]):
-        s.add(capsule((a[0], a[1], 0.3), (b[0], b[1], 0.3), 0.1), stalk)
+        s.add(capsule((a[0], a[1], CZ), (b[0], b[1], CZ), 0.1), stalk)
     for lx, ly, r in ((-3.7, 1.35, 0.62), (-2.5, 1.5, 0.5), (-4.4, 0.75, 0.45)):
-        s.add(ball((lx, ly, 0.0), (r, r * 0.75, 0.12)), rgb(72, 140, 66))
+        s.add(ball((lx, ly, CZ - 0.3), (r, r * 0.75, 0.12)), rgb(72, 140, 66))
 
 
-def shiva(s: Soup):
+def shiva(s: Soup, there: bool = False):
+    if there:  # the temple behind already holds the linga
+        return
     s.add(box((0, 0.2, -0.4), (2.8, 0.4, 1.8)), rgb(190, 172, 150))
     for part in (linga(0.4),):
         s.items.extend(part.items)
 
 
+def child(s: Soup, x, shirt, z=1.3):
+    """a small child standing with folded hands"""
+    skin, hair = rgb(232, 176, 128), rgb(40, 28, 24)
+    for dx in (-0.2, 0.2):
+        s.add(capsule((x + dx, 0.15, z), (x + dx, 0.7, z), 0.13), rgb(70, 60, 90))
+    s.add(lathe([(0.5, 0.0), (0.38, 0.5), (0.24, 1.05), (0.02, 1.1)], c=(x, 0.65, z)), rgb(*shirt))
+    s.add(ball((x, 2.15, z), (0.46, 0.48, 0.42), detail=(24, 16)), skin)
+    s.add(ball((x, 2.38, z - 0.08), (0.5, 0.36, 0.46), detail=(20, 14)), hair)
+    for dx in (-0.16, 0.16):
+        s.add(ball((x + dx, 2.14, z + 0.41), (0.055, 0.07, 0.03), detail=(8, 6)), hair)
+    s.add(capsule((x - 0.11, 1.9, z + 0.4), (x + 0.11, 1.9, z + 0.4), 0.025), rgb(160, 60, 60))
+    for side in (-1, 1):
+        s.add(capsule((x + side * 0.33, 1.55, z + 0.1), (x + side * 0.08, 1.35, z + 0.5), 0.1), skin)
+    s.add(ball((x, 1.42, z + 0.52), (0.1, 0.18, 0.08), detail=(8, 6)), skin)
+
+
+def habit(s: Soup, u: float) -> list:
+    """the children's habit: before school (the sun) and before sleep (the moon)"""
+    child(s, -2.1, (240, 190, 40))
+    child(s, 2.1, (220, 70, 130))
+    words = []
+    if u > 0.2:
+        s.add(ball((-2.1, 3.9, 0.3), (0.55, 0.55, 0.4), detail=(24, 16)), rgb(255, 176, 30))
+        for k in range(10):
+            a = k * math.pi / 5
+            s.add(capsule((-2.1 + 0.72 * math.cos(a), 3.9 + 0.72 * math.sin(a), 0.3),
+                          (-2.1 + 0.95 * math.cos(a), 3.9 + 0.95 * math.sin(a), 0.3), 0.05), rgb(255, 200, 60))
+        words.append(("బడికి ముందు", (-2.1, 5.25, 0.3), 54, GOLD))
+    if u > 0.5:
+        for k in range(11):  # a crescent
+            a = math.radians(75 + k * 21)
+            s.add(ball((2.1 + 0.62 * math.cos(a), 3.9 + 0.62 * math.sin(a), 0.3), (0.22 - 0.028 * abs(k - 5),) * 3,
+                       detail=(10, 8)), rgb(236, 240, 255))
+        words.append(("నిద్రకు ముందు", (2.1, 5.25, 0.3), 54, WHITE))
+    return words
+
+
 def rama_scene(i: int, u: float) -> tuple[Soup, list]:
     s, words = Soup(), []
-    if i == 0:  # the hook: one name on a lotus, under the snow peaks
+    if i == 11:
+        lotus(s, 0, 0, 0.3, 1.2)
+        s.add(ball((0, 2.2, 0.0), (0.8, 0.8, 0.65), detail=(24, 16)), rgb(255, 188, 60))
+        words.append(("రామ", (0, 2.2, 0.9), 92, WHITE))
+        words += habit(s, u)
+    elif i == 0:  # the hook: one name on a lotus, under the snow peaks
         lotus(s, 0, 0, 0.3, 2.1)
         s.add(ball((0, 2.3, 0.3), (1.35, 1.35, 1.0), detail=(28, 20)), rgb(255, 188, 60))
         s.add(torus((0, 2.3, 0.3), 1.65, 0.06, m=FLAT), rgb(255, 232, 150))
@@ -149,11 +194,13 @@ def rama_scene(i: int, u: float) -> tuple[Soup, list]:
 
 def mrity_scene(i: int, u: float) -> tuple[Soup, list]:
     s, words = Soup(), []
-    if i == 0:
+    if i == 11:
+        words += habit(s, u)
+    elif i == 0:
         cucumber(s, 1.0, 0.0)
         words.append(("దోసపండు", (0.2, 2.5, 0.8), 88, GOLD))
     elif i in (1, 2):  # the chant, then the three eyed one
-        shiva(s)
+        shiva(s, True)
         for x in (-2.5, -1.75, 1.75, 2.5):
             lamp(s, x, 0.0)
         if i == 2:
@@ -163,7 +210,7 @@ def mrity_scene(i: int, u: float) -> tuple[Soup, list]:
                     s.add(ball((x, y, 0.2), (0.2, 0.2, 0.1)), rgb(40, 30, 60) if k != 1 else rgb(230, 80, 30))
             words.append(("త్రినేత్రుడు", (0, 5.25, 0), 64, GOLD))
     elif i == 3:  # fragrance that nourishes
-        shiva(s)
+        shiva(s, True)
         rng = np.random.default_rng(4)
         for k in range(16):
             x, y = rng.uniform(-3.0, 3.0), rng.uniform(1.4, 5.0)
@@ -186,14 +233,14 @@ def mrity_scene(i: int, u: float) -> tuple[Soup, list]:
               rgb(232, 180, 60))
         words.append(("అమృతం", (2.9, 4.1, 0), 54, WHITE))
     elif i in (6, 7, 8):  # why every day
-        shiva(s)
+        shiva(s, True)
         for x in (-2.5, -1.75, 1.75, 2.5):
             lamp(s, x, 0.0)
         label = {7: "ధైర్యం · ఆరోగ్యం · ఆయుష్షు", 8: "వైద్యం + ప్రార్థన"}.get(i)
         if label:
             words.append((label, (0, 4.2, 0), 60, GOLD))
     else:  # the rosary of 108
-        shiva(s)
+        shiva(s, True)
         n = 108 if i > 9 else int(108 * ease(u / 0.6))
         if i >= 9:
             for k in range(n):
@@ -211,17 +258,17 @@ VIDEOS = {
         "heads": [("శివుడు చెప్పిన", "రామ నామ రహస్యం"), ("శ్లోకం", "శ్రీ రామ రామేతి"), ("పార్వతి ప్రశ్న", "సులభ మార్గం ఏది?"),
                   ("శివుడి సమాధానం", "రామ రామ రామ"), ("అర్థం", "రామ నామంలో ఆనందం"), ("ఒక్క రామ నామం", "వేయి నామాలతో సమానం"),
                   ("రోజూ ఎందుకు?", "చదవాలి"), ("పెద్దల మాట", "మూడుసార్లు చాలు"), ("ఫలితం", "మనసుకు ప్రశాంతత"),
-                  ("ఎప్పుడు?", "ఉదయం లేదా రాత్రి"), ("శ్రీ రామ", "జయ రామ")],
+                  ("ఎప్పుడు?", "ఉదయం లేదా రాత్రి"), ("శ్రీ రామ", "జయ రామ"), ("పిల్లలకు", "అలవాటు చేయండి")],
         "pada": ["శ్రీ రామ రామ రామేతి", "రమే రామే మనోరమే", "సహస్రనామ తత్తుల్యం", "రామ నామ వరాననే"],
         "thumb": ("ఒక్క రామ నామం", "వేయి నామాలా?", "శివుడు ఏం చెప్పాడు?"),
     },
     "mrity": {
-        "scene": mrity_scene, "night": True, "mountains": True,
+        "scene": mrity_scene, "night": False, "mountains": False, "temple": True,
         "heads": [("మృత్యుంజయ మంత్రం", "దోసపండు ఎందుకు?"), ("మంత్రం", "మహా మృత్యుంజయం"), ("త్ర్యంబకం యజామహే", "మూడు కన్నుల శివుడు"),
                   ("సుగంధిం పుష్టివర్ధనం", "పోషించి బలమిచ్చేవాడు"), ("ఉర్వారుకమివ", "పండిన దోసపండులా"),
                   ("మృత్యోర్ముక్షీయ", "బంధం నుంచి విడిపించు"), ("రోజూ ఎందుకు?", "చదవాలి"), ("సంప్రదాయం", "భయం పోయి ధైర్యం"),
                   ("గుర్తుంచుకోండి", "వైద్యం కూడా అవసరం"), ("ఎలా జపించాలి?", "ఉదయం ప్రశాంతంగా"),
-                  ("ఓం", "నమః శివాయ")],
+                  ("ఓం", "నమః శివాయ"), ("పిల్లలకు", "అలవాటు చేయండి")],
         "pada": ["ఓం త్ర్యంబకం యజామహే", "సుగంధిం పుష్టివర్ధనమ్", "ఉర్వారుకమివ బంధనాన్", "మృత్యోర్ముక్షీయ మాఽమృతాత్"],
         "thumb": ("దోసపండుకీ", "మృత్యువుకీ", "ఏమిటి సంబంధం?"),
     },
@@ -230,7 +277,7 @@ VIDEOS = {
 
 def picture_for(name: str, line: int) -> int:
     """the picture shown while spoken line number `line` (0 based, the ask counted once) is heard; 1 is the chant"""
-    return {"rama": [0, 2, 4, 5, 6, 7, 8, 9, 10], "mrity": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10]}[name][line]
+    return {"rama": [0, 2, 4, 5, 6, 7, 8, 9, 11, 10], "mrity": [0, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10]}[name][line]
 
 
 def main(argv=None) -> int:
@@ -270,9 +317,15 @@ def main(argv=None) -> int:
 
     # which picture each stretch shows; picture 1 is the chant
     pics = [picture_for(a.name, 0), 1, *[picture_for(a.name, n) for n in range(1, len(lines) - 1)]]
-    still = ground(v["night"], v["mountains"]).arrays()
+    if v.get("temple"):
+        behind = temple()
+        behind.items.extend(offerings(6, 1.0).items + linga(0.0).items)
+        still = behind.arrays()
+        look = {"top": rgb(255, 150, 70), "low": rgb(255, 226, 160), "fog": rgb(255, 205, 140), "fog_start": 34.0}
+    else:
+        still = ground(v["night"], v["mountains"]).arrays()
+        look = {"top": rgb(52, 36, 92), "low": rgb(246, 150, 112), "fog": rgb(226, 150, 140), "fog_start": 34.0}
     renderer = Renderer(ss=1.6)
-    look = {"top": rgb(52, 36, 92), "low": rgb(246, 150, 112), "fog": rgb(226, 150, 140), "fog_start": 34.0}
     eye, target = v3(0, 3.7, 17.5), v3(0, 2.5, 0)
     vp = camera(eye, target, 40)  # the camera never moves: moving edges shivered
 
