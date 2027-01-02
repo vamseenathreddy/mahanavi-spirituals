@@ -7,6 +7,7 @@ Reads lines.json, take.wav (one line per pause) and chant.wav (the shloka sung) 
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import math
 import subprocess
@@ -287,6 +288,7 @@ def main(argv=None) -> int:
     ap.add_argument("--platform", default="youtube", choices=("youtube", "meta"))
     ap.add_argument("--stills", default="")
     ap.add_argument("--thumb", action="store_true")
+    ap.add_argument("--bg", type=Path, help="folder of f0000.png.. with a moving camera, used behind the words")
     a = ap.parse_args(argv)
     v = VIDEOS[a.name]
     lines = json.loads((a.dir / "lines.json").read_text(encoding="utf-8"))
@@ -304,6 +306,7 @@ def main(argv=None) -> int:
     starts = [s_first[0], t_chant, *[t_rest + s for s in s_rest]]
     total = len(voice) / rate
     ends = [*starts[1:], total]
+    tag = f"{a.platform}_3d" if a.bg else a.platform
     narration.write(str(a.dir / f"{a.platform}.wav"), voice, rate)
     lines = [lines[0], "", *lines[1:]]
     durations = [spans[0][1] - spans[0][0], 0, *[s1 - s0 for s0, s1 in spans[1:]]]
@@ -336,6 +339,17 @@ def main(argv=None) -> int:
                stroke_fill=INK)
 
     drawn: dict = {}
+    moving = sorted(a.bg.glob("f*.png")) if a.bg else []
+
+    @functools.lru_cache(maxsize=150)
+    def still_of(n):
+        return Image.open(moving[n]).convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
+
+    def behind_at(t):
+        """the film behind the words, forward and back so it never jumps, slowing at each turn"""
+        at = (len(moving) - 1) * (1 - math.cos(math.pi * t / 15.0)) / 2
+        n = int(at)
+        return Image.blend(still_of(n), still_of(min(n + 1, len(moving) - 1)), at - n)
 
     def scene_image(pic, u):
         soup, labels = v["scene"](pic, u)
@@ -351,14 +365,20 @@ def main(argv=None) -> int:
         st = max(0.0, t - starts[i])
         u = st / (ends[i] - starts[i])
         pic = pics[i]
-        image, labels = scene_image(pic, u)
+        if moving:  # words only: the drawn props would not sit in this picture
+            image = behind_at(t)
+            note = {8: "వైద్యం + ప్రార్థన", 9: "11 లేదా 108 సార్లు", 11: "బడికి ముందు · నిద్రకు ముందు"}.get(pic)
+            labels = [(note, None, 60, GOLD)] if note else []
+        else:
+            image, labels = scene_image(pic, u)
         veil = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(veil)
         d.rounded_rectangle([60, 228, 950, 478], 40, fill=(30, 12, 10, 205))
+        top = 1150 if moving else 520  # the sung words sit below the linga, not over it
         if i != 1:
             d.rounded_rectangle([70, 1390, 940, 1520], 36, fill=(20, 8, 8, 185))
         else:
-            d.rounded_rectangle([60, 520, 950, 960], 40, fill=(96, 14, 24, 232), outline=GOLD, width=5)
+            d.rounded_rectangle([60, top, 950, top + 440], 40, fill=(96, 14, 24, 232), outline=GOLD, width=5)
         image = Image.alpha_composite(image, veil)
         d = ImageDraw.Draw(image)
         head = v["heads"][pic]
@@ -367,10 +387,10 @@ def main(argv=None) -> int:
         if i == 1:  # the shloka, each quarter lighting as it is sung
             now = min(3, int(u * 4))
             for n, pada in enumerate(v["pada"]):
-                text(d, 595 + n * 97, pada, 66, GOLD if n == now else WHITE, 830)
+                text(d, top + 75 + n * 97, pada, 66, GOLD if n == now else WHITE, 830)
         else:
             for label, at, size, fill in labels:
-                px, py, _ = project(vp, at)
+                px, py = (505, 570) if at is None else project(vp, at)[:2]
                 half = font(size, 800).getlength(label) / 2 + 12
                 text(d, max(py, 545), label, size, fill, 900, min(max(px, half + 30), 970 - half))
             group = [g for g in groups[i] if g[0][0] <= t + 0.05]
@@ -388,7 +408,7 @@ def main(argv=None) -> int:
         return image.convert("RGB")
 
     if a.thumb:  # the question big in the middle square, no answer shown
-        image, _ = scene_image(0 if a.name == "mrity" else 1, 1.0)
+        image = behind_at(12.0) if moving else scene_image(0 if a.name == "mrity" else 1, 1.0)[0]
         veil = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(veil)
         d.rounded_rectangle([50, 440, 1030, 800], 48, fill=(30, 12, 10, 230))
@@ -399,7 +419,7 @@ def main(argv=None) -> int:
         text(d, 540, one, 118, WHITE, 920, 540)
         text(d, 700, two, 156, GOLD, 920, 540)
         text(d, 1400, three, 80, WHITE, 840, 540)
-        image.convert("RGB").save(a.dir / "thumb.jpg", quality=92)
+        image.convert("RGB").save(a.dir / ("thumb_3d.jpg" if moving else "thumb.jpg"), quality=92)
         return 0
     if a.stills:
         shots = [frame(float(t)).resize((360, 640)) for t in a.stills.split(",")]
@@ -414,7 +434,7 @@ def main(argv=None) -> int:
          "-i", str(a.dir / f"{a.platform}.wav"), "-stream_loop", "-1", "-i", str(BED), "-filter_complex",
          "[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5[a]",
          "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
-         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-t", f"{total:.3f}", str(a.dir / f"{a.platform}.mp4")],
+         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-t", f"{total:.3f}", str(a.dir / f"{tag}.mp4")],
         stdin=subprocess.PIPE)
     for k in range(int(round(total * FPS))):
         t = k / FPS

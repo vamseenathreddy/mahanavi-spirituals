@@ -1,0 +1,32 @@
+name: Tools | Remove Facebook and Instagram post
+on:
+  workflow_dispatch:
+    inputs:
+      facebook_id:
+        description: "Facebook video id (facebook.com/reel/ID)"
+        required: false
+        default: ""
+      instagram_code:
+        description: "Instagram code (instagram.com/reel/CODE/)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  remove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Remove
+        env:
+          PYTHONPATH: src:.
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+          FB: ${{ inputs.facebook_id }}
+          IG: ${{ inputs.instagram_code }}
+        run: |
+          pip install -q -r requirements.txt
+          python3 scripts/ci/remove_meta_post.py --facebook="$FB" --instagram="$IG"
