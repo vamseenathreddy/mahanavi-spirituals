@@ -9,6 +9,7 @@ from pathlib import Path
 from channels.engine import meta
 
 where = meta.targets(os.environ[meta.TOKEN_ENV].strip())
-done = [meta.add_story(name, Path(sys.argv[1]), where[key], where["token"], ai=True)
-        for name, key in (("facebook", "page"), ("instagram", "instagram"))]
+names = sys.argv[2:] or ["facebook", "instagram"]
+done = [meta.add_story(name, Path(sys.argv[1]), where["page" if name == "facebook" else name], where["token"], ai=True)
+        for name in names]
 sys.exit(0 if all(done) else 1)

@@ -494,15 +494,17 @@ STORY_SECONDS = 59.5  # a Story takes 3 to 60 seconds
 
 
 def story_cut(video: Path) -> Path:
-    """The video itself when it fits a Story, else its first 59 seconds beside it (never sped up)."""
+    """The video itself when it fits a Story, else a smaller copy of its first 59 seconds (never sped up)."""
     try:
         seconds = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                         str(video)], capture_output=True, text=True, check=True).stdout)
-        if seconds <= 60:
+        if seconds <= 60 and video.stat().st_size <= 15_000_000:
             return video
         cut = video.with_name(f"story_{video.name}")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-t", str(STORY_SECONDS), "-c", "copy",
-                        "-movflags", "+faststart", str(cut)], check=True)
+        # Encoded afresh and kept small: Instagram's upload server refused a plain stream-copy cut.
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-t", str(STORY_SECONDS), "-c:v", "libx264",
+                        "-preset", "veryfast", "-crf", "23", "-maxrate", "1800k", "-bufsize", "3600k", "-pix_fmt",
+                        "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(cut)], check=True)
         return cut
     except (OSError, ValueError, subprocess.CalledProcessError) as err:
         raise MetaError(f"the video could not be cut for a Story ({type(err).__name__})") from None
