@@ -1,0 +1,147 @@
+{
+ "title": "తప్పిపోయిన గొర్రె",
+ "note": "Daily Jesus Bible story Short. Luke 15:3-7.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ప్రియమైన వారలారా! వంద గొర్రెల్లో ఒక్కటి తప్పిపోయింది. ఒక్కటే కదా అని కాపరి వదిలేస్తాడా?",
+   "marks": [
+    "ప్రియమైన",
+    "ఒక్కటి",
+    "ఒక్కటే"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "tale",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "యేసు ఒక కథ చెప్పాడు. ఒక కాపరికి వంద గొర్రెలు ఉండేవి.",
+   "marks": [
+    "యేసు",
+    "ఒక కాపరికి",
+    "వంద"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "gone",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "సాయంత్రం లెక్క చూస్తే, తొంభై తొమ్మిదే ఉన్నాయి. ఒకటి లేదు!",
+   "marks": [
+    "సాయంత్రం",
+    "తొంభై",
+    "ఒకటి"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "search",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "అతడు తొంభై తొమ్మిదింటినీ విడిచి, తప్పిన ఆ ఒక్కదాని కోసం బయలుదేరాడు.",
+   "marks": [
+    "అతడు",
+    "తప్పిన",
+    "బయలుదేరాడు."
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "night",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "కొండలు, ముళ్ళ పొదలు, చీకటి. అయినా వెతకడం ఆపలేదు.",
+   "marks": [
+    "కొండలు,",
+    "చీకటి.",
+    "అయినా"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "found",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "చివరికి అది దొరికింది! అతడు కోపంతో కొట్టలేదు. సంతోషంతో భుజాల మీద ఎత్తుకున్నాడు.",
+   "marks": [
+    "చివరికి",
+    "అతడు",
+    "సంతోషంతో"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "joy",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇంటికి వచ్చి అందరినీ పిలిచాడు. నా గొర్రె దొరికింది, నాతో సంతోషించండి, అన్నాడు.",
+   "marks": [
+    "ఇంటికి",
+    "నా",
+    "నాతో"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "heaven",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "యేసు అన్నాడు, మారుమనస్సు పొందే ఒక్క పాపి విషయంలో, పరలోకంలో గొప్ప సంతోషం ఉంటుంది.",
+   "marks": [
+    "యేసు",
+    "ఒక్క",
+    "పరలోకంలో"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "pray",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "మీరు దారి తప్పినట్టు అనిపిస్తోందా? ప్రభువు మీ కోసమే వెతుకుతున్నాడు. ఆమేన్!",
+   "marks": [
+    "మీరు",
+    "ప్రభువు",
+    "ఆమేన్!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ఇలాంటి",
+    "సబ్‌స్క్రైబ్"
+   ],
+   "hold": 0
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి",
+    "ఫాలో"
+   ],
+   "hold": 0
+  }
+ ]
+}
