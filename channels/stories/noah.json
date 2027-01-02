@@ -1,0 +1,134 @@
+{
+ "title": "నోవహు ఓడ",
+ "note": "Daily Jesus Bible story Short. Genesis 6-9.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ప్రియమైన వారలారా! ఒక్క చుక్క వాన లేనప్పుడే, ఒక మనిషి పెద్ద ఓడ కట్టాడు. ఎందుకో తెలుసా?",
+   "marks": [
+    "ప్రియమైన",
+    "ఒక",
+    "ఎందుకో"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "call",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "దేవుడు నోవహుతో, జలప్రళయం రాబోతోంది, ఒక ఓడ కట్టు, అన్నాడు.",
+   "marks": [
+    "దేవుడు",
+    "జలప్రళయం",
+    "ఒక"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "build",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "చుట్టూ ఉన్నవాళ్ళు నవ్వారు. అయినా నోవహు ఆగలేదు. దేవుని మాటను నమ్మాడు.",
+   "marks": [
+    "చుట్టూ",
+    "అయినా",
+    "దేవుని"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "animals",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "జంతువులు, పక్షులు, తన కుటుంబం, అందరూ ఓడలోకి వెళ్ళారు.",
+   "marks": [
+    "జంతువులు,",
+    "తన",
+    "అందరూ"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "rain",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "అప్పుడు వాన మొదలైంది. నలభై పగళ్ళు, నలభై రాత్రులు. భూమి అంతా మునిగిపోయింది.",
+   "marks": [
+    "అప్పుడు",
+    "నలభై",
+    "భూమి"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "dove",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "నీళ్ళు తగ్గాక, నోవహు ఒక పావురాన్ని పంపాడు. అది ఒలీవ ఆకుతో తిరిగి వచ్చింది.",
+   "marks": [
+    "నీళ్ళు",
+    "నోవహు",
+    "అది"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "bow",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "దేవుడు ఆకాశంలో ఇంద్రధనుస్సు పెట్టాడు. మళ్ళీ జలప్రళయంతో భూమిని నాశనం చేయను, అని వాగ్దానం చేశాడు.",
+   "marks": [
+    "దేవుడు",
+    "మళ్ళీ",
+    "అని"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "moral",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఎవరు నవ్వినా, దేవుని మాట నమ్మండి. ఆయన వాగ్దానం తప్పడు. ఆమేన్!",
+   "marks": [
+    "ఎవరు",
+    "ఆయన",
+    "ఆమేన్!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ఇలాంటి",
+    "సబ్‌స్క్రైబ్"
+   ],
+   "hold": 0
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి",
+    "ఫాలో"
+   ],
+   "hold": 0
+  }
+ ]
+}
