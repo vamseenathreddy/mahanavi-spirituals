@@ -1,0 +1,17 @@
+name: film3d word timing (preview branch only)
+on:
+  push:
+    branches: [preview/neelakantha]
+    paths: ["film3d/story.json", "film3d/in/**"]
+permissions:
+  contents: read
+jobs:
+  align:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q "numpy<3" uroman
+      - run: python3 scripts/ci/align_words.py --story film3d/story.json --takes film3d/in --out words.json && echo "WORDS $(base64 -w0 words.json)"
