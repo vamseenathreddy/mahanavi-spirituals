@@ -30,6 +30,9 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+      - name: ffmpeg, to cut a long video for the Stories
+        run: bash scripts/ci/apt_install.sh ffmpeg
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

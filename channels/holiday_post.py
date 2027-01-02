@@ -125,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
         if not token:
             print(f"::error::{meta.TOKEN_ENV} is not set")
             ok = False
-        elif meta.post(a.video, caption, token):
+        elif meta.post(a.video, caption, token, stories=True):
             ok = False
     return 0 if ok else 1
 

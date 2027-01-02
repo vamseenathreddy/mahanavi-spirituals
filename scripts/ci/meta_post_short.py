@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"::error::{meta.TOKEN_ENV} is not set")
         return 1
     to = ("facebook", "instagram") if a.to == "both" else (a.to,)
-    return 1 if meta.post(video, caption, token, to=to) else 0
+    return 1 if meta.post(video, caption, token, to=to, stories=True) else 0
 
 
 if __name__ == "__main__":

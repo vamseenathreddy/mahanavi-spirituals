@@ -58,6 +58,9 @@ jobs:
       - name: Install minimal deps for state sync
         run: pip install google-auth google-api-python-client
 
+      - name: ffmpeg, to cut a long video for the Stories
+        run: bash scripts/ci/apt_install.sh ffmpeg
+
       - name: Restore persistent state from Google Drive
         env:
           GDRIVE_SA_KEY_JSON: ${{ secrets.GDRIVE_SA_KEY_JSON }}

@@ -47,6 +47,9 @@ jobs:
           python-version: "3.13"
           cache: "pip"
 
+      - name: ffmpeg, to cut a long video for the Stories
+        run: bash scripts/ci/apt_install.sh ffmpeg
+
       - name: Install minimal deps for state sync
         run: pip install google-auth google-api-python-client
 
