@@ -1,0 +1,199 @@
+{
+ "_facebook_backlog_at": "2027-01-02T09:34:27.267011+05:30",
+ "_facebook_held_until": "2027-01-02T06:00:00+05:30",
+ "dates_ekadashi": {
+  "at": "2026-12-28T11:14+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "dates_pournami": {
+  "at": "2026-12-30T11:04+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "illu_kanya": {
+  "at": "2026-12-30T09:24+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "illu_karka": {
+  "at": "2026-12-28T13:54+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "illu_mesha": {
+  "at": "2026-12-28T10:04+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "illu_mithuna": {
+  "at": "2026-12-28T11:54+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "illu_simha": {
+  "at": "2026-12-30T07:24+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "illu_vrishabha": {
+  "at": "2026-12-28T10:34+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "pelli_kanya": {
+  "at": "2026-12-31T07:14+05:30",
+  "left": "facebook",
+  "tries": 0
+ },
+ "pelli_karka": {
+  "at": "2026-12-28T12:34+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "pelli_mithuna": {
+  "at": "2026-12-28T08:34+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "pelli_simha": {
+  "at": "2026-12-30T10:24+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "pelli_vrishabha": {
+  "at": "2026-12-28T07:44+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "santanam_kanya": {
+  "at": "2026-12-31T06:44+05:30",
+  "left": "facebook",
+  "tries": 0
+ },
+ "santanam_karka": {
+  "at": "2027-01-02T09:54+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "santanam_mesha": {
+  "at": "2026-12-28T09:44+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "santanam_mithuna": {
+  "at": "2026-12-30T06:14+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "santanam_simha": {
+  "at": "2026-12-31T06:24+05:30",
+  "left": "facebook",
+  "tries": 0
+ },
+ "santanam_vrishabha": {
+  "at": "2026-12-28T14:34+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vahanam_dhanu": {
+  "at": "2027-01-02T06:34+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vahanam_kanya": {
+  "at": "2026-12-30T08:24+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vahanam_karka": {
+  "at": "2026-12-28T13:24+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vahanam_mesha": {
+  "at": "2026-12-28T08:04+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vahanam_mithuna": {
+  "at": "2026-12-28T09:24+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vahanam_simha": {
+  "at": "2026-12-30T06:44+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vahanam_tula": {
+  "at": "2026-12-30T08:54+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vahanam_vrischika": {
+  "at": "2026-12-30T12:04+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vahanam_vrishabha": {
+  "at": "2026-12-28T08:54+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "videsi_kanya": {
+  "at": "2026-12-31T08:14+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "videsi_karka": {
+  "at": "2026-12-30T07:44+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "videsi_mesha": {
+  "at": "2026-12-28T12:04+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "videsi_mithuna": {
+  "at": "2026-12-28T14:14+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "videsi_simha": {
+  "at": "2026-12-30T11:34+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "videsi_tula": {
+  "at": "2026-12-30T14:14+05:30",
+  "left": "facebook",
+  "tries": 0
+ },
+ "videsi_vrishabha": {
+  "at": "2026-12-28T13:04+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vidya_karka": {
+  "at": "2026-12-31T08:24+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vidya_mesha": {
+  "at": "2026-12-28T11:04+05:30",
+  "left": "",
+  "tries": 0
+ },
+ "vidya_mithuna": {
+  "at": "2026-12-31T07:54+05:30",
+  "left": "facebook",
+  "tries": 0
+ },
+ "vidya_vrishabha": {
+  "at": "2026-12-30T10:04+05:30",
+  "left": "",
+  "tries": 0
+ }
+}
