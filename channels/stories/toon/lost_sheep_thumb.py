@@ -44,7 +44,7 @@ def main() -> int:
     d.rounded_rectangle([230, 440, 850, 600], radius=75, fill=vf.MAROON_T, outline=vf.GOLD_T, width=10)
     d.text((540, 520), "బైబిల్ కథ", font=vf.fitted("బైబిల్ కథ", 100, 540)[0], fill=vf.YELLOW, anchor="mm",
            stroke_width=4, stroke_fill=vf.INKED)
-    line("ఒక్క గొర్రె కోసం", 1372, 92, vf.WHITE)
+    line("ఒక్క గొర్రె కోసం", 1345, 92, vf.WHITE)
     line("99 ని వదిలేస్తాడా?", 1462, 104, vf.YELLOW)
     image.convert("RGB").save(args.out, quality=93)
     return 0

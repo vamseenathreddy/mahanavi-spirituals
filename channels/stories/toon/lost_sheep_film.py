@@ -91,7 +91,7 @@ class Film(dv.Film):
 
     def carrying(self, t, x, z, size=1.0, yaw=0.0) -> Soup:
         s = shepherd(t, "raise", "raise", staff=False)
-        s.extend(put(dv.sheep(t, 3), (-0.06, 1.02, -0.06), 0.0, 0.85))
+        s.extend(put(dv.sheep(t, 3), (-0.08, 1.24, -0.05), 0.0, 1.05))
         return put(s, (x, 0.0, z), yaw, size)
 
     def shot_hook(self, t, u, d):
@@ -101,9 +101,9 @@ class Film(dv.Film):
             shot.add(flock(t))
             shot.add(put(shepherd(t), (-0.7, 0, 0.9), 0.3, 0.85))
             return shot
-        shot = self.field(t, u, d, vf.NIGHT, a=(0.5, 1.4, 6.0), b=(0.6, 1.1, 4.6), aim=0.65, grass=(70, 92, 84), rim=(56, 74, 72))
-        shot.add(lamb(t, 1, 0.6, 0.6, 1.5, -0.4))
-        shot.add(bush(1.2, 0.5, 1.2))
+        shot = self.field(t, u, d, vf.NIGHT, a=(0.2, 1.4, 6.4), b=(0.2, 1.2, 5.4), aim=0.65, grass=(70, 92, 84), rim=(56, 74, 72))
+        shot.add(lamb(t, 1, 0.2, 0.6, 1.4, -0.4))
+        shot.add(bush(0.9, 0.5, 1.1))
         shot.add(bush(-0.5, -0.3))
         return shot
 
