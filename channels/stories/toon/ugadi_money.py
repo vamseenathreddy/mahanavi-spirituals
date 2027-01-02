@@ -109,8 +109,8 @@ TABLE = (("మేషం", 5, 5), ("వృషభం", 14, 11), ("మిథున�
          ("కుంభం", 11, 5), ("మీనం", 8, 11))
 
 
-def table() -> Image.Image:
-    """the whole year on one page; also the thumbnail on every platform"""
+def table(hidden: bool = False) -> Image.Image:
+    """the whole year on one page; hidden=True is the thumbnail, with no figure showing (owner, 2 Jan 2027)"""
     image = Image.new("RGB", (W, H), (122, 24, 30))
     d = ImageDraw.Draw(image)
     for k in range(13):  # toranam
@@ -132,9 +132,9 @@ def table() -> Image.Image:
         if k % 2 == 0:
             d.rectangle([76, y - 40, 1004, y + 41], fill=(250, 228, 180))
         put(265, y, name, 56, MAROON, 350)
-        put(620, y, str(income), 62, GREEN)
-        put(870, y, str(cost), 62, RED)
-    put(540, 1635, "ప్లవంగ పంచాంగం · సాధారణ సూచన", 40, WHITE)
+        put(620, y, "?" if hidden else str(income), 62, GREEN)
+        put(870, y, "?" if hidden else str(cost), 62, RED)
+    put(540, 1635, "మీ రాశికి ఎంత? video చూడండి" if hidden else "ప్లవంగ పంచాంగం · సాధారణ సూచన", 58 if hidden else 40, GOLD if hidden else WHITE)
     return image
 
 
@@ -261,7 +261,10 @@ def main(argv=None) -> int:
         return image.convert("RGB")
 
     if a.thumb:
-        table().save(a.dir / "thumb.jpg", quality=94)
+        page = table(hidden=True)
+        cover = Image.new("RGB", (W, H), page.getpixel((5, 5)))
+        cover.paste(page, (0, 40))  # clear of the 3:4 crop on the Instagram grid
+        cover.save(a.dir / "thumb.jpg", quality=94)
         return 0
     if a.stills:
         shots = [frame(float(t)).resize((360, 640)) for t in a.stills.split(",")]

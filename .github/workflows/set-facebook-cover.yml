@@ -1,0 +1,35 @@
+name: Tools | Set the cover on one Facebook video
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        required: true
+        type: string
+      media:
+        description: "Branch that holds thumb.jpg."
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  set:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Set the cover
+        env:
+          PYTHONPATH: src:.
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+          VIDEO_ID: ${{ inputs.video_id }}
+          MEDIA: ${{ inputs.media }}
+        run: |
+          case "$MEDIA" in ""|-*|*[!A-Za-z0-9._-]*) echo "::error::bad branch name"; exit 1;; esac
+          case "$VIDEO_ID" in ""|*[!0-9]*) echo "::error::bad video id"; exit 1;; esac
+          git fetch --quiet --depth=1 origin "refs/heads/$MEDIA"
+          git show FETCH_HEAD:thumb.jpg > /tmp/thumb.jpg
+          pip install -q -r requirements.txt
+          python3 scripts/ci/set_meta_cover.py "$VIDEO_ID" /tmp/thumb.jpg
