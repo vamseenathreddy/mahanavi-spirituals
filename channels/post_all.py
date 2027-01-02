@@ -144,11 +144,11 @@ def main(argv: list[str] | None = None) -> int:
                 # The whole video first where the spec allows it: the shorter cut is for when that is refused.
                 whole = bool(spec.get("facebook_full") and a.meta_url) and meta.post_full(a.meta_url, words, token, ai=ai, **pic)
                 if not whole:
-                    failed = meta.post(a.dir / FACEBOOK_FILE, words, token, to=("facebook",), ai=ai, **pic)
+                    failed = meta.post(a.dir / FACEBOOK_FILE, words, token, to=("facebook",), ai=ai, stories=True, **pic)
             if a.to != "facebook":
-                failed += meta.post(a.dir / META_FILE, caption, token, to=("instagram",), ai=ai, url=a.meta_url, **extra)
+                failed += meta.post(a.dir / META_FILE, caption, token, to=("instagram",), ai=ai, url=a.meta_url, stories=True, **extra)
             ok = ok and not failed
-        elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url, **only, **extra, **pic):
+        elif meta.post(a.dir / META_FILE, caption, token, ai=ai, url=a.meta_url, stories=True, **only, **extra, **pic):
             ok = False
     return 0 if ok else 1
 

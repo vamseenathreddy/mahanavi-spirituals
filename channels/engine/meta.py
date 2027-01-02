@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import re
 import sys
 import time
@@ -489,9 +490,76 @@ def instagram_reel(video: Path, caption: str, ig_id: str, posting: str, call=cal
         return media  # it is published; only the link could not be read
 
 
+STORY_SECONDS = 59.5  # a Story takes 3 to 60 seconds
+
+
+def story_cut(video: Path) -> Path:
+    """The video itself when it fits a Story, else its first 59 seconds beside it (never sped up)."""
+    try:
+        seconds = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                        str(video)], capture_output=True, text=True, check=True).stdout)
+        if seconds <= 60:
+            return video
+        cut = video.with_name(f"story_{video.name}")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-t", str(STORY_SECONDS), "-c", "copy",
+                        "-movflags", "+faststart", str(cut)], check=True)
+        return cut
+    except (OSError, ValueError, subprocess.CalledProcessError) as err:
+        raise MetaError(f"the video could not be cut for a Story ({type(err).__name__})") from None
+
+
+def story(name: str, video: Path, ident: str, posting: str, call=call, sleep=time.sleep, ai: bool = False) -> None:
+    """Put the video on the Facebook Page's or Instagram's Story. name: "facebook" or "instagram"."""
+    clip = story_cut(video)
+    if name == "facebook":
+        edge = f"{GRAPH}/{ident}/video_stories"
+        start = call("POST", edge, posting, {"upload_phase": "start"})
+        video_id = start.get("video_id")
+        if not video_id:
+            raise MetaError("Facebook did not open an upload")
+        _send_file(start.get("upload_url", ""), clip, posting, call)
+        if not call("POST", edge, posting, {"upload_phase": "finish", "video_id": video_id}).get("success"):
+            raise MetaError("Facebook did not publish the Story")
+        return
+    for attempt in range(1, TRIES + 1):
+        try:
+            made = call("POST", f"{GRAPH}/{ident}/media", posting,
+                        {"media_type": "STORIES", "upload_type": "resumable", **_label(ai)})
+            container = made.get("id")
+            if not container:
+                raise MetaError("Instagram did not open an upload")
+            _send_file(f"{RUPLOAD}/ig-api-upload/{VERSION}/{container}", clip, posting, call)
+            for _ in range(POLLS):
+                status = call("GET", f"{GRAPH}/{container}", posting, {"fields": "status_code,status"})
+                if status.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
+                    break
+                sleep(POLL_SECONDS)
+            if status.get("status_code") != "FINISHED":
+                raise MetaError(f"Instagram could not process the Story: {status.get('status', '')}")
+            break
+        except MetaError:
+            if attempt == TRIES:
+                raise
+            sleep(RETRY_SECONDS * attempt)
+    if not call("POST", f"{GRAPH}/{ident}/media_publish", posting, {"creation_id": container}).get("id"):
+        raise MetaError("Instagram did not publish the Story")
+
+
+def add_story(name: str, video: Path, ident: str, posting: str, say=print, call=call, sleep=time.sleep,
+              ai: bool = False) -> bool:
+    """story(), but a refusal is only reported: the post itself is already up."""
+    try:
+        story(name, video, ident, posting, call, sleep, ai)
+        say(f"{name}: story added")
+        return True
+    except MetaError as err:
+        say(f"::warning::{name}: the Story was not added: {err}")
+        return False
+
+
 def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook", "instagram"),
          say=print, get=get, call=call, sleep=time.sleep, ai: bool = False, url: str = "", cover: str = "",
-         thumb: Path | None = None) -> int:
+         thumb: Path | None = None, stories: bool = False) -> int:
     """Put one video on the Page and on Instagram. Returns how many of them failed.
 
     One failing does not stop the other, and a Reel whose first line is already
@@ -530,6 +598,9 @@ def post(video: Path, caption: str, token: str, to: tuple[str, ...] = ("facebook
         except MetaError as err:
             failed += 1
             say(f"::warning::{name} failed: {err}")
+            continue
+        if stories:  # owner, 2 Jan 2027: every new video goes on the Stories too
+            add_story(name, video, ident, where["token"], say, call, sleep, ai)
     return failed
 
 

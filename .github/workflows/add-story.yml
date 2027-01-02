@@ -1,0 +1,37 @@
+name: Tools | Add a posted video to Stories
+on:
+  workflow_dispatch:
+    inputs:
+      media:
+        description: "Branch that holds meta.mp4."
+        required: true
+        type: string
+      channel:
+        type: choice
+        options: [mahanavi, jesus]
+        default: mahanavi
+permissions:
+  contents: read
+jobs:
+  add:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Add
+        env:
+          PYTHONPATH: src:.
+          META_SYSTEM_TOKEN: ${{ inputs.channel == 'jesus' && secrets.JWW_META_SYSTEM_TOKEN || secrets.META_SYSTEM_TOKEN }}
+          META_PAGE_NAME: ${{ inputs.channel == 'jesus' && 'Jesus Worship Waves' || '' }}
+          MEDIA: ${{ inputs.media }}
+        run: |
+          case "$MEDIA" in ""|-*|*[!A-Za-z0-9._-]*) echo "::error::bad branch name"; exit 1;; esac
+          test -n "$META_SYSTEM_TOKEN" || { echo "::error::no key"; exit 1; }
+          git fetch --quiet --depth=1 origin "refs/heads/$MEDIA"
+          git show FETCH_HEAD:meta.mp4 > /tmp/meta.mp4
+          bash scripts/ci/apt_install.sh ffmpeg
+          pip install -q -r requirements.txt
+          python3 scripts/ci/add_story.py /tmp/meta.mp4
