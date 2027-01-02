@@ -43,7 +43,7 @@ def stacks(s: Soup, n: float, out: float):
         if not spent:
             coin(s, x, y, 0.4, tall=0.32)
     for k in range(gone):  # the spent ones, a red pile on the right
-        coin(s, 2.65 + 0.12 * (k % 3), 0.02 + (k // 2) * 0.22, 0.9 - 0.9 * (k % 2), 0.4, (214, 70, 40))
+        coin(s, 2.0 + 0.12 * (k % 3), 0.02 + (k // 2) * 0.22, 2.1 - 0.7 * (k % 2), 0.34, (214, 60, 36))
     share = out - gone
     if share > 0 and total > gone:
         coin(s, 0.75 + 2.0 * share, 0.42 + (total - gone) // 2 * 0.36 + 1.4 * math.sin(math.pi * share), 0.6,
@@ -59,14 +59,38 @@ def falling(s: Soup, t: float, many: int, seed: int = 5):
 
 
 def stage() -> Soup:
+    """an Ugadi doorway: warm wall, mango-leaf toranam, marigold garlands, kalasham, pachadi pot and mangoes"""
     s = Soup()
-    s.add(box((0, -5.2, -1.0), (16, 10, 6)), rgb(38, 28, 74))
-    s.add(box((0, -0.1, -1.0), (16, 0.2, 6)), rgb(84, 62, 130))
-    s.add(box((0, 0.17, 0.2), (3.6, 0.34, 2.0)), rgb(150, 30, 50))  # the red cloth the stacks stand on
+    s.add(box((0, 5.0, -5.2), (26, 20, 0.2)), rgb(246, 170, 60))
+    s.add(box((0, -5.2, -1.0), (26, 10, 8)), rgb(122, 40, 34))
+    s.add(box((0, -0.1, -1.0), (26, 0.2, 8)), rgb(166, 62, 44))
+    s.add(box((0, 0.17, 0.2), (3.6, 0.34, 2.0)), rgb(150, 30, 50))
     s.add(box((0, 0.35, 0.2), (3.7, 0.05, 2.1)), rgb(240, 190, 70))
-    rng = np.random.default_rng(2)
-    for _ in range(60):
-        s.add(ball((rng.uniform(-6, 6), rng.uniform(0.5, 9), -6), (0.05, 0.05, 0.05), detail=(6, 4)), rgb(255, 240, 180))
+    top = 7.25
+    s.add(box((0, top + 0.18, -1.0), (10, 0.12, 0.12)), rgb(120, 70, 30))
+    for k in range(-8, 9):  # the toranam
+        x = k * 0.47
+        s.add(ball((x, top - 0.38, -1.0), (0.17, 0.52, 0.06), detail=(10, 8)),
+              rgb(30, 142, 60) if k % 2 else rgb(70, 170, 56))
+        s.add(ball((x + 0.235, top + 0.14, -0.9), (0.17, 0.17, 0.12), detail=(10, 8)),
+              rgb(255, 150, 20) if k % 2 else rgb(255, 214, 30))
+    for side in (-1, 1):  # garlands down both sides
+        for k in range(17):
+            s.add(ball((side * 3.05, top - 0.1 - k * 0.36, -1.4), (0.2, 0.2, 0.15), detail=(10, 8)),
+                  rgb(255, 140, 20) if k % 3 else rgb(255, 245, 225))
+    # kalasham with mango leaves and a coconut
+    s.add(lathe([(0.25, 0), (0.55, 0.3), (0.55, 0.62), (0.25, 0.92), (0.38, 1.05), (0.02, 1.04)], c=(-2.35, 0, 0.6)),
+          rgb(214, 140, 50))
+    for k in range(6):
+        a = k * math.pi / 3
+        s.add(ball((-2.35 + 0.4 * math.cos(a), 1.16, 0.6 + 0.3 * math.sin(a)), (0.24, 0.08, 0.1), detail=(10, 8)),
+              rgb(40, 150, 60))
+    s.add(ball((-2.35, 1.35, 0.6), (0.27, 0.34, 0.27), detail=(14, 10)), rgb(130, 82, 40))
+    # Ugadi pachadi in a clay pot, with raw mangoes
+    s.add(lathe([(0.3, 0), (0.62, 0.35), (0.5, 0.72), (0.58, 0.8), (0.02, 0.76)], c=(2.35, 0, 0.5)), rgb(160, 80, 44))
+    s.add(ball((2.35, 0.79, 0.5), (0.46, 0.07, 0.46), detail=(14, 8)), rgb(232, 200, 120))
+    for x, z, c in ((1.9, 1.5, (170, 200, 40)), (2.5, 1.65, (250, 190, 30)), (-1.9, 1.55, (170, 200, 40))):
+        s.add(ball((x, 0.22, z), (0.34, 0.24, 0.24), detail=(14, 10)), rgb(*c))
     return s
 
 
@@ -80,6 +104,40 @@ def pot(s: Soup):
         coin(s, 0.75 * math.cos(a) * (1 - k / 22), 2.78 + k * 0.045, 0.1 + 0.6 * math.sin(a), 0.36)
 
 
+TABLE = (("మేషం", 5, 5), ("వృషభం", 14, 11), ("మిథునం", 2, 11), ("కర్కాటకం", 11, 8), ("సింహం", 14, 2),
+         ("కన్య", 2, 11), ("తుల", 14, 11), ("వృశ్చికం", 5, 5), ("ధనుస్సు", 8, 11), ("మకరం", 11, 5),
+         ("కుంభం", 11, 5), ("మీనం", 8, 11))
+
+
+def table() -> Image.Image:
+    """the whole year on one page; also the thumbnail on every platform"""
+    image = Image.new("RGB", (W, H), (122, 24, 30))
+    d = ImageDraw.Draw(image)
+    for k in range(13):  # toranam
+        x = 40 + k * 83
+        d.ellipse([x - 24, 60, x + 24, 215], fill=(36, 140, 60) if k % 2 else (80, 172, 56))
+        d.ellipse([x - 30, 40, x + 30, 100], fill=(255, 150, 20) if k % 2 else (255, 212, 30))
+    def put(x, y, words, size, fill, width=900):
+        while font(size, 800).getlength(words) > width:
+            size -= 2
+        d.text((x, y), words, font=font(size, 800), fill=fill, anchor="mm")
+    put(540, 290, "2027 లో వచ్చే ఉగాది నుంచి", 68, WHITE)
+    put(540, 380, "ఆదాయం · ఖర్చు", 96, GOLD)
+    d.rounded_rectangle([60, 445, 1020, 1580], 34, fill=(255, 247, 226), outline=GOLD, width=8)
+    for x, words, colour in ((265, "రాశి", MAROON), (620, "ఆదాయం", GREEN), (870, "ఖర్చు", RED)):
+        d.rounded_rectangle([x - (180 if x == 265 else 115), 466, x + (180 if x == 265 else 115), 548], 20, fill=colour)
+        put(x, 505, words, 48, WHITE, 340)
+    for k, (name, income, cost) in enumerate(TABLE):
+        y = 600 + k * 83
+        if k % 2 == 0:
+            d.rectangle([76, y - 40, 1004, y + 41], fill=(250, 228, 180))
+        put(265, y, name, 56, MAROON, 350)
+        put(620, y, str(income), 62, GREEN)
+        put(870, y, str(cost), 62, RED)
+    put(540, 1635, "ప్లవంగ పంచాంగం · సాధారణ సూచన", 40, WHITE)
+    return image
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dir", required=True, type=Path)
@@ -91,6 +149,7 @@ def main(argv=None) -> int:
     x, rate = narration.read(str(a.dir / "take.wav"))
     spans = narration.scene_spans(x, rate, lines)
     use = [*range(len(lines) - 2), len(lines) - (2 if a.platform == "youtube" else 1)]
+    sheet_from = 10  # from this line on the table is on screen
     lines, spans = [lines[k] for k in use], [spans[k] for k in use]
     voice, starts = narration.assemble(x, rate, spans, gap=0.3, lead=0.15, tail=1.4)
     total = len(voice) / rate
@@ -104,8 +163,8 @@ def main(argv=None) -> int:
         groups.append([list(zip(when[j:j + 3], words[j:j + 3])) for j in range(0, len(words), 3)])
 
     still = stage().arrays()
-    renderer = Renderer(ss=1.6)
-    look = {"top": rgb(16, 14, 52), "low": rgb(86, 44, 110), "fog": rgb(70, 40, 100), "fog_start": 40.0}
+    renderer = Renderer(ss=2.0)
+    look = {"top": rgb(252, 196, 90), "low": rgb(246, 150, 56), "fog": rgb(246, 170, 60), "fog_start": 60.0}
     eye, target = v3(0, 3.6, 15.0), v3(0, 1.25, 0)
     vp = camera(eye, target, 40)  # the camera never moves
     drawn: dict = {}
@@ -124,7 +183,11 @@ def main(argv=None) -> int:
         d.text((x, y), words, font=font(size, 800), fill=fill, anchor="mm", stroke_width=max(5, size // 11),
                stroke_fill=INK)
 
+    whole = table()
+
     def frame(t):
+        if t >= starts[sheet_from] - 0.15:
+            return whole.copy()
         i = max(k for k, s in enumerate(starts) if s - 0.15 <= t or k == 0)
         st = max(0.0, t - starts[i])
         u = st / (ends[i] - starts[i])
@@ -154,8 +217,8 @@ def main(argv=None) -> int:
             d.rounded_rectangle([515, 1190, 930, 1395], 34, fill=RED + (255,), outline=(255, 244, 190), width=6)
         image = Image.alpha_composite(image, veil)
         d = ImageDraw.Draw(image)
-        text(d, 290, "ఈ ఉగాది నుంచి", 66, WHITE)
-        text(d, 378, "ఏ రాశికి డబ్బే డబ్బు?", 82, GOLD)
+        text(d, 290, "2027 లో వచ్చే ఉగాది నుంచి", 66, WHITE)
+        text(d, 378, "ఏ రాశికి ఎంత ఆదాయం?", 82, GOLD)
         if card:
             names = card[0]
             size = 100
@@ -170,8 +233,16 @@ def main(argv=None) -> int:
             text(d, 1325, str(spent) if share > 0 else "?", 112, GOLD, 380, 722)
             if share >= 1:
                 left = income - cost
-                word = f"మిగులు +{left}" if left > 0 else ("సమానం" if left == 0 else f"లోటు {-left}")
-                text(d, 690, word, 72, (120, 255, 140) if left > 0 else (GOLD if left == 0 else (255, 120, 100)))
+                if left >= 5:
+                    word = f"{left} మిగులుతుంది"
+                elif left > 0:
+                    word = "కొంచెం మిగులుతుంది"
+                elif left == 0:
+                    word = "వచ్చినంతా ఖర్చు"
+                else:
+                    word = "ఖర్చు కొంచెం ఎక్కువ" if left >= -3 else "ఖర్చు చాలా ఎక్కువ"
+                d.rounded_rectangle([190, 645, 820, 745], 30, fill=(20, 8, 16))
+                text(d, 693, word, 68, (120, 255, 140) if left > 0 else (GOLD if left == 0 else (255, 120, 100)))
         elif i in (6, 8):
             text(d, 640, "?", 230, GOLD)
         group = [g for g in groups[i] if g[0][0] <= t + 0.05]
@@ -189,24 +260,8 @@ def main(argv=None) -> int:
         text(d, 1590, "ప్లవంగ పంచాంగ ఆదాయ వ్యయాలు · సాధారణ సూచన", 32, WHITE)
         return image.convert("RGB")
 
-    if a.thumb:  # the question and a full pot; no rashi is named
-        soup = Soup()
-        pot(soup)
-        falling(soup, 2.0, 34)
-        up = v3(0, 3.0, 0)  # the pot sits lower, under the question
-        img = renderer.render([soup.arrays()], camera(eye + v3(0, 1.75, 0), up, 40), eye + v3(0, 1.75, 0),
-                              focus=(0, 1.2, 0), reach=7.0, look=look, still=still)
-        image = Image.fromarray(img[:, :, ::-1].copy()).convert("RGBA")
-        veil = Image.new("RGBA", (W, H))
-        d = ImageDraw.Draw(veil)
-        d.rounded_rectangle([50, 360, 1030, 730], 48, fill=(30, 10, 22, 235))
-        d.rounded_rectangle([90, 1420, 990, 1590], 36, fill=(255, 200, 32, 255), outline=WHITE, width=6)
-        image = Image.alpha_composite(image, veil)
-        d = ImageDraw.Draw(image)
-        text(d, 460, "ఈ ఉగాది నుంచి", 112, WHITE, 920, 540)
-        text(d, 620, "ఏ రాశికి డబ్బే డబ్బు?", 130, GOLD, 920, 540)
-        d.text((540, 1505), "2027 ఆదాయం · ఖర్చు", font=font(82, 800), fill=MAROON, anchor="mm")
-        image.convert("RGB").save(a.dir / "thumb.jpg", quality=92)
+    if a.thumb:
+        table().save(a.dir / "thumb.jpg", quality=94)
         return 0
     if a.stills:
         shots = [frame(float(t)).resize((360, 640)) for t in a.stills.split(",")]
