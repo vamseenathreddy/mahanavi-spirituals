@@ -23,10 +23,10 @@ jobs:
       - run: |
           ls fr | wc -l; ls fr | grep -vE "^[0-9]{4}\.jpg$" | head; for i in $(seq -f %04g 0 652); do [ -s fr/$i.jpg ] || echo "missing $i"; done
           command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
-          mkdir out && ffmpeg -v error -framerate 24 -i fr/%04d.jpg -c:v libx264 -preset slow -crf 11 -pix_fmt yuv444p out/frames.mp4 && ls -la out
-          ffprobe -v error -count_frames -show_entries stream=nb_read_frames,width,height out/frames.mp4
+          mkdir nkout && ffmpeg -v error -framerate 24 -i fr/%04d.jpg -c:v libx264 -preset slow -crf 11 -pix_fmt yuv444p nkout/frames.mp4 && ls -la nkout
+          ffprobe -v error -count_frames -show_entries stream=nb_read_frames,width,height nkout/frames.mp4
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd out && git init -q -b film3d-frames && git config user.name film-bot && git config user.email actions@users.noreply.github.com
+          cd nkout && git init -q -b film3d-frames && git config user.name film-bot && git config user.email actions@users.noreply.github.com
           git add -A && git commit -qm "frames" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" film3d-frames
