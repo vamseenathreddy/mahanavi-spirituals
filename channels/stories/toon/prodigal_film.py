@@ -116,7 +116,7 @@ class Film(dv.Film):
             shot.add(put(father(t, "out", "down"), (0.75, 0, 0.5), -0.5, 0.95))
             return shot
         shot = self.land(t, u, d, vf.BLOOD, a=(0.2, 1.7, 6.4), b=(0.1, 1.4, 5.0), aim=0.95)
-        shot.add(put(son(t, "chest", "down", rich=False), (-0.85, 0, 1.1), 0.7, 0.9))
+        shot.add(put(son(t, "chest", "down", rich=False), (-0.6, 0, 1.1), 0.7, 0.9))
         shot.add(put(father(t, "out", "out"), (0.7, 0, 0.6), -0.6, 1.0))
         return shot
 
@@ -161,7 +161,7 @@ class Film(dv.Film):
         saw, ran = self.mark("run", 1), self.mark("run", 2)
         shot = self.land(t, u, d, vf.GOLDEN, a=(0.0, 2.2, 8.0), b=(0.0, 1.6, 5.6), aim=1.0)
         if u < ran - 0.2:
-            shot.add(put(son(t, "down", "down", rich=False), (-1.25, 0, 1.3), 0.7, 0.9))
+            shot.add(put(son(t, "down", "down", rich=False), (-0.95, 0, 1.3), 0.7, 0.9))
             shot.add(put(father(t, "raise" if u > saw else "chest", "down"), (0.75, 0, -0.5), -0.6, 0.95))
         elif u < ran + 0.9:
             k = ease((u - ran + 0.2) / 1.1)

@@ -131,8 +131,8 @@ class Film(dv.Film):
             shot.add(self.ship(t, 1.0))
             return shot
         shot = self.sea_shot(t, u, d, vf.BLOOD, 0.5, a=(0.0, 1.8, 7.0), b=(0.0, 1.5, 5.4), aim=0.85)
-        shot.add(put(fish(t, 0.9), (-0.35, 0.05, 0.6), 0.0, 0.95))
-        shot.add(put(jonah(t, "raise", "raise", open_mouth=0.5), (1.15, 0.2, 0.75), -0.3, 0.55))
+        shot.add(put(fish(t, 0.9), (-0.55, 0.05, 0.4), 0.0, 0.9))
+        shot.add(put(jonah(t, "raise", "raise", open_mouth=0.5), (0.82, 0.25, 1.0), -0.3, 0.55))
         return shot
 
     def shot_call(self, t, u, d):
@@ -160,7 +160,7 @@ class Film(dv.Film):
         inwater = u > go + 1.6
         shot.add(self.ship(t, wild, aboard=not inwater, x=0.3))
         if inwater:
-            shot.add(put(jonah(t, "raise", "raise", open_mouth=0.4), (-1.35, -0.45, 1.0), 0.3, 0.8))
+            shot.add(put(jonah(t, "raise", "raise", open_mouth=0.4), (-1.0, -0.4, 1.2), 0.3, 0.8))
         return shot
 
     def shot_fish(self, t, u, d):
@@ -171,7 +171,7 @@ class Film(dv.Film):
         k = ease(u / max(0.5, self.mark("fish", 1)))
         shot.add(put(fish(t, 0.9), (-1.6 + 1.5 * k, 0.05, 0.4), 0.0, 1.0))
         if u < self.mark("fish", 1):
-            shot.add(put(jonah(t, "raise", "raise", open_mouth=0.4), (1.25, -0.3, 0.7), -0.3, 0.75))
+            shot.add(put(jonah(t, "raise", "raise", open_mouth=0.4), (0.85, -0.25, 1.0), -0.3, 0.75))
         return shot
 
     def shot_pray(self, t, u, d):
