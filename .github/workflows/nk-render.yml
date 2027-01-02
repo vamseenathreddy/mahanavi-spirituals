@@ -1,0 +1,31 @@
+name: film3d render (preview branch only, posts nothing)
+on:
+  push:
+    branches: [preview/neelakantha]
+    paths: ["film3d/RENDER"]
+permissions:
+  contents: read
+jobs:
+  draw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Tools and the CC0 figure
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
+          pip install -q bpy==5.3.1 numpy
+          git clone -q --depth 1 https://github.com/makehumancommunity/makehuman.git /tmp/mh
+      - name: Draw
+        env:
+          MH: /tmp/mh/makehuman/data/
+        run: python film3d/film.py out --stride ${{ matrix.part }}/16 --scale 80 --spp 28 2>&1 | grep -E "DONE|Error|line "
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "f${{ matrix.part }}", path: out, retention-days: 3}
