@@ -1,0 +1,147 @@
+{
+ "title": "యోనా",
+ "note": "Daily Jesus Bible story Short. Jonah 1-3.",
+ "scenes": [
+  {
+   "key": "hook",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ప్రియమైన వారలారా! దేవుని మాట నుంచి పారిపోయిన ఒక మనిషిని, పెద్ద చేప మింగేసింది. తర్వాత ఏం జరిగింది?",
+   "marks": [
+    "ప్రియమైన",
+    "పెద్ద",
+    "తర్వాత"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "call",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "దేవుడు యోనాతో, నీనెవె పట్టణానికి వెళ్ళి నా మాట చెప్పు, అన్నాడు.",
+   "marks": [
+    "దేవుడు",
+    "నీనెవె",
+    "నా"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "flee",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "కానీ యోనా మరో వైపు వెళ్ళే ఓడ ఎక్కి పారిపోయాడు.",
+   "marks": [
+    "కానీ",
+    "మరో",
+    "పారిపోయాడు."
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "storm",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "సముద్రంలో భయంకరమైన తుఫాను వచ్చింది. ఓడ బద్దలయ్యేలా ఉంది.",
+   "marks": [
+    "సముద్రంలో",
+    "భయంకరమైన",
+    "ఓడ"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "throw",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "యోనా, ఇది నా వల్లే, నన్ను సముద్రంలో వేయండి, అన్నాడు. వాళ్ళు అలాగే చేశారు. సముద్రం శాంతించింది.",
+   "marks": [
+    "యోనా,",
+    "నన్ను",
+    "సముద్రం శాంతించింది."
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "fish",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "దేవుడు ఒక పెద్ద చేపను పంపాడు. యోనా మూడు రోజులు దాని కడుపులో ఉన్నాడు.",
+   "marks": [
+    "దేవుడు",
+    "యోనా",
+    "కడుపులో"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "pray",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఆ చీకటిలో యోనా ప్రార్థించాడు. దేవుడు విన్నాడు. చేప అతన్ని ఒడ్డున విడిచింది.",
+   "marks": [
+    "ఆ",
+    "దేవుడు",
+    "చేప"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "city",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఈసారి యోనా నీనెవెకు వెళ్ళాడు. ప్రజలు మారారు. దేవుడు వారిని క్షమించాడు.",
+   "marks": [
+    "ఈసారి",
+    "ప్రజలు",
+    "దేవుడు"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "moral",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "మీరు కూడా పారిపోతున్నారా? దేవుడు రెండో అవకాశం ఇస్తాడు. ఆమేన్!",
+   "marks": [
+    "మీరు",
+    "దేవుడు",
+    "ఆమేన్!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "key": "end_yt",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం సబ్‌స్క్రైబ్ చేయండి.",
+   "marks": [
+    "ఇలాంటి",
+    "సబ్‌స్క్రైబ్"
+   ],
+   "hold": 0
+  },
+  {
+   "key": "end_meta",
+   "voice": "Aoede",
+   "take": "1",
+   "style": "a Telugu Christian woman pastor preaching to her church family: warm, motherly, confident, speaking straight to the listeners, with conviction and natural pauses, never reading flatly, not rushed",
+   "say": "ఇలాంటి బైబిల్ కథల కోసం ఫాలో అవ్వండి.",
+   "marks": [
+    "ఇలాంటి",
+    "ఫాలో"
+   ],
+   "hold": 0
+  }
+ ]
+}
